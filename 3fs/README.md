@@ -1,5 +1,7 @@
 # 3FS sequential placement and process exit status
 
+**[Explore 465 initial windows](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/)** · [Explicit layouts and proofs](intersections/) cover every automatic EC window for 3 through 32 disks with width from 2 to v−1. A separate candidate cut real backend calls from 44 to 20 per host on a selected workload. It is outside #539.
+
 **More evidence** · [Two solvers and 416 recorded CLI runs](grid/) cover every admissible width-two case on this small grid. [Avoiding unnecessary solver calls](precheck/) tests a separate local proposal on top of #539. Overlapping inputs count once in their respective studies.
 
 [One-line change and two regression tests](relax.patch) · [Pinned input files](../patches.json)

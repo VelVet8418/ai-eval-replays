@@ -1,0 +1,1015 @@
+{
+  "revisions": {
+    "base": "277020131d524f06bed5f66b694a92ed7f6e5224",
+    "258": "42c35813d48ecd82be3ef9f1bf4142c707e60628",
+    "353": "fdef6ff977810e33b263dc6ac866c4f6e5daec45"
+  },
+  "runs": {
+    "base": {
+      "separate": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "zero",
+            "file": "basic_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "gpqa",
+            "model": "zero",
+            "file": "gpqa_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "aime25",
+            "model": "zero",
+            "file": "aime25_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "zero",
+            "file": "healthbench_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "zero",
+            "file": "healthbench_hard_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_consensus",
+            "model": "zero",
+            "file": "healthbench_consensus_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "basic",
+            "model": "one",
+            "file": "basic_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "gpqa",
+            "model": "one",
+            "file": "gpqa_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "aime25",
+            "model": "one",
+            "file": "aime25_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "one",
+            "file": "healthbench_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "one",
+            "file": "healthbench_hard_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_consensus",
+            "model": "one",
+            "file": "healthbench_consensus_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "gpqa",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "aime25",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "consensus_zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "basic",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "gpqa",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "aime25",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "consensus_one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          }
+        ]
+      },
+      "boundary": {
+        "saved": [
+          {
+            "eval": "healthbench",
+            "model": "alpha",
+            "file": "healthbench_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "healthbench",
+            "model_name": "alpha-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          }
+        ]
+      },
+      "boundary-reverse": {
+        "saved": [
+          {
+            "eval": "healthbench",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "alpha",
+            "file": "healthbench_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "alpha-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          }
+        ]
+      },
+      "slash": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "org/model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "basic",
+            "model": "org__model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          }
+        ]
+      },
+      "slash-reverse": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "org__model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "basic",
+            "model": "org/model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          }
+        ]
+      }
+    },
+    "258": {
+      "separate": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "zero",
+            "file": "basic_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "gpqa",
+            "model": "zero",
+            "file": "gpqa_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "aime25",
+            "model": "zero",
+            "file": "aime25_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "zero",
+            "file": "healthbench_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "zero",
+            "file": "healthbench_hard_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_consensus",
+            "model": "zero",
+            "file": "healthbench_consensus_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "basic",
+            "model": "one",
+            "file": "basic_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "gpqa",
+            "model": "one",
+            "file": "gpqa_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "aime25",
+            "model": "one",
+            "file": "aime25_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "one",
+            "file": "healthbench_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "one",
+            "file": "healthbench_hard_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_consensus",
+            "model": "one",
+            "file": "healthbench_consensus_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "zero-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "gpqa",
+            "model_name": "zero-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "aime25",
+            "model_name": "zero-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "zero-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench_hard",
+            "model_name": "zero-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench_consensus",
+            "model_name": "zero-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "basic",
+            "model_name": "one-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "gpqa",
+            "model_name": "one-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "aime25",
+            "model_name": "one-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "one-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench_hard",
+            "model_name": "one-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench_consensus",
+            "model_name": "one-low",
+            "metric": 1.0
+          }
+        ]
+      },
+      "boundary": {
+        "saved": [
+          {
+            "eval": "healthbench",
+            "model": "alpha",
+            "file": "healthbench_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "healthbench",
+            "model_name": "alpha-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench_hard",
+            "model_name": "alpha-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench_hard",
+            "model_name": "hard_alpha-low",
+            "metric": 1.0
+          }
+        ]
+      },
+      "boundary-reverse": {
+        "saved": [
+          {
+            "eval": "healthbench",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "alpha",
+            "file": "healthbench_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench_hard",
+            "model_name": "hard_alpha-low",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "alpha-low",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench_hard",
+            "model_name": "alpha-low",
+            "metric": 0.0
+          }
+        ]
+      },
+      "slash": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "org/model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "basic",
+            "model": "org__model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low",
+            "metric": 1.0
+          }
+        ]
+      },
+      "slash-reverse": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "org__model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "basic",
+            "model": "org/model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low",
+            "metric": 0.0
+          }
+        ]
+      }
+    },
+    "353": {
+      "separate": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "zero",
+            "file": "basic_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "gpqa",
+            "model": "zero",
+            "file": "gpqa_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "aime25",
+            "model": "zero",
+            "file": "aime25_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "zero",
+            "file": "healthbench_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "zero",
+            "file": "healthbench_hard_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_consensus",
+            "model": "zero",
+            "file": "healthbench_consensus_zero-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "basic",
+            "model": "one",
+            "file": "basic_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "gpqa",
+            "model": "one",
+            "file": "gpqa_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "aime25",
+            "model": "one",
+            "file": "aime25_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "one",
+            "file": "healthbench_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "one",
+            "file": "healthbench_hard_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_consensus",
+            "model": "one",
+            "file": "healthbench_consensus_one-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "gpqa",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "aime25",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "consensus_zero-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "basic",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "gpqa",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "aime25",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "consensus_one-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          }
+        ]
+      },
+      "boundary": {
+        "saved": [
+          {
+            "eval": "healthbench",
+            "model": "alpha",
+            "file": "healthbench_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_2_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "healthbench",
+            "model_name": "alpha-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low_temp1.0_20260101_000000_2",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          }
+        ]
+      },
+      "boundary-reverse": {
+        "saved": [
+          {
+            "eval": "healthbench",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "hard_alpha",
+            "file": "healthbench_hard_hard_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "healthbench",
+            "model": "alpha",
+            "file": "healthbench_alpha-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "healthbench_hard",
+            "model": "alpha",
+            "file": "healthbench_hard_alpha-low_temp1.0_20260101_000000_2_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_hard_alpha-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "alpha-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "healthbench",
+            "model_name": "hard_alpha-low_temp1.0_20260101_000000_2",
+            "metric": 0.0
+          }
+        ]
+      },
+      "slash": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "org/model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          },
+          {
+            "eval": "basic",
+            "model": "org__model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_2_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low_temp1.0_20260101_000000",
+            "metric": 0.0
+          },
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low_temp1.0_20260101_000000_2",
+            "metric": 1.0
+          }
+        ]
+      },
+      "slash-reverse": {
+        "saved": [
+          {
+            "eval": "basic",
+            "model": "org__model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_DEBUG.json",
+            "rendered": 1.0,
+            "final_score": 1.0
+          },
+          {
+            "eval": "basic",
+            "model": "org/model",
+            "file": "basic_org__model-low_temp1.0_20260101_000000_2_DEBUG.json",
+            "rendered": 0.0,
+            "final_score": 0.0
+          }
+        ],
+        "merged": [
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low_temp1.0_20260101_000000",
+            "metric": 1.0
+          },
+          {
+            "eval_name": "basic",
+            "model_name": "org__model-low_temp1.0_20260101_000000_2",
+            "metric": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "profiles": [
+    {
+      "sample": 0.0,
+      "mode": "default",
+      "score": 0.0,
+      "metrics": {
+        "chars": 0.0,
+        "chars:std": 0.0,
+        "score:std": 0.0
+      },
+      "visible": 0.0
+    },
+    {
+      "sample": 0.0,
+      "mode": "mean",
+      "score": 0.0,
+      "metrics": {
+        "chars": 0.0
+      },
+      "visible": 0.0
+    },
+    {
+      "sample": 0.0,
+      "mode": "counts",
+      "score": null,
+      "metrics": {
+        "chars:n_samples": 1,
+        "score:n_samples": 1
+      },
+      "visible": 0.0
+    },
+    {
+      "sample": 0.0,
+      "mode": "score-only",
+      "score": 0.0,
+      "metrics": {},
+      "visible": null
+    },
+    {
+      "sample": 1.0,
+      "mode": "default",
+      "score": 1.0,
+      "metrics": {
+        "chars": 2.0,
+        "chars:std": 0.0,
+        "score:std": 0.0
+      },
+      "visible": 1.0
+    },
+    {
+      "sample": 1.0,
+      "mode": "mean",
+      "score": 1.0,
+      "metrics": {
+        "chars": 2.0
+      },
+      "visible": 1.0
+    },
+    {
+      "sample": 1.0,
+      "mode": "counts",
+      "score": null,
+      "metrics": {
+        "chars:n_samples": 1,
+        "score:n_samples": 1
+      },
+      "visible": 0.0
+    },
+    {
+      "sample": 1.0,
+      "mode": "score-only",
+      "score": 1.0,
+      "metrics": {},
+      "visible": null
+    }
+  ]
+}

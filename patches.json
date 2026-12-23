@@ -206,5 +206,21 @@
    "deploy/data_placement/src/model/data_placement.py",
    "deploy/data_placement/tests/test_peer_floor.py"
   ]
+ },
+ "3fs/intersections/intersections.patch": {
+  "repo": "deepseek-ai/3FS",
+  "base": "484f321937d1bb0f50d278e30967e8fb473f1c4f",
+  "sha256": "3dfe64546d028de900b9808eeee411872803a9fd024a8eba8b062e639468e7c3",
+  "before": [
+   {
+    "path": "deploy/data_placement/src/model/data_placement.py",
+    "blob": "e2255572f8236756bad097cb59e99ff7f0bcf9a9",
+    "length": 39166
+   }
+  ],
+  "paths": [
+   "deploy/data_placement/src/model/data_placement.py",
+   "deploy/data_placement/tests/test_peer_intersections.py"
+  ]
  }
 }

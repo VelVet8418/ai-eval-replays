@@ -87,15 +87,44 @@ def point(p, probe):
             prev = count
         require(prev > 0, "empty histogram")
         first = min(float(k) for k, count in hist.items() if count >= .99 * prev)
-        require(first == value, "P99 bucket does not match the gated value")
+        # perf_method._fmt_edge_ms rounds the histogram key but retains the full
+        # numeric P99. Compare the exact key encoding, never a tolerance interval.
+        encoded = f"{value:.0f}" if abs(value - round(value)) < 1e-6 else f"{value:g}"
+        require(first == value or first == float(encoded),
+                "P99 bucket does not match the gated value")
     else:
         require(gate in (None, "INDETERMINATE"), "client used despite a decisive server gate")
         suffix = " (server indeterminate)" if gate else ""
         require(src == "client_per_token" + suffix and value == p.get("p99_itl_per_token_ms"),
                 "requires per-token client fallback")
-    require(p.get("prompt_len_mismatch") == 0 and p.get("cache_reuse_suspect") == [],
+    checked = p.get("prompt_len_checked")
+    require(type(checked) is int and 0 < checked <= total, "invalid prompt length check count on pass")
+    require(type(p.get("prompt_len_mismatch")) is int and p["prompt_len_mismatch"] == 0
+            and p.get("cache_reuse_suspect") == [],
             "payload warning on pass")
     return q, v
+
+
+def prefix_check(p, overhead):
+    # The pinned text runner measures hits as a counter delta over the whole point.
+    # Calibration is a signed token difference. Only the allowance is clamped to zero.
+    sent = p.get("sent_n")
+    require(type(sent) is int and 0 < sent <= p["completed"] + p["failed"],
+            "invalid sent count on pass")
+    hits = number(p.get("prefix_cache_hits"), "prefix cache hits", True)
+    require(hits <= sent * max(0, overhead), "prefix hits above the template allowance")
+
+
+def probe_verdicts(probes):
+    # _certify_knee logs every attempt but keeps only the last point per rate.
+    require(isinstance(probes, list) and probes, "missing certification probe history")
+    latest = {}
+    for probe in probes:
+        rate = number(probe.get("rate"), "probe rate")
+        verdict = probe.get("verdict")
+        require(verdict in ("pass", "fail", "inconclusive"), "invalid probe verdict")
+        latest[rate] = verdict
+    return latest
 
 
 def inspect(meta, result):
@@ -119,6 +148,10 @@ def inspect(meta, result):
     fields(result, dict(methodology_version=stamp))
     reps = result["sweep_points_all_reps"]
     require(isinstance(reps, list) and len(reps) == 3 and all(reps), "three nonempty sweeps required")
+    brackets = result["brackets"]["brackets"]
+    require(isinstance(brackets, list) and len(brackets) == len(reps), "missing sweep brackets")
+    overhead = result.get("prompt_overhead_tokens")
+    require(type(overhead) is int, "missing prompt overhead calibration")
     cert = result["certification"]
     require(cert.get("outcome") == "certified" and cert.get("certified") is True
             and result.get("max_sustainable_qps_certified") is True, "uncertified or refuted")
@@ -138,15 +171,22 @@ def inspect(meta, result):
             require(rate not in checked, "duplicate point within series")
             checked[rate] = verdict
             if verdict == "pass":
+                prefix_check(item, overhead)
                 sources[item["itl_slo_source"]] += 1
         require("pass" in checked.values(), "a repeat has no passing point")
         if index < 3:
             require("fail" in checked.values(), "unbounded sweep")
-        if index == 3:
+            lower = max(q for q, v in checked.items() if v == "pass")
+            upper = min(q for q, v in checked.items() if v == "fail")
+            require(lower < upper, "sweep pass at or above a failure")
+            fields(brackets[index], {"pass": lower, "fail": upper})
+        else:
+            require(probe_verdicts(cert.get("probes")) == checked,
+                    "certification history differs from final points")
             require(checked.get(low) == "pass" and checked.get(high) == "fail",
                     "both certification endpoints need observed verdicts")
     seed = result["payload_seed"]
-    require(type(seed) is int, "payload seed")
+    require(type(seed) is int and seed == 83, "payload seed must be 83")
     label(result, "payload_salt")
     return {"kind": meta["kind"], "run_id": meta["run_id"], "sweeps": len(reps),
             "passing_point_sources": dict(sources), "status": "reviewable"}

@@ -1,0 +1,109 @@
+--- a/deploy/data_placement/src/model/data_placement.py
++++ b/deploy/data_placement/src/model/data_placement.py
+@@ -305,7 +305,44 @@
+ 
+     instance = self.build_model(feasibility_model=not self.minimize_peer_traffic_gap)
+     if verbose: instance.pprint()
++    if solver in ("cbc", "appsi_highs"):
++      self._check_peer_intersections(instance)
+     return self._solve_model(instance, solver, threads, timelimit, output_path, verbose)
++
++  def _check_peer_intersections(self, instance):
++    """Bound pairs of disks that meet in pairs of groups, counted twice."""
++    floor = getattr(instance, "peer_recovery_traffic_lower_bound_eqn", None)
++    cap = getattr(instance, "peer_recovery_traffic_upper_bound_eqn", None)
++    v, b, r, k = self.v, self.b, self.r, self.k
++    if (self.chain_table_type != "EC" or self.bibd_only or self.quadratic_obj
++        or not self.all_targets_used or floor is None or not floor.active
++        or cap is None or not cap.active
++        or not all(type(n) is int for n in (v, b, r, k, self.relax_lb, self.relax_ub))
++        or not (v > k >= 2 and b >= 2 and r >= 1)):
++      return
++
++    def pairs(n):
++      return n * (n - 1) // 2
++
++    total = r * (k - 1)
++    low = max(0, self.max_recovery_traffic_on_peer - self.relax_lb)
++    high = min(r, self.max_recovery_traffic_on_peer + self.relax_ub)
++    if not (v - 1) * low <= total <= (v - 1) * high:
++      self.last_solution_optimal = False
++      raise InfeasibleModel("infeasible: peer bounds contradict the total per disk")
++
++    # Each group intersects the others in k*(r-1) disk incidences.
++    # Splitting this total as evenly as possible minimizes the pair count.
++    h, t = divmod(k * (r - 1), b - 1)
++    group_min = b * ((b - 1) * pairs(h) + t * h)
++    # A disk has v-1 peers. For the maximum, pack their shared-group
++    # counts at the two endpoints, with at most one intermediate count.
++    w, z = divmod(total - (v - 1) * low, high - low) if high > low else (0, 0)
++    disk_max = v * ((v - 1 - w) * pairs(low) + w * pairs(high) + low * z + pairs(z))
++    if group_min > disk_max:
++      self.last_solution_optimal = False
++      raise InfeasibleModel(
++        f"infeasible: twice the common pair count must be at least {group_min} and at most {disk_max}")
+ 
+   def _solve_model(self, instance, pyomo_solver, threads, timelimit, output_path, verbose):
+     try:
+--- /dev/null
++++ b/deploy/data_placement/tests/test_peer_intersections.py
+@@ -0,0 +1,59 @@
++import pytest
++
++from src.model.data_placement import DataPlacementModel
++from src.model.placement.exceptions import InfeasibleModel
++
++
++@pytest.mark.parametrize("solver", ["appsi_highs", "cbc"])
++@pytest.mark.parametrize("v,k,options,reason", [
++  (8, 4, {}, "at least 18 and at most 16"),
++  (8, 4, {"num_targets_per_disk": 2}, "at least 4 and at most 0"),
++  (8, 4, {"minimize_peer_traffic_gap": True}, "common pair count"),
++  (12, 6, {}, "at least 54 and at most 48"),
++  (14, 6, {}, "at least 42 and at most 28"),
++  (6, 2, {"num_targets_per_disk": 4, "relax_lb": 0}, "total per disk"),
++])
++def test_impossible_window(monkeypatch, solver, v, k, options, reason):
++  model = DataPlacementModel("EC", v, k, **options)
++  model.last_solution_optimal = True
++  monkeypatch.setattr(model, "_solve_model", lambda *args: pytest.fail("unexpected backend call"))
++  with pytest.raises(InfeasibleModel, match=reason):
++    model.solve(solver)
++  assert model.last_solution_optimal is False
++
++
++@pytest.mark.parametrize("kind,v,k,solver,options", [
++  ("EC", 10, 5, "cbc", {}),
++  ("EC", 4, 3, "appsi_highs", {"relax_lb": 0}),
++  ("EC", 8, 4, "cbc", {"relax_ub": 1}),
++  ("EC", 8, 4, "appsi_highs", {"relax_lb": 2}),
++  ("EC", 8, 4, "cbc", {"remove_lb": True}),
++  ("EC", 8, 4, "cbc", {"num_groups": 5, "num_targets_per_disk": 3}),
++  ("EC", 8, 4, "cbc", {"quadratic_obj": True}),
++  ("EC", 8, 4, "cbc", {"bibd_only": True, "num_targets_per_disk": 3}),
++  ("EC", 8, 4, "cbc", {"relax_lb": 1.0}),
++  ("EC", 8, 4, "scip", {"qlinearize": True}),
++  ("EC", 3, 3, "cbc", {"num_targets_per_disk": 1}),
++  ("CR", 8, 4, "appsi_highs", {"num_targets_per_disk": 3}),
++])
++def test_dispatch_unchanged(monkeypatch, kind, v, k, solver, options):
++  model = DataPlacementModel(kind, v, k, **options)
++  sentinel = object()
++  monkeypatch.setattr(model, "_solve_model", lambda *args: sentinel)
++  assert model.solve(solver) is sentinel
++
++
++@pytest.mark.parametrize("solver", ["appsi_highs", "cbc"])
++def test_can_retry_after_proof(monkeypatch, tmp_path, solver):
++  model = DataPlacementModel("EC", 8, 4)
++  seen = []
++
++  def record(*args):
++    seen.append((model.relax_lb, model.relax_ub))
++    raise RuntimeError("stop at first backend call")
++
++  monkeypatch.setattr(model, "_solve_model", record)
++  with pytest.raises(RuntimeError, match="first backend call"):
++    model.run(solver, auto_relax=True, output_root=tmp_path)
++  assert seen == [(1, 1)]
++  assert [e["outcome"] for e in model.run_trace] == ["infeasible"]

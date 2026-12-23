@@ -1,0 +1,281 @@
+{
+ "comparison": {
+  "arithmetic": {
+   "initial": {
+    "open": 393,
+    "rectangle": 72
+   },
+   "small": {
+    "floor": 81,
+    "open": 202,
+    "rectangle": 5
+   },
+   "stress": {
+    "cap": 903,
+    "floor": 2435,
+    "open": 3598,
+    "rectangle": 14
+   }
+  },
+  "guards": 14,
+  "linux": {
+   "appsi_highs": {
+    "base": {
+     "calls": 22,
+     "calls_over_30s": 0,
+     "max_call_s": 5.32871837,
+     "outcomes": {
+      "infeasible": 10,
+      "optimal": 10,
+      "timeout": 2
+     }
+    },
+    "candidate": {
+     "calls": 10,
+     "calls_over_30s": 0,
+     "max_call_s": 0.23156722,
+     "outcomes": {
+      "infeasible": 12,
+      "optimal": 10
+     }
+    },
+    "matched_outputs": 10
+   },
+   "cbc": {
+    "base": {
+     "calls": 22,
+     "calls_over_30s": 0,
+     "max_call_s": 5.34928764,
+     "outcomes": {
+      "infeasible": 8,
+      "optimal": 10,
+      "timeout": 4
+     }
+    },
+    "candidate": {
+     "calls": 10,
+     "calls_over_30s": 0,
+     "max_call_s": 0.10773374,
+     "outcomes": {
+      "infeasible": 12,
+      "optimal": 10
+     }
+    },
+    "matched_outputs": 10
+   }
+  },
+  "windows": {
+   "appsi_highs": {
+    "base": {
+     "calls": 22,
+     "calls_over_30s": 0,
+     "max_call_s": 7.0845082,
+     "outcomes": {
+      "infeasible": 7,
+      "optimal": 10,
+      "timeout": 5
+     }
+    },
+    "candidate": {
+     "calls": 10,
+     "calls_over_30s": 0,
+     "max_call_s": 0.950049,
+     "outcomes": {
+      "infeasible": 12,
+      "optimal": 10
+     }
+    },
+    "matched_outputs": 10
+   },
+   "cbc": {
+    "base": {
+     "calls": 22,
+     "calls_over_30s": 5,
+     "max_call_s": 36.3070498,
+     "outcomes": {
+      "infeasible": 4,
+      "optimal": 10,
+      "timeout": 8
+     }
+    },
+    "candidate": {
+     "calls": 10,
+     "calls_over_30s": 0,
+     "max_call_s": 1.4349522,
+     "outcomes": {
+      "infeasible": 12,
+      "optimal": 10
+     }
+    },
+    "matched_outputs": 10
+   }
+  }
+ },
+ "windows": {
+  "sha256": "a6410f9b7dddf89bd285b66f391a759612cdd35554f5163b5a02d6890baba2fa",
+  "records": {
+   "appsi_highs": {
+    "base": {
+     "calls": 22,
+     "certified": 12,
+     "infeasible": 7,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 0,
+     "timeout": 5,
+     "windows": 22
+    },
+    "candidate": {
+     "calls": 10,
+     "certified": 12,
+     "infeasible": 12,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 12,
+     "windows": 22
+    }
+   },
+   "cbc": {
+    "base": {
+     "calls": 22,
+     "certified": 12,
+     "infeasible": 4,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 0,
+     "timeout": 8,
+     "windows": 22
+    },
+    "candidate": {
+     "calls": 10,
+     "certified": 12,
+     "infeasible": 12,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 12,
+     "windows": 22
+    }
+   }
+  },
+  "stops": {
+   "base": {
+    "final": {
+     "ok": 20,
+     "SolverTimeout": 11,
+     "InfeasibleModel": 1
+    },
+    "timeout_then_success": 2
+   },
+   "candidate": {
+    "final": {
+     "ok": 20,
+     "InfeasibleModel": 12
+    },
+    "timeout_then_success": 0
+   }
+  }
+ },
+ "linux": {
+  "sha256": "2679c2594b1cb36ca3b8b002fc4651306b3da45a879736d779f693e573385cad",
+  "records": {
+   "appsi_highs": {
+    "base": {
+     "calls": 22,
+     "certified": 12,
+     "infeasible": 10,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 0,
+     "timeout": 2,
+     "windows": 22
+    },
+    "candidate": {
+     "calls": 10,
+     "certified": 12,
+     "infeasible": 12,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 12,
+     "windows": 22
+    }
+   },
+   "cbc": {
+    "base": {
+     "calls": 22,
+     "certified": 12,
+     "infeasible": 8,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 0,
+     "timeout": 4,
+     "windows": 22
+    },
+    "candidate": {
+     "calls": 10,
+     "certified": 12,
+     "infeasible": 12,
+     "matrices": 10,
+     "open_timeouts": 0,
+     "optimal": 10,
+     "runs": 16,
+     "skipped": 12,
+     "windows": 22
+    }
+   }
+  },
+  "stops": {
+   "base": {
+    "final": {
+     "ok": 20,
+     "InfeasibleModel": 6,
+     "SolverTimeout": 6
+    },
+    "timeout_then_success": 0
+   },
+   "candidate": {
+    "final": {
+     "ok": 20,
+     "InfeasibleModel": 12
+    },
+    "timeout_then_success": 0
+   }
+  }
+ },
+ "source": "484f321937d1bb0f50d278e30967e8fb473f1c4f",
+ "observations": {
+  "per_host": {
+   "pairs": 32,
+   "matched_outputs": 20,
+   "runs": 64,
+   "solver_calls": [
+    44,
+    20
+   ]
+  },
+  "focused_tests_per_host": {
+   "base": {
+    "passed": 50,
+    "failed": 14
+   },
+   "candidate": {
+    "passed": 64,
+    "failed": 0
+   }
+  },
+  "linux_suite_including_focused": 119
+ }
+}

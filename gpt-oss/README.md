@@ -1,5 +1,9 @@
 # GPT-OSS reports · missing scores and real zeros
 
+[Follow the result from rendering to disk](CLI.md) · [Check 4,608 synthetic writes](integration/)
+
+The 34 cases below exercise custom aggregate fields. A separate run through the pinned built-in evaluation paths rendered all 72 controlled scores correctly. The follow-up studies reproduce an independent issue in file naming and aggregation. They use synthetic samplers and compare two existing proposals in isolation.
+
 In **34 paired reports**, the baseline hid a real top-line score 12 times and displayed a zero for an absent score six times. The [candidate](oss.patch) matched the expected summary rows in all 34 cases. The other 16 summaries had identical rows. These are synthetic coverage cases, with no claim about prevalence in published evaluations.
 
 | Example | Baseline | Candidate |

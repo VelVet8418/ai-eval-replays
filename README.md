@@ -10,6 +10,8 @@ When can an automated run look successful while its result is missing or incompl
 
 The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all ten studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
 
+**New · [Explore all 465 automatic 3FS first windows](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/).** Inspect 374 explicit layouts, 72 rectangle contradictions and 19 additional exclusions. Both hosts checked all layouts against the original model in two formulations. In a [separate solver replay](3fs/intersections/) each host made 20 backend calls instead of 44, preserving all 20 successful pairs. [Offline page](3fs/intersections/index.html) · [CSV](3fs/intersections/classifications.csv)
+
 ## Upstream work
 
 | Contribution | Evidence sent |
@@ -26,6 +28,9 @@ Follow those threads for review or merge status. The histogram proposal below is
 - [3FS solver grid](3fs/grid/) · Two solvers, two hosts and 52 shared configurations. In 416 CLI invocations all 288 output matrices passed independent checks. Each solver showed the same seven silent failures on each host. The submitted fix surfaced all seven.
 - [3FS arithmetic precheck](3fs/precheck/) · A **separate local experiment** after #539. On 20 deliberately selected pairs per host the number of real backend calls fell from 36 to 12. All 12 successful pairs still produced valid matrices. This is a count of calls, with no speed estimate.
 - [MLE-Bench missing outcomes](mle/sensitivity/) · Of 21 group pairs, four nonzero differences could reverse if the 80 absent cells took arbitrary binary values. A fifth pair started tied and could move either way. Baseline scoring still assigns zero.
+
+- [GPT-OSS CLI output paths](gpt-oss/CLI.md) · The native renderer got 72/72 controlled scores right. Two jobs can still write to the same path. [4,608 synthetic results](gpt-oss/integration/) compare the base, two existing PR snapshots and an independent reference. The reference retained all 1,152 evaluation, model and score associations across eight batches.
+- [GPU allocation planning](hardware/BUDGET.md) · The pinned gbench planner and an independent calculation agreed on 1,512 simulated schedules. At a 30-minute certification budget, 196 of 504 cases met the two-endpoint rule. No GPU was used.
 
 ## Inspect the comparisons
 
@@ -54,20 +59,24 @@ python -I -B -S -X utf8 verify.py
 
 The audit works offline. It checks the extended solver grid and independently enumerates 120,610 small placements. It reconstructs the Skills comparison counts and checks both native GeoQuest records. It checks the Kimi schedules using exact fractions and exercises the proposed GPU evidence checker with synthetic data. It replays the DeepSpec cases, rebuilds gbench counts from all compressed rows, checks the 3FS traces, independently recomputes MLE-Bench distributions and verifies audio records and patch digests. It also checks the DeepInfer grid against closed-form counts and validates the GPT-OSS table rows. Each study explains how to repeat its full experiment. The original sources, solvers and FFmpeg are only needed for those separate reruns. To regenerate the explorer from the checked-in data, run `python -I -B -S build.py` in the root. Pin the original file bytes when testing the Gemini diff.
 
+The root check also reconstructs the [3FS classification](3fs/intersections/), tests both cycle implementations for multi-cycle partitions, recomputes native shard sizes, checks the second HTML page, rebuilds the GPT-OSS path expectations and verifies the synthetic hardware schedules. The [written proofs](3fs/intersections/#every-automatic-first-window-through-32-disks), optional C++ sweep, Pyomo assignments and CLI integrations have separate instructions.
+
 **Scope** · 23 December 2026. These are independent, AI-assisted engineering studies. The diagnostic inputs were constructed to exercise specific branches. The separate MLE-Bench study uses public grading reports. Repeated runs and two platforms check reproducibility, so each scenario counts once. These measurements do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. The table above identifies the three additional submissions and the independent review. Remaining candidates are local studies. No upstream endorsement is implied.
 
 ## 中文摘要
 
 [在线查看十项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
 
+**新增 [3FS 分组交互页](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/)**。逐一检查 3 到 32 盘的 465 种自动首轮参数，374 种有完整分组，72 种由矩形计数排除，另 19 种有单独证明。Windows、Linux 各核对 14,127,796 条原模型约束。[独立求解对照](3fs/intersections/)中每端 32 对运行，实际后端调用从 44 次减至 20 次，20 对有解结果全部保留。该预检未包含在 #539 中。
+
 先看 [3FS 第 1 组](3fs/results.csv)。五个节点中，每个节点最多和两个同伴配对，却要求覆盖四个同伴。原命令两次求解都失败，没生成矩阵，退出码仍为 0。改动只在用尽重试机会后抛出最后一次错误。另两组直到第三次才找到解，改动前后都能正常输出。
 
 - [3FS 扩测](3fs/grid/) 在两个平台各跑 208 次，两个求解器各有 7 组退出码从 0 改为 1。[独立预检](3fs/precheck/) 每端 20 对运行，求解器调用从 36 次降为 12 次，12 对有解用例全部保留。预检不在 #539 中，调用次数不能折算成加速比。
 - [DeepSpec](deepspec/) 对照公开的两份 PR、共同基线和本地组合。一个避免越过正数上限继续读，另一个让失败后可以原地重试。
 - [DeepInfer](deepinfer/) 对 8,800 条不同格式的整数各比对两个参考答案，纠正 1,098 次误收和 2 次误拒。另测的 8 条截断样例仍有 2 次误收。
-- [OpenAI GPT-OSS](gpt-oss/) 在 34 组真实渲染对照中补回 12 处漏显的主分数，去掉 6 处把缺失值显示为零的情况，16 组保持不变。
+- [OpenAI GPT-OSS](gpt-oss/) 在 34 组真实渲染对照中补回 12 处漏显的主分数，去掉 6 处把缺失值显示为零的情况，16 组保持不变。另测[命令行保存和汇总](gpt-oss/CLI.md)，72 次合成测评在写盘前都显示正确，仍有同名文件覆盖。[四版本对照](gpt-oss/integration/)共写入 4,608 条逻辑结果。
 - [OpenAI MLE-Bench](mle/) 复算了 21 份公开评分报告。固定原有三次运行，比较两个实验时，是否抽到同一组比赛会显著影响估计的波动范围。缺失项按零计与只保留双方记录都齐全的比赛，最大差异为 6.01 个百分点。两种口径覆盖的比赛不同。[缺失值敏感性分析](mle/sensitivity/) 另给出固定 75 题时的界限。
-- [gbench](gbench/) 在 Windows、Linux 各跑两轮，逐条结果摘要一致。错误的计数可能使判定偏严，也可能使它偏松。另有一份独立的[换行测试](gbench/windows.md)。
+- [gbench](gbench/) 在 Windows、Linux 各跑两轮，逐条结果摘要一致。错误的计数可能使判定偏严，也可能使它偏松。另有一份独立的[换行测试](gbench/windows.md)。[单卡预算推演](hardware/BUDGET.md)用合成时钟复核了 1,512 个排程，尚无 GPU 实测。
 - [Gemini](gemini/) 能把解码器报告的失败传给调用者。[追加修订](gemini/review/) 又让 6 条异常路径正确返回 1。只看退出码仍会漏掉两个截断的 WAV。没有连接线上模型或物理音频设备。
 - [Anthropic Skills](anthropic/) 按通过题数选优，表格按答对次数计分。每题三次时，四道题共有 32,640 对等权组合，其中 504 对排序反向。选优本身正确。
 - [智谱 GLM-V](glmv/) 的 GeoQuest 提示词校验和格式化字段不一致。4 个合规答案都在调用裁判前变成零分。修正后都进入了本地模拟裁判，其中一次预设得分确实为零。

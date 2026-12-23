@@ -19,9 +19,9 @@ def csvrows(name):
     with (ROOT / name).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
-def command(folder, script):
-    return subprocess.check_output([sys.executable, "-I", "-B", "-S", "-X", "utf8", script],
-                                   cwd=ROOT / folder, timeout=120).replace(b"\r\n", b"\n")
+def command(folder, script, *args):
+    return subprocess.check_output([sys.executable, "-I", "-B", "-S", "-X", "utf8", script, *args],
+                                   cwd=ROOT / folder, timeout=240).replace(b"\r\n", b"\n")
 
 def placement():
     # The 3FS companion imports a sibling and runs without site packages.
@@ -165,9 +165,20 @@ def replication():
     check(len(csvrows("kimi/runs.csv")) == 35 and b"9 positive, 9 negative, 8 zero" in
           command("kimi", "verify.py"), "Kimi paired schedules")
     print("Kimi      26 replacement schedules and 9 additional checkpoint diagnostics.")
-    check(b"33 invalid single runs held" in command("hardware", "test_check.py"),
-          "synthetic hardware evidence checks")
-    print("Hardware  Synthetic contract checks only. No GPU results.")
+    checks = command("hardware", "test_check.py")
+    for phrase in (b"33 invalid single runs held", b"18 inconsistent runs held",
+                   b"4 mismatched pairs held", b"matching off-protocol seeds held",
+                   b"3 formatted bucket keys accepted", b"3 neighboring keys held", b"altered file held"):
+        check(phrase in checks, "synthetic hardware evidence checks")
+    budgets = json.loads(command("hardware", "budget.py"))
+    check(budgets["synthetic"] and not budgets["native"], "synthetic clock")
+    for minutes, counts in [(15, [216, 73, 22, 52, 141]), (30, [144, 73, 20, 71, 196]),
+                            (60, [72, 72, 20, 89, 251])]:
+        plan = budgets["budgets"][str(minutes)]
+        check(plan["rows"] == sum(counts) == 504 and plan["certified"] == sum(counts[2:])
+              and plan["categories"] == dict(zip(("no_start", "no_pass", "wide", "sweep_upper",
+                                                  "two_endpoints"), counts)), "certification budget")
+    print("Hardware  Synthetic intake checks and 1,512 clock schedules. No GPU results.")
 
 def extensions():
     require = check
@@ -262,6 +273,45 @@ def extensions():
     print("MLE       7 group bounds and 21 pairwise sensitivity checks verified.")
 
 
+def new_studies():
+    folder = "3fs/intersections"
+    summary = data(folder + "/summary.json")
+    check(summary["source"] == "484f321937d1bb0f50d278e30967e8fb473f1c4f", "intersection baseline")
+    for host in ("windows", "linux"):
+        name = host + ".csv"
+        path = folder + "/" + name
+        observed = summary[host]
+        check(sha((ROOT/path).read_bytes().replace(b"\r\n", b"\n")) == observed["sha256"],
+              "recorded intersection CSV")
+        records = json.loads(command(folder, "verify.py", name))
+        check(records == observed["records"], "recompute " + path)
+        rows = csvrows(path)
+        for arm, calls in [("base", 44), ("candidate", 20)]:
+            group = [row for row in rows if row["variant"] == arm]
+            check(len(group) == 32 and sum(len(r["windows"].split()) for r in group) == 44 and
+                  sum(sum(map(int, r["backend"].split())) for r in group) == calls,
+                  "intersection calls")
+            final = Counter(r["terminal"] for r in group)
+            stops = observed["stops"][arm]
+            check(final["ok"] == 20 and dict(final) == stops["final"], "terminal outcomes")
+            check(sum("timeout" in r["outcomes"].split() and r["terminal"] == "ok"
+                      for r in group) == stops["timeout_then_success"], "recovery after timeout")
+    check(json.loads(command(folder, "audit.py")) == summary["comparison"], "independent audit")
+    command(folder, "rectangles.py", "--check")
+    result = json.loads(command(folder, "classify.py", "--check"))
+    check(result["windows"] == 465 and result["evidence"] ==
+          dict(layout=374, rectangle=72, gram=4, mod3=2, matching=1, cycles=12), "classification")
+    check(result["checked"] == dict(layouts=374, group_slots=14637, disk_degrees=8168,
+          peer_pairs=95490, open_without_layout=19), "witness counts")
+    command(folder, "cross_rows.py")
+    command(folder, "build_lab.py", "--check")
+    print("3FS       128 model runs. Calls per host 44 to 20. Verified 374 layouts and 91 exclusions.")
+    check(b"72 renders and 8 reaggregations" in command("gpt-oss", "cli_paths.py"), "CLI outcomes")
+    check(b"4,608 synthetic result writes" in command("gpt-oss/integration", "verify.py"),
+          "file ownership and labels")
+    print("GPT-OSS   72 saved renders and 4,608 synthetic write outcomes checked separately.")
+
+
 def main():
     for rel, row in data("patches.json").items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
@@ -272,6 +322,7 @@ def main():
     more_studies()
     replication()
     extensions()
+    new_studies()
     summary = json.loads(command("mle", "verify.py"))
     check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
     print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")
