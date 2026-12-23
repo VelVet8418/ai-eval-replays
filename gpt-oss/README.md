@@ -27,7 +27,7 @@ The independent expectations in [study.py](study.py) specify which fields are pr
 
 ## Rebuild the comparison
 
-Use the pinned [report.py](https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/report.py) and [types.py](https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/types.py) from OpenAI GPT-OSS commit `277020131d524f06bed5f66b694a92ed7f6e5224`. Supply both files locally. The recorded Windows run used CPython 3.12.4, Jinja2 3.1.6, NumPy 2.5.5, tqdm 4.70.2 and Git. Run from this directory with the paths to those source files.
+Use the pinned [report.py](https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/report.py) and [types.py](https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/types.py) from OpenAI GPT-OSS commit `277020131d524f06bed5f66b694a92ed7f6e5224`. Supply both files locally. The Windows and Linux runs used CPython 3.12.4, Jinja2 3.1.6, NumPy 2.5.5, tqdm 4.70.2 and Git. Each host rebuilt the HTML twice and matched the same 34 [recorded pairs](../replication.json). Run from this directory with the paths to those source files.
 
 ~~~sh
 python -I -B study.py /path/to/report.py /path/to/types.py oss.patch

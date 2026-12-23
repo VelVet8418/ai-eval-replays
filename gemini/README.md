@@ -1,5 +1,9 @@
 # Live Translate CLI · real FFmpeg, synthetic audio
 
+[Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) · [Windows](cases.csv) · [Linux](linux.csv) · [Reproduction metadata](../replication.json)
+
+CPython 3.12.4 with FFmpeg 9.0.2 on Windows and 7.0.2 on Linux agreed on all 34 PCM digests, byte counts, CLI exit statuses and completion flags. The direct decoder reported 3199971767 on Windows and 183 on Linux for the empty WAV, missing header and missing M4A index. Both mean failure here. An initial Linux run logged one asyncio child-process warning outside the CSV. Three additional runs with diagnostics reproduced the same CSV digest without that warning. The cause is unresolved.
+
 [Candidate patch](gemini.patch) · [Pinned input files](../patches.json)
 
 **28 valid files produced byte-identical audio** across the baseline, the candidate and a direct FFmpeg decode. Each path yielded 124,160 PCM bytes across those files. Four damaged inputs made FFmpeg fail. On those four the candidate reported the FFmpeg status, dropped the normal completion message and exited with code 1. The baseline reported successful completion and exited with code 0.

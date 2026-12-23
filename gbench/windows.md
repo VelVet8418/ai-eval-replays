@@ -1,5 +1,9 @@
 # Windows and a byte-exact JSONL fixture
 
+[Submitted test in gbench #142](https://github.com/google-deepmind/gbench/pull/142) · [Exact submitted patch](windows-jsonl-submitted.patch)
+
+The submitted revision names the expected CRLF digest in a local variable to keep the assertion short. I repeated the original failure, the fix, the deliberately incorrect reader and all 98 tests in the file on Windows against that revision. The leak check passed. Ruff still reported the same existing diagnostics in the package and the same 103 in this file after allowing for shifted line numbers. The 219-test combined run below used the earlier formatting and a separate, unsubmitted histogram change.
+
 The [pinned test](https://github.com/google-deepmind/gbench/blob/e65c86906ed90825f182f5f43b2f4d5ba5f3837e/tests/test_scaffold_runner_inputs.py#L158-L167) writes three files with default text translation. The expected digest is for a file ending in LF. On Windows, CPython 3.12.4 wrote CRLF. The [production implementation](https://github.com/google-deepmind/gbench/blob/e65c86906ed90825f182f5f43b2f4d5ba5f3837e/gbench/core/scaffold.py#L1579-L1586) hashes the bytes on disk.
 
 The [test-only change](windows-jsonl.patch) writes the three LF inputs as bytes. A fourth input carries the same first record with CRLF. Its digest and identity must differ. Hashing user files, the public method version and the CI selection are unchanged.

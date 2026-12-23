@@ -108,5 +108,41 @@
    "eval/aime/bench.py",
    "tests/unit/test_aime_minus_sign.py"
   ]
+ },
+ "kimi/kimi.patch": {
+  "repo": "MoonshotAI/Kimi-Vendor-Verifier",
+  "base": "28399351e21dfb5ed94d509c7fb1874b1fea7d20",
+  "sha256": "ec927dda36c3b6bac914424dfd8ea20a72a51cf6fddc6822618564169b88d17c",
+  "before": [
+   {
+    "path": "beam/beam_judge.py",
+    "blob": "f0931bf846727c45ccfc9b7b41b632d6f8a05aca",
+    "length": 19851
+   },
+   {
+    "path": "kvv_selftest/test_beam_error_rows.py",
+    "blob": "a0794109d5af9a27cc9e034c3f378eb2b5fc0b53",
+    "length": 5236
+   }
+  ],
+  "paths": [
+   "beam/beam_judge.py",
+   "kvv_selftest/test_beam_error_rows.py"
+  ]
+ },
+ "gbench/windows-jsonl-submitted.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "e65c86906ed90825f182f5f43b2f4d5ba5f3837e",
+  "sha256": "874733e84f6592a6076d81b5499a1fff546ab9c8b5a404d2430b673975387c00",
+  "before": [
+   {
+    "path": "tests/test_scaffold_runner_inputs.py",
+    "blob": "c63797692fad873e640c60b1079627126310f7e7",
+    "length": 37249
+   }
+  ],
+  "paths": [
+   "tests/test_scaffold_runner_inputs.py"
+  ]
  }
 }

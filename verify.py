@@ -140,6 +140,35 @@ def more_studies():
         check(page.read_bytes() == (ROOT / "index.html").read_bytes(), "explorer rebuild")
     print("Explorer  Rebuilt the bilingual page and matched every byte.")
 
+def replication():
+    records = data("replication.json")
+    for slug, path in (("3fs", "3fs/results.csv"), ("kimi", "kimi/runs.csv"),
+                       ("gpt-oss", "gpt-oss/rows.jsonl")):
+        s = records[slug]
+        check(sha((ROOT / path).read_bytes()) == s["windows_sha256"] == s["linux_sha256"], path)
+    s = records["gemini"]
+    batches = []
+    for host, path in (("windows", "gemini/cases.csv"), ("linux", "gemini/linux.csv")):
+        check(sha((ROOT / path).read_bytes()) == s[host + "_sha256"], path)
+        batches.append(csvrows(path))
+    check(len(batches[0]) == len(batches[1]) == s["matching_cli_and_pcm"] == 34, "audio coverage")
+    changed = set()
+    for win, linux in zip(*batches):
+        w, l = int(win.pop("ffmpeg_exit")), int(linux.pop("ffmpeg_exit"))
+        check(win == linux and bool(w) == bool(l), win["case"])
+        if w != l:
+            check((w, l) == (3199971767, 183), "decoder code pair")
+            changed.add(win["case"])
+    check(changed == {"empty.wav", "missing_header.wav", "missing_index.m4a"} and
+          len(changed) == s["different_decoder_codes"], "decoder code differences")
+    print("Platforms Matching records for 3FS, GPT-OSS, Kimi and all 34 audio outcomes.")
+    check(len(csvrows("kimi/runs.csv")) == 35 and b"9 positive, 9 negative, 8 zero" in
+          command("kimi", "verify.py"), "Kimi paired schedules")
+    print("Kimi      26 replacement schedules and 9 additional checkpoint diagnostics.")
+    check(b"33 invalid single runs held" in command("hardware", "test_check.py"),
+          "synthetic hardware evidence checks")
+    print("Hardware  Synthetic contract checks only. No GPU results.")
+
 def main():
     for rel, row in data("patches.json").items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
@@ -148,6 +177,7 @@ def main():
     histograms()
     converter()
     more_studies()
+    replication()
     summary = json.loads(command("mle", "verify.py"))
     check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
     print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")

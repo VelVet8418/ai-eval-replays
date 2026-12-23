@@ -1,0 +1,81 @@
+diff --git a/beam/beam_judge.py b/beam/beam_judge.py
+index f0931bf..8793608 100644
+--- a/beam/beam_judge.py
++++ b/beam/beam_judge.py
+@@ -429,7 +429,7 @@ async def run(args) -> None:
+                    "set), not model answers. Re-run beam_generate.py to retry them.")
+         if args.fail_on_errors:
+             sys.exit(message)
+-        print(f"WARNING: {message} They score 0 here.", flush=True)
++        print(f"WARNING: {message} They score 0 when included.", flush=True)
+ 
+     scores = load_scores(args.output)
+     todo = [r for r in rows if needs_judging(r, scores.get(row_key(r)))]
+@@ -437,7 +437,13 @@ async def run(args) -> None:
+         print(f"reused {len(rows) - len(todo)} existing scores from {args.output}",
+               flush=True)
+     if args.limit:
++        # Deferred rows may still have scores for superseded completions.
++        deferred = {row_key(r) for r in todo[args.limit :]}
+         todo = todo[: args.limit]
++        if deferred:
++            rows = [r for r in rows if row_key(r) not in deferred]
++            print(f"excluded {len(deferred)} pending questions from summary (--limit)",
++                  flush=True)
+     print(f"to judge: {len(todo)}", flush=True)
+ 
+     if todo:
+diff --git a/kvv_selftest/test_beam_error_rows.py b/kvv_selftest/test_beam_error_rows.py
+index a079410..5363474 100644
+--- a/kvv_selftest/test_beam_error_rows.py
++++ b/kvv_selftest/test_beam_error_rows.py
+@@ -147,3 +147,49 @@ def test_judge_rejudges_failed_judge_calls_and_regenerated_answers(
+     judge = _run_judge(monkeypatch, args, ['{"score": 0.0}', '{"score": 0.0}'])
+     assert judge.calls == 2
+     assert "overall: 0.5000" in capsys.readouterr().out
++
++
++def test_limited_resume_excludes_deferred_scores(tmp_path, monkeypatch, capsys):
++    """A deferred completion must not contribute its previous answer's score."""
++    answers = tmp_path / "answers.jsonl"
++    output = tmp_path / "scores.jsonl"
++    args = _judge_args(_write(answers, [_answer(i) for i in range(3)]), str(output))
++    full_credit = '{"score": 1.0}'
++    no_credit = '{"score": 0.0}'
++    _run_judge(monkeypatch, args, [full_credit] * 6)
++    capsys.readouterr()
++
++    # Keep question 0. Replace questions 1 and 2, then judge only the first.
++    with answers.open("a", encoding="utf-8") as f:
++        for i in (1, 2):
++            f.write(json.dumps(_answer(i, completion_id=f"new-{i}")) + "\n")
++    args.limit = 1
++    judge = _run_judge(monkeypatch, args, [no_credit] * 2)
++    summary = capsys.readouterr().out
++    assert judge.calls == 2
++    assert "BEAM summary (n=2)" in summary
++    assert "overall: 0.5000" in summary
++    assert "information_extraction: 0.5000 (n=2)" in summary
++    assert len(output.read_text(encoding="utf-8").splitlines()) == 4
++
++    # Resume with the same limit. Only the deferred question needs judging.
++    judge = _run_judge(monkeypatch, args, [no_credit] * 2)
++    summary = capsys.readouterr().out
++    assert judge.calls == 2
++    assert "BEAM summary (n=3)" in summary
++    assert "overall: 0.3333" in summary
++
++
++def test_limited_summary_counts_only_included_failures(tmp_path, monkeypatch, capsys):
++    answers = _write(tmp_path / "answers.jsonl", [
++        _answer(0),
++        _answer(1, error="request failed", response=""),
++        _answer(2, response=""),
++    ])
++    args = _judge_args(answers, str(tmp_path / "scores.jsonl"), limit=1)
++    _run_judge(monkeypatch, args, ['{"score": 1.0}'] * 2)
++    report = capsys.readouterr().out
++    assert "1 of 3 answers are failed requests" in report
++    assert "BEAM summary (n=1)" in report
++    assert "0 failed requests (scored 0), 0 empty responses" in report
++    assert "overall: 1.0000" in report

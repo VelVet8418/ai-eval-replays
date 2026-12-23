@@ -6,6 +6,10 @@ How much does the choice of resampling unit matter when comparing two sets of pu
 
 ## Scope and provenance
 
+[My upstream replication note](https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781) · [Reply from the PR author](https://github.com/openai/mle-bench/pull/169#issuecomment-7984509787)
+
+On the same selected reports, a separate comparison of main and PR #169 reproduced all 224 existing numeric fields. For MARS, the any-medal mean was 56.00%, the seed SEM 1.54 points and the PR's competition SE 5.38 points. The closed form gave 5.34 points. Across 49 percentage estimates the largest absolute difference from 10,000 draws was 0.102 points. The offline code here checks the independent distributions. Rerunning the two upstream entry points requires their code and the original grading reports.
+
 [OpenAI MLE-Bench PR #169](https://github.com/openai/mle-bench/pull/169) proposes a competition-level uncertainty estimate for each experiment separately. That contribution belongs to the PR author. This independent analysis adds paired differences, exact finite-distribution calculations and a missingness sensitivity check. It uses no PR code and makes no claim of upstream endorsement or a change in the official leaderboard.
 
 The source is [21 public grading reports](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/runs) and the [75-competition split](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/experiments/splits/split75.txt) at a fixed upstream revision. The sample comprises seven selected experiment groups of three reports each. The manifest fixes group membership explicitly and bypasses the experiment index discussed in [#168](https://github.com/openai/mle-bench/issues/168). E01–E07 follow the ascending smallest report digest within each group. They do not denote rank. No run names, task content, individual scores or model outputs are bundled. Public file hashes permit source verification.

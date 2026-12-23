@@ -1,0 +1,39 @@
+{
+ "3fs": {
+  "python": "3.12.4",
+  "highs": "1.14.0",
+  "placement_tree": "0e20ad811558908f07c62867901b14aaf7359780",
+  "invocations_per_host": 32,
+  "windows_sha256": "52924aa5817366d8860458608f7f86fa66efc911177c66e11a918ff62eeb71c3",
+  "linux_sha256": "52924aa5817366d8860458608f7f86fa66efc911177c66e11a918ff62eeb71c3",
+  "linux_placement_tests": 93,
+  "windows_three_files": 38
+ },
+ "gemini": {
+  "python": "3.12.4",
+  "windows_ffmpeg": "9.0.2",
+  "linux_ffmpeg": "7.0.2",
+  "windows_sha256": "9246d810a701ecbb220b804b894b9c65aac16db96a8169e0ed1804481ce6015c",
+  "linux_sha256": "6798763138e55267ef6bc632e6e7eda7b34778e1112d12a039198d58ea8283d3",
+  "different_decoder_codes": 3,
+  "matching_cli_and_pcm": 34,
+  "extra_linux_passes": 3,
+  "initial_linux_child_warnings": 1,
+  "further_child_warnings": 0
+ },
+ "kimi": {
+  "windows_python": "3.12.4",
+  "linux_python": "3.10.12",
+  "windows_sha256": "148980c8d67ba40171a34e7c1f5da5357a0f6637f2d97224aff48a4d53cdebf5",
+  "linux_sha256": "148980c8d67ba40171a34e7c1f5da5357a0f6637f2d97224aff48a4d53cdebf5",
+  "passes_per_host": 2,
+  "schedules": 35
+ },
+ "gpt-oss": {
+  "python": "3.12.4",
+  "windows_sha256": "5fac7e12ab21798d03ae91698035fb63455834a271b2d6c87993b22b4612d1d5",
+  "linux_sha256": "5fac7e12ab21798d03ae91698035fb63455834a271b2d6c87993b22b4612d1d5",
+  "passes_per_host": 2,
+  "report_pairs": 34
+ }
+}

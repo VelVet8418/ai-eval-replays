@@ -6,6 +6,10 @@ When all placement windows fail, can a caller trust exit code zero to mean that 
 
 ## Recorded results
 
+[Submitted change in 3FS #539](https://github.com/deepseek-ai/3FS/pull/539) · [Cross-platform digests](../replication.json)
+
+The 32-row output from Linux matched [the Windows record](results.csv) byte for byte, including the two deadline probes. Both used CPython 3.12.4 and HiGHS 1.14.0. The placement tree at the [PR base](https://github.com/deepseek-ai/3FS/tree/721c286b1c0ae99b7d2540bf40e2f954514ea707/deploy/data_placement) matches the two earlier snapshots below. The two added regression tests failed against the original implementation. With the change, Linux passed all 93 placement tests. Windows passed 38 in the placement, automatic placement and CLI files. These suites overlap. No storage cluster was involved.
+
 Across 14 structural cases, the original CLI exited zero without a new matrix in **five cases**. The patched CLI did so in **zero**. Both versions wrote valid matrices for all seven solvable cases and returned nonzero on both controls with retries disabled.
 
 | Family | Pairs | Attempts in each run | Original exit / matrices | Patched exit / matrices |
@@ -57,7 +61,7 @@ python -B benchmark.py upstream --out rerun.csv
 python -B verify.py rerun.csv
 ```
 
-The recorded runs used Windows, CPython 3.12.4 and the versions above from an existing isolated dependency directory via the optional --deps argument. A fresh online dependency installation was not tested. The runner itself operates offline. It archives the exact placement tree **0e20ad811558908f07c62867901b14aaf7359780** from the supplied local Git repository. This tree is identical at [758fbc42](https://github.com/deepseek-ai/3FS/tree/758fbc42a3d6b78550af5bb85ad51e9e8cbf70e3/deploy/data_placement) and the earlier local source snapshot a17ef08a. The archived subtree excludes uncommitted edits. No upstream checkout or external patch file is required after fetching the Git objects.
+The initial runs used Windows, CPython 3.12.4 and the versions above from an existing isolated dependency directory via the optional --deps argument. A fresh online dependency installation was not tested. The runner itself operates offline. It archives the exact placement tree **0e20ad811558908f07c62867901b14aaf7359780** from the supplied local Git repository. This tree is identical at [758fbc42](https://github.com/deepseek-ai/3FS/tree/758fbc42a3d6b78550af5bb85ad51e9e8cbf70e3/deploy/data_placement) and the earlier local source snapshot a17ef08a. The archived subtree excludes uncommitted edits. No upstream checkout or external patch file is required after fetching the Git objects.
 
 The runner contains the original and replacement conditions for [the terminal failure branch](https://github.com/deepseek-ai/3FS/blob/758fbc42a3d6b78550af5bb85ad51e9e8cbf70e3/deploy/data_placement/src/model/data_placement.py#L225-L236). It verifies the SHA-256 of the source before and after substitution. The change is applied only to the temporary copy. [Upstream MIT notice](NOTICE-3FS.txt).
 
