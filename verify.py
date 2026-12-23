@@ -335,6 +335,12 @@ def assigned_placements():
     check(combined == dict(orders=6, linux=102, windows=101, layouts=465, constraints=15435436),
           "combined checks")
     print("3FS       5,774 stale peer rows to zero. 356 timing pairs. Three changes in six orders checked.")
+    labels = json.loads(command("3fs/compat/labels", "verify.py"))
+    check(labels["distinct"] == 1800 and labels["layouts"] == 1860
+          and labels["changed"] == [0, 9685, 9847, 6323] and labels["affected"] == [0, 465, 465, 435],
+          "symmetry pins and supplied labels")
+    command("3fs/compat/labels", "test_results.py")
+    print("3FS       1,800 distinct labeled inputs. Recomputed 16 batch timings at four worker counts.")
 
 
 def main():

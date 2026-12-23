@@ -18,6 +18,7 @@ The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts a
 | [What fits on 127 disks?](https://velvet8418.github.io/ai-eval-replays/3fs/scale/) | 889 five-disk groups cover all 8,001 pairs. Export 12 examples from 123 through 131 disks. | [Native checks and sizes](3fs/scale/) |
 | Can an accepted layout violate rows of the returned model? | 91 of 465 supplied layouts had stale rows. The fitted-bound change clears 5,774 violations per formulation on each host. | [Examples and patch](3fs/bounds/) |
 | [How long does validation take?](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/) | About 73 s to 32 s for a supplied 127-disk placement. Two Linux runs had median paired ratios of 2.29× and 2.32×. No solver was timed. | [Raw data and patch](3fs/traffic/) |
+| Do symmetry settings preserve a caller's disk and group IDs? | Across 1,800 distinct labeled inputs the returned memberships matched the supplied labels. The fixed cells can hold different values from a fresh model. | [Four labelings and 16 batch timings](3fs/compat/labels/) |
 
 The two new patches are independent of the submitted exit-status fix. [Combined checks](3fs/compat/) test all six application orders and replay every layout on Linux and Windows.
 
@@ -82,7 +83,7 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 **3FS 交互实验**　[最早可行窗口](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/)给出了 465 份布局，首轮、第二轮、第三轮各有 374、61、30 种首次可行。[123 至 131 盘](https://velvet8418.github.io/ai-eval-replays/3fs/scale/)可查任意盘对、下载分组及矩阵。[356 对计时](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/)中，127 盘已有布局的完整校验在两轮 Linux 测量中由约 73 秒降至 32 秒，未测求解时间。
 
-[约束修复](3fs/bounds/README.zh-CN.md)让样本中 91 份布局的 5,774 条过期约束全部恢复一致。[计时补丁](3fs/traffic/README.zh-CN.md)单独优化盘对统计。两份候选都没有提交上游。[组合实验](3fs/compat/)验证了它们与 #539 的全部六种应用顺序。
+[约束修复](3fs/bounds/README.zh-CN.md)让样本中 91 份布局的 5,774 条过期约束全部恢复一致。[计时补丁](3fs/traffic/README.zh-CN.md)单独优化盘对统计。两份候选都没有提交上游。[组合实验](3fs/compat/)验证了它们与 #539 的全部六种应用顺序。[编号对照](3fs/compat/labels/README.zh-CN.md)检查 1,800 个不同的带编号矩阵，另列同一批工作在四种并行度下的 16 次计时。
 
 **[3FS 分组交互页](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/)**。逐一检查 3 到 32 盘的 465 种自动首轮参数，374 种有完整分组，72 种由矩形计数排除，另 19 种有单独证明。Windows、Linux 各核对 14,127,796 条原模型约束。[独立求解对照](3fs/intersections/)中每端 32 对运行，实际后端调用从 44 次减至 20 次，20 对有解结果全部保留。该预检未包含在 #539 中。
 
