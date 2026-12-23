@@ -1,0 +1,119 @@
+{
+ "hosts": {
+  "linux": {
+   "versions": "3.12.4 6.8.0",
+   "small": [
+    {
+     "linearized": {
+      "binary": 74740,
+      "constraints": 194954,
+      "linear": 578818,
+      "models": 110,
+      "quadratic": 0
+     },
+     "products": {
+      "binary": 13406,
+      "constraints": 10952,
+      "linear": 26812,
+      "models": 110,
+      "quadratic": 122668
+     },
+     "version": "legacy"
+    },
+    {
+     "linearized": {
+      "binary": 13406,
+      "constraints": 194954,
+      "linear": 578818,
+      "models": 110,
+      "quadratic": 0,
+      "unit": 61334
+     },
+     "products": {
+      "binary": 13406,
+      "constraints": 10952,
+      "linear": 26812,
+      "models": 110,
+      "quadratic": 122668
+     },
+     "version": "vnext"
+    }
+   ],
+   "linear": {
+    "auxiliary_cells": 7112889,
+    "auxiliary_ones": 8890,
+    "constraints": 21355685,
+    "nonzeros": 64241807,
+    "variables": 7225792
+   },
+   "readback": "7489d3b4a4097e36a458d53b4a439ba178e45bf39e07fcba13422eebb99c7cc6"
+  },
+  "windows": {
+   "versions": "3.12.4 6.8.0",
+   "small": [
+    {
+     "linearized": {
+      "binary": 74740,
+      "constraints": 194954,
+      "linear": 578818,
+      "models": 110,
+      "quadratic": 0
+     },
+     "products": {
+      "binary": 13406,
+      "constraints": 10952,
+      "linear": 26812,
+      "models": 110,
+      "quadratic": 122668
+     },
+     "version": "legacy"
+    },
+    {
+     "linearized": {
+      "binary": 13406,
+      "constraints": 194954,
+      "linear": 578818,
+      "models": 110,
+      "quadratic": 0,
+      "unit": 61334
+     },
+     "products": {
+      "binary": 13406,
+      "constraints": 10952,
+      "linear": 26812,
+      "models": 110,
+      "quadratic": 122668
+     },
+     "version": "vnext"
+    }
+   ],
+   "linear": {
+    "auxiliary_cells": 7112889,
+    "auxiliary_ones": 8890,
+    "constraints": 21355685,
+    "nonzeros": 64241807,
+    "variables": 7225792
+   },
+   "readback": "7489d3b4a4097e36a458d53b4a439ba178e45bf39e07fcba13422eebb99c7cc6"
+  }
+ },
+ "sha256": {
+  "basis.json": "d36cee094f306c787cde78d4bd8fe441d875a916c07a0b4e7a2462a4615655df",
+  "seeds.json": "6f01813d8ca633d517193229da25c5fd5f04a697178d19236d2251e03c031369",
+  "native.py": "707cb91f9a3a9abe97eee434a60b62aec0def236c1e4a37bb568e3f52b54efc5",
+  "sizes.py": "538a175136aa3b1ba5d1063aefa8b175a49f3cc9173f4e4e1929fd9833001d05",
+  "linear.py": "967e55d9295a40620faa96017881da025b1de9a175035c0afa9360ee92afcd6c",
+  "receipt.json": "618220112e062438cab90e0133f313f7aca9f44c6ebe150ebeb75e3d381c3692",
+  "readback.py": "9cb5ec9a47c58ab61b2ca74676c53cc8101ce0dc71ea3dc1fe88b67e29171140",
+  "readback.json": "7489d3b4a4097e36a458d53b4a439ba178e45bf39e07fcba13422eebb99c7cc6",
+  "catalog.py": "e87ef1c82f802044d3b52f1d5cde51985668337dfda4ae76b42f4c3c2b3ddcc8",
+  "catalog.csv": "5ffb3107dff25c6d55f6cff55a59b0119f162a4040380e5f763fdb6827d2ab06",
+  "bench.py": "06dd3104bbe929d74c9a06a3f5a48a47ee108f75864059bb965cb9a65987309a",
+  "bench-windows.json": "43f42067b1a03e4048413fe901525e47b56f2511233f89a5bf3ec645a360203b",
+  "bench-linux.json": "2dbb78247e3d607fe9fc0eaa7181be996540f7a379bad8be84ba38a8a720a4b4"
+ },
+ "native_hosts": {
+  "linux": "618220112e062438cab90e0133f313f7aca9f44c6ebe150ebeb75e3d381c3692",
+  "windows": "618220112e062438cab90e0133f313f7aca9f44c6ebe150ebeb75e3d381c3692"
+ }
+}

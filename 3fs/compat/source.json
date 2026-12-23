@@ -1,0 +1,104 @@
+{
+ "base": "721c286b1c0ae99b7d2540bf40e2f954514ea707",
+ "head": "484f321937d1bb0f50d278e30967e8fb473f1c4f",
+ "blobs": {
+  "src/model/data_placement.py": [
+   "03075a7de61eeb35172071cbc269150f560c05b9",
+   "e2255572f8236756bad097cb59e99ff7f0bcf9a9",
+   "9fd670e38e33a9a8824e6a1b2c8e5fb134d00a51",
+   "1d936868f5be30c6724cd3cfada2efc6595df7f6"
+  ],
+  "src/model/placement/strategies/heuristic.py": [
+   "f09c3ad3624544c3dcaca59a0626d5eaf0c7351b",
+   "f09c3ad3624544c3dcaca59a0626d5eaf0c7351b",
+   "c3be05fdc6157a09ab2d7010b1743d426abc3a02",
+   "c3be05fdc6157a09ab2d7010b1743d426abc3a02"
+  ],
+  "tests/test_heuristic_bounds.py": [
+   null,
+   null,
+   "9a2e243dcd397d7ffa5d706ad101d1cf89526c95",
+   "9a2e243dcd397d7ffa5d706ad101d1cf89526c95"
+  ],
+  "tests/test_peer_traffic.py": [
+   null,
+   null,
+   "84fb6983c836aa9761436eb4aab208a8eb148d93",
+   "84fb6983c836aa9761436eb4aab208a8eb148d93"
+  ],
+  "tests/test_placement.py": [
+   "ab426b79d75788e85a5ae5ced33f697fb26a1964",
+   "f41fd3825ee76fa2a328d5433181168083cd6855",
+   "ab426b79d75788e85a5ae5ced33f697fb26a1964",
+   "f41fd3825ee76fa2a328d5433181168083cd6855"
+  ]
+ },
+ "columns": [
+  "base",
+  "539",
+  "bounds+traffic",
+  "all"
+ ],
+ "patches": {
+  "539": "474184af4966dfe043fcf2306bee33d0a7423d7b28937d0271a30ebc6469e084",
+  "bounds": "f63115a395e5645d820182c856b4c9d8cbc7aa9d35f6c04eb785c8b4e7be0d2c",
+  "traffic": "a1e03f2bec27ccf4dbcf04158c4ae05b0c8c9ff0555f392b324e6ec72a5b8ddc"
+ },
+ "source": {
+  ".gitignore": "7cf41b90e6c45b684abb269ed8834648c64396bd",
+  ".python-version": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+  "README.md": "07c7aa8c6daf26dc2632c2ce9a16fb98e37fbe34",
+  "docs/chain_table_layout.md": "94ace5d6400af066ca1d7ecb00c3ec896faaa9c2",
+  "docs/cluster_expansion.md": "e6b4be97cfad6a9a97a8c149fb1a05fabce6f0d8",
+  "docs/durability_analysis.md": "582f7c12cced670be469d2ba608089d9f97350e2",
+  "docs/solvers.md": "6812481315310943a6857d13bdba48f9f5edb4d9",
+  "pyproject.toml": "8f8557cac519611a6518fa1c2fcb4f2b5a4b7a6d",
+  "pytest.ini": "a635c5c031823148db0da62e63edb0c1f6e4a5f6",
+  "requirements.txt": "ed33876ab95f02d064d3bed61a5dd851a499a8fd",
+  "scripts/install_r_deps.sh": "ec747e0c62d019ac4d71dc157c38e4994bb6a0a8",
+  "scripts/solve_demo.sh": "ed69cadb3bcecf20f4a01ad3576da3e45beab6b3",
+  "src/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "src/cpp/asymmetric_bibd_tabu.cpp": "5588c3e1f6ef7ca9671bd50a07ae58174b1e55ef",
+  "src/cpp/asymmetric_bibd_tabu_dual_uplink.cpp": "355f1a1ef7e4b3312f6435acbb7bda3197e45fc9",
+  "src/cpp/asymmetric_bibd_tabu_sw.cpp": "ca72196175ac1b212be80e0dfd38d8586ac08602",
+  "src/cpp/asymmetric_bibd_tabu_sw_unbalanced.cpp": "3afaa5687e4b1cb5b83b26e636661c0f89e8cc8a",
+  "src/cpp/asymmetric_bibd_tabu_sw_v2.cpp": "420069cdf7ab9345ba6676e061b004316161d183",
+  "src/cpp/asymmetric_bibd_tabu_v2.cpp": "a073ff9c963433814299b35760fc76cc030e41bf",
+  "src/model/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "src/model/asymmetric_bibd_tabu_cpp.py": "d1bc2444679f2cc7f11a65d02d45640cab959cde",
+  "src/model/asymmetric_bibd_tabu_dual_uplink_cpp.py": "25d0102a547a73badc2d3c2558d3a18d48008a67",
+  "src/model/asymmetric_bibd_tabu_sw_cpp.py": "9b332a61c5be4e21a9eda792a5b77ba0f4d26d9b",
+  "src/model/asymmetric_bibd_tabu_sw_unbalanced_cpp.py": "740cfaff22b6676a5da987b59acbcb04797c9519",
+  "src/model/asymmetric_bibd_tabu_sw_v2_cpp.py": "965bc44b8239504b2d8fc0aa40ba64e7b64567a6",
+  "src/model/asymmetric_bibd_tabu_v2_cpp.py": "950570093693f74ef0dfc049fd1b214bff70b5f2",
+  "src/model/bibd_durability.py": "9e4269f08f8a23db95061640f30df6eac45585b4",
+  "src/model/bibd_verify.py": "71d46fac0f7e9c9e4f50f8d97012f92474de851e",
+  "src/model/blocksdesign_r.py": "bba811c3fd7a4220d87df23199245b12251306de",
+  "src/model/cyclic_ads_tabu_sw.py": "05a71907ed40d2baffb24e5e3ae39b803ab6de99",
+  "src/model/data_placement.py": "03075a7de61eeb35172071cbc269150f560c05b9",
+  "src/model/placement/__init__.py": "6f5b0167a439d1dbdf0630c3be07153dbad495e3",
+  "src/model/placement/cli.py": "fb780ce78f186f3e3d78678a319fb016da3c41f2",
+  "src/model/placement/exceptions.py": "d5dcf8d30729e686c122b33df0703ce1ebe9a631",
+  "src/model/placement/incidence.py": "48f02441a07192983fe840998ecb78f044225ffa",
+  "src/model/placement/strategies/__init__.py": "cb04b5b65a9bb3fe1a38be9521b29d2f9d6a24ef",
+  "src/model/placement/strategies/block_design.py": "d2256f96f5ea711d69b6dfd73c109b84557d7e54",
+  "src/model/placement/strategies/cyclic.py": "1df944c210912c4533c05d856eba98b7eab5b514",
+  "src/model/placement/strategies/heuristic.py": "f09c3ad3624544c3dcaca59a0626d5eaf0c7351b",
+  "src/model/placement/strategies/tabu.py": "c641a31b6880362072c56721fe324040a9e58c4d",
+  "src/model/placement/strategies/tabu_sw.py": "f0d08b4249c7b18c8d3a351053115f782c17fed3",
+  "src/setup/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "src/setup/chain_table_viz_template.html": "f5dcee91832f7362e0ef313c35a037d36ab44d35",
+  "src/setup/ec_cr_fallback_load.py": "de72eda5fb6f38c995198a6c8f453262ce7619b9",
+  "src/setup/gen_chain_table.py": "b17306ecb0c6c6783bf5915858d22b0ee5ba8a29",
+  "src/setup/visualize_chain_table.py": "325ff2f7438e49679682ce7db956db8f1ef1b830",
+  "tests/test_bibd_durability.py": "d2a4fc0a902a49abb80914b6f44476518fb24f85",
+  "tests/test_blocksdesign_r.py": "29d281f046329dd68bdebe41d50e7480f77c9814",
+  "tests/test_model.py": "e8145de738ff5ffdfd3364fd77d3059fccaad617",
+  "tests/test_placement.py": "ab426b79d75788e85a5ae5ced33f697fb26a1964",
+  "tests/test_placement_auto.py": "66ac745f962628a09e5b4176cb749f0367f2d54f",
+  "tests/test_placement_cli.py": "1bb03d56bf6cf0fa3783edfe24a95dc2bf50d9a6",
+  "tests/test_setup.py": "75f24e3bf977715e80254bf834ad6daece775179",
+  "tests/test_visualize_chain_table.py": "046797080549f975edfca2e83c9e5cd4c52ad0d5",
+  "uv.lock": "8125a6e3ed3f8e97c880e8fa77dfd5313c1d76a3"
+ }
+}

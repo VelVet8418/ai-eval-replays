@@ -1,0 +1,103 @@
+{
+  "python": "3.12.4",
+  "pyomo": "6.8.0",
+  "cases": [
+    {
+      "v": 123,
+      "r": 35,
+      "b": 861,
+      "entries": 4305,
+      "ordered_pairs": 15006,
+      "matrix_sha256": "261effb521002cb91e1077cf14727b679b8a7e191c91466e19d2d3595be0f806"
+    },
+    {
+      "v": 124,
+      "r": 35,
+      "b": 868,
+      "entries": 4340,
+      "ordered_pairs": 15252,
+      "matrix_sha256": "01b8f0e85a9801e7eeb0c8913da832d012b83e8da0ea09b02517a3fae72725a6"
+    },
+    {
+      "v": 125,
+      "r": 31,
+      "b": 775,
+      "entries": 3875,
+      "ordered_pairs": 15500,
+      "matrix_sha256": "5f8754c35cf2e4e10493e04c12c6b652aa97600be837def029ac245bd0260479"
+    },
+    {
+      "v": 126,
+      "r": 35,
+      "b": 882,
+      "entries": 4410,
+      "ordered_pairs": 15750,
+      "matrix_sha256": "d2b4b57f1e26e170e3db9ad8e5742a20d9cc9c4a8b5f8c790cf8b80d5d734c81"
+    },
+    {
+      "v": 127,
+      "r": 25,
+      "b": 635,
+      "entries": 3175,
+      "ordered_pairs": 16002,
+      "matrix_sha256": "6d79835f798abb5b6209908ae34db1459f01dc3e33202f602648682542884cde"
+    },
+    {
+      "v": 127,
+      "r": 30,
+      "b": 762,
+      "entries": 3810,
+      "ordered_pairs": 16002,
+      "matrix_sha256": "64d980c4875f49e1a557f5211e1f62dfe77a31482f81f746b3fd2e8ec93812ec"
+    },
+    {
+      "v": 127,
+      "r": 35,
+      "b": 889,
+      "entries": 4445,
+      "ordered_pairs": 16002,
+      "matrix_sha256": "d13f470ea98a99664eceb5f6c03bef8c5360dff7004d0a26c2957df15f99240e"
+    },
+    {
+      "v": 127,
+      "r": 40,
+      "b": 1016,
+      "entries": 5080,
+      "ordered_pairs": 16002,
+      "matrix_sha256": "cff599a3e7508da5ff10a8dd56560dc6344e29baac06480bd59ef11262537f3a"
+    },
+    {
+      "v": 128,
+      "r": 35,
+      "b": 896,
+      "entries": 4480,
+      "ordered_pairs": 16256,
+      "matrix_sha256": "58686e98bb694f9c6767684ea65de09ee418de37a229014d89539af2b378264b"
+    },
+    {
+      "v": 129,
+      "r": 35,
+      "b": 903,
+      "entries": 4515,
+      "ordered_pairs": 16512,
+      "matrix_sha256": "a625984153ed079edaf97e68a849d897dcbf3dac5349687f1bf78bcc240c3d48"
+    },
+    {
+      "v": 130,
+      "r": 33,
+      "b": 858,
+      "entries": 4290,
+      "ordered_pairs": 16770,
+      "matrix_sha256": "98683de14e5191a72f31cf33260efee7cf4cf524a87c5aeef6a6348ac87bcc6d"
+    },
+    {
+      "v": 131,
+      "r": 35,
+      "b": 917,
+      "entries": 4585,
+      "ordered_pairs": 17030,
+      "matrix_sha256": "9bb936266f1f34896801290727af5bef0f626f9c9eff08307d09e2a35b6437fa"
+    }
+  ],
+  "model_sha256": "b688a75a8396bd6a2d75ccd9c1cb6d23332b98f0e97ff1a3dc3dceb15017fa80"
+}

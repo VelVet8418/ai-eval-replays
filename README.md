@@ -10,7 +10,18 @@ When can an automated run look successful while its result is missing or incompl
 
 The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all ten studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
 
-**New · [Explore all 465 automatic 3FS first windows](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/).** Inspect 374 explicit layouts, 72 rectangle contradictions and 19 additional exclusions. Both hosts checked all layouts against the original model in two formulations. In a [separate solver replay](3fs/intersections/) each host made 20 backend calls instead of 44, preserving all 20 successful pairs. [Offline page](3fs/intersections/index.html) · [CSV](3fs/intersections/classifications.csv)
+## 3FS placement experiments
+
+| Question | Result | Reproduce |
+|---|---|---|
+| [When is an EC layout first possible?](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/) | 374 cases in the first window, 61 in the second and 30 in the third. All 465 have explicit layouts. | [Witnesses and 121 earlier exclusions](3fs/intersections/retries/) |
+| [What fits on 127 disks?](https://velvet8418.github.io/ai-eval-replays/3fs/scale/) | 889 five-disk groups cover all 8,001 pairs. Export 12 examples from 123 through 131 disks. | [Native checks and sizes](3fs/scale/) |
+| Can an accepted layout violate rows of the returned model? | 91 of 465 supplied layouts had stale rows. The fitted-bound change clears 5,774 violations per formulation on each host. | [Examples and patch](3fs/bounds/) |
+| [How long does validation take?](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/) | About 73 s to 32 s for a supplied 127-disk placement. Two Linux runs had median paired ratios of 2.29× and 2.32×. No solver was timed. | [Raw data and patch](3fs/traffic/) |
+
+The two new patches are independent of the submitted exit-status fix. [Combined checks](3fs/compat/) test all six application orders and replay every layout on Linux and Windows.
+
+**[Explore all 465 automatic 3FS first windows](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/).** Inspect 374 explicit layouts, 72 rectangle contradictions and 19 additional exclusions. Both hosts checked all layouts against the original model in two formulations. In a [separate solver replay](3fs/intersections/) each host made 20 backend calls instead of 44, preserving all 20 successful pairs. [Offline page](3fs/intersections/index.html) · [CSV](3fs/intersections/classifications.csv)
 
 **[Check a downloaded 3FS layout](3fs/intersections/FIRST_USE.md)** with the offline checker. From v0.2.1, use `--layout FILE` and confirm that the output says `"scope": "single"`. A bare filename now fails.
 
@@ -61,7 +72,7 @@ python -I -B -S -X utf8 verify.py
 
 The audit works offline. It checks the extended solver grid and independently enumerates 120,610 small placements. It reconstructs the Skills comparison counts and checks both native GeoQuest records. It checks the Kimi schedules using exact fractions and exercises the proposed GPU evidence checker with synthetic data. It replays the DeepSpec cases, rebuilds gbench counts from all compressed rows, checks the 3FS traces, independently recomputes MLE-Bench distributions and verifies audio records and patch digests. It also checks the DeepInfer grid against closed-form counts and validates the GPT-OSS table rows. Each study explains how to repeat its full experiment. The original sources, solvers and FFmpeg are only needed for those separate reruns. To regenerate the explorer from the checked-in data, run `python -I -B -S build.py` in the root. Pin the original file bytes when testing the Gemini diff.
 
-The root check also reconstructs the [3FS classification](3fs/intersections/), tests both cycle implementations for multi-cycle partitions, recomputes native shard sizes, checks the second HTML page, rebuilds the GPT-OSS path expectations and verifies the synthetic hardware schedules. The [written proofs](3fs/intersections/#every-automatic-first-window-through-32-disks), optional C++ sweep, Pyomo assignments and CLI integrations have separate instructions.
+The root check also reconstructs the [3FS classification](3fs/intersections/), tests both cycle implementations for multi-cycle partitions, recomputes native shard sizes, checks the placement pages and paired timings, rebuilds the GPT-OSS path expectations and verifies the synthetic hardware schedules. The [written proofs](3fs/intersections/#every-automatic-first-window-through-32-disks), optional C++ sweep, Pyomo assignments and CLI integrations have separate instructions.
 
 **Scope** · 23 December 2026. These are independent, AI-assisted engineering studies. The diagnostic inputs were constructed to exercise specific branches. The separate MLE-Bench study uses public grading reports. Repeated runs and two platforms check reproducibility, so each scenario counts once. These measurements do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. The table above identifies the three additional submissions and the independent review. Remaining candidates are local studies. No upstream endorsement is implied.
 
@@ -69,7 +80,11 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 [在线查看十项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
 
-**新增 [3FS 分组交互页](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/)**。逐一检查 3 到 32 盘的 465 种自动首轮参数，374 种有完整分组，72 种由矩形计数排除，另 19 种有单独证明。Windows、Linux 各核对 14,127,796 条原模型约束。[独立求解对照](3fs/intersections/)中每端 32 对运行，实际后端调用从 44 次减至 20 次，20 对有解结果全部保留。该预检未包含在 #539 中。
+**3FS 交互实验**　[最早可行窗口](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/)给出了 465 份布局，首轮、第二轮、第三轮各有 374、61、30 种首次可行。[123 至 131 盘](https://velvet8418.github.io/ai-eval-replays/3fs/scale/)可查任意盘对、下载分组及矩阵。[356 对计时](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/)中，127 盘已有布局的完整校验在两轮 Linux 测量中由约 73 秒降至 32 秒，未测求解时间。
+
+[约束修复](3fs/bounds/README.zh-CN.md)让样本中 91 份布局的 5,774 条过期约束全部恢复一致。[计时补丁](3fs/traffic/README.zh-CN.md)单独优化盘对统计。两份候选都没有提交上游。[组合实验](3fs/compat/)验证了它们与 #539 的全部六种应用顺序。
+
+**[3FS 分组交互页](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/)**。逐一检查 3 到 32 盘的 465 种自动首轮参数，374 种有完整分组，72 种由矩形计数排除，另 19 种有单独证明。Windows、Linux 各核对 14,127,796 条原模型约束。[独立求解对照](3fs/intersections/)中每端 32 对运行，实际后端调用从 44 次减至 20 次，20 对有解结果全部保留。该预检未包含在 #539 中。
 
 先看 [3FS 第 1 组](3fs/results.csv)。五个节点中，每个节点最多和两个同伴配对，却要求覆盖四个同伴。原命令两次求解都失败，没生成矩阵，退出码仍为 0。改动只在用尽重试机会后抛出最后一次错误。另两组直到第三次才找到解，改动前后都能正常输出。
 

@@ -1,0 +1,81 @@
+{
+ "base": "721c286b1c0ae99b7d2540bf40e2f954514ea707",
+ "columns": [
+  "total",
+  "min",
+  "max",
+  "relax_lb",
+  "relax_ub",
+  "floor",
+  "ceiling",
+  "below",
+  "above",
+  "constraints",
+  "variables",
+  "fixed"
+ ],
+ "hosts": {
+  "linux": {
+   "versions": "3.12.4 6.8.0 8.2.1 1.14.0",
+   "regression_methods": 6,
+   "original_failures_including_subtests": 20,
+   "exit": {
+    "red": 1,
+    "green": 0,
+    "base": 0,
+    "fixed": 0
+   },
+   "pytest": {
+    "base": 91,
+    "fixed": 97
+   },
+   "compare": {
+    "auto": 2,
+    "checks": 326,
+    "cyclic": 192,
+    "manual": 128,
+    "partial_auto_refused": 4,
+    "partial_internal": 4,
+    "partial_validate_refused": 4,
+    "rows": 60380
+   },
+   "symmetry": "83a1139f41d0060fd26a9027a69f418f797d912388ef21734c012eb9c57e7d60",
+   "grid": "fbcbca1039b8dd837f2cbf55098214b46423ef2888dc4399bf3b4d0b3a7c9ad4"
+  },
+  "windows": {
+   "versions": "3.12.4 6.8.0 8.2.1 1.14.0",
+   "regression_methods": 6,
+   "original_failures_including_subtests": 20,
+   "exit": {
+    "red": 1,
+    "green": 0,
+    "base": 0,
+    "fixed": 0
+   },
+   "pytest": {
+    "base": 90,
+    "fixed": 96
+   },
+   "compare": {
+    "auto": 2,
+    "checks": 326,
+    "cyclic": 192,
+    "manual": 128,
+    "partial_auto_refused": 4,
+    "partial_internal": 4,
+    "partial_validate_refused": 4,
+    "rows": 60380
+   },
+   "symmetry": "83a1139f41d0060fd26a9027a69f418f797d912388ef21734c012eb9c57e7d60",
+   "grid": "fbcbca1039b8dd837f2cbf55098214b46423ef2888dc4399bf3b4d0b3a7c9ad4"
+  }
+ },
+ "sha256": {
+  "bounds.patch": "f63115a395e5645d820182c856b4c9d8cbc7aa9d35f6c04eb785c8b4e7be0d2c",
+  "replay.py": "5d692a8aae419e1ee655e74f68a7440cb7192feafd8bb51dd2e3fbb64484415a",
+  "compare.py": "7eb34af57d53ad020af8cac068a47b4a69f44f9dff0e44f426868300d40d0705",
+  "symmetry/probe.py": "c26b1d4cfbb1b4b5cf0478c856679d410c5e9d87c7b76e7228d0e1a06d2b719c",
+  "symmetry/result.json": "83a1139f41d0060fd26a9027a69f418f797d912388ef21734c012eb9c57e7d60",
+  "grid.json": "fbcbca1039b8dd837f2cbf55098214b46423ef2888dc4399bf3b4d0b3a7c9ad4"
+ }
+}

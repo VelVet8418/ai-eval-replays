@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>3FS paired timings</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13294a;--blue:#143e91;--muted:#455c77;--pale:#eff4f8;--line:#c6d4e1;--teal:#006960;--rust:#984000}
+body{margin:0;color:var(--ink);background:white;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:14px 0;border-bottom:1px solid var(--line)}
+header strong{font-size:19px;margin-right:auto}
+header strong:before{content:"";display:inline-block;vertical-align:middle;width:24px;height:20px;margin-right:10px;background:repeating-linear-gradient(110deg,#143e91 0 3px,transparent 3px 5px)}
+button,select,.download{font:inherit;font-weight:550;color:var(--ink);border:1px solid #839ab3;background:white;border-radius:5px;min-height:44px;padding:8px 13px;cursor:pointer;max-width:100%}
+button:hover,select:hover,.download:hover{background:#e5effc}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(29px,3.8vw,43px);line-height:1.13;letter-spacing:-.03em;margin:25px 0 10px}
+h2{font-size:21px;line-height:1.3}
+p,small{color:var(--muted)}
+small,.note,figcaption{font-size:14px}
+#intro{max-width:82ch}
+.filters{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;margin:22px 0 8px}
+label{display:grid;font-weight:600;font-size:14px;gap:5px;min-width:0}
+select{width:100%;font-size:16px}
+#context{font-size:15px}
+.stages{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;gap:0}
+.stages button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;border-radius:0;border-color:var(--line);padding:12px 18px;color:var(--muted);font-size:17px}
+.stages button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.stages strong{font-size:26px;letter-spacing:-.02em}
+.stages small{display:block;font-size:13px;color:inherit;font-weight:400}
+#scope{margin:10px 0 4px;max-width:105ch}
+#cpuSummary{font-size:15px;color:var(--ink);margin-bottom:13px}
+#caution{border-left:4px solid #bb5604;background:#fff4e7;color:#6b310a;padding:10px 14px;margin:0 0 14px;font-size:15px}
+#cpuPair{font-size:14px}
+.panel{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(275px,1fr);border-block:1px solid var(--line)}
+figure{min-width:0;padding:20px 24px 16px 0}
+figure .row{justify-content:space-between;margin-bottom:6px}
+#chart{display:block;width:100%;height:239px;overflow:visible;touch-action:manipulation}
+#chart text{font:13px system-ui,"Microsoft YaHei",sans-serif;fill:var(--muted)}
+#chart .hit{cursor:pointer;outline:none}
+#chart .hit:hover .stripe{fill:#e8f0f9}
+#chart .hit:focus-visible .stripe{stroke:var(--rust);stroke-width:2}
+#chart .hit[aria-pressed=true] .stripe{fill:#dfeaf7}
+#chart .hit[aria-pressed=true] text{fill:var(--blue);font-weight:700}
+#chart .hit[aria-pressed=true] .dot{stroke:#fff;stroke-width:2}
+.legend{font-size:14px;color:var(--muted);gap:8px 15px}
+#dot:before,#square:before,#dash:before{content:"";display:inline-block;vertical-align:middle;margin-right:7px}
+#dot:before,#square:before{width:11px;height:11px;border-radius:50%;background:var(--blue)}
+#square:before{border-radius:1px;transform:rotate(45deg);background:var(--teal)}
+#dash:before{width:21px;border-top:2px dashed var(--rust)}
+figcaption{margin-top:9px;color:var(--muted)}
+aside{background:var(--pale);padding:18px 21px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+aside .row{justify-content:space-between}
+aside button{min-width:44px}
+#which{margin-right:auto;font-size:21px}
+#selected{color:var(--blue);font-size:25px;font-weight:700}
+#first{font-size:14px}
+.bar{margin-top:5px;background:#d9e2ec;height:11px}
+.bar div{height:100%;background:var(--blue)}
+#fbar{background:var(--teal)}
+#range{font-size:14px}
+#outlier{align-self:stretch;font-size:14px}
+#methodology{margin:20px 0}
+#methodology p{max-width:95ch;margin:8px 0}
+summary{cursor:pointer;font-weight:650;padding:10px 0;font-size:18px}
+#data{margin:20px 0}
+#data .row{justify-content:space-between}
+.download{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.download:before{content:"↓";font-size:19px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:10px 0}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;font-weight:600}
+td button{padding:4px 12px;min-width:44px}
+tr.active{background:#e5eef9}
+td:last-child{font-weight:700}
+.slow{color:var(--rust)}
+footer{padding:17px 0 35px;border-top:1px solid var(--line);justify-content:space-between}
+@media(max-width:800px){
+.panel{grid-template-columns:1fr}
+figure{padding-right:0}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:10px 21px}
+aside>*{min-width:0}
+.stages button{font-size:15px}
+}
+@media(max-width:600px){
+header{padding:10px 0;gap:6px}
+header strong{font-size:16px}
+h1{margin-top:19px}
+.filters{grid-template-columns:1fr 1fr;gap:10px}
+.filters label:nth-child(2){grid-column:1/-1;grid-row:1}
+.stages button{display:block;padding:10px;font-size:14px;overflow-wrap:anywhere}
+.stages strong{display:block;font-size:22px}
+.stages small{font-size:12px}
+#scope,body{font-size:15px}
+#chart{height:210px}
+aside{display:flex;gap:10px;padding:15px}
+#data .row{align-items:stretch}
+#data .row>*{width:100%}
+.download{justify-content:center}
+table{font-size:14px}
+th,td{padding:6px 3px;font-size:13px}
+th{white-space:normal;overflow-wrap:anywhere}
+td button{padding:3px 6px}
+td:nth-child(2),th:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<header><strong>3FS <span id="brand"></span></strong><button id="lang" type="button"></button></header>
+<main>
+<h1 id="heading"></h1><p id="intro"></p>
+<noscript>Enable JavaScript to explore the embedded data. 请开启 JavaScript 查看内嵌数据。</noscript>
+<div class="filters">
+<label><span id="hostLabel"></span><select id="host"><option value="linux">Linux</option><option value="windows">Windows</option></select></label>
+<label><span id="caseLabel"></span><select id="case"></select></label>
+<label><span id="batchLabel"></span><select id="batch"></select></label>
+</div>
+<p id="context" role="status"></p>
+<div class="stages" role="group" id="stages">
+<button id="validation"><span><span id="validLabel"></span><small>validate_incidence</small></span><strong id="vmed"></strong></button>
+<button id="method"><span><span id="methodLabel"></span><small>get_peer_traffic</small></span><strong id="mmed"></strong></button>
+</div>
+<p id="scope"></p><p id="cpuSummary" role="status"></p><p id="caution" hidden></p>
+<div class="panel">
+<figure>
+<div class="row"><h2 id="plotTitle"></h2><span id="n"></span></div>
+<div class="row legend"><span id="dot"></span><span id="square"></span><span id="dash"></span></div>
+<svg id="chart" role="group" aria-labelledby="plotTitle" aria-describedby="hint"></svg>
+<figcaption id="hint"></figcaption>
+</figure>
+<aside id="details">
+<div class="row"><h2 id="which"></h2><button id="prev">←</button><button id="next">→</button></div>
+<div role="status"><span id="selected"></span> <span id="first"></span></div>
+<div><div class="row"><span id="baseLabel"></span><strong id="base"></strong></div><div class="bar"><div id="bbar"></div></div></div>
+<div><div class="row"><span id="fixedLabel"></span><strong id="fixed"></strong></div><div class="bar"><div id="fbar"></div></div></div>
+<p id="cpuPair"></p><p id="range"></p><button id="outlier"></button>
+</aside>
+</div>
+<section id="data">
+<div class="row"><h2 id="tableTitle"></h2><a class="download" id="download" download="timings.csv"></a></div>
+<table aria-labelledby="tableTitle">
+<thead><tr><th id="pairCol" scope="col"></th><th id="orderCol" scope="col"></th><th id="leftCol" scope="col"></th><th id="rightCol" scope="col"></th><th id="ratioCol" scope="col"></th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+<p id="note" class="note"></p>
+</section>
+<details id="methodology"><summary id="how"></summary><p id="protocol"></p><p id="workers"></p><p id="clock"></p><p id="limits"></p></details>
+</main>
+<footer><a id="readme"></a><span class="note" id="source"></span></footer>
+<script>
+"use strict";
+const raw="batch,host,phase,v,k,r,b,pair,first,base_wall_ns,fixed_wall_ns,base_cpu_ns,fixed_cpu_ns\n1,linux,method,5,3,3,5,1,base,179586,60353,183710,63615\n1,linux,method,5,3,3,5,2,fixed,170482,64452,173434,68487\n1,linux,method,5,3,3,5,3,base,172526,63679,176428,67392\n1,linux,method,5,3,3,5,4,fixed,169367,56908,172985,60204\n1,linux,method,5,3,3,5,5,base,166582,54778,169276,57996\n1,linux,method,5,3,3,5,6,fixed,169808,69518,173429,72722\n1,linux,method,5,3,3,5,7,base,171003,59128,174637,62007\n1,linux,method,5,3,3,5,8,fixed,171025,56273,174667,59496\n1,linux,method,8,4,3,6,1,base,598782,82903,603683,86250\n1,linux,method,8,4,3,6,2,fixed,518560,82547,521914,85727\n1,linux,method,8,4,3,6,3,base,499910,84034,503206,87196\n1,linux,method,8,4,3,6,4,fixed,498604,81386,502019,84315\n1,linux,method,8,4,3,6,5,base,501614,83861,504761,87213\n1,linux,method,8,4,3,6,6,fixed,522656,82015,526113,85328\n1,linux,method,8,4,3,6,7,base,490758,81945,493706,85128\n1,linux,method,8,4,3,6,8,fixed,497785,123756,500395,127475\n1,linux,method,15,5,4,12,1,base,3357613,221293,3362340,224876\n1,linux,method,15,5,4,12,2,fixed,3360501,228034,3364380,231327\n1,linux,method,15,5,4,12,3,base,3542745,215224,3547066,218459\n1,linux,method,15,5,4,12,4,fixed,3311757,226298,3315640,229381\n1,linux,method,15,5,4,12,5,base,3349476,218852,3353156,222180\n1,linux,method,15,5,4,12,6,fixed,3340858,218867,3344578,222126\n1,linux,method,15,5,4,12,7,base,3353638,222221,3357249,225000\n1,linux,method,15,5,4,12,8,fixed,3520784,229787,3373019,233112\n1,linux,method,22,8,4,11,1,base,6753757,310284,6758470,314197\n1,linux,method,22,8,4,11,2,fixed,6892149,326054,6896398,329553\n1,linux,method,22,8,4,11,3,base,7015684,310022,7020909,313968\n1,linux,method,22,8,4,11,4,fixed,6805912,319303,6810463,323048\n1,linux,method,22,8,4,11,5,base,7262575,314411,7200611,317806\n1,linux,method,22,8,4,11,6,fixed,7163300,309515,7168979,312793\n1,linux,method,22,8,4,11,7,base,6836419,308116,6840189,311548\n1,linux,method,22,8,4,11,8,fixed,6804950,320072,6808426,323737\n1,linux,method,32,2,31,496,1,base,641195095,13005370,639627235,13011998\n1,linux,method,32,2,31,496,2,fixed,632016501,13110480,625219185,13024232\n1,linux,method,32,2,31,496,3,base,638559632,13330995,626478145,12821189\n1,linux,method,32,2,31,496,4,fixed,704310985,13002932,629652669,13011668\n1,linux,method,32,2,31,496,5,base,641831890,12693209,624578141,12699846\n1,linux,method,32,2,31,496,6,fixed,638252222,12752593,625143594,12759686\n1,linux,method,32,2,31,496,7,base,632957096,12815094,627215655,12807151\n1,linux,method,32,2,31,496,8,fixed,640192640,13691058,640037963,13702726\n1,linux,method,32,10,5,16,1,base,20721215,632745,20727200,671272\n1,linux,method,32,10,5,16,2,fixed,37173129,628469,37182739,632589\n1,linux,method,32,10,5,16,3,base,27932335,627393,27941064,631488\n1,linux,method,32,10,5,16,4,fixed,20660468,645966,20665763,649837\n1,linux,method,32,10,5,16,5,base,21177693,614554,21183526,618026\n1,linux,method,32,10,5,16,6,fixed,21057566,627907,21063805,631779\n1,linux,method,32,10,5,16,7,base,21100746,1117805,21106669,1122294\n1,linux,method,32,10,5,16,8,fixed,20893569,658757,20893011,663446\n1,linux,method,32,31,31,32,1,base,40958618,1103115,40791364,1107406\n1,linux,method,32,31,31,32,2,fixed,72402847,1100314,40353476,1097709\n1,linux,method,32,31,31,32,3,base,40325480,1079198,40247032,1083176\n1,linux,method,32,31,31,32,4,fixed,41330293,1074283,40588280,1078065\n1,linux,method,32,31,31,32,5,base,47038226,1066546,40462027,1070748\n1,linux,method,32,31,31,32,6,fixed,40293143,1184695,40300127,1102783\n1,linux,method,32,31,31,32,7,base,40481816,1067478,40305359,1071406\n1,linux,method,32,31,31,32,8,fixed,40163587,1071763,40170134,1075126\n1,linux,validation,5,3,3,5,1,base,1390182,1169050,1393478,1173194\n1,linux,validation,5,3,3,5,2,fixed,1369932,1123609,1373778,1127318\n1,linux,validation,5,3,3,5,3,base,1350568,1120209,1354391,1112952\n1,linux,validation,5,3,3,5,4,fixed,1361625,1103631,1352136,1107169\n1,linux,validation,8,4,3,6,1,base,2681564,1785476,2658063,1789700\n1,linux,validation,8,4,3,6,2,fixed,6548343,5490995,2993750,2115276\n1,linux,validation,8,4,3,6,3,base,7436472,1928704,3000893,1934511\n1,linux,validation,8,4,3,6,4,fixed,3092369,2010427,2783768,1922270\n1,linux,validation,15,5,4,12,1,base,13875232,7017798,12623404,6296260\n1,linux,validation,15,5,4,12,2,fixed,12803720,6453547,12506351,6158480\n1,linux,validation,15,5,4,12,3,base,13058886,6031132,12489981,6035817\n1,linux,validation,15,5,4,12,4,fixed,13239221,5952931,12617507,5958021\n1,linux,validation,22,8,4,11,1,base,25240024,11674329,24466147,11305247\n1,linux,validation,22,8,4,11,2,fixed,25329004,11181101,24600025,11185646\n1,linux,validation,22,8,4,11,3,base,25049564,12070643,24563074,11421450\n1,linux,validation,22,8,4,11,4,fixed,26389220,11515082,25022522,11291321\n1,linux,validation,32,2,31,496,1,base,2494140749,1139889681,2455004757,1120412988\n1,linux,validation,32,2,31,496,2,fixed,2435689287,1123122156,2421371116,1118272625\n1,linux,validation,32,2,31,496,3,base,2558357261,1181264600,2398836903,1149175688\n1,linux,validation,32,2,31,496,4,fixed,2454996045,1115553843,2370698840,1115624413\n1,linux,validation,32,10,5,16,1,base,69588028,31648468,69600412,31658017\n1,linux,validation,32,10,5,16,2,fixed,69871654,29328451,69883188,29336499\n1,linux,validation,32,10,5,16,3,base,69543896,29061302,69540668,29069098\n1,linux,validation,32,10,5,16,4,fixed,69678506,28927475,69689458,28934332\n1,linux,validation,32,31,31,32,1,base,129624453,50301228,129552935,50262787\n1,linux,validation,32,31,31,32,2,fixed,129450895,50221049,129353488,50174456\n1,linux,validation,32,31,31,32,3,base,129756715,50158474,129667847,50128192\n1,linux,validation,32,31,31,32,4,fixed,129496013,50116388,129401313,50090568\n1,windows,method,5,3,3,5,1,base,323800,147700,0,0\n1,windows,method,5,3,3,5,2,fixed,344000,115200,0,0\n1,windows,method,5,3,3,5,3,base,348900,125000,0,0\n1,windows,method,5,3,3,5,4,fixed,395800,119200,0,0\n1,windows,method,5,3,3,5,5,base,422900,125800,0,0\n1,windows,method,5,3,3,5,6,fixed,372100,113200,0,0\n1,windows,method,5,3,3,5,7,base,345100,113200,0,0\n1,windows,method,5,3,3,5,8,fixed,564100,132000,0,0\n1,windows,method,8,4,3,6,1,base,1057400,164000,0,0\n1,windows,method,8,4,3,6,2,fixed,1017000,189800,0,0\n1,windows,method,8,4,3,6,3,base,1248400,185400,0,0\n1,windows,method,8,4,3,6,4,fixed,1004700,179900,0,0\n1,windows,method,8,4,3,6,5,base,1002300,172500,0,0\n1,windows,method,8,4,3,6,6,fixed,831400,182700,0,0\n1,windows,method,8,4,3,6,7,base,945100,164600,0,0\n1,windows,method,8,4,3,6,8,fixed,956200,174400,0,0\n1,windows,method,15,5,4,12,1,base,5853200,443200,15625000,0\n1,windows,method,15,5,4,12,2,fixed,6285000,319500,15625000,0\n1,windows,method,15,5,4,12,3,base,6347800,298500,0,0\n1,windows,method,15,5,4,12,4,fixed,6404400,294300,0,0\n1,windows,method,15,5,4,12,5,base,7244600,498400,15625000,15625000\n1,windows,method,15,5,4,12,6,fixed,5566100,444700,0,0\n1,windows,method,15,5,4,12,7,base,6301700,340400,15625000,0\n1,windows,method,15,5,4,12,8,fixed,4752000,268800,0,0\n1,windows,method,22,8,4,11,1,base,13079500,738500,15625000,0\n1,windows,method,22,8,4,11,2,fixed,12540600,445300,15625000,0\n1,windows,method,22,8,4,11,3,base,15001000,662500,15625000,0\n1,windows,method,22,8,4,11,4,fixed,13035300,681600,15625000,0\n1,windows,method,22,8,4,11,5,base,9439200,685100,0,0\n1,windows,method,22,8,4,11,6,fixed,16084000,640100,15625000,0\n1,windows,method,22,8,4,11,7,base,12327600,747400,15625000,0\n1,windows,method,22,8,4,11,8,fixed,8758800,717800,15625000,0\n1,windows,method,32,2,31,496,1,base,1044478300,28235400,953125000,31250000\n1,windows,method,32,2,31,496,2,fixed,1083075000,20123000,1078125000,15625000\n1,windows,method,32,2,31,496,3,base,1096181000,21428300,1093750000,15625000\n1,windows,method,32,2,31,496,4,fixed,1224500500,28351100,1171875000,15625000\n1,windows,method,32,2,31,496,5,base,1172880300,29735100,1125000000,31250000\n1,windows,method,32,2,31,496,6,fixed,1204689500,23955700,1125000000,31250000\n1,windows,method,32,2,31,496,7,base,1197427900,22113600,1187500000,15625000\n1,windows,method,32,2,31,496,8,fixed,1243023300,18531900,1171875000,15625000\n1,windows,method,32,10,5,16,1,base,33083400,1242400,31250000,0\n1,windows,method,32,10,5,16,2,fixed,33648600,1363000,31250000,0\n1,windows,method,32,10,5,16,3,base,38585600,1721300,31250000,0\n1,windows,method,32,10,5,16,4,fixed,33174600,1334300,46875000,0\n1,windows,method,32,10,5,16,5,base,32670500,1022600,31250000,0\n1,windows,method,32,10,5,16,6,fixed,33815600,1268300,31250000,0\n1,windows,method,32,10,5,16,7,base,35192300,878500,31250000,0\n1,windows,method,32,10,5,16,8,fixed,30666700,1309100,31250000,0\n1,windows,method,32,31,31,32,1,base,77759300,2302900,62500000,15625000\n1,windows,method,32,31,31,32,2,fixed,88847200,2434700,31250000,0\n1,windows,method,32,31,31,32,3,base,86674500,2226200,62500000,0\n1,windows,method,32,31,31,32,4,fixed,86058900,2487200,93750000,0\n1,windows,method,32,31,31,32,5,base,74833300,1468200,78125000,0\n1,windows,method,32,31,31,32,6,fixed,86731400,2009700,78125000,0\n1,windows,method,32,31,31,32,7,base,77520800,2331600,78125000,0\n1,windows,method,32,31,31,32,8,fixed,77284900,1436500,78125000,0\n1,windows,validation,5,3,3,5,1,base,2646400,1971800,0,0\n1,windows,validation,5,3,3,5,2,fixed,1927400,3392700,0,0\n1,windows,validation,5,3,3,5,3,base,1896100,2002100,0,15625000\n1,windows,validation,5,3,3,5,4,fixed,4768800,2313000,0,0\n1,windows,validation,8,4,3,6,1,base,6550800,4269100,0,0\n1,windows,validation,8,4,3,6,2,fixed,5627700,4286700,0,15625000\n1,windows,validation,8,4,3,6,3,base,5086600,4314300,0,0\n1,windows,validation,8,4,3,6,4,fixed,5844400,3314400,0,0\n1,windows,validation,15,5,4,12,1,base,23336700,14102500,15625000,15625000\n1,windows,validation,15,5,4,12,2,fixed,32802100,13969900,31250000,15625000\n1,windows,validation,15,5,4,12,3,base,30147200,9800200,31250000,0\n1,windows,validation,15,5,4,12,4,fixed,29204800,14898900,31250000,15625000\n1,windows,validation,22,8,4,11,1,base,50059800,17321100,46875000,15625000\n1,windows,validation,22,8,4,11,2,fixed,47687300,24874700,46875000,15625000\n1,windows,validation,22,8,4,11,3,base,45268600,19732400,46875000,15625000\n1,windows,validation,22,8,4,11,4,fixed,47588400,28253700,46875000,31250000\n1,windows,validation,32,2,31,496,1,base,4534072300,2273013100,4250000000,2046875000\n1,windows,validation,32,2,31,496,2,fixed,6755698300,2159655000,4968750000,2000000000\n1,windows,validation,32,2,31,496,3,base,5467299800,2305085300,4718750000,2000000000\n1,windows,validation,32,2,31,496,4,fixed,5250186200,2425942100,4703125000,2140625000\n1,windows,validation,32,10,5,16,1,base,132500800,56935500,140625000,62500000\n1,windows,validation,32,10,5,16,2,fixed,140112700,64022400,140625000,78125000\n1,windows,validation,32,10,5,16,3,base,130549600,50077800,125000000,62500000\n1,windows,validation,32,10,5,16,4,fixed,134392000,52735700,125000000,46875000\n1,windows,validation,32,31,31,32,1,base,234402400,104859500,234375000,109375000\n1,windows,validation,32,31,31,32,2,fixed,252086500,116580500,250000000,109375000\n1,windows,validation,32,31,31,32,3,base,292642500,131830200,296875000,125000000\n1,windows,validation,32,31,31,32,4,fixed,291686400,126784300,250000000,125000000\n1,linux,method,127,5,35,889,1,base,21138677449,106823906,20683349688,106820756\n1,linux,method,127,5,35,889,2,fixed,20122095686,103842460,19656603056,103794442\n1,linux,method,127,5,35,889,3,base,21090665828,105780122,19824902350,104733935\n1,linux,method,127,5,35,889,4,fixed,20207117919,112389751,19984410125,109544504\n1,linux,method,127,5,35,889,5,base,19731035377,100945337,19598401217,100956755\n1,linux,method,127,5,35,889,6,fixed,20111226383,100558230,19872260780,100569044\n1,linux,validation,127,5,35,889,1,base,72657867954,30561030349,71891911190,30469176031\n1,linux,validation,127,5,35,889,2,fixed,74203788962,32601988556,73891641458,31944286975\n1,linux,validation,127,5,35,889,3,base,73363880913,31921136732,72795750194,31568431611\n1,linux,validation,127,5,35,889,4,fixed,71967019160,32154428352,71417235184,31906696466\n2,linux,method,5,3,3,5,1,base,171854,58200,175066,60700\n2,linux,method,5,3,3,5,2,fixed,167671,53417,170625,56332\n2,linux,method,5,3,3,5,3,base,170269,51923,173442,54195\n2,linux,method,5,3,3,5,4,fixed,167841,96703,170587,99618\n2,linux,method,5,3,3,5,5,base,166046,52149,168914,55253\n2,linux,method,5,3,3,5,6,fixed,167139,51696,169978,54575\n2,linux,method,5,3,3,5,7,base,166483,60014,169251,62792\n2,linux,method,5,3,3,5,8,fixed,176230,50984,179260,53331\n2,linux,method,8,4,3,6,1,base,493048,75451,495987,77825\n2,linux,method,8,4,3,6,2,fixed,490726,76672,493738,79701\n2,linux,method,8,4,3,6,3,base,506344,75939,509458,78730\n2,linux,method,8,4,3,6,4,fixed,489804,77981,492623,80923\n2,linux,method,8,4,3,6,5,base,488232,78421,490458,81323\n2,linux,method,8,4,3,6,6,fixed,495474,74279,498348,76978\n2,linux,method,8,4,3,6,7,base,547732,78618,504985,82437\n2,linux,method,8,4,3,6,8,fixed,491480,76486,494205,79399\n2,linux,method,15,5,4,12,1,base,3304232,219839,3306952,222215\n2,linux,method,15,5,4,12,2,fixed,3331449,221073,3333949,223930\n2,linux,method,15,5,4,12,3,base,3327790,211820,3330169,214145\n2,linux,method,15,5,4,12,4,fixed,3322104,211854,3324683,214793\n2,linux,method,15,5,4,12,5,base,3325944,220975,3328357,223443\n2,linux,method,15,5,4,12,6,fixed,3303548,211746,3305752,214497\n2,linux,method,15,5,4,12,7,base,3303487,218436,3305426,221231\n2,linux,method,15,5,4,12,8,fixed,3315851,213482,3318028,216230\n2,linux,method,22,8,4,11,1,base,6696913,312163,6698960,315151\n2,linux,method,22,8,4,11,2,fixed,6684454,311958,6686474,314527\n2,linux,method,22,8,4,11,3,base,6676019,302515,6678028,305454\n2,linux,method,22,8,4,11,4,fixed,7255708,303198,6838240,306092\n2,linux,method,22,8,4,11,5,base,6700753,300402,6674878,303434\n2,linux,method,22,8,4,11,6,fixed,6663254,301228,6665234,304018\n2,linux,method,22,8,4,11,7,base,6684109,314660,6686262,317795\n2,linux,method,22,8,4,11,8,fixed,6710260,307437,6712807,310935\n2,linux,method,32,2,31,496,1,base,637552086,13180604,637346813,13119231\n2,linux,method,32,2,31,496,2,fixed,624428894,13103374,623652861,13108082\n2,linux,method,32,2,31,496,3,base,638435984,13197270,633759786,13164594\n2,linux,method,32,2,31,496,4,fixed,653207804,12957552,641783685,12963610\n2,linux,method,32,2,31,496,5,base,655178112,13187852,643723053,13194278\n2,linux,method,32,2,31,496,6,fixed,634374838,13155784,631140410,13163703\n2,linux,method,32,2,31,496,7,base,644693322,12967598,641542876,12972336\n2,linux,method,32,2,31,496,8,fixed,643849670,12787312,639337341,12792490\n2,linux,method,32,10,5,16,1,base,22701601,708553,20917357,639757\n2,linux,method,32,10,5,16,2,fixed,21073422,621758,20970094,625510\n2,linux,method,32,10,5,16,3,base,21219555,645371,21178928,649025\n2,linux,method,32,10,5,16,4,fixed,21392412,631748,21228234,635628\n2,linux,method,32,10,5,16,5,base,21835956,650776,21784540,654524\n2,linux,method,32,10,5,16,6,fixed,21209134,610091,21168835,614002\n2,linux,method,32,10,5,16,7,base,21403996,612626,21302608,616302\n2,linux,method,32,10,5,16,8,fixed,21357384,628190,21218642,632161\n2,linux,method,32,31,31,32,1,base,41021246,1144754,40873080,1094790\n2,linux,method,32,31,31,32,2,fixed,41581008,1081167,41510522,1085906\n2,linux,method,32,31,31,32,3,base,69954936,1066977,69705202,1071133\n2,linux,method,32,31,31,32,4,fixed,40293873,1249253,40123323,1254395\n2,linux,method,32,31,31,32,5,base,40308813,1066664,40271209,1069977\n2,linux,method,32,31,31,32,6,fixed,40314136,1067464,40169675,1070820\n2,linux,method,32,31,31,32,7,base,40310008,1103892,40261760,1108227\n2,linux,method,32,31,31,32,8,fixed,40105858,1068132,40079042,1071813\n2,linux,validation,5,3,3,5,1,base,1375463,1119144,1378922,1122684\n2,linux,validation,5,3,3,5,2,fixed,1341515,1105125,1344820,1107826\n2,linux,validation,5,3,3,5,3,base,1343560,1120237,1347049,1123937\n2,linux,validation,5,3,3,5,4,fixed,1356145,1122728,1359709,1126198\n2,linux,validation,8,4,3,6,1,base,2677646,1763004,2648805,1766480\n2,linux,validation,8,4,3,6,2,fixed,2604056,1773278,2607196,1776167\n2,linux,validation,8,4,3,6,3,base,2605462,1777075,2608443,1780311\n2,linux,validation,8,4,3,6,4,fixed,2630049,1773637,2633371,1776843\n2,linux,validation,15,5,4,12,1,base,12252279,6023206,12254500,6026645\n2,linux,validation,15,5,4,12,2,fixed,12345978,5967781,12309272,5970708\n2,linux,validation,15,5,4,12,3,base,12214684,6501328,12216690,6071535\n2,linux,validation,15,5,4,12,4,fixed,12211207,5989578,12212829,5992864\n2,linux,validation,22,8,4,11,1,base,24193443,11216110,24181337,11205033\n2,linux,validation,22,8,4,11,2,fixed,24322830,11195229,24273356,11191590\n2,linux,validation,22,8,4,11,3,base,24265656,11217825,24241482,11213789\n2,linux,validation,22,8,4,11,4,fixed,24239231,11634742,24221795,11237323\n2,linux,validation,32,2,31,496,1,base,2393936465,1276620701,2369646022,1254557477\n2,linux,validation,32,2,31,496,2,fixed,2408787423,1196051686,2401746949,1181920637\n2,linux,validation,32,2,31,496,3,base,2434015248,1190803073,2426967965,1170785566\n2,linux,validation,32,2,31,496,4,fixed,2516947214,1226380738,2508762538,1218739756\n2,linux,validation,32,10,5,16,1,base,69719253,28732801,69694656,28735638\n2,linux,validation,32,10,5,16,2,fixed,69489775,28868519,69304940,28871608\n2,linux,validation,32,10,5,16,3,base,71105588,28737104,70770747,28739632\n2,linux,validation,32,10,5,16,4,fixed,69916377,29761140,69772046,29763207\n2,linux,validation,32,31,31,32,1,base,128646466,50100060,128607280,50100525\n2,linux,validation,32,31,31,32,2,fixed,130663457,50267916,130611635,50093799\n2,linux,validation,32,31,31,32,3,base,129816824,51510788,129781331,50242210\n2,linux,validation,32,31,31,32,4,fixed,131162427,49916168,131121936,49916327\n2,windows,method,5,3,3,5,1,base,350700,92400,0,0\n2,windows,method,5,3,3,5,2,fixed,404300,181600,0,0\n2,windows,method,5,3,3,5,3,base,400800,137400,0,0\n2,windows,method,5,3,3,5,4,fixed,388900,125300,15625000,0\n2,windows,method,5,3,3,5,5,base,344400,106400,0,0\n2,windows,method,5,3,3,5,6,fixed,381200,121000,0,0\n2,windows,method,5,3,3,5,7,base,409200,139200,0,0\n2,windows,method,5,3,3,5,8,fixed,350500,123200,0,0\n2,windows,method,8,4,3,6,1,base,1083000,179900,0,0\n2,windows,method,8,4,3,6,2,fixed,588500,234600,0,0\n2,windows,method,8,4,3,6,3,base,1262100,198500,0,0\n2,windows,method,8,4,3,6,4,fixed,1328900,201100,15625000,0\n2,windows,method,8,4,3,6,5,base,1095800,195100,0,0\n2,windows,method,8,4,3,6,6,fixed,2220400,185500,0,0\n2,windows,method,8,4,3,6,7,base,2400500,184500,0,0\n2,windows,method,8,4,3,6,8,fixed,1162300,164500,0,0\n2,windows,method,15,5,4,12,1,base,7209700,461600,0,0\n2,windows,method,15,5,4,12,2,fixed,11722900,536400,15625000,0\n2,windows,method,15,5,4,12,3,base,18120600,509900,15625000,0\n2,windows,method,15,5,4,12,4,fixed,9099000,471700,0,0\n2,windows,method,15,5,4,12,5,base,8981500,303200,15625000,0\n2,windows,method,15,5,4,12,6,fixed,7370000,358400,0,0\n2,windows,method,15,5,4,12,7,base,24723200,546400,15625000,0\n2,windows,method,15,5,4,12,8,fixed,18703500,601600,0,0\n2,windows,method,22,8,4,11,1,base,15364800,442900,15625000,0\n2,windows,method,22,8,4,11,2,fixed,15676900,739500,15625000,0\n2,windows,method,22,8,4,11,3,base,14747800,439400,15625000,0\n2,windows,method,22,8,4,11,4,fixed,10407200,847500,15625000,0\n2,windows,method,22,8,4,11,5,base,13191800,749100,15625000,15625000\n2,windows,method,22,8,4,11,6,fixed,13616000,931800,15625000,0\n2,windows,method,22,8,4,11,7,base,18144000,788200,15625000,0\n2,windows,method,22,8,4,11,8,fixed,10125600,433900,15625000,0\n2,windows,method,32,2,31,496,1,base,1581636100,28698700,1359375000,31250000\n2,windows,method,32,2,31,496,2,fixed,1677105500,33646200,1546875000,46875000\n2,windows,method,32,2,31,496,3,base,1636911000,29263200,1437500000,15625000\n2,windows,method,32,2,31,496,4,fixed,1550215300,30398900,1359375000,31250000\n2,windows,method,32,2,31,496,5,base,2127654400,32425500,1468750000,15625000\n2,windows,method,32,2,31,496,6,fixed,1636617700,35623600,1468750000,31250000\n2,windows,method,32,2,31,496,7,base,1928468400,34432700,1250000000,31250000\n2,windows,method,32,2,31,496,8,fixed,1536185800,46992600,1375000000,31250000\n2,windows,method,32,10,5,16,1,base,48953300,804100,46875000,0\n2,windows,method,32,10,5,16,2,fixed,51137300,1466500,46875000,0\n2,windows,method,32,10,5,16,3,base,75196500,1699600,46875000,0\n2,windows,method,32,10,5,16,4,fixed,50782700,1639200,46875000,0\n2,windows,method,32,10,5,16,5,base,49940200,1525400,46875000,0\n2,windows,method,32,10,5,16,6,fixed,50147000,1315400,46875000,15625000\n2,windows,method,32,10,5,16,7,base,42652700,906600,31250000,0\n2,windows,method,32,10,5,16,8,fixed,61521800,2062200,46875000,0\n2,windows,method,32,31,31,32,1,base,94342700,2391000,93750000,0\n2,windows,method,32,31,31,32,2,fixed,96352600,2459600,93750000,0\n2,windows,method,32,31,31,32,3,base,136869800,2570500,62500000,0\n2,windows,method,32,31,31,32,4,fixed,83721200,2879900,78125000,0\n2,windows,method,32,31,31,32,5,base,94713100,2767200,93750000,0\n2,windows,method,32,31,31,32,6,fixed,105509000,4138200,78125000,0\n2,windows,method,32,31,31,32,7,base,176575100,2797400,109375000,0\n2,windows,method,32,31,31,32,8,fixed,163723800,2502700,62500000,0\n2,windows,validation,5,3,3,5,1,base,1873300,2061200,0,0\n2,windows,validation,5,3,3,5,2,fixed,1865200,2671100,0,0\n2,windows,validation,5,3,3,5,3,base,2936600,2337300,15625000,0\n2,windows,validation,5,3,3,5,4,fixed,3344800,2345400,0,0\n2,windows,validation,8,4,3,6,1,base,7714400,4503400,0,15625000\n2,windows,validation,8,4,3,6,2,fixed,7947400,5200800,0,15625000\n2,windows,validation,8,4,3,6,3,base,6562900,4432400,0,0\n2,windows,validation,8,4,3,6,4,fixed,6358900,6229100,15625000,0\n2,windows,validation,15,5,4,12,1,base,28288600,14314000,31250000,15625000\n2,windows,validation,15,5,4,12,2,fixed,19300400,17639900,15625000,15625000\n2,windows,validation,15,5,4,12,3,base,28936100,14192800,31250000,15625000\n2,windows,validation,15,5,4,12,4,fixed,26684900,9585100,31250000,15625000\n2,windows,validation,22,8,4,11,1,base,45209100,23084600,46875000,15625000\n2,windows,validation,22,8,4,11,2,fixed,47522900,26057300,46875000,31250000\n2,windows,validation,22,8,4,11,3,base,39455600,27143000,31250000,31250000\n2,windows,validation,22,8,4,11,4,fixed,49080800,24128900,46875000,15625000\n2,windows,validation,32,2,31,496,1,base,4989396600,2461643900,4781250000,2203125000\n2,windows,validation,32,2,31,496,2,fixed,4851371700,2884249400,4578125000,2437500000\n2,windows,validation,32,2,31,496,3,base,5311902900,1977411500,4687500000,1968750000\n2,windows,validation,32,2,31,496,4,fixed,4284327200,2071502700,4250000000,1984375000\n2,windows,validation,32,10,5,16,1,base,142729100,44705400,140625000,46875000\n2,windows,validation,32,10,5,16,2,fixed,109622800,44873400,109375000,46875000\n2,windows,validation,32,10,5,16,3,base,93948200,56059400,93750000,62500000\n2,windows,validation,32,10,5,16,4,fixed,147499900,52411900,140625000,46875000\n2,windows,validation,32,31,31,32,1,base,222560300,94849900,218750000,109375000\n2,windows,validation,32,31,31,32,2,fixed,249827000,88984000,250000000,62500000\n2,windows,validation,32,31,31,32,3,base,213437400,75699200,218750000,62500000\n2,windows,validation,32,31,31,32,4,fixed,268905700,98744000,265625000,109375000\n2,linux,method,127,5,35,889,1,base,53469046452,102379503,21421171572,102378979\n2,linux,method,127,5,35,889,2,fixed,31137404031,104030957,20285171509,103499173\n2,linux,method,127,5,35,889,3,base,22589146332,100773909,20131431552,100016490\n2,linux,method,127,5,35,889,4,fixed,27773212920,114781331,20460713062,104197180\n2,linux,method,127,5,35,889,5,base,24001872286,103628814,20042624171,103571935\n2,linux,method,127,5,35,889,6,fixed,21536682530,104154908,20029299691,103854178\n2,linux,validation,127,5,35,889,1,base,73966540923,32069966527,71846262278,31760351508\n2,linux,validation,127,5,35,889,2,fixed,73370874812,31375640976,72936393795,31052422067\n2,linux,validation,127,5,35,889,3,base,74860365221,29885216308,74194469941,29847683725\n2,linux,validation,127,5,35,889,4,fixed,73754382654,32174551012,73519477826,32010702337\n";
+const [header,...lines]=raw.trimEnd().split("\n");
+const fields=header.split(",");
+const data=lines.map(line=>Object.fromEntries(line.split(",").map((s,i)=>[fields[i],isNaN(+s)?s:+s])));
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+const ratio=d=>d.base_wall_ns/d.fixed_wall_ns;
+const fmt=x=>x.toFixed(2)+"×";
+const cpuRatio=d=>d.base_cpu_ns/d.fixed_cpu_ns;
+const seconds=ns=>(ns/1e9).toFixed(2);
+const ms=x=>(x/1e6).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3});
+const batches=[...new Set(data.map(d=>d.batch))].sort((a,b)=>b-a);
+const shapes=[...new Set(data.map(d=>d.v+"-"+d.k))].sort((a,b)=>parseInt(b)-parseInt(a));
+let zh=/^zh/i.test(navigator.language), phase="validation", current=[], selected=0, med=0, far=0;
+const t=(en,cn)=>zh?cn:en;
+function median(rows,metric=ratio){
+  const a=rows.map(metric).sort((a,b)=>a-b), h=a.length>>1;
+  return (a[h-1]+a[h])/2;
+}
+function first(d){return d.first==="base"?t("Original first","原版先跑"):t("Patch first","补丁版先跑")}
+function filtered(p){
+  return data.filter(d=>d.host===$("host").value && d.phase===p && d.batch===+$("batch").value &&
+    d.v+"-"+d.k===$("case").value).sort((a,b)=>a.pair-b.pair);
+}
+function language(){
+  document.documentElement.lang=zh?"zh-CN":"en";
+  document.title=t("3FS paired timings","3FS 配对计时");
+  $("lang").lang=zh?"en":"zh-CN";
+  const words={
+    lang:["中文","English"],brand:["Peer traffic timings","盘对流量计时"],
+    heading:["How long does placement validation take?","校验一份布局需要多久？"],
+    intro:["Compare the original and patched code on the same supplied layout. Each figure below is the median of paired wall-time ratios, original divided by patch. No solver ran.",
+      "比较原版与补丁版在同一份给定布局上的耗时。下方两个阶段均先逐对计算原版实际耗时与补丁版耗时之比，再取中位数。全程未启动求解器。"],
+    hostLabel:["Platform","平台"],caseLabel:["Placement","布局"],batchLabel:["Batch","轮次"],
+    validLabel:["Validate a layout","校验布局"],methodLabel:["Compute traffic only","单独计算流量"],
+    plotTitle:["Wall-time ratio by pair","每对的实际耗时比"],
+    dot:["Original first","原版先跑"],square:["Patch first","补丁版先跑"],dash:["Median","中位数"],
+    baseLabel:["Original","原版"],fixedLabel:["Patch","补丁版"],
+    tableTitle:["Paired wall times","逐对实际耗时"],pairCol:["Pair","配对"],orderCol:["Order","顺序"],
+    leftCol:["Original (ms)","原版（毫秒）"],rightCol:["Patch (ms)","补丁版（毫秒）"],ratioCol:["Ratio","比值"],
+    how:["Method, scheduling and clock precision","计时方法、并发条件与时钟精度"],
+    protocol:["One warm-up pair is omitted. Each measured pair runs both versions in turn, alternating which runs first. Each ratio uses unrounded wall times. The median averages the two middle ratios. All observations remain visible.",
+      "先预热一对，不计入样本。每对按顺序运行两个版本，轮流先跑。用未舍入的实际耗时逐对相除，取中间两个比值的平均数作为中位数。所有观测均保留。"],
+    workers:["Linux used shared CPU resources. Up to two small-case jobs could overlap. For 127 disks, both phases started together in batch 1 and ran sequentially in batch 2. Windows ran small cases only, one job at a time. Other work can affect elapsed time.",
+      "Linux 使用共享 CPU。小例最多两个任务并发。127 盘的两个阶段在第 1 轮同时启动，第 2 轮串行。Windows 仅运行小例，均为单路。其他负载会影响实际耗时。"],
+    clock:["The CSV records elapsed time and process CPU time in nanoseconds. Clock resolution can be coarser. Short Windows CPU readings can be zero. The plot uses elapsed time only.",
+      "CSV 以纳秒记录实际耗时和进程 CPU 时间，时钟分辨率可能较粗。Windows 的短任务可能记录为零 CPU 时间。图中只用实际耗时。"],
+    limits:["Both versions used CPU only. The timed calls exclude the warm-up, garbage collection before each call and separate output comparisons. These measurements do not estimate solver performance, recovery throughput or cluster reliability.",
+      "两版都只使用 CPU，未使用 GPU。计时不含预热、每次调用前的垃圾回收和另行执行的输出比对。数据不能推断求解速度、恢复吞吐量或集群可靠性。"],
+    hint:["Choose a point or use the arrows to inspect a pair. The vertical scale adjusts to the sample. Below 1× the patch took longer.",
+      "点选散点或用方向键查看配对。纵轴随样本范围调整。低于 1× 表示补丁版更慢。"],
+    note:["Ratios use the raw nanosecond values. The CSV includes every platform, batch, placement and phase. The detail button selects the largest absolute difference from this phase’s median ratio.",
+      "比值由原始纳秒值计算。CSV 包含全部平台、轮次、布局与阶段。详情按钮定位到与当前阶段中位数绝对差最大的比值。"],
+    readme:["Read the experiment notes on GitHub","在 GitHub 查看实验说明"],source:["CPU only · No GPU or solver","仅使用 CPU，未使用 GPU 或求解器"]
+  };
+  for(const [id,w] of Object.entries(words))put(id,t(...w));
+  $("stages").setAttribute("aria-label",t("Timed phase","计时阶段"));
+  $("prev").setAttribute("aria-label",t("Previous pair","上一对"));
+  $("next").setAttribute("aria-label",t("Next pair","下一对"));
+  $("readme").href="https://github.com/VelVet8418/ai-eval-replays/blob/main/3fs/traffic/"+t("README.md","README.zh-CN.md");
+  put("download",t("All "+data.length+" pairs as CSV","下载全部 "+data.length+" 对 CSV"));
+  const old=$("batch").value;
+  $("batch").replaceChildren(...batches.map(n=>new Option(t("Batch "+n,"第 "+n+" 轮"),n)));
+  if(old)$("batch").value=old;
+  choices();
+}
+function choices(){
+  const id=$("case").value;
+  const available=shapes.filter(s=>$("host").value==="linux" || !s.startsWith("127-"));
+  $("case").replaceChildren(...available.map(s=>{
+    const [v,k]=s.split("-");
+    return new Option(t(v+" disks, "+k+" per group",v+" 块盘，每组 "+k+" 块"),s);
+  }));
+  if(available.includes(id))$("case").value=id;
+}
+function series(reset=true){
+  const m=filtered("method"),v=filtered("validation");
+  put("mmed",fmt(median(m)));put("vmed",fmt(median(v)));
+  for(const id of ["validation","method"])$(id).setAttribute("aria-pressed",String(phase===id));
+  current=phase==="method"?m:v;
+  med=median(current);
+  if(reset)selected=0;
+  const d=current[0], linux=d.host==="linux";
+  const schedule=!linux?t("Windows · Serial jobs · Small cases only","Windows 单路，仅小例"):
+    d.v===127?(d.batch===1?t("Shared CPU · Both phases launched together","共享 CPU，两个阶段同时启动"):
+      t("Shared CPU · Serial jobs","共享 CPU，单路串行")):t("Shared CPU · Up to two concurrent jobs","共享 CPU，最多两个任务并发");
+  put("context",t(d.b+" groups, "+d.r+" per disk. ",d.b+" 个组，每盘参加 "+d.r+" 组。")+schedule);
+  put("scope",phase==="validation"?t("Includes shape checks, building and seeding the Pyomo model, fitting the overlap window and checking the solution.",
+    "包含布局形状检查、构建 Pyomo 模型、填入给定布局、调整同组次数窗口和检查解。"):
+    t("Reads the ordered-pair traffic map from one prebuilt, populated model. Model construction and validation are outside this timer.",
+    "在已构建并填好布局的同一模型上读取有序盘对流量。此阶段不计建模和校验。"));
+  const haveCPU=current.every(r=>r.base_cpu_ns>0 && r.fixed_cpu_ns>0);
+  put("cpuSummary",haveCPU?t("Median process CPU ratio for this phase  ","本阶段进程 CPU 时间配对比中位数 ")+fmt(median(current,cpuRatio)):
+    t("No CPU ratio shown. At least one process clock reading was zero.","本阶段有进程 CPU 时间读数为零，故不显示 CPU 比值。"));
+  const busy=phase==="method"&&d.v===127&&d.batch===2;
+  $("caution").hidden=!busy;
+  if(busy){
+    put("caution",t("In pair 1 the original took "+seconds(d.base_wall_ns)+" s of wall time but used "+seconds(d.base_cpu_ns)+" s of process CPU time. Its "+fmt(ratio(d))+" wall-time ratio reflects one observation on a shared CPU. Use the paired median to summarize this sample.",
+      "第 1 对中，原版实际耗时 "+seconds(d.base_wall_ns)+" 秒，进程 CPU 时间为 "+seconds(d.base_cpu_ns)+" 秒。该对的 "+fmt(ratio(d))+" 实际耗时比是共享 CPU 上的单次观测，不能代表典型表现。"));
+    if(reset)selected=current.reduce((best,row,i)=>Math.abs(ratio(row)-med)<Math.abs(ratio(current[best])-med)?i:best,0);
+  }
+  put("n",t(current.length+" pairs",current.length+" 对计时"));
+  far=0;
+  current.forEach((x,i)=>{if(Math.abs(ratio(x)-med)>Math.abs(ratio(current[far])-med))far=i});
+  put("outlier",t("Farthest from median · Pair "+(far+1),"偏离中位数最远 · 第 "+(far+1)+" 对"));
+  const a=current.map(ratio);
+  put("range",t("Observed range ","观测范围 ")+fmt(Math.min(...a))+" – "+fmt(Math.max(...a)));
+  $("body").replaceChildren(...current.map((d,i)=>{
+    const tr=document.createElement("tr"), btn=document.createElement("button");
+    btn.textContent=d.pair;
+    btn.setAttribute("aria-label",t("Inspect pair "+d.pair,"查看第 "+d.pair+" 对"));
+    btn.onclick=()=>select(i);
+    tr.insertCell().append(btn);
+    for(const value of [first(d),ms(d.base_wall_ns),ms(d.fixed_wall_ns),fmt(ratio(d))])tr.insertCell().textContent=value;
+    if(ratio(d)<1)tr.lastElementChild.className="slow";
+    return tr;
+  }));
+  plot();select(selected);
+}
+function select(i,focus=false){
+  selected=Math.min(current.length-1,Math.max(0,i));
+  const d=current[selected], max=Math.max(d.base_wall_ns,d.fixed_wall_ns);
+  put("which",t("Pair "+d.pair,"第 "+d.pair+" 对"));
+  put("selected",fmt(ratio(d)));put("first",first(d));
+  for(const [id,key] of [["base","base_wall_ns"],["fixed","fixed_wall_ns"]]){
+    put(id,ms(d[key])+" ms");
+    $(id[0]+"bar").style.width=(100*d[key]/max)+"%";
+  }
+  put("cpuPair",t("Process CPU (original / patch) ","进程 CPU 时间（原版 / 补丁版） ")+ms(d.base_cpu_ns)+" / "+ms(d.fixed_cpu_ns)+" ms");
+  $("prev").disabled=selected===0;$("next").disabled=selected===current.length-1;
+  const points=$("chart").querySelectorAll(".hit");
+  points.forEach((point,j)=>{
+    point.setAttribute("aria-pressed",String(j===selected));
+    point.setAttribute("tabindex",j===selected?"0":"-1");
+    const tr=$("body").rows[j];
+    tr.classList.toggle("active",j===selected);
+    tr.querySelector("button").setAttribute("aria-pressed",String(j===selected));
+  });
+  if(focus)points[selected].focus();
+}
+function plot(){
+  const svg=$("chart"), w=svg.clientWidth, h=svg.clientHeight;
+  const a=current.map(ratio), low=Math.min(...a), high=Math.max(...a);
+  const pad=Math.max((high-low)*.14,med*.006);
+  const start=Math.max(0,low-pad), end=high+pad;
+  const X=62, dx=(w-X-2)/a.length, y=z=>17+(h-53)*(end-z)/(end-start);
+  function add(parent,tag,attrs,label){
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    if(label!==undefined)el.textContent=label;
+    parent.append(el);return el;
+  }
+  svg.replaceChildren();
+  for(let j=0;j<=4;j++){
+    const val=start+(end-start)*j/4;
+    add(svg,"line",{x1:X,x2:w,y1:y(val),y2:y(val),stroke:"#d2dce5"});
+    add(svg,"text",{x:X-7,y:y(val)+4,"text-anchor":"end"},val.toFixed(end-start<.05?3:val>=100?1:2)+"×");
+  }
+  if(start<1 && end>1)add(svg,"line",{x1:X,x2:w,y1:y(1),y2:y(1),stroke:"#13294a"});
+  const points=[];
+  a.forEach((value,i)=>{
+    const d=current[i], x=X+(i+.5)*dx;
+    const g=add(svg,"g",{class:"hit",role:"button","aria-label":t("Pair ","第 ")+d.pair+t(", "," 对，")+fmt(value)+", "+first(d)});
+    add(g,"rect",{class:"stripe",x:x-dx/2+1,y:3,width:dx-2,height:h-5,rx:4,fill:"transparent","fill-opacity":.73});
+    add(g,"text",{x,y:h-10,"text-anchor":"middle"},d.pair);
+    g.onclick=()=>select(i,true);
+    g.onkeydown=e=>{
+      const at={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:a.length-1,Enter:i," ":i}[e.key];
+      if(at!==undefined){e.preventDefault();select(at,true)}
+    };
+    points.push(g);
+  });
+  add(svg,"line",{x1:X,x2:w,y1:y(med),y2:y(med),stroke:"#984000","stroke-width":1.8,"stroke-dasharray":"6 5","pointer-events":"none"});
+  points.forEach((g,i)=>{
+    const x=X+(i+.5)*dx, cy=y(a[i]);
+    if(current[i].first==="base")add(g,"circle",{class:"dot",cx:x,cy,r:7,fill:"#143e91"});
+    else add(g,"rect",{class:"dot",x:x-6,y:cy-6,width:12,height:12,fill:"#006960",transform:"rotate(45 "+x+" "+cy+")"});
+  });
+}
+$("lang").onclick=()=>{zh=!zh;language();series(false)};
+$("host").onchange=()=>{choices();series()};
+$("case").onchange=$("batch").onchange=()=>series();
+for(const id of ["method","validation"])$(id).onclick=()=>{phase=id;series()};
+$("outlier").onclick=()=>select(far,true);
+$("prev").onclick=()=>select(selected-1);
+$("next").onclick=()=>select(selected+1);
+$("download").href=URL.createObjectURL(new Blob([raw],{type:"text/csv;charset=utf-8"}));
+window.addEventListener("resize",()=>{const focused=$("chart").contains(document.activeElement);plot();select(selected,focused)});
+language();series();
+</script>
+</body>
+</html>

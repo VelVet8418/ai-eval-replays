@@ -222,5 +222,37 @@
    "deploy/data_placement/src/model/data_placement.py",
    "deploy/data_placement/tests/test_peer_intersections.py"
   ]
+ },
+ "3fs/bounds/bounds.patch": {
+  "repo": "deepseek-ai/3FS",
+  "base": "721c286b1c0ae99b7d2540bf40e2f954514ea707",
+  "sha256": "f63115a395e5645d820182c856b4c9d8cbc7aa9d35f6c04eb785c8b4e7be0d2c",
+  "before": [
+   {
+    "path": "deploy/data_placement/src/model/placement/strategies/heuristic.py",
+    "blob": "f09c3ad3624544c3dcaca59a0626d5eaf0c7351b",
+    "length": 2423
+   }
+  ],
+  "paths": [
+   "deploy/data_placement/src/model/placement/strategies/heuristic.py",
+   "deploy/data_placement/tests/test_heuristic_bounds.py"
+  ]
+ },
+ "3fs/traffic/traffic.patch": {
+  "repo": "deepseek-ai/3FS",
+  "base": "721c286b1c0ae99b7d2540bf40e2f954514ea707",
+  "sha256": "a1e03f2bec27ccf4dbcf04158c4ae05b0c8c9ff0555f392b324e6ec72a5b8ddc",
+  "before": [
+   {
+    "path": "deploy/data_placement/src/model/data_placement.py",
+    "blob": "03075a7de61eeb35172071cbc269150f560c05b9",
+    "length": 39166
+   }
+  ],
+  "paths": [
+   "deploy/data_placement/src/model/data_placement.py",
+   "deploy/data_placement/tests/test_peer_traffic.py"
+  ]
  }
 }

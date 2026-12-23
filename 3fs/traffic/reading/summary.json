@@ -1,0 +1,31 @@
+{
+  "questions_sha256": "ee3504a4ad8c09f21e3843eaa67c987332723de57fa421d600e771d938fd427c",
+  "requested_model": "glm-5.3-flash",
+  "calls": 48,
+  "brief": {
+    "valid": 23,
+    "correct": 23,
+    "invalid": 1,
+    "failed": 0,
+    "false_support": 0,
+    "false_rejection": 0,
+    "both_correct_of_12": 11,
+    "not_correct": [
+      "11b"
+    ]
+  },
+  "detail": {
+    "valid": 24,
+    "correct": 24,
+    "invalid": 0,
+    "failed": 0,
+    "false_support": 0,
+    "false_rejection": 0,
+    "both_correct_of_12": 12,
+    "not_correct": []
+  },
+  "by_statement": {
+    "both": 23,
+    "detail_only": 1
+  }
+}

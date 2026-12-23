@@ -1,0 +1,115 @@
+{
+ "versions": "3.12.4 6.8.0",
+ "runs": [
+  {
+   "check_solution": [
+    4445.0,
+    0.25,
+    0.5
+   ],
+   "constraints": 17018,
+   "explicit": false,
+   "kind": "CR",
+   "q": 1,
+   "raw_upper_violations": 889,
+   "shape": [
+    127,
+    889,
+    35,
+    5
+   ],
+   "ub": 0,
+   "variables": 112903,
+   "version": "legacy"
+  },
+  {
+   "check_solution": [
+    17780,
+    1,
+    2
+   ],
+   "constraints": 17018,
+   "explicit": false,
+   "kind": "EC",
+   "q": 2,
+   "raw_upper_violations": 0,
+   "shape": [
+    127,
+    889,
+    35,
+    5
+   ],
+   "ub": 0,
+   "variables": 112903,
+   "version": "vnext"
+  },
+  {
+   "check_solution": [
+    4445.0,
+    0.25,
+    0.5
+   ],
+   "constraints": 17018,
+   "explicit": false,
+   "kind": "CR",
+   "q": 1,
+   "raw_upper_violations": 0,
+   "shape": [
+    127,
+    889,
+    35,
+    5
+   ],
+   "ub": 1,
+   "variables": 112903,
+   "version": "legacy"
+  },
+  {
+   "check_solution": [
+    17780,
+    1,
+    2
+   ],
+   "constraints": 17018,
+   "explicit": true,
+   "kind": "CR",
+   "q": 2,
+   "raw_upper_violations": 0,
+   "shape": [
+    127,
+    889,
+    35,
+    5
+   ],
+   "ub": 0,
+   "variables": 112903,
+   "version": "vnext"
+  },
+  {
+   "check_solution": [
+    17780.0,
+    1.0,
+    2.0
+   ],
+   "constraints": 17018,
+   "explicit": false,
+   "kind": "EC",
+   "q": 2,
+   "raw_upper_violations": 0,
+   "shape": [
+    127,
+    889,
+    35,
+    5
+   ],
+   "ub": 0,
+   "variables": 112903,
+   "version": "legacy"
+  }
+ ],
+ "sha256": {
+  "native.py": "707cb91f9a3a9abe97eee434a60b62aec0def236c1e4a37bb568e3f52b54efc5",
+  "basis.json": "d36cee094f306c787cde78d4bd8fe441d875a916c07a0b4e7a2462a4615655df",
+  "source.json": "6b55f51226df1b59781e1bed82cd0e4baa1c0bb17413abee4d920ea0d97b8b55"
+ }
+}

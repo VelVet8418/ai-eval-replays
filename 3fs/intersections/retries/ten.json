@@ -1,0 +1,35 @@
+{
+ "sha256": {
+  "ten_graphs.py": "23fd6c5c6dcaf1b2e57b42521d9519dc1072efd67581fef9619f1baa8ec67fb5",
+  "ten_search.cpp": "9ecf6095a15dc3c05011529623d8dad1aed02f2ea79d555302380ec8c1909965",
+  "ten_counts.csv": "16384ed244eff7286ec47c92082190489fbea54feb66080453a3d2756607c9d0"
+ },
+ "compiler": "GCC 11.4.0",
+ "flags": [
+  "-std=c++17",
+  "-O3",
+  "-mpopcnt"
+ ],
+ "control": [
+  771,
+  773,
+  778,
+  816,
+  23,
+  29,
+  54,
+  99,
+  105,
+  153,
+  166,
+  169,
+  330,
+  332,
+  420,
+  464,
+  624,
+  650,
+  708,
+  720
+ ]
+}

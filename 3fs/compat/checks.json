@@ -1,0 +1,176 @@
+{
+ "sha256": {
+  "compat/probe.py": "960d05ae78ba180f92e0ff1c8d3547fa09a4f9f777c17d283d1a100fbc4670e4",
+  "compat/replay.py": "a2ea7d7721cbdbdb6fef44769ab3c6ca7e1035bd56146cec99fa8fedf1907170",
+  "compat/source.json": "cb530b080346bd91dcdf40a3a51234301517f9a359d71ce0cf26670cb036effc",
+  "bounds/replay.py": "5d692a8aae419e1ee655e74f68a7440cb7192feafd8bb51dd2e3fbb64484415a",
+  "bounds/bounds.patch": "f63115a395e5645d820182c856b4c9d8cbc7aa9d35f6c04eb785c8b4e7be0d2c",
+  "bounds/grid.json": "fbcbca1039b8dd837f2cbf55098214b46423ef2888dc4399bf3b4d0b3a7c9ad4",
+  "intersections/layouts.jsonl": "331440e2bf0fc362d66616ae8e6c8359ec11697448589a3202cb07b5ed551c81",
+  "intersections/retries/later.jsonl": "f708ff7121f3392ce135d9375db18309ad5b45d5f36fc4c77bef88e8a2bce819",
+  "traffic/traffic.patch": "a1e03f2bec27ccf4dbcf04158c4ae05b0c8c9ff0555f392b324e6ec72a5b8ddc",
+  "relax.patch": "474184af4966dfe043fcf2306bee33d0a7423d7b28937d0271a30ebc6469e084"
+ },
+ "linux": {
+  "orders": {
+   "applied": 18,
+   "checked": 18,
+   "final_files": 57,
+   "orders": [
+    [
+     "539",
+     "bounds",
+     "traffic"
+    ],
+    [
+     "539",
+     "traffic",
+     "bounds"
+    ],
+    [
+     "bounds",
+     "539",
+     "traffic"
+    ],
+    [
+     "bounds",
+     "traffic",
+     "539"
+    ],
+    [
+     "traffic",
+     "539",
+     "bounds"
+    ],
+    [
+     "traffic",
+     "bounds",
+     "539"
+    ]
+   ],
+   "system": "Linux",
+   "task": "orders"
+  },
+  "tests": {
+   "excluded": [],
+   "passed": 102,
+   "probe": {
+    "checks": {
+     "active_rows": 1484,
+     "cache_reuse": 6,
+     "checks": 10,
+     "reads": 296
+    },
+    "highs": "1.14.0",
+    "platform": "Linux",
+    "pyomo": "6.8.0",
+    "pytest": "8.2.1",
+    "python": "3.12.4"
+   },
+   "system": "Linux",
+   "task": "tests"
+  },
+  "grid0": {
+   "active": [
+    136296,
+    7773615
+   ],
+   "matched": 233,
+   "part": 0,
+   "system": "Linux",
+   "task": "grid0"
+  },
+  "grid1": {
+   "active": [
+    135473,
+    7390052
+   ],
+   "matched": 232,
+   "part": 1,
+   "system": "Linux",
+   "task": "grid1"
+  }
+ },
+ "windows": {
+  "orders": {
+   "applied": 18,
+   "checked": 18,
+   "final_files": 57,
+   "orders": [
+    [
+     "539",
+     "bounds",
+     "traffic"
+    ],
+    [
+     "539",
+     "traffic",
+     "bounds"
+    ],
+    [
+     "bounds",
+     "539",
+     "traffic"
+    ],
+    [
+     "bounds",
+     "traffic",
+     "539"
+    ],
+    [
+     "traffic",
+     "539",
+     "bounds"
+    ],
+    [
+     "traffic",
+     "bounds",
+     "539"
+    ]
+   ],
+   "system": "Windows",
+   "task": "orders"
+  },
+  "tests": {
+   "excluded": [
+    "--ignore=tests/test_blocksdesign_r.py"
+   ],
+   "passed": 101,
+   "probe": {
+    "checks": {
+     "active_rows": 1484,
+     "cache_reuse": 6,
+     "checks": 10,
+     "reads": 296
+    },
+    "highs": "1.14.0",
+    "platform": "Windows",
+    "pyomo": "6.8.0",
+    "pytest": "8.2.1",
+    "python": "3.12.4"
+   },
+   "system": "Windows",
+   "task": "tests"
+  },
+  "grid0": {
+   "active": [
+    136296,
+    7773615
+   ],
+   "matched": 233,
+   "part": 0,
+   "system": "Windows",
+   "task": "grid0"
+  },
+  "grid1": {
+   "active": [
+    135473,
+    7390052
+   ],
+   "matched": 232,
+   "part": 1,
+   "system": "Windows",
+   "task": "grid1"
+  }
+ }
+}

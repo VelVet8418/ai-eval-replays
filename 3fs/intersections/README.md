@@ -4,6 +4,8 @@
 
 [Explore all 465 windows in English or Chinese](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/) · [Save the offline page](index.html) · [Classification CSV](classifications.csv) · [Proof](PROOF.md) · [Candidate with tests](intersections.patch) · [3FS notice](../NOTICE-3FS.txt)
 
+[Look up the earliest feasible window](retries/README.md) and [download one of 465 layouts](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/). The retry exports include an attempt number. Use the matching checker inside the retries folder.
+
 [Verify a downloaded JSON file](FIRST_USE.md) with the v0.2.1 or later checker. The first screen in [initial.csv](initial.csv) leaves 393 windows open. The final CSV separates those into 374 layouts and 19 additional exclusions.
 
 Three questions have different denominators. The patch avoids 24 backend calls per host in the selected runs. The rectangle inequality catches 72 of 91 impossible first windows on the automatic grid. The separate mathematical analysis accounts for the other 19. **Only the elementary bounds are in this candidate.** This experiment is outside [3FS #539](https://github.com/deepseek-ai/3FS/pull/539) and uses that PR's [head](https://github.com/deepseek-ai/3FS/tree/484f321937d1bb0f50d278e30967e8fb473f1c4f/deploy/data_placement) as its baseline. The earlier [degree-only experiment](../precheck/) used a different workload. Neither experiment includes the other's patch.

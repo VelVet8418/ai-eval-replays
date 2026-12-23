@@ -1,0 +1,169 @@
+diff --git a/deploy/data_placement/src/model/placement/strategies/heuristic.py b/deploy/data_placement/src/model/placement/strategies/heuristic.py
+index f09c3ad3624544c3dcaca59a0626d5eaf0c7351b..c3be05fdc6157a09ab2d7010b1743d426abc3a02 100644
+--- a/deploy/data_placement/src/model/placement/strategies/heuristic.py
++++ b/deploy/data_placement/src/model/placement/strategies/heuristic.py
+@@ -60,3 +60,29 @@
+       f"(lb={new_lb}, ub={new_ub})")
+     model.relax_lb = new_lb
+     model.relax_ub = new_ub
++
++  # ConcreteModel captured numeric bounds at construction. A cached cyclic
++  # instance may also have a different window even when no widening was needed.
++  if model.quadratic_obj:
++    return
++  upper = instance.peer_recovery_traffic_upper_bound_eqn
++  lower = getattr(instance, "peer_recovery_traffic_lower_bound_eqn", None)
++  equality = model.balanced_incomplete_block_design
++  ceiling = lam + model.relax_ub
++  floor = max(0, lam - model.relax_lb)
++  sample = next(iter(upper.values()))
++  if sample.equality != equality or sample.ub != ceiling:
++    for c in upper.values():
++      c.set_value((c.body, lam) if equality else (None, c.body, ceiling))
++
++  if equality or model.remove_lb or not model.all_targets_used:
++    if lower is not None:
++      instance.del_component(lower)
++  elif lower is None:
++    # A former BIBD equality became an inequality. Reuse its traffic body.
++    from pyomo.environ import Constraint
++    instance.peer_recovery_traffic_lower_bound_eqn = Constraint(
++      instance.disk_pairs, rule=lambda _, d, p: (floor, upper[d, p].body, None))
++  elif next(iter(lower.values())).lb != floor:
++    for c in lower.values():
++      c.set_value((floor, c.body, None))
+diff --git a/deploy/data_placement/tests/test_heuristic_bounds.py b/deploy/data_placement/tests/test_heuristic_bounds.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9a2e243dcd397d7ffa5d706ad101d1cf89526c95
+--- /dev/null
++++ b/deploy/data_placement/tests/test_heuristic_bounds.py
+@@ -0,0 +1,129 @@
++"""Offline checks of the actual Pyomo bounds returned by the heuristic path."""
++import unittest
++from unittest.mock import patch
++
++import pyomo.environ as po
++
++from src.model.data_placement import DataPlacementModel
++from src.model.placement.strategies import tabu
++
++
++def consecutive(v, k):
++  return {(i + 1, (i + j) % v + 1): True for i in range(v) for j in range(k)}
++
++
++class TestHeuristicBounds(unittest.TestCase):
++  def check_active(self, model, instance, lo, hi):
++    model.check_solution(instance)
++    for c in instance.component_data_objects(po.Constraint, active=True):
++      value = po.value(c.body)
++      if c.has_lb():
++        self.assertGreaterEqual(value, po.value(c.lower), c.name)
++      if c.has_ub():
++        self.assertLessEqual(value, po.value(c.upper), c.name)
++    for attr, bound, side in (
++        ("peer_recovery_traffic_lower_bound_eqn", lo, "lb"),
++        ("peer_recovery_traffic_upper_bound_eqn", hi, "ub")):
++      component = getattr(instance, attr, None)
++      if bound is None:
++        self.assertIsNone(component)
++      else:
++        self.assertIsNotNone(component, attr)
++        self.assertEqual(len(component), model.v * (model.v - 1) // 2)
++        for c in component.values():
++          self.assertEqual(getattr(c, side), bound)
++
++  def test_validate_incidence(self):
++    for linear in (False, True):
++      for v, k, lo, hi, opts in (
++          (5, 3, 1, 2, {}),
++          (6, 3, 0, 2, {}),
++          (7, 3, 0, 2, {}),
++          (8, 4, 0, 3, {}),
++          (8, 4, None, 3, {"remove_lb": True}),
++          (8, 4, None, None, {"quadratic_obj": True}),
++          (8, 4, 0, 3, {"minimize_peer_traffic_gap": True}),
++          (8, 4, 0, 3, {"relax_lb": 2, "relax_ub": 1})):
++        with self.subTest(linear=linear, v=v, k=k, opts=opts):
++          m = DataPlacementModel("EC", v, k, num_targets_per_disk=k, qlinearize=linear, **opts)
++          incidence = consecutive(v, k)
++          x = m.validate_incidence(incidence, "regression")
++          self.assertEqual(m.get_incidence_matrix(x), incidence)
++          self.check_active(m, x, lo, hi)
++
++  def test_auto_cyclic_without_backend(self):
++    for linear in (False, True):
++      with self.subTest(linear=linear):
++        m = DataPlacementModel("EC", 5, 3, num_targets_per_disk=3,
++                               qlinearize=linear, relax_lb=0)
++        x = m.solve("auto", threads=1, timelimit=1)
++        self.assertEqual((m.relax_lb, m.relax_ub), (1, 0))
++        self.assertEqual(m.check_solution(x), (30, 1, 2))
++        self.check_active(m, x, 1, 2)
++
++  def test_cyclic_cache_and_window_restore(self):
++    m = DataPlacementModel("EC", 8, 4, num_targets_per_disk=4)
++    m._cyclic_instance = m._build_circulant_instance(8, range(4))
++    m.relax_lb, m.relax_ub = 9, 9
++    x = tabu._use_cyclic(m, (1, 0))
++    self.assertEqual(m.get_incidence_matrix(x), consecutive(8, 4))
++    self.check_active(m, x, 0, 3)
++    # Restoring a wider initial window can require a change even if the
++    # fitter does not need to widen the candidate any further.
++    y = tabu._use_cyclic(m, (2, 2))
++    self.assertEqual(m.get_incidence_matrix(y), consecutive(8, 4))
++    self.check_active(m, y, 0, 4)
++    self.assertIs(y, m._cyclic_instance)
++
++  def test_reuses_model_and_bodies(self):
++    for linear in (False, True):
++      with self.subTest(linear=linear):
++        m = DataPlacementModel("EC", 8, 4, num_targets_per_disk=4, qlinearize=linear)
++        x = m._build_circulant_instance(8, range(4))
++        m._cyclic_instance = x
++        components = (x.peer_recovery_traffic_lower_bound_eqn, x.peer_recovery_traffic_upper_bound_eqn)
++        old = [(c, c.body) for component in components for c in component.values()]
++        with patch.object(m, "build_model", side_effect=AssertionError("unnecessary rebuild")):
++          y = tabu._use_cyclic(m, (1, 0))
++          self.assertIs(x, y)
++          self.check_active(m, y, 0, 3)
++          for c, body in old:
++            self.assertIs(c.body, body)
++          first = [c.expr for c, _ in old]
++          self.assertIs(y, tabu._use_cyclic(m, (2, 1)))
++          for expr, (c, _) in zip(first, old):
++            self.assertIs(c.expr, expr)
++
++  def test_bibd_equality_changes_in_place(self):
++    for linear in (False, True):
++      for remove in (False, True):
++        with self.subTest(linear=linear, remove=remove):
++          m = DataPlacementModel("EC", 7, 3, num_targets_per_disk=3, bibd_only=True,
++                                 remove_lb=remove, qlinearize=linear)
++          x = m._build_circulant_instance(7, (0, 1, 3))
++          m._cyclic_instance = x
++          self.assertTrue(all(c.equality for c in x.peer_recovery_traffic_upper_bound_eqn.values()))
++          with patch.object(m, "build_model", side_effect=AssertionError("unnecessary rebuild")):
++            for window, equality in [((1, 1), False), ((1, 0), True), ((1, 2), False)]:
++              self.assertIs(x, tabu._use_cyclic(m, window))
++              self.assertEqual(m.get_incidence_matrix(x), consecutive_fano())
++              self.check_active(m, x, None if equality or remove else 0, 1 + window[1])
++              for c in x.peer_recovery_traffic_upper_bound_eqn.values():
++                self.assertEqual(c.equality, equality)
++
++  def test_bibd_widening(self):
++    m = DataPlacementModel("EC", 7, 3, num_targets_per_disk=3, bibd_only=True)
++    with patch.object(m, "build_model", wraps=m.build_model) as build:
++      x = m.validate_incidence(consecutive(7, 3), "bibd")
++      self.assertEqual(build.call_count, 1)
++    self.assertFalse(m.balanced_incomplete_block_design)
++    self.assertEqual(m.get_incidence_matrix(x), consecutive(7, 3))
++    self.check_active(m, x, 0, 2)
++
++
++def consecutive_fano():
++  return {(i + 1, (i + j) % 7 + 1): True for i in range(7) for j in (0, 1, 3)}
++
++
++if __name__ == "__main__":
++  unittest.main()

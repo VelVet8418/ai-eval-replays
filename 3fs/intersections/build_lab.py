@@ -371,6 +371,7 @@ footer .links{gap:12px 18px;flex-wrap:wrap}
 <footer class="wrap"><span data-en="Independent DeepSeek 3FS study" data-zh="DeepSeek 3FS 独立复验"></span><div class="links">
 <a id="classes" download="classifications.csv" data-en="Final classifications · CSV" data-zh="最终分类 · CSV"></a>
 <a id="download" download="initial.csv" data-en="Initial screen · open is undecided · CSV" data-zh="初筛 · open 仍待查 · CSV"></a>
+<a href="https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/" target="_blank" rel="noopener noreferrer" data-en="Check later windows online" data-zh="在线查看重试窗口"></a>
 <a href="https://github.com/VelVet8418/ai-eval-replays/tree/main/3fs/intersections" target="_blank" rel="noopener noreferrer" data-en="Proof and source" data-zh="证明与源码"></a></div></footer>
 <script id="payload" type="application/json">__DATA__</script>
 <script>

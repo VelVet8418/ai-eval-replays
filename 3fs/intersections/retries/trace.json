@@ -1,0 +1,252 @@
+{
+ "sha256": {
+  "native.py": "31ec7f80af7f7557b1dee35d647f51cd2a188273cdbcca8cfd4f7a1ecbf6f482",
+  "trace.py": "7f671bbc323ac83e90aa052b61be4fe972759405ca87c3b40ef3ae15503a7c45",
+  "later.jsonl": "f708ff7121f3392ce135d9375db18309ad5b45d5f36fc4c77bef88e8a2bce819",
+  "source.json": "6b55f51226df1b59781e1bed82cd0e4baa1c0bb17413abee4d920ea0d97b8b55"
+ },
+ "linux": {
+  "versions": "3.12.4 6.8.0",
+  "products": {
+   "constraints": 57984,
+   "layouts": 91,
+   "output_files": 182,
+   "pins": 3353,
+   "scripted_failures": 121,
+   "variables": 31236,
+   "windows": 212
+  },
+  "linearized": {
+   "constraints": 1249656,
+   "layouts": 91,
+   "output_files": 182,
+   "pins": 3353,
+   "scripted_failures": 121,
+   "variables": 428460,
+   "windows": 212
+  },
+  "runs": [
+   {
+    "linearized": {
+     "constraints": 204392,
+     "layouts": 16,
+     "output_files": 32,
+     "pins": 563,
+     "scripted_failures": 19,
+     "variables": 69753,
+     "windows": 35
+    },
+    "part": 0,
+    "parts": 6,
+    "products": {
+     "constraints": 10115,
+     "layouts": 16,
+     "output_files": 32,
+     "pins": 563,
+     "scripted_failures": 19,
+     "variables": 4994,
+     "windows": 35
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 183071,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 538,
+     "scripted_failures": 17,
+     "variables": 62695,
+     "windows": 32
+    },
+    "part": 1,
+    "parts": 6,
+    "products": {
+     "constraints": 9245,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 538,
+     "scripted_failures": 17,
+     "variables": 4753,
+     "windows": 32
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 175296,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 518,
+     "scripted_failures": 19,
+     "variables": 59681,
+     "windows": 34
+    },
+    "part": 2,
+    "parts": 6,
+    "products": {
+     "constraints": 9321,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 518,
+     "scripted_failures": 19,
+     "variables": 4356,
+     "windows": 34
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 227151,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 571,
+     "scripted_failures": 21,
+     "variables": 78191,
+     "windows": 36
+    },
+    "part": 3,
+    "parts": 6,
+    "products": {
+     "constraints": 9576,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 571,
+     "scripted_failures": 21,
+     "variables": 5666,
+     "windows": 36
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 216964,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 569,
+     "scripted_failures": 21,
+     "variables": 74517,
+     "windows": 36
+    },
+    "part": 4,
+    "parts": 6,
+    "products": {
+     "constraints": 9724,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 569,
+     "scripted_failures": 21,
+     "variables": 5437,
+     "windows": 36
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 242782,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 594,
+     "scripted_failures": 24,
+     "variables": 83623,
+     "windows": 39
+    },
+    "part": 5,
+    "parts": 6,
+    "products": {
+     "constraints": 10003,
+     "layouts": 15,
+     "output_files": 30,
+     "pins": 594,
+     "scripted_failures": 24,
+     "variables": 6030,
+     "windows": 39
+    }
+   }
+  ]
+ },
+ "windows": {
+  "versions": "3.12.4 6.8.0",
+  "products": {
+   "constraints": 57984,
+   "layouts": 91,
+   "output_files": 182,
+   "pins": 3353,
+   "scripted_failures": 121,
+   "variables": 31236,
+   "windows": 212
+  },
+  "linearized": {
+   "constraints": 1249656,
+   "layouts": 91,
+   "output_files": 182,
+   "pins": 3353,
+   "scripted_failures": 121,
+   "variables": 428460,
+   "windows": 212
+  },
+  "runs": [
+   {
+    "linearized": {
+     "constraints": 431543,
+     "layouts": 31,
+     "output_files": 62,
+     "pins": 1134,
+     "scripted_failures": 40,
+     "variables": 147944,
+     "windows": 71
+    },
+    "part": 0,
+    "parts": 3,
+    "products": {
+     "constraints": 19691,
+     "layouts": 31,
+     "output_files": 62,
+     "pins": 1134,
+     "scripted_failures": 40,
+     "variables": 10660,
+     "windows": 71
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 400035,
+     "layouts": 30,
+     "output_files": 60,
+     "pins": 1107,
+     "scripted_failures": 38,
+     "variables": 137212,
+     "windows": 68
+    },
+    "part": 1,
+    "parts": 3,
+    "products": {
+     "constraints": 18969,
+     "layouts": 30,
+     "output_files": 60,
+     "pins": 1107,
+     "scripted_failures": 38,
+     "variables": 10190,
+     "windows": 68
+    }
+   },
+   {
+    "linearized": {
+     "constraints": 418078,
+     "layouts": 30,
+     "output_files": 60,
+     "pins": 1112,
+     "scripted_failures": 43,
+     "variables": 143304,
+     "windows": 73
+    },
+    "part": 2,
+    "parts": 3,
+    "products": {
+     "constraints": 19324,
+     "layouts": 30,
+     "output_files": 60,
+     "pins": 1112,
+     "scripted_failures": 43,
+     "variables": 10386,
+     "windows": 73
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,264 @@
+{
+  "auto": [
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [],
+      "fixed": 0,
+      "linear": false,
+      "option": "none"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          1
+        ]
+      ],
+      "fixed": 5,
+      "linear": false,
+      "option": "-symd"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          1
+        ]
+      ],
+      "fixed": 5,
+      "linear": false,
+      "option": "-symg"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          1
+        ]
+      ],
+      "fixed": 9,
+      "linear": false,
+      "option": "-sym"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [],
+      "fixed": 0,
+      "linear": true,
+      "option": "none"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          1
+        ]
+      ],
+      "fixed": 5,
+      "linear": true,
+      "option": "-symd"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          1
+        ]
+      ],
+      "fixed": 5,
+      "linear": true,
+      "option": "-symg"
+    },
+    {
+      "cached_identity": true,
+      "caller_preserved": true,
+      "changed": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          1
+        ]
+      ],
+      "fixed": 9,
+      "linear": true,
+      "option": "-sym"
+    }
+  ],
+  "switch": {
+    "after": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "before": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "original_violations": 0,
+    "ranges_preserved": false,
+    "relabel_only": "EC-tolerance violated: 1 excess assignments beyond T=1",
+    "remap_violations": 0
+  }
+}

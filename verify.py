@@ -313,8 +313,36 @@ def new_studies():
     print("GPT-OSS   72 saved renders and 4,608 synthetic write outcomes checked separately.")
 
 
+def assigned_placements():
+    folder = "3fs/intersections/retries"
+    result = json.loads(command(folder, "verify.py"))
+    check(result["attempts"] == [374, 61, 30] and result["earlier_exclusions"] == 121, "retry windows")
+    command(folder, "cli_test.py")
+    print("3FS       465 placements, 121 earlier exclusions, 91 additional assignments checked.")
+    scale = json.loads(command("3fs/scale", "verify.py"))
+    check(scale["layouts"] == 12 and scale["product_hosts"] == ["linux", "windows"] and
+          scale["groups"] == 10262 and scale["ordered_pairs"] == 192084, "five-member placements")
+    command("3fs/scale", "test_catalog.py")
+    print("3FS       12 scale cases, 10,262 groups, 5 product-model records and 440 small models per host.")
+    bounds = json.loads(command("3fs/bounds", "verify.py"))
+    check([bounds[arm]["affected"] for arm in ("base", "fixed")] == [91, 0], "stale model rows")
+    traffic = json.loads(command("3fs/traffic", "verify.py"))
+    check((traffic["pairs"], traffic["faster"], traffic["groups"]) == (356, 352, 60), "paired timings")
+    reading = json.loads(command("3fs/traffic/reading", "verify.py", "--timings", "../timings.csv"))
+    check(reading["calls"] == 48 and reading["by_statement"] == dict(both=23, detail_only=1),
+          "timing reading exercise")
+    combined = json.loads(command("3fs/compat", "verify.py"))
+    check(combined == dict(orders=6, linux=102, windows=101, layouts=465, constraints=15435436),
+          "combined checks")
+    print("3FS       5,774 stale peer rows to zero. 356 timing pairs. Three changes in six orders checked.")
+
+
 def main():
-    for rel, row in data("patches.json").items():
+    if not __debug__:
+        raise SystemExit("Enable assertions. Remove -O or -OO.")
+    manifest = data("patches.json")
+    check(len(manifest) == 15, "patch count")
+    for rel, row in manifest.items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
     placement()
     decoder()
@@ -324,6 +352,7 @@ def main():
     replication()
     extensions()
     new_studies()
+    assigned_placements()
     summary = json.loads(command("mle", "verify.py"))
     check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
     print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")

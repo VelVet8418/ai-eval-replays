@@ -380,6 +380,16 @@ function refresh(){
  if(study===0){
   set('precheck',tr('A separate local precheck outside PR #539 cut solver calls from 36 to 12 on each platform. Windows and Linux each ran 20 pairs and retained all 12 successful pairs. These counts measure calls only.','独立于 PR #539 的本地预检在 Windows 和 Linux 上各跑了 20 对样例。每个平台的求解器后端调用均从 36 次降至 12 次，12 对有解样例全部保留。这里只统计调用次数，未测加速比。'));
   $('links').append(link(tr('Placement grid','放置参数网格'),'3fs/grid/'),link(tr('Separate precheck','独立预检'),'3fs/precheck/'));
+  for(const [path,caption] of [
+   ['intersections/',tr('First window','初始窗口')],
+   ['intersections/retries/',tr('465 layouts','465 份布局')],
+   ['scale/',tr('123–131 nodes','123 至 131 节点')],
+   ['traffic/',tr('356 paired timings','356 对计时')]]){
+    const a=link(caption,'');a.href='https://velvet8418.github.io/ai-eval-replays/3fs/'+path;
+    $('links').append(a);
+  }
+  const bounds=link(tr('Fitted bounds','启发式约束修复'),'');
+  bounds.href='https://github.com/VelVet8418/ai-eval-replays/tree/main/3fs/bounds/';$('links').append(bounds);
  }
  if(study===9)$('links').append(link(tr('All count vectors','全部次数组合'),'anthropic/grid.csv'),link(tr('Rankings','排名统计'),'anthropic/summary.csv'),link(tr('Replay','回放脚本'),'anthropic/replay.py'),link(tr('Arithmetic checker','算术校验脚本'),'anthropic/verify.py'),link(tr('Display patch','显示补丁'),'anthropic/report.patch'));
  if(study===2)$('links').append(link(tr('JSONL test on Linux','Linux 下的 JSONL 测试'),'gbench/jsonl-linux.md'));
