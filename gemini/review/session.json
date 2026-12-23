@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "cases": 9,
+  "before": {
+    "success": {
+      "status": 0,
+      "explicit": false
+    },
+    "missing_executable": {
+      "status": 0,
+      "explicit": false
+    },
+    "connect": {
+      "status": 0,
+      "explicit": false
+    },
+    "send": {
+      "status": 0,
+      "explicit": false
+    },
+    "receive": {
+      "status": 0,
+      "explicit": false
+    },
+    "close": {
+      "status": 0,
+      "explicit": false
+    },
+    "device": {
+      "status": 0,
+      "explicit": false
+    },
+    "decoder": {
+      "status": 1,
+      "explicit": true
+    },
+    "decoder_and_close": {
+      "status": 1,
+      "explicit": true
+    }
+  },
+  "after": {
+    "success": {
+      "status": 0,
+      "explicit": true
+    },
+    "missing_executable": {
+      "status": 1,
+      "explicit": true
+    },
+    "connect": {
+      "status": 1,
+      "explicit": true
+    },
+    "send": {
+      "status": 1,
+      "explicit": true
+    },
+    "receive": {
+      "status": 1,
+      "explicit": true
+    },
+    "close": {
+      "status": 1,
+      "explicit": true
+    },
+    "device": {
+      "status": 1,
+      "explicit": true
+    },
+    "decoder": {
+      "status": 1,
+      "explicit": true
+    },
+    "decoder_and_close": {
+      "status": 1,
+      "explicit": true
+    }
+  }
+}

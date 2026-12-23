@@ -1,0 +1,9 @@
+pair,iteration,best,attempts_each,positive_1,positive_2,negative_1,negative_2,passed,correct,original_test,candidate_queries,candidate_attempts
+1,A,A,3,2,2,2,2,4,8,8/12,4/4,8/12
+1,B,A,3,3,3,3,1,3,10,10/12,3/4,10/12
+2,A,B,3,3,3,3,1,3,10,10/12,3/4,10/12
+2,B,B,3,2,2,2,2,4,8,8/12,4/4,8/12
+3,A,A,3,2,2,2,2,4,8,8/12,4/4,8/12
+3,B,A,3,3,3,3,3,4,12,12/12,4/4,12/12
+4,A,A,3,3,3,3,3,4,12,12/12,4/4,12/12
+4,B,A,3,0,0,0,0,0,0,0/12,0/4,0/12

@@ -1,0 +1,115 @@
+{
+  "python": "Python 3.12.4",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "git": "git version 2.34.1",
+  "packages": [
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "click==8.5.1",
+    "filelock==4.7.0",
+    "frozenlist==1.8.0",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.2",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "huggingface-hub==1.23.0",
+    "idna==3.22",
+    "iniconfig==2.3.1",
+    "multidict==7.3.0",
+    "numpy==1.26.4",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "propcache==0.5.4",
+    "pydantic==2.13.4",
+    "pydantic-core==2.46.4",
+    "pygments==2.21.1",
+    "pytest==9.1.1",
+    "pyyaml==6.0.5",
+    "requests==2.34.2",
+    "tqdm==4.70.2",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "urllib3==2.8.1",
+    "yarl==1.25.1"
+  ],
+  "mutant_sha256": "bc58204b37c666a0859f410784a4af1ab3061a0343695be0a0666629453c062e",
+  "results": {
+    "base": {
+      "exit": 0,
+      "counts": {
+        "passed": 1
+      },
+      "tests": [
+        "tests/test_scaffold_runner_inputs.py::test_the_custom_jsonl_is_pinned_by_content_not_path"
+      ]
+    },
+    "base_mutation": {
+      "exit": 0,
+      "counts": {
+        "passed": 1
+      },
+      "tests": [
+        "tests/test_scaffold_runner_inputs.py::test_the_custom_jsonl_is_pinned_by_content_not_path"
+      ]
+    },
+    "head": {
+      "exit": 0,
+      "counts": {
+        "passed": 1
+      },
+      "tests": [
+        "tests/test_scaffold_runner_inputs.py::test_the_custom_jsonl_is_pinned_by_content_not_path"
+      ]
+    },
+    "head_mutation": {
+      "exit": 1,
+      "counts": {
+        "failed": 1
+      },
+      "tests": [
+        "tests/test_scaffold_runner_inputs.py::test_the_custom_jsonl_is_pinned_by_content_not_path"
+      ],
+      "assertion": "custom_jsonl_sha256 == crlf_hash"
+    },
+    "module": {
+      "exit": 0,
+      "counts": {
+        "passed": 98
+      },
+      "tests": [
+        "tests/test_scaffold_runner_inputs.py"
+      ]
+    },
+    "related": {
+      "exit": 0,
+      "counts": {
+        "passed": 337,
+        "skipped": 1
+      },
+      "tests": [
+        "tests/test_scaffold.py",
+        "tests/test_scaffold_knobs_and_fingerprint_refresh.py"
+      ],
+      "skip_details": [
+        "SKIPPED [1] tests/test_scaffold.py:1122: not a git checkout, so there is no sha that could leak"
+      ]
+    }
+  },
+  "head": "af1aa69a4a807e54cf14f7649c683c286c60ac41",
+  "base": "e65c86906ed90825f182f5f43b2f4d5ba5f3837e",
+  "source_sha256": {
+    "original.py": "0a5f817b92c9205539a8b46b48fe33bb43dfb18f2b8f22603fbc3c8e85a0ea61",
+    "src/tests/test_scaffold_runner_inputs.py": "e2803b1d439847ed08247055338a698cef1a6cdb2e26e67c4b96994f2c9c7dff",
+    "src/gbench/core/scaffold.py": "bead5bff22f5fe7166668227198422590482776d10ed12f08fb1dba042b4695c",
+    "src/tests/test_scaffold.py": "edd565b11f4586cb65027ad2f5b75c9c7a6747ba0d9f17947113af74e5ef3436",
+    "src/tests/test_scaffold_knobs_and_fingerprint_refresh.py": "43e3e93ef24476d1b5a9f3c95d802ea474fda15a883fbd506ac896379c947bfb"
+  }
+}

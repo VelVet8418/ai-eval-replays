@@ -1,0 +1,78 @@
+--- a/deploy/data_placement/src/model/data_placement.py
++++ b/deploy/data_placement/src/model/data_placement.py
+@@ -305,6 +305,19 @@
+ 
+     instance = self.build_model(feasibility_model=not self.minimize_peer_traffic_gap)
+     if verbose: instance.pprint()
++    # A disk occurs in r groups of k disks, so its v-1 peer counts
++    # sum to r*(k-1). Widening just the upper bound cannot raise that sum.
++    floor = getattr(instance, "peer_recovery_traffic_lower_bound_eqn", None)
++    if (solver in ("cbc", "appsi_highs") and self.chain_table_type == "EC"
++        and not self.bibd_only and floor is not None and floor.active
++        and all(type(n) is int for n in (self.v, self.b, self.r, self.k, self.relax_lb, self.relax_ub))
++        and self.v >= self.k >= 2 and self.r >= 1 and self.b >= 1):
++      required = (self.v - 1) * max(0, self.max_recovery_traffic_on_peer - self.relax_lb)
++      if required > self.sum_recovery_traffic_per_failure:
++        self.last_solution_optimal = False
++        raise InfeasibleModel(
++          f"infeasible: peer lower bounds require {required} per disk, "
++          f"only {self.sum_recovery_traffic_per_failure} available")
+     return self._solve_model(instance, solver, threads, timelimit, output_path, verbose)
+ 
+   def _solve_model(self, instance, pyomo_solver, threads, timelimit, output_path, verbose):
+--- /dev/null
++++ b/deploy/data_placement/tests/test_peer_floor.py
+@@ -0,0 +1,53 @@
++import pytest
++
++from src.model.data_placement import DataPlacementModel
++from src.model.placement.exceptions import InfeasibleModel
++
++
++@pytest.mark.parametrize("solver", ["cbc", "appsi_highs"])
++@pytest.mark.parametrize("v,k,r,ub,gap", [
++  (4, 2, 1, 0, False), (4, 2, 1, 1, True), (6, 3, 3, 0, False),
++])
++def test_impossible_peer_floor_skips_backend(monkeypatch, solver, v, k, r, ub, gap):
++  model = DataPlacementModel("EC", v, k, num_targets_per_disk=r, relax_lb=0,
++                             relax_ub=ub, minimize_peer_traffic_gap=gap)
++  model.last_solution_optimal = True
++  monkeypatch.setattr(model, "_solve_model", lambda *args: pytest.fail("backend called"))
++  with pytest.raises(InfeasibleModel, match="infeasible: peer lower bounds"):
++    model.solve(solver)
++  assert model.last_solution_optimal is False
++
++
++@pytest.mark.parametrize("kind,solver,k,r,options", [
++  ("EC", "cbc", 2, 3, {}),
++  ("EC", "appsi_highs", 3, 3, {}),
++  ("EC", "cbc", 2, 1, {"relax_lb": 1}),
++  ("EC", "cbc", 2, 1, {"remove_lb": True}),
++  ("EC", "appsi_highs", 2, 1, {"num_groups": 1}),
++  ("EC", "appsi_highs", 2, 1, {"quadratic_obj": True}),
++  ("EC", "cbc", 2, 1, {"bibd_only": True}),
++  ("CR", "cbc", 2, 1, {}),
++  ("EC", "scip", 2, 1, {"qlinearize": True}),
++  ("EC", "cbc", 2, 1, {"relax_lb": 0.1}),
++])
++def test_peer_floor_preserves_dispatch(monkeypatch, kind, solver, k, r, options):
++  options = {"relax_lb": 0, **options}
++  model = DataPlacementModel(kind, 4, k, num_targets_per_disk=r, **options)
++  sentinel = object()
++  monkeypatch.setattr(model, "_solve_model", lambda *args: sentinel)
++  assert model.solve(solver) is sentinel
++
++
++def test_floor_rechecked_after_relaxation(monkeypatch, tmp_path):
++  model = DataPlacementModel("EC", 4, 2, num_targets_per_disk=4, relax_lb=0)
++  seen = []
++
++  def stop(*args):
++    seen.append((model.relax_lb, model.relax_ub))
++    raise RuntimeError("backend reached")
++
++  monkeypatch.setattr(model, "_solve_model", stop)
++  with pytest.raises(RuntimeError, match="backend reached"):
++    model.run("cbc", auto_relax=True, output_root=tmp_path)
++  assert seen == [(1, 1)]
++  assert [x["outcome"] for x in model.run_trace] == ["infeasible", "infeasible"]

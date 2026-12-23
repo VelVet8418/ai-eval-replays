@@ -8,18 +8,24 @@ When can an automated run look successful while its result is missing or incompl
 
 **Start with [the five-node case](3fs/).** Every node can meet two peers, but the requested placement requires it to meet four. The original command tries twice, logs both failures and returns success without writing a matrix. The candidate propagates the last error. Two other cases genuinely recover on a third attempt.
 
-The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all eight studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
+The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all ten studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
 
 ## Upstream work
 
 | Contribution | Evidence sent |
 |---|---|
 | [DeepSeek 3FS #539](https://github.com/deepseek-ai/3FS/pull/539) | Report exhausted placement retries. [Two platforms](3fs/) reproduced the same CLI traces. |
-| [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) | Surface decoder errors. [34 audio fixtures](gemini/) agreed on PCM and CLI outcomes on both platforms. |
-| [DeepMind gbench #142](https://github.com/google-deepmind/gbench/pull/142) | Pin JSONL fixture bytes on Windows. The [98-test file](gbench/windows.md) covers explicit LF and CRLF. |
+| [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) | Surface decoder errors and [six additional exception paths](gemini/review/). [34 audio fixtures](gemini/) agreed on PCM and CLI outcomes on both platforms. |
+| [DeepMind gbench #142](https://github.com/google-deepmind/gbench/pull/142) | Pin JSONL fixture bytes on Windows. The [98-test file](gbench/windows.md) covers explicit LF and CRLF. [Linux mutation check](gbench/jsonl-linux.md). |
 | [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781) | Independent review of another author's PR. All 224 existing numeric fields matched. [Author's reply](https://github.com/openai/mle-bench/pull/169#issuecomment-7984509787). |
 
 Follow those threads for review or merge status. The histogram proposal below is separate from gbench #142.
+
+## Beyond the submitted changes
+
+- [3FS solver grid](3fs/grid/) · Two solvers, two hosts and 52 shared configurations. In 416 CLI invocations all 288 output matrices passed independent checks. Each solver showed the same seven silent failures on each host. The submitted fix surfaced all seven.
+- [3FS arithmetic precheck](3fs/precheck/) · A **separate local experiment** after #539. On 20 deliberately selected pairs per host the number of real backend calls fell from 36 to 12. All 12 successful pairs still produced valid matrices. This is a count of calls, with no speed estimate.
+- [MLE-Bench missing outcomes](mle/sensitivity/) · Of 21 group pairs, four nonzero differences could reverse if the 80 absent cells took arbitrary binary values. A fifth pair started tied and could move either way. Baseline scoring still assigns zero.
 
 ## Inspect the comparisons
 
@@ -32,6 +38,8 @@ Follow those threads for review or merge status. The histogram proposal below is
 | [OpenAI MLE-Bench](mle/) | [21 pairs of experiment groups](mle/paired.csv) from 21 public reports. Drawing the same competitions for both sides gave a spread of 1.39–2.87 percentage points for the any-medal gap. Drawing independently gave 7.55–7.84 points. | Missing scores and the population of competitions matter. This conditional analysis cannot rank models or predict fresh runs. |
 | [Google DeepMind gbench](gbench/) | [19,008 paired decisions](gbench/decisions.jsonl.gz) from 1,056 synthetic scrape pairs. Rejection of non-finite histograms rose from 576/864 to 864/864. Fallback changed 192 passes to failures and 384 failures to passes. | Both versions accepted 24 pairs with both overflow buckets missing. The candidate would change the stress comparison history. |
 | [Gemini Cookbook](gemini/) | [34 audio files](gemini/cases.csv) through real FFmpeg. All 28 valid inputs matched direct decoding byte for byte. Four decoder errors reached the CLI after the change. | Two damaged WAVs still returned zero from FFmpeg. The model session and audio device are simulated. |
+| [Anthropic Skills](anthropic/) | The highlighted 4/4 winner can show 8/12 correct attempts next to 10/12 on a 3/4 runner-up. The rankings reverse on 504 of 32,640 [three-attempt combinations](anthropic/summary.csv). | The winner is correct. Count vectors are weighted equally. The patch labels units. No Claude calls. |
+| [Z.ai GLM-V](glmv/) | Four eligible synthetic answers all received zero before a judge could run. The [template change](glmv/geoquest.patch) let all four reach an exact-prompt local judge. | One scripted score was also zero. The sample checks plumbing in the configured reward system. It does not measure judging quality. |
 | [Moonshot AI Kimi](kimi/) | [35 paired BEAM schedules](kimi/runs.csv). On the 26 replacement schedules, 9 partial means were too high, 9 too low and 8 correct. The candidate matched the current-only mean in all 26. | The other 9 probe checkpoint edge cases. Both versions kept stale scores when a legacy checkpoint lacked completion IDs. The judge is a deterministic stub. |
 
 [Single-GPU validation plan](hardware/) · [Replication records](replication.json) · [UTF-8 read-ahead experiment](deepspec/read-ahead/) · [Windows fixture check](gbench/windows.md) · [DSH developer trial and dispatch example](https://github.com/VelVet8418/dsh-verdict-lab/tree/main/first-use)
@@ -44,22 +52,25 @@ Download the source ZIP or clone the repository. From its root, run Python 3.10+
 python -I -B -S -X utf8 verify.py
 ~~~
 
-The audit works offline. It checks the Kimi schedules using exact fractions and exercises the proposed GPU evidence checker with synthetic data. It replays the DeepSpec cases, rebuilds gbench counts from all compressed rows, checks the 3FS traces, independently recomputes MLE-Bench distributions and verifies audio records and patch digests. It also checks the DeepInfer grid against closed-form counts and validates the GPT-OSS table rows. Each study explains how to repeat its full experiment. To regenerate the explorer from the checked-in data, run `python -I -B -S build.py` in the root. Pin the original file bytes when testing the Gemini diff.
+The audit works offline. It checks the extended solver grid and independently enumerates 120,610 small placements. It reconstructs the Skills comparison counts and checks both native GeoQuest records. It checks the Kimi schedules using exact fractions and exercises the proposed GPU evidence checker with synthetic data. It replays the DeepSpec cases, rebuilds gbench counts from all compressed rows, checks the 3FS traces, independently recomputes MLE-Bench distributions and verifies audio records and patch digests. It also checks the DeepInfer grid against closed-form counts and validates the GPT-OSS table rows. Each study explains how to repeat its full experiment. The original sources, solvers and FFmpeg are only needed for those separate reruns. To regenerate the explorer from the checked-in data, run `python -I -B -S build.py` in the root. Pin the original file bytes when testing the Gemini diff.
 
 **Scope** · 23 December 2026. These are independent, AI-assisted engineering studies. The diagnostic inputs were constructed to exercise specific branches. The separate MLE-Bench study uses public grading reports. Repeated runs and two platforms check reproducibility, so each scenario counts once. These measurements do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. The table above identifies the three additional submissions and the independent review. Remaining candidates are local studies. No upstream endorsement is implied.
 
 ## 中文摘要
 
-[在线查看八项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
+[在线查看十项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
 
 先看 [3FS 第 1 组](3fs/results.csv)。五个节点中，每个节点最多和两个同伴配对，却要求覆盖四个同伴。原命令两次求解都失败，没生成矩阵，退出码仍为 0。改动只在用尽重试机会后抛出最后一次错误。另两组直到第三次才找到解，改动前后都能正常输出。
 
+- [3FS 扩测](3fs/grid/) 在两个平台各跑 208 次，两个求解器各有 7 组退出码从 0 改为 1。[独立预检](3fs/precheck/) 每端 20 对运行，求解器调用从 36 次降为 12 次，12 对有解用例全部保留。预检不在 #539 中，调用次数不能折算成加速比。
 - [DeepSpec](deepspec/) 对照公开的两份 PR、共同基线和本地组合。一个避免越过正数上限继续读，另一个让失败后可以原地重试。
 - [DeepInfer](deepinfer/) 对 8,800 条不同格式的整数各比对两个参考答案，纠正 1,098 次误收和 2 次误拒。另测的 8 条截断样例仍有 2 次误收。
 - [OpenAI GPT-OSS](gpt-oss/) 在 34 组真实渲染对照中补回 12 处漏显的主分数，去掉 6 处把缺失值显示为零的情况，16 组保持不变。
-- [OpenAI MLE-Bench](mle/) 复算了 21 份公开评分报告。固定原有三次运行，比较两个实验时，是否抽到同一组比赛会显著影响估计的波动范围。缺失项按零计与只保留双方记录都齐全的比赛，最大差异为 6.01 个百分点。两种口径覆盖的比赛不同。
+- [OpenAI MLE-Bench](mle/) 复算了 21 份公开评分报告。固定原有三次运行，比较两个实验时，是否抽到同一组比赛会显著影响估计的波动范围。缺失项按零计与只保留双方记录都齐全的比赛，最大差异为 6.01 个百分点。两种口径覆盖的比赛不同。[缺失值敏感性分析](mle/sensitivity/) 另给出固定 75 题时的界限。
 - [gbench](gbench/) 在 Windows、Linux 各跑两轮，逐条结果摘要一致。错误的计数可能使判定偏严，也可能使它偏松。另有一份独立的[换行测试](gbench/windows.md)。
-- [Gemini](gemini/) 能把解码器报告的失败传给调用者。只看退出码仍会漏掉两个截断的 WAV。没有连接线上模型或物理音频设备。
+- [Gemini](gemini/) 能把解码器报告的失败传给调用者。[追加修订](gemini/review/) 又让 6 条异常路径正确返回 1。只看退出码仍会漏掉两个截断的 WAV。没有连接线上模型或物理音频设备。
+- [Anthropic Skills](anthropic/) 按通过题数选优，表格按答对次数计分。每题三次时，四道题共有 32,640 对等权组合，其中 504 对排序反向。选优本身正确。
+- [智谱 GLM-V](glmv/) 的 GeoQuest 提示词校验和格式化字段不一致。4 个合规答案都在调用裁判前变成零分。修正后都进入了本地模拟裁判，其中一次预设得分确实为零。
 - [Kimi](kimi/) 的 26 组限量续跑中，原版 9 组均分偏高、9 组偏低、8 组相等。另 9 组诊断保留旧记录缺少标识时仍会混入过期分数的例子。
 
 已向 3FS、Gemini、gbench 各提交一份修改，在 OpenAI MLE-Bench #169 公开复核了他人的提案。可在[上游记录](#upstream-work)查看进展。[单卡计划](hardware/) 提议申请一张 80 GB 级 GPU，最多四个 GPU 小时。目前只用合成记录测过校验程序。

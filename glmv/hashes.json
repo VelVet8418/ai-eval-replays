@@ -1,0 +1,8 @@
+{
+  "configs/full_config.yaml": "67ed63fc58e8f339e25260926aa5cc6ab93bee3fa96f1be9214c21a19035a371",
+  "src/glmv_reward/reward_system.py": "9b7e32ebfe3044e2e42d9b19cc85647c1a6ccd17291c5e2303ac587a9b689f21",
+  "src/glmv_reward/verifiers/geoquest_verifier.py": "65dd0ac8875dddc6f23011f0ab7df6a25621dff5cd70da959837f3b8d0f156f9",
+  "src/glmv_reward/verifiers/_base_verifier.py": "d1e775361167356e9181979aff09cd5c0db897f6d6485f5826731d4434ae1a41",
+  "src/glmv_reward/utils/text.py": "4908b8710695c2a70a5bfccfe2dc005aba91079e64b8eba3e1bf0b1dec96575e",
+  "src/glmv_reward/utils/misc.py": "682fcda6f50e3b31bfc04a5def702fbfd3715fd3cafc4947d6f5ab5ca4a43239"
+}

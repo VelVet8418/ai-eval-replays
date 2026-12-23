@@ -1,0 +1,106 @@
+{
+ "os": "Linux",
+ "python": "3.12.4",
+ "ffmpeg": "7.0.2-static",
+ "runs": 192,
+ "warning_count": 9,
+ "matching_results": 192,
+ "by_case": [
+  {
+   "revision": "base",
+   "case": "empty.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "base",
+   "case": "half_flac.flac",
+   "runs": 12,
+   "warnings": 2
+  },
+  {
+   "revision": "base",
+   "case": "half_pcm.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "base",
+   "case": "header_only.wav",
+   "runs": 12,
+   "warnings": 2
+  },
+  {
+   "revision": "base",
+   "case": "missing_header.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "base",
+   "case": "missing_index.m4a",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "base",
+   "case": "tone_16000_2_40.wav",
+   "runs": 12,
+   "warnings": 3
+  },
+  {
+   "revision": "base",
+   "case": "tone_8000_1_40.wav",
+   "runs": 12,
+   "warnings": 2
+  },
+  {
+   "revision": "review",
+   "case": "empty.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "half_flac.flac",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "half_pcm.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "header_only.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "missing_header.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "missing_index.m4a",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "tone_16000_2_40.wav",
+   "runs": 12,
+   "warnings": 0
+  },
+  {
+   "revision": "review",
+   "case": "tone_8000_1_40.wav",
+   "runs": 12,
+   "warnings": 0
+  }
+ ]
+}

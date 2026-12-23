@@ -169,6 +169,99 @@ def replication():
           "synthetic hardware evidence checks")
     print("Hardware  Synthetic contract checks only. No GPU results.")
 
+def extensions():
+    require = check
+    paths = ["3fs/grid/linux.csv", "3fs/grid/windows.csv",
+             "3fs/precheck/linux.csv", "3fs/precheck/windows.csv",
+             "glmv/native-windows.json", "glmv/native-linux.json",
+             "glmv/cases.csv", "gemini/review/session.json",
+             "gemini/review/results.json", "gemini/review/watch-linux.json",
+             "gbench/jsonl-linux.json", "anthropic/summary.csv", "anthropic/examples.csv"]
+    pins = data("cross-checks.json")
+    require(set(paths) == set(pins), "extended input set")
+    for rel in paths:
+        require(sha((ROOT / rel).read_bytes().replace(b"\r\n", b"\n")) == pins[rel], rel)
+    grid = json.loads(command("3fs/grid", "audit.py"))
+    require([grid[k] for k in ("cli_runs", "windows", "matrices", "different_edge_lists")] ==
+            [416, 504, 288, 10], "3FS grid")
+    for host, cbc in [("linux", [18, 9, 0]), ("windows", [9, 2, 16])]:
+        for version in ("base", "patched"):
+            for solver in ("cbc", "appsi_highs"):
+                subset = [r for r in csvrows(f"3fs/grid/{host}.csv")
+                          if r["solver"] == solver and r["version"] == version]
+                counts = Counter("".join(r["trace"] for r in subset))
+                require([counts[c] for c in "ITW"] == (cbc if solver == "cbc" else [27, 0, 0])
+                        and counts["S"] == 36, (host, solver, version))
+        subprocess.check_output([sys.executable, "-I", "-B", "-S", "-X", "utf8",
+                                "verify.py", host + ".csv"], cwd=ROOT/"3fs/precheck", timeout=30)
+        runs = csvrows(f"3fs/precheck/{host}.csv")
+        pairs = [dict((r["variant"], r) for r in runs[i:i+2]) for i in range(0, len(runs), 2)]
+        for variant, calls in (("base", 36), ("candidate", 12)):
+            require(sum(sum(map(int, p[variant]["backend"].split())) for p in pairs) ==
+                    calls, "precheck calls")
+        require(len(pairs) == 20 and sum(bool(p["base"]["edges"]) for p in pairs) == 12 and
+                all(p["base"]["edges"] == p["candidate"]["edges"] for p in pairs),
+                "observed precheck matrices")
+    e = json.loads(command("3fs/precheck", "enumerate.py"))
+    require([e[k] for k in ("shapes", "designs", "windows", "rejections", "false_rejections",
+                            "equality_feasible")] == [44, 120610, 660, 186, 0, 78], "enumeration")
+    print("3FS       416 solver CLI records, 504 windows and 288 matrices. Independent precheck 36 to 12 calls per host.")
+    runs = data("gemini/review/results.json")
+    session = data("gemini/review/session.json")
+    names = {"success", "missing_executable", "connect", "send", "receive", "close",
+             "device", "decoder", "decoder_and_close"}
+    require(set(session["before"]) == set(session["after"]) == names and
+            session["passed"] and session["cases"] == 9, "session coverage")
+    for k in names:
+        require(session["before"][k] == {"status": int(k.startswith("decoder")),
+                                         "explicit": k.startswith("decoder")} and
+                session["after"][k] == {"status": int(k != "success"), "explicit": True}, k)
+    for host, file in [("windows", "cases.csv"), ("linux", "linux.csv")]:
+        record = runs[host]
+        require(record["matrix_sha256"] == sha((ROOT / "gemini" / file).read_bytes()) and
+                record["session_sha256"] == pins["gemini/review/session.json"] and
+                record["audio_passes"] == 2 and len(record["patched"]) == 16 and
+                all(r["passed"] for r in record["patched"]), "review platform observations")
+    watch = data("gemini/review/watch-linux.json")
+    for side, expected in (("base", 9), ("review", 0)):
+        observed = [r for r in watch["by_case"] if r["revision"] == side]
+        require(len({r["case"] for r in observed}) == 8 and sum(r["runs"] for r in observed) == 96
+                and sum(r["warnings"] for r in observed) == expected, "child processes")
+    require(watch["matching_results"] == watch["runs"] == 192, "child status and PCM")
+    print("Gemini    9 exception and control scenarios, 16 focused checks per host, 192 instrumented launches.")
+    results = data("gbench/jsonl-linux.json")["results"]
+    require([results[k]["exit"] for k in ("base", "base_mutation", "head", "head_mutation")] ==
+            [0, 0, 0, 1] and results["module"]["counts"] == {"passed": 98} and
+            results["related"]["counts"] == {"passed": 337, "skipped": 1}, "Linux JSONL")
+    print("gbench    Linux CRLF mutation rejected by the new test. 98 passed, 337 related passes, one skip.")
+    g = csvrows("glmv/cases.csv")
+    require(len(g) == 10, "GeoQuest case count")
+    for host in ("windows", "linux"):
+        native = data(f"glmv/native-{host}.json")
+        require(native["pytest"] == dict(base="2 passed", tests_only="3 failed, 3 passed",
+                candidate="6 passed"), "GeoQuest tests")
+        for path, expected in native["sha256"].items():
+            require(sha((ROOT/"glmv"/path).read_bytes()) == expected, "GLM-V code")
+        for version, calls, scores in (("base", 0, [0]*6), ("candidate", 4, [1, .5, 0, .25, 0, 0])):
+            obs = native[version]
+            part = [r for r in g if r["version"] == ("base" if not calls else "probe")]
+            require(len(part) == 5 and [float(r["batch"]) for r in part] == scores[:5] and
+                    sum(int(r["batch_calls"]) for r in part) == obs["batch_calls"] == calls and
+                    obs["batch"] == scores and obs["language_mix_pass"] == [1]*5+[0] and
+                    obs["direct"] == (scores[:5] if calls else ["ValueError"]*4+[0]) and
+                    obs["vqa_exact"] == [1, 1] and obs["repeat"] == [int(bool(calls))], "GeoQuest")
+    print("GLM-V     4 eligible synthetic answers reached the local judge after the fix. Length and language controls held.")
+    command("anthropic", "verify.py")
+    totals = csvrows("anthropic/summary.csv")
+    require(sum(int(r["vectors"]) for r in totals) == 1649 and
+            [(r["opposite"], r["pairs"]) for r in totals if r["attempts_each"] == "3"] ==
+            [("504", "32640")], "report units")
+    print("Anthropic 1,649 count vectors. 504 of 32,640 three-attempt pairs rank in opposite directions.")
+    require(b"Verified 7 groups and 21 pairs" in command("mle/sensitivity", "verify.py"),
+            "missing-outcome sensitivity")
+    print("MLE       7 group bounds and 21 pairwise sensitivity checks verified.")
+
+
 def main():
     for rel, row in data("patches.json").items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
@@ -178,6 +271,7 @@ def main():
     converter()
     more_studies()
     replication()
+    extensions()
     summary = json.loads(command("mle", "verify.py"))
     check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
     print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")

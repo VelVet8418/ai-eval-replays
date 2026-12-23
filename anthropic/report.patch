@@ -1,0 +1,25 @@
+--- a/skills/skill-creator/scripts/generate_report.py
++++ b/skills/skill-creator/scripts/generate_report.py
+@@ -159,5 +159,6 @@
+     <div class="summary">
++        <p>The highlighted row maximizes queries passed on Test, or Train without a test set. Attempt counts are descriptive.</p>
+         <p><strong>Original:</strong> {html.escape(data.get('original_description', 'N/A'))}</p>
+         <p class="best"><strong>Best:</strong> {html.escape(data.get('best_description', 'N/A'))}</p>
+-        <p><strong>Best Score:</strong> {data.get('best_score', 'N/A')} {'(test)' if best_test_score else '(train)'}</p>
++        <p><strong>Best Score (queries passed):</strong> {data.get('best_score', 'N/A')} {'(test)' if best_test_score else '(train)'}</p>
+         <p><strong>Iterations:</strong> {data.get('iterations_run', 0)} | <strong>Train:</strong> {data.get('train_size', '?')} | <strong>Test:</strong> {data.get('test_size', '?')}</p>
+@@ -209,2 +210,7 @@
+         best_iter = max(history, key=lambda h: h.get("train_passed", h.get("passed", 0))).get("iteration")
++
++    def query_summary(passed, total):
++        if passed is None or not total:
++            return ''
++        return f'<strong>{passed}/{total} queries passed</strong><br>'
+ 
+@@ -259,4 +265,4 @@
+                 <td>{iteration}</td>
+-                <td><span class="score {train_class}">{train_correct}/{train_runs}</span></td>
+-                <td><span class="score {test_class}">{test_correct}/{test_runs}</span></td>
++                <td>{query_summary(train_passed, train_total)}<span class="score {train_class}">{train_correct}/{train_runs} attempts correct</span></td>
++                <td>{query_summary(test_passed, test_total)}<span class="score {test_class}">{test_correct}/{test_runs} attempts correct</span></td>
+                 <td class="description">{html.escape(description)}</td>

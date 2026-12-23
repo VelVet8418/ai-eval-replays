@@ -1,0 +1,100 @@
+{
+ "platform": "Linux x86_64",
+ "python": "3.12.4",
+ "versions": {
+  "certifi": "2026.11.20",
+  "charset-normalizer": "3.5.3",
+  "editdistance": "0.8.1",
+  "idna": "3.22",
+  "iniconfig": "2.3.1",
+  "msgspec": "0.19.0",
+  "packaging": "26.4",
+  "pillow": "11.3.0",
+  "pluggy": "1.7.0",
+  "pygments": "2.21.1",
+  "pytest": "8.4.2",
+  "requests": "2.32.4",
+  "ruamel-yaml": "0.18.14",
+  "ruamel-yaml-clib": "0.2.12",
+  "urllib3": "2.8.1"
+ },
+ "pytest": {
+  "base": "2 passed",
+  "tests_only": "3 failed, 3 passed",
+  "candidate": "6 passed"
+ },
+ "base": {
+  "version": "base",
+  "source_sha256": "9dfe94cfad934e9e403524a80b105fbb4c1ebeb3c461b8b4312bb877e7418841",
+  "direct": [
+   "ValueError",
+   "ValueError",
+   "ValueError",
+   "ValueError",
+   0.0
+  ],
+  "language_mix_pass": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "batch_calls": 0,
+  "repeat": [
+   0.0
+  ],
+  "vqa_exact": [
+   1.0,
+   1.0
+  ]
+ },
+ "candidate": {
+  "version": "candidate",
+  "source_sha256": "a95ade6cc07132d18cfbf42cf14c46aee3129b54776d6502de40424dfbbd5aa7",
+  "direct": [
+   1.0,
+   0.5,
+   0.0,
+   0.25,
+   0.0
+  ],
+  "language_mix_pass": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "batch": [
+   1.0,
+   0.5,
+   0.0,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "batch_calls": 4,
+  "repeat": [
+   1.0
+  ],
+  "vqa_exact": [
+   1.0,
+   1.0
+  ]
+ },
+ "sha256": {
+  "geoquest.patch": "b3907fce96c21ddc524e4a685c4d0df8f10a8ec608c25ea339aa0490c2c8c8b6",
+  "native.py": "b8367910a10bad47533ce2882449c6b819a0d31dc16077fbced7785dd644235a"
+ }
+}

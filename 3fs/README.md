@@ -1,5 +1,7 @@
 # 3FS sequential placement and process exit status
 
+**More evidence** · [Two solvers and 416 recorded CLI runs](grid/) cover every admissible width-two case on this small grid. [Avoiding unnecessary solver calls](precheck/) tests a separate local proposal on top of #539. Overlapping inputs count once in their respective studies.
+
 [One-line change and two regression tests](relax.patch) · [Pinned input files](../patches.json)
 
 When all placement windows fail, can a caller trust exit code zero to mean that a new incidence matrix exists? This small, paired regression study tests the real 3FS command line with synthetic erasure-coding inputs. It measures correctness, with no performance ranking or inference about production incident frequency.
@@ -75,4 +77,4 @@ python -B -m src.model.data_placement -solver appsi_highs -type EC -v 5 -k 2 -r 
 
 Each row is one CLI invocation. The **trace** records I for infeasible, T for timeout without a usable result, S for a completed solve with a matrix and F for a time-limited feasible incumbent. The **bounds** column lists the relaxation values for each attempt. A blank pair range means no matrix was written. The **exception** field records only terminal exceptions seen in the CLI traceback. The original can log an error and still return zero. The **seconds_per_window** value is a solver option, not elapsed process time.
 
-All inputs are constructed diagnostics. No production data, cluster, GPU, CBC run, parallel portfolio, prior output reuse or full upstream test suite is part of these counts. The proposed change leaves existing files alone. Callers should check process status before consuming a reused output directory. The deadline probes are observations from one machine and may differ on another.
+All inputs are constructed diagnostics. No production data, cluster, GPU, CBC run, parallel portfolio, prior output reuse or full upstream test suite is part of these counts. The proposed change leaves existing files alone. Callers should check process status before consuming a reused output directory. The two hosts agreed on the deadline probes. Other machines may differ.

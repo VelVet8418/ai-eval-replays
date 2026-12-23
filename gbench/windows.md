@@ -1,5 +1,7 @@
 # Windows and a byte-exact JSONL fixture
 
+[Linux cross-check of the submitted file](jsonl-linux.md) · All 98 tests in the file passed. A text-normalizing reader escaped the old Linux test and failed the new CRLF assertion.
+
 [Submitted test in gbench #142](https://github.com/google-deepmind/gbench/pull/142) · [Exact submitted patch](windows-jsonl-submitted.patch)
 
 The submitted revision names the expected CRLF digest in a local variable to keep the assertion short. I repeated the original failure, the fix, the deliberately incorrect reader and all 98 tests in the file on Windows against that revision. The leak check passed. Ruff still reported the same existing diagnostics in the package and the same 103 in this file after allowing for shifted line numbers. The 219-test combined run below used the earlier formatting and a separate, unsubmitted histogram change.

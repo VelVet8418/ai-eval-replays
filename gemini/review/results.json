@@ -1,0 +1,544 @@
+{
+ "windows": {
+  "python": "3.12.4",
+  "ffmpeg": "9.0.2-essentials_build-www.gyan.dev",
+  "matrix_sha256": "9246d810a701ecbb220b804b894b9c65aac16db96a8169e0ed1804481ce6015c",
+  "session_sha256": "229f6e169f4ec9cfdc8442620fc45f0ce650be2b4594327e14ed09279b6ed2e2",
+  "audio_passes": 2,
+  "unknown_child_warnings": 0,
+  "original": [
+   {
+    "name": "sound",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 3840,
+    "passed": true
+   },
+   {
+    "name": "empty",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": false
+   },
+   {
+    "name": "garbage",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": false
+   },
+   {
+    "name": "missing",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": false
+   },
+   {
+    "name": "connect",
+    "session_error": true,
+    "exit": 0,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "receive",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 3840,
+    "passed": true
+   },
+   {
+    "name": "send",
+    "timeout_seconds": 15,
+    "passed": false,
+    "first_send_failed": true,
+    "finished": true
+   },
+   {
+    "name": "EOF before exit 0",
+    "signalled": true,
+    "finished": true,
+    "stream_status": null,
+    "passed": false
+   },
+   {
+    "name": "EOF before exit 7",
+    "signalled": true,
+    "finished": true,
+    "stream_status": null,
+    "passed": false
+   },
+   {
+    "name": "cancel blocked queue 3200",
+    "cancelled": false,
+    "finished": true,
+    "child_reaped": true,
+    "passed": false
+   },
+   {
+    "name": "stderr 300k exit 6",
+    "stream_status": null,
+    "passed": false
+   },
+   {
+    "name": "partial audio, then exit 9",
+    "pcm_bytes": 3200,
+    "stream_status": null,
+    "finished": true,
+    "passed": false
+   },
+   {
+    "name": "slow original playback",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 0,
+    "passed": false
+   },
+   {
+    "name": "slow original playback + Live close failure",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 0,
+    "passed": false
+   }
+  ],
+  "patched": [
+   {
+    "name": "sound",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 3840,
+    "passed": true
+   },
+   {
+    "name": "empty",
+    "session_error": false,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": true,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "garbage",
+    "session_error": false,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": true,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "missing",
+    "session_error": false,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": true,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "connect",
+    "session_error": true,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "receive",
+    "session_error": true,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "send",
+    "session_error": true,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "EOF before exit 0",
+    "signalled": false,
+    "finished": true,
+    "stream_status": 0,
+    "passed": true
+   },
+   {
+    "name": "EOF before exit 7",
+    "signalled": false,
+    "finished": false,
+    "stream_status": 7,
+    "passed": true
+   },
+   {
+    "name": "cancel already exited",
+    "cancelled": true,
+    "drained": true,
+    "passed": true
+   },
+   {
+    "name": "cancel blocked queue 3200",
+    "cancelled": true,
+    "finished": false,
+    "child_reaped": true,
+    "passed": true
+   },
+   {
+    "name": "cancel blocked queue 1048576",
+    "cancelled": true,
+    "finished": false,
+    "child_reaped": true,
+    "passed": true
+   },
+   {
+    "name": "stderr 300k exit 6",
+    "stream_status": 6,
+    "passed": true
+   },
+   {
+    "name": "partial audio, then exit 9",
+    "pcm_bytes": 3200,
+    "stream_status": 9,
+    "finished": false,
+    "passed": true
+   },
+   {
+    "name": "slow original playback",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 1,
+    "passed": true
+   },
+   {
+    "name": "slow original playback + Live close failure",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 1,
+    "passed": true
+   }
+  ]
+ },
+ "linux": {
+  "python": "3.12.4",
+  "ffmpeg": "7.0.2-static",
+  "matrix_sha256": "6798763138e55267ef6bc632e6e7eda7b34778e1112d12a039198d58ea8283d3",
+  "session_sha256": "229f6e169f4ec9cfdc8442620fc45f0ce650be2b4594327e14ed09279b6ed2e2",
+  "audio_passes": 2,
+  "unknown_child_warnings": 1,
+  "original": [
+   {
+    "name": "sound",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 3840,
+    "passed": true
+   },
+   {
+    "name": "empty",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": false
+   },
+   {
+    "name": "garbage",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": false
+   },
+   {
+    "name": "missing",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": false
+   },
+   {
+    "name": "connect",
+    "session_error": true,
+    "exit": 0,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "receive",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 3840,
+    "passed": true
+   },
+   {
+    "name": "send",
+    "timeout_seconds": 15,
+    "passed": false,
+    "first_send_failed": true,
+    "finished": true
+   },
+   {
+    "name": "EOF before exit 0",
+    "signalled": true,
+    "finished": true,
+    "stream_status": null,
+    "passed": false
+   },
+   {
+    "name": "EOF before exit 7",
+    "signalled": true,
+    "finished": true,
+    "stream_status": null,
+    "passed": false
+   },
+   {
+    "name": "cancel blocked queue 3200",
+    "cancelled": false,
+    "finished": true,
+    "child_reaped": true,
+    "passed": false
+   },
+   {
+    "name": "stderr 300k exit 6",
+    "stream_status": null,
+    "passed": false
+   },
+   {
+    "name": "partial audio, then exit 9",
+    "pcm_bytes": 3200,
+    "stream_status": null,
+    "finished": true,
+    "passed": false
+   },
+   {
+    "name": "slow original playback",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 0,
+    "passed": false
+   },
+   {
+    "name": "slow original playback + Live close failure",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 0,
+    "passed": false
+   }
+  ],
+  "patched": [
+   {
+    "name": "sound",
+    "session_error": false,
+    "exit": 0,
+    "finished": true,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 3840,
+    "passed": true
+   },
+   {
+    "name": "empty",
+    "session_error": false,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": true,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "garbage",
+    "session_error": false,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": true,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "missing",
+    "session_error": false,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": true,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "connect",
+    "session_error": true,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "receive",
+    "session_error": true,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "send",
+    "session_error": true,
+    "exit": 1,
+    "finished": false,
+    "ffmpeg_cause": false,
+    "pcm_bytes": 0,
+    "passed": true
+   },
+   {
+    "name": "EOF before exit 0",
+    "signalled": false,
+    "finished": true,
+    "stream_status": 0,
+    "passed": true
+   },
+   {
+    "name": "EOF before exit 7",
+    "signalled": false,
+    "finished": false,
+    "stream_status": 7,
+    "passed": true
+   },
+   {
+    "name": "cancel already exited",
+    "cancelled": true,
+    "drained": true,
+    "passed": true
+   },
+   {
+    "name": "cancel blocked queue 3200",
+    "cancelled": true,
+    "finished": false,
+    "child_reaped": true,
+    "passed": true
+   },
+   {
+    "name": "cancel blocked queue 1048576",
+    "cancelled": true,
+    "finished": false,
+    "child_reaped": true,
+    "passed": true
+   },
+   {
+    "name": "stderr 300k exit 6",
+    "stream_status": 6,
+    "passed": true
+   },
+   {
+    "name": "partial audio, then exit 9",
+    "pcm_bytes": 3200,
+    "stream_status": 9,
+    "finished": false,
+    "passed": true
+   },
+   {
+    "name": "slow original playback",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 1,
+    "passed": true
+   },
+   {
+    "name": "slow original playback + Live close failure",
+    "events": [
+     "write starts",
+     "decoder exit 9",
+     "write returns",
+     "stop",
+     "close",
+     "terminate"
+    ],
+    "ordered": true,
+    "exit": 1,
+    "passed": true
+   }
+  ]
+ }
+}

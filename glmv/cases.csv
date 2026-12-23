@@ -1,0 +1,11 @@
+version,case,length,scripted,direct,batch,batch_calls
+base,full,15,1.0,ValueError,0.0,0
+base,partial,12,0.5,ValueError,0.0,0
+base,zero,12,0.0,ValueError,0.0,0
+base,length_50,50,0.25,ValueError,0.0,0
+base,length_51,51,,0.0,0.0,0
+probe,full,15,1.0,1.0,1.0,1
+probe,partial,12,0.5,0.5,0.5,1
+probe,zero,12,0.0,0.0,0.0,1
+probe,length_50,50,0.25,0.25,0.25,1
+probe,length_51,51,,0.0,0.0,0

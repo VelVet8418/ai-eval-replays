@@ -144,5 +144,67 @@
   "paths": [
    "tests/test_scaffold_runner_inputs.py"
   ]
+ },
+ "gemini/review/submitted.patch": {
+  "repo": "google-gemini/cookbook",
+  "base": "3c8f9769f55612be1e42df947656412570511fb1",
+  "sha256": "2b1f86c9c61f74ccfdf73e0f8fbd14fe06f53c4e2b0045ae6dacd36dd713ed36",
+  "before": [
+   {
+    "path": "quickstarts/Get_started_LiveTranslate.py",
+    "blob": "69c05456bb2fb8c24e7f68b177550c032a741391",
+    "length": 11100
+   }
+  ],
+  "paths": [
+   "quickstarts/Get_started_LiveTranslate.py"
+  ]
+ },
+ "glmv/geoquest.patch": {
+  "repo": "zai-org/GLM-V",
+  "base": "e584620b056a03545f3038cb7e7f8d83fc67fc14",
+  "sha256": "b3907fce96c21ddc524e4a685c4d0df8f10a8ec608c25ea339aa0490c2c8c8b6",
+  "before": [
+   {
+    "path": "glmv_reward/src/glmv_reward/verifiers/geoquest_verifier.py",
+    "blob": "fc2197f1bf3453aaa79bda91e8b92b68a803bed1",
+    "length": 6947
+   }
+  ],
+  "paths": [
+   "glmv_reward/src/glmv_reward/verifiers/geoquest_verifier.py",
+   "glmv_reward/tests/geoquest/test_geoquest_template.py"
+  ]
+ },
+ "anthropic/report.patch": {
+  "repo": "anthropics/skills",
+  "base": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "sha256": "a4eb944cc2d2833591a4ceef37f6f0482dccf1561dff3baa755e1a4f00cf91cc",
+  "before": [
+   {
+    "path": "skills/skill-creator/scripts/generate_report.py",
+    "blob": "959e30a0014ec165c41a2bb7420b7dfe1416bbac",
+    "length": 12847
+   }
+  ],
+  "paths": [
+   "skills/skill-creator/scripts/generate_report.py"
+  ]
+ },
+ "3fs/precheck/precheck.patch": {
+  "repo": "deepseek-ai/3FS",
+  "base": "484f321937d1bb0f50d278e30967e8fb473f1c4f",
+  "sha256": "6993e51fa3c91678822fbcaae339e11e1053121811ba905178d572e5b90eee5c",
+  "before": [
+   {
+    "path": "deploy/data_placement/src/model/data_placement.py",
+    "blob": "e2255572f8236756bad097cb59e99ff7f0bcf9a9",
+    "length": 39166
+   }
+  ],
+  "paths": [
+   "deploy/data_placement/src/model/data_placement.py",
+   "deploy/data_placement/tests/test_peer_floor.py"
+  ]
  }
 }

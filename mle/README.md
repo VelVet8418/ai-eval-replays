@@ -1,5 +1,7 @@
 # MLE-Bench · Keep the competition paired
 
+[Sensitivity to absent outcomes and single deletions](sensitivity/) · For four of 21 non-identical group comparisons a nonzero gap could reverse. A fifth pair started tied. These are arithmetic possibilities on the fixed competition set.
+
 How much does the choice of resampling unit matter when comparing two sets of published grading reports? Across 21 pairs in this selected sample, the conditional bootstrap standard deviation of the **any-medal rate difference** was **1.39–2.87 percentage points** when both sides drew the same competitions. Drawing separate competitions for each side gave **7.55–7.84 points**. The smaller paired spread reflects shared variation across these competitions. It need not be smaller on another dataset.
 
 [Summary](summary.json) · [Paired distributions](paired.csv) · [Marginal distributions](marginals.csv) · [Public input hashes](inputs.json)

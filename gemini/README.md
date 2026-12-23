@@ -1,5 +1,7 @@
 # Live Translate CLI · real FFmpeg, synthetic audio
 
+**After code review** · [Six additional exception paths and 192 instrumented launches](review/). The table here retains the first revision for comparison. The cumulative revision reproduced both CSVs byte for byte.
+
 [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) · [Windows](cases.csv) · [Linux](linux.csv) · [Reproduction metadata](../replication.json)
 
 CPython 3.12.4 with FFmpeg 9.0.2 on Windows and 7.0.2 on Linux agreed on all 34 PCM digests, byte counts, CLI exit statuses and completion flags. The direct decoder reported 3199971767 on Windows and 183 on Linux for the empty WAV, missing header and missing M4A index. Both mean failure here. An initial Linux run logged one asyncio child-process warning outside the CSV. Three additional runs with diagnostics reproduced the same CSV digest without that warning. The cause is unresolved.

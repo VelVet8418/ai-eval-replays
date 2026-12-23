@@ -1,0 +1,58 @@
+diff --git a/glmv_reward/src/glmv_reward/verifiers/geoquest_verifier.py b/glmv_reward/src/glmv_reward/verifiers/geoquest_verifier.py
+--- a/glmv_reward/src/glmv_reward/verifiers/geoquest_verifier.py
++++ b/glmv_reward/src/glmv_reward/verifiers/geoquest_verifier.py
+@@ -100,8 +100,8 @@
+             raise ValueError(err_msg)
+ 
+         # Ensure all required placeholders exist before formatting
+-        if not all(k in verifier_template for k in ("{question}", "{predict}", "{label}")):
+-            err_msg = "Template missing required placeholders: {question}, {predict}, {label}"
++        if not all(k in verifier_template for k in ("{predict}", "{place_name}", "{address}")):
++            err_msg = "Template missing required placeholders: {predict}, {place_name}, {address}"
+             raise ValueError(err_msg)
+ 
+         # Protect any unintended format tokens before applying .format()
+diff --git a/glmv_reward/tests/geoquest/test_geoquest_template.py b/glmv_reward/tests/geoquest/test_geoquest_template.py
+new file mode 100644
+--- /dev/null
++++ b/glmv_reward/tests/geoquest/test_geoquest_template.py
+@@ -0,0 +1,39 @@
++import json
++
++import pytest
++
++from glmv_reward.verifiers import geoquest_verifier as geoquest
++
++
++def test_geoquest_uses_configured_prompt(reward_system_instance, monkeypatch):
++    calls = []
++
++    def local_judge(prompt, *args, **kwargs):
++        calls.append(prompt)
++        return '{"score": 0.5}'
++
++    monkeypatch.setattr(geoquest, "post_query_llm", local_judge)
++    reference = {"place_name": "Juniper Gallery", "address": "Example City, North District"}
++
++    def boxed(text):
++        return f"<think></think><answer><|begin_of_box|>{text}<|end_of_box|></answer>"
++
++    rewards = reward_system_instance.get_reward(
++        prompts=["Name the place."],
++        answers=[boxed("Juniper Hall")],
++        gt_answers=[boxed(json.dumps(reference))],
++        datasources=["geoguess"],
++    )
++
++    assert len(calls) == 1
++    assert all(value in calls[0] for value in ("Juniper Hall", *reference.values()))
++    assert rewards == [0.5]
++
++
++@pytest.mark.parametrize("field", ["predict", "place_name", "address"])
++def test_geoquest_requires_location_fields(geoquest_verifier, monkeypatch, field):
++    incomplete = geoquest_verifier.llm_judge_prompt_template.replace("{" + field + "}", "")
++    monkeypatch.setattr(geoquest_verifier, "llm_judge_prompt_template", incomplete)
++    monkeypatch.setattr(geoquest, "post_query_llm", lambda *args, **kwargs: pytest.fail("unexpected judge call"))
++    with pytest.raises(ValueError, match=field):
++        geoquest_verifier.judge("Juniper Hall", {"place_name": "Juniper Gallery", "address": "Example City"})
