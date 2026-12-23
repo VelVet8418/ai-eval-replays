@@ -1,0 +1,16 @@
+{
+  "pairs": 17600,
+  "base_tp": 4406,
+  "base_tn": 12094,
+  "base_fp": 1098,
+  "base_fn": 2,
+  "new_tp": 4408,
+  "new_tn": 13192,
+  "new_fp": 0,
+  "new_fn": 0,
+  "fixed": 1100,
+  "regressed": 0,
+  "unchanged": 16500,
+  "prediction_only": 3296,
+  "rows_sha256": "f007516899ceeee156c69d1aa13487bdd74abe1206302b31300e537b030823b2"
+}

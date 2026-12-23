@@ -76,5 +76,37 @@
   "paths": [
    "tests/test_scaffold_runner_inputs.py"
   ]
+ },
+ "gpt-oss/oss.patch": {
+  "repo": "openai/gpt-oss",
+  "base": "277020131d524f06bed5f66b694a92ed7f6e5224",
+  "sha256": "682595a7b1d40311c14193a76d6cc341b51fad5b40b189015e5bc953df14d33d",
+  "before": [
+   {
+    "path": "gpt_oss/evals/report.py",
+    "blob": "787dd1fc47da319ad901e68c752d73a063a09c16",
+    "length": 5471
+   }
+  ],
+  "paths": [
+   "gpt_oss/evals/report.py",
+   "tests/test_eval_report.py"
+  ]
+ },
+ "deepinfer/aime.patch": {
+  "repo": "deepseek-ai/DeepInfer",
+  "base": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+  "sha256": "bdf3184e0a51890878f6fc80123d519cf31fc867f04922090aacb30648faca48",
+  "before": [
+   {
+    "path": "eval/aime/bench.py",
+    "blob": "a844955b5c14d96ca730f56fd118f3f666250fb9",
+    "length": 6556
+   }
+  ],
+  "paths": [
+   "eval/aime/bench.py",
+   "tests/unit/test_aime_minus_sign.py"
+  ]
  }
 }

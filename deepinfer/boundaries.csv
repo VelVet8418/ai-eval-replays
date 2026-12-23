@@ -1,0 +1,19 @@
+body,trailing_spaces,gold,oracle,base_pred,base_path,base_accept,new_pred,new_path,new_accept
+Answer: -42,397,42,reject,-42,tail_number,0,-42,tail_number,0
+Answer: -42,398,42,reject,42,tail_number,1,42,tail_number,1
+Answer: −42,397,42,reject,42,tail_number,1,-42,tail_number,0
+Answer: −42,398,42,reject,42,tail_number,1,42,tail_number,1
+<think>7</think>-42,397,42,reject,-42,tail_number,0,-42,tail_number,0
+<think>7</think>-42,398,42,reject,-42,tail_number,0,-42,tail_number,0
+<think>7</think>−42,397,42,reject,42,tail_number,1,-42,tail_number,0
+<think>7</think>−42,398,42,reject,42,tail_number,1,-42,tail_number,0
+100 −42,0,42,unrated,42,tail_number,1,-42,tail_number,0
+100−42,0,42,unrated,42,tail_number,1,42,tail_number,1
+− 42,0,42,unrated,42,tail_number,1,42,tail_number,1
+−42.5,0,42,unrated,,none,0,,none,0
+−1042,0,42,unrated,,none,0,,none,0
+42.,0,42,unrated,,none,0,,none,0
+\boxed{− 42},0,42,unrated,−42,boxed,0,-42,boxed,0
+−42 or 42,0,42,unrated,42,tail_number,1,42,tail_number,1
+42 or −42,0,42,unrated,42,tail_number,1,-42,tail_number,0
+\boxed{100 −42},0,42,unrated,100−42,boxed,0,100-42,boxed,0

@@ -14,6 +14,10 @@ When the next record is outside the requested prefix, [PR #100](https://github.c
 
 **A remaining boundary.** With limits 0 and −1, every version requests the first shard and consumes one line. A valid first line produces an empty file. Malformed JSON raises before the converter reaches the limit check. A future change could decide nonpositive-limit semantics before starting iteration and test both inputs.
 
+## A limit on logical reads
+
+A [separate six-case probe](read-ahead/) shows a malformed UTF-8 byte at position 8,192 can stop even the first valid record from being returned. The same byte at 8,193 was outside the observed read-ahead buffer. With a cap of one, #100 and the combination then succeeded. Linux and Windows produced matching rows. Buffering can vary by runtime.
+
 ## Inputs and observations
 
 The real LiveCodeBench JSONL reader, turn formatter, validator and output writer run against six temporary files with two synthetic user messages each. A local substitute for hf_hub_download records calls and returns paths. A wrapper counts calls to next on each real input text stream. A missing shard is requested but fails to open. These counters measure logical reads and requests. Buffering, transfer volume, remote caching and throughput are outside the experiment.

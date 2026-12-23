@@ -1,0 +1,49 @@
+diff --git a/eval/aime/bench.py b/eval/aime/bench.py
+index a844955b5c14d96ca730f56fd118f3f666250fb9..8495c6e3cd0476e2b49ab48abbe6021eba82ac3e 100644
+--- a/eval/aime/bench.py
++++ b/eval/aime/bench.py
+@@ -125,6 +125,8 @@ def extract_answer_with_source(text: str) -> tuple[str | None, str]:
+     3. `none`: nothing found.
+     """
+     _, thinking_end, answer_text = text.rpartition("</think>")
++    # A mathematical minus (U+2212) must not become a separator before a positive fallback match.
++    answer_text = answer_text.replace("\N{MINUS SIGN}", "-")
+     boxed = extract_boxed(answer_text)
+     if boxed is not None:
+         norm = normalize_answer(boxed)
+diff --git a/tests/unit/test_aime_minus_sign.py b/tests/unit/test_aime_minus_sign.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..554dc87f2c3c80fc3cedd9b2a5cb79da2ad1597f
+--- /dev/null
++++ b/tests/unit/test_aime_minus_sign.py
+@@ -0,0 +1,30 @@
++"""AIME should preserve a mathematical minus in both supported extraction paths."""
++
++import importlib
++from pathlib import Path
++
++import pytest
++
++pytestmark = [pytest.mark.ci, pytest.mark.ci_npu]
++
++
++@pytest.mark.parametrize(
++    ("text", "pred", "source", "correct"),
++    [
++        ("The answer is −42", "-42", "tail_number", False),
++        ("The answer is −042", "-42", "tail_number", False),
++        ("<think>42</think>−42", "-42", "tail_number", False),
++        (r"\boxed{−42}", "-42", "boxed", False),
++        ("The answer is -42", "-42", "tail_number", False),
++        ("The answer is 42", "42", "tail_number", True),
++        (r"\boxed{42}", "42", "boxed", True),
++        (r"<think>−42</think>\boxed{42}", "42", "boxed", True),
++        ("−42.5", None, "none", False),
++        ("−1042", None, "none", False),
++    ],
++)
++def test_aime_minus_sign(monkeypatch: pytest.MonkeyPatch, text: str, pred: str | None, source: str, correct: bool) -> None:
++    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "eval"))
++    bench = importlib.import_module("aime.bench")
++    row = bench.score_rollout({"raw_text": text}, {"answer": "42"})
++    assert (row["pred"], row["extract_source"], row["correct"]) == (pred, source, correct)

@@ -1,7 +1,7 @@
 """Audit the recorded evidence with Python 3.10+ and Git. No API or network."""
 from collections import Counter, defaultdict
 from pathlib import Path
-import csv, gzip, hashlib, json, re, subprocess, sys
+import csv, gzip, hashlib, json, re, subprocess, sys, tempfile
 
 ROOT = Path(__file__).resolve().parent
 
@@ -110,6 +110,36 @@ def converter():
     check(command("deepspec", "replay.py") == expected, "DeepSpec four-way replay")
     print("DeepSpec  24 cases across 4 variants, replayed twice and matched all 96 rows.")
 
+def more_studies():
+    result = json.loads(command("gpt-oss", "study.py"))
+    check(result == {"cases": 34, "false_zero": 6, "missing_score": 12, "unchanged": 16},
+          "GPT-OSS table rows")
+    print("GPT-OSS   34 report pairs. Checked scores against literal expected cells.")
+    command("deepinfer", "verify.py")
+    s = data("deepinfer/summary.json")
+    check((s["pairs"], s["base_fp"], s["base_fn"], s["fixed"], s["regressed"]) ==
+          (17600, 1098, 2, 1100, 0), "DeepInfer decisions")
+    print("DeepInfer 32 strata, 17,600 decisions and 8 cutoff probes checked.")
+    rows = csvrows("deepspec/read-ahead/results.csv")
+    lookup = {(r["case"], r["version"]): r for r in rows}
+    check(len(lookup) == len(rows) == 24, "read-ahead records")
+    for v in ("base", "100", "101", "combined"):
+        hit = lookup["invalid_last", v]
+        stops = v in ("100", "combined")
+        check(hit["status"] == "UnicodeDecodeError" and hit["lines"] == "0" and
+              hit["boundary"] == hit["raw_bytes"] == "8192", "invalid byte in initial buffer")
+        check((lookup["invalid_next", v]["status"] == "ok") == stops, "next buffer")
+        check(int(lookup["sparse", v]["requests"]) == (1 if stops else 4), "sparse shards")
+    check(sha((ROOT / "deepspec/read-ahead/results.csv").read_bytes()) ==
+          "df332cd38ce2e4d636b632087286ae6956cb2223dfb58bd67269446272ccce10", "probe snapshot")
+    print("DeepSpec  24 additional read-ahead records verified against the observed boundary.")
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "rebuild.html"
+        subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8",
+                        str(ROOT / "build.py"), str(ROOT), str(page)], check=True, timeout=40)
+        check(page.read_bytes() == (ROOT / "index.html").read_bytes(), "explorer rebuild")
+    print("Explorer  Rebuilt the bilingual page and matched every byte.")
+
 def main():
     for rel, row in data("patches.json").items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
@@ -117,6 +147,7 @@ def main():
     decoder()
     histograms()
     converter()
+    more_studies()
     summary = json.loads(command("mle", "verify.py"))
     check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
     print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")

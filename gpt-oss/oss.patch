@@ -1,0 +1,67 @@
+diff --git a/gpt_oss/evals/report.py b/gpt_oss/evals/report.py
+index 787dd1f..0e4fa16 100644
+--- a/gpt_oss/evals/report.py
++++ b/gpt_oss/evals/report.py
+@@ -167,18 +167,20 @@ _report_template = """<!DOCTYPE html>
+         </style>
+     </head>
+     <body>
+-    {% if metrics %}
++    {% if score is not none or metrics %}
+     <h1>Metrics</h1>
+     <table>
+     <tr>
+         <th>Metric</th>
+         <th>Value</th>
+     </tr>
++    {% if score is not none %}
+     <tr>
+         <td><b>Score</b></td>
+         <td>{{ score | float | round(3) }}</td>
+     </tr>
+-    {% for name, value in metrics.items() %}
++    {% endif %}
++    {% for name, value in (metrics or {}).items() %}
+     <tr>
+         <td>{{ name }}</td>
+         <td>{{ value }}</td>
+diff --git a/tests/test_eval_report.py b/tests/test_eval_report.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_eval_report.py
+@@ -0,0 +1,35 @@
++import unittest
++from importlib.util import find_spec
++
++from gpt_oss.evals.types import SingleEvalResult
++
++
++@unittest.skipUnless(
++    all(find_spec(name) for name in ("jinja2", "numpy", "tqdm")),
++    "requires the eval dependencies",
++)
++class TestEvalReport(unittest.TestCase):
++    def test_score_only_keeps_zero(self):
++        from gpt_oss.evals.report import aggregate_results, make_report
++
++        result = aggregate_results(
++            [SingleEvalResult(score=0.0, metrics={"chars": 0}, html="example")],
++            default_stats=(),
++            name2stats={"score": ("mean",)},
++        )
++        self.assertEqual(result.metrics, {})
++        html = make_report(result)
++        self.assertIn("<td><b>Score</b></td>", html)
++        self.assertIn("<td>0.0</td>", html)
++
++    def test_counts_only_omit_score(self):
++        from gpt_oss.evals.report import aggregate_results, make_report
++
++        result = aggregate_results(
++            [SingleEvalResult(score=1.0, metrics={"chars": 2}, html="example")],
++            default_stats=("n_samples",),
++        )
++        self.assertIsNone(result.score)
++        html = make_report(result)
++        self.assertIn("<td>score:n_samples</td>", html)
++        self.assertNotIn("<td><b>Score</b></td>", html)
