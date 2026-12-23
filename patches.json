@@ -1,0 +1,80 @@
+{
+ "gemini/gemini.patch": {
+  "repo": "google-gemini/cookbook",
+  "base": "3c8f9769f55612be1e42df947656412570511fb1",
+  "sha256": "b084b8c706362ad9d19c02d8397191080707cd11f45de8dc66caea2c306b35bd",
+  "before": [
+   {
+    "path": "quickstarts/Get_started_LiveTranslate.py",
+    "blob": "69c05456bb2fb8c24e7f68b177550c032a741391",
+    "length": 11100
+   }
+  ],
+  "paths": [
+   "quickstarts/Get_started_LiveTranslate.py"
+  ]
+ },
+ "gbench/gbench.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "e65c86906ed90825f182f5f43b2f4d5ba5f3837e",
+  "sha256": "8ebad9e3a0ad4d46083fd6609b9a0ec733d1308d4f2ed06720c1b8f5c9025d8b",
+  "before": [
+   {
+    "path": "gbench/analysis/perf_method.py",
+    "blob": "3473e47b5cf6ef24fa2b5276b667318afea12654",
+    "length": 17741
+   },
+   {
+    "path": "tests/test_perf_method.py",
+    "blob": "12197e4f7674397049de92441df9e6c6e73ed978",
+    "length": 9901
+   },
+   {
+    "path": "tests/test_stress.py",
+    "blob": "98a60f47b837a31b01588d5dec2f63be151dca45",
+    "length": 70934
+   }
+  ],
+  "paths": [
+   "gbench/analysis/perf_method.py",
+   "tests/test_perf_method.py",
+   "tests/test_stress.py"
+  ]
+ },
+ "3fs/relax.patch": {
+  "repo": "deepseek-ai/3FS",
+  "base": "a17ef08a098acd5427c9179dbed7c3d82335e3f7",
+  "sha256": "474184af4966dfe043fcf2306bee33d0a7423d7b28937d0271a30ebc6469e084",
+  "before": [
+   {
+    "path": "deploy/data_placement/src/model/data_placement.py",
+    "blob": "03075a7de61eeb35172071cbc269150f560c05b9",
+    "length": 39166
+   },
+   {
+    "path": "deploy/data_placement/tests/test_placement.py",
+    "blob": "ab426b79d75788e85a5ae5ced33f697fb26a1964",
+    "length": 2844
+   }
+  ],
+  "paths": [
+   "deploy/data_placement/src/model/data_placement.py",
+   "deploy/data_placement/tests/test_placement.py"
+  ]
+ },
+ "gbench/windows-jsonl.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "e65c86906ed90825f182f5f43b2f4d5ba5f3837e",
+  "sha256": "965bd49ea4d6c61f5a6883f31fe8b3b9e2c906d696ba6253622e7384e7aacafe",
+  "before": [
+   {
+    "path": "tests/test_scaffold_runner_inputs.py",
+    "blob": "c63797692fad873e640c60b1079627126310f7e7",
+    "length": 37249
+   }
+  ],
+  "paths": [
+   "tests/test_scaffold_runner_inputs.py"
+  ]
+ }
+}

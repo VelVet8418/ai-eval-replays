@@ -1,0 +1,63 @@
+{
+  "groups": {
+    "blind_spot": {
+      "after_fail": 96,
+      "after_inconclusive": 216,
+      "after_pass": 120,
+      "after_rejected": 0,
+      "before_rejected": 0,
+      "decisions": 432,
+      "fail_to_pass": 0,
+      "pairs": 24,
+      "pass_to_fail": 0,
+      "server_to_client": 0,
+      "source_changed": 0
+    },
+    "healthy": {
+      "after_fail": 96,
+      "after_inconclusive": 216,
+      "after_pass": 120,
+      "after_rejected": 0,
+      "before_rejected": 0,
+      "decisions": 432,
+      "fail_to_pass": 0,
+      "pairs": 24,
+      "pass_to_fail": 0,
+      "server_to_client": 0,
+      "source_changed": 0
+    },
+    "integrity": {
+      "after_fail": 432,
+      "after_inconclusive": 1296,
+      "after_pass": 864,
+      "after_rejected": 144,
+      "before_rejected": 144,
+      "decisions": 2592,
+      "fail_to_pass": 0,
+      "pairs": 144,
+      "pass_to_fail": 0,
+      "server_to_client": 0,
+      "source_changed": 0
+    },
+    "nonfinite": {
+      "after_fail": 2592,
+      "after_inconclusive": 7776,
+      "after_pass": 5184,
+      "after_rejected": 864,
+      "before_rejected": 576,
+      "decisions": 15552,
+      "fail_to_pass": 384,
+      "pairs": 864,
+      "pass_to_fail": 192,
+      "server_to_client": 2304,
+      "source_changed": 5184
+    }
+  },
+  "os": "Windows",
+  "python": "3.12.4",
+  "repeats": 2,
+  "revision": "e65c86906ed90825f182f5f43b2f4d5ba5f3837e",
+  "rows_sha256": "d2b3ed3ceed57bd00ad1eb191d5d04ea1c4c31f434be0b703e5bd57186f658fd",
+  "seed": 20261223,
+  "unique_pairs": 1056
+}

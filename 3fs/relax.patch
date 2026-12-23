@@ -1,0 +1,44 @@
+diff --git a/deploy/data_placement/src/model/data_placement.py b/deploy/data_placement/src/model/data_placement.py
+index 03075a7..e225557 100644
+--- a/deploy/data_placement/src/model/data_placement.py
++++ b/deploy/data_placement/src/model/data_placement.py
+@@ -226,7 +226,7 @@ class DataPlacementModel(object):
+         outcome = "infeasible" if isinstance(ex, InfeasibleModel) else "timeout"
+         self.run_trace.append(dict(lb=lb, ub=ub, outcome=outcome, seconds=time.monotonic() - window_start))
+         logger.error(f"cannot find solution for current params: {ex}")
+-        if solver == "auto" and (isinstance(ex, InfeasibleModel) or loop + 1 == num_loops):
++        if loop + 1 == num_loops or (solver == "auto" and isinstance(ex, InfeasibleModel)):
+           raise
+         if auto_relax and not self.quadratic_obj:
+           self.relax_lb, self.relax_ub = self._relax_window(init_relax_lb, init_relax_ub, loop+1, self.remove_lb)
+diff --git a/deploy/data_placement/tests/test_placement.py b/deploy/data_placement/tests/test_placement.py
+index ab426b7..f41fd38 100644
+--- a/deploy/data_placement/tests/test_placement.py
++++ b/deploy/data_placement/tests/test_placement.py
+@@ -3,6 +3,7 @@ import importlib
+ import pytest
+ 
+ from src.model.data_placement import DataPlacementModel
++from src.model.placement.exceptions import InfeasibleModel, SolverTimeout
+ from src.model.placement.incidence import (
+   from_row_sets,
+   load_txt,
+@@ -103,3 +104,18 @@ def test_cyclic_construction_remains_available_through_legacy_method():
+   assert instance is not None
+   assert len(model.get_incidence_matrix(instance)) == 12
+   assert set(model.get_peer_traffic(instance).values()) == {2.0}
++
++
++@pytest.mark.parametrize("error", [SolverTimeout, InfeasibleModel])
++def test_sequential_relaxation_raises_last_failure(monkeypatch, tmp_path, error):
++  model = DataPlacementModel("EC", 4, 2, num_targets_per_disk=3)
++
++  def fail(*args):
++    raise error(f"window {model.relax_lb}, {model.relax_ub}")
++
++  monkeypatch.setattr(model, "solve", fail)
++  with pytest.raises(error, match="window 1, 1"):
++    model.run("appsi_highs", auto_relax=True, output_root=tmp_path)
++
++  assert [(step["lb"], step["ub"]) for step in model.run_trace] == [(1, 0), (1, 1)]
++  assert not list(tmp_path.iterdir())

@@ -1,0 +1,64 @@
+{
+  "commit": "758fbc42a3d6b78550af5bb85ad51e9e8cbf70e3",
+  "placement_tree": "0e20ad811558908f07c62867901b14aaf7359780",
+  "seed": 1729,
+  "pairs": 16,
+  "cli_runs": 32,
+  "cases_by_family": {
+    "exhaust": 5,
+    "direct": 5,
+    "recover": 2,
+    "stop": 2,
+    "deadline": 2
+  },
+  "results": {
+    "structural": {
+      "pairs": 14,
+      "base": {
+        "exit_zero_no_matrix": 5,
+        "valid_matrix": 7,
+        "nonzero_exit": 2,
+        "windows": 23,
+        "traces": {
+          "II": 5,
+          "S": 5,
+          "IIS": 2,
+          "I": 2
+        }
+      },
+      "patched": {
+        "exit_zero_no_matrix": 0,
+        "valid_matrix": 7,
+        "nonzero_exit": 7,
+        "windows": 23,
+        "traces": {
+          "II": 5,
+          "S": 5,
+          "IIS": 2,
+          "I": 2
+        }
+      }
+    },
+    "deadline": {
+      "pairs": 2,
+      "base": {
+        "exit_zero_no_matrix": 2,
+        "valid_matrix": 0,
+        "nonzero_exit": 0,
+        "windows": 4,
+        "traces": {
+          "TT": 2
+        }
+      },
+      "patched": {
+        "exit_zero_no_matrix": 0,
+        "valid_matrix": 0,
+        "nonzero_exit": 2,
+        "windows": 4,
+        "traces": {
+          "TT": 2
+        }
+      }
+    }
+  }
+}

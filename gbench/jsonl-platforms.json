@@ -1,0 +1,89 @@
+{
+ "windows": {
+  "platform": "Windows",
+  "python": "3.12.4",
+  "scope": "fixture bytes only, not pytest",
+  "base": {
+   "matches_LF_expectation": false,
+   "fixtures": {
+    "a": {
+     "bytes": "{\"q\": 1}\r\n",
+     "sha256": "0915a234284996ec4a1100b87c875b650c002fa73f73e2a9cc006cfbc2dc60cd"
+    },
+    "b": {
+     "bytes": "{\"q\": 1}\r\n",
+     "sha256": "0915a234284996ec4a1100b87c875b650c002fa73f73e2a9cc006cfbc2dc60cd"
+    },
+    "c": {
+     "bytes": "{\"q\": 2}\r\n",
+     "sha256": "0377ee14a74bbff05ac12c7db4ca7b7844f28a55efc2e33fca5dbc19dc5dc9b2"
+    }
+   }
+  },
+  "patched": {
+   "matches_LF_expectation": true,
+   "fixtures": {
+    "a": {
+     "bytes": "{\"q\": 1}\n",
+     "sha256": "727c16eb1b22614dc12c8605f65c1e40cf47b493998dff6537dd099b5b1b58d6"
+    },
+    "b": {
+     "bytes": "{\"q\": 1}\n",
+     "sha256": "727c16eb1b22614dc12c8605f65c1e40cf47b493998dff6537dd099b5b1b58d6"
+    },
+    "c": {
+     "bytes": "{\"q\": 2}\n",
+     "sha256": "7cde298a5e99e280b0d0a8bbcab778218c9a4c44d02f897cfb060aaa77fbfb47"
+    },
+    "crlf": {
+     "bytes": "{\"q\": 1}\r\n",
+     "sha256": "0915a234284996ec4a1100b87c875b650c002fa73f73e2a9cc006cfbc2dc60cd"
+    }
+   }
+  }
+ },
+ "linux": {
+  "platform": "Linux",
+  "python": "3.10.12",
+  "scope": "fixture bytes only, not pytest",
+  "base": {
+   "matches_LF_expectation": true,
+   "fixtures": {
+    "a": {
+     "bytes": "{\"q\": 1}\n",
+     "sha256": "727c16eb1b22614dc12c8605f65c1e40cf47b493998dff6537dd099b5b1b58d6"
+    },
+    "b": {
+     "bytes": "{\"q\": 1}\n",
+     "sha256": "727c16eb1b22614dc12c8605f65c1e40cf47b493998dff6537dd099b5b1b58d6"
+    },
+    "c": {
+     "bytes": "{\"q\": 2}\n",
+     "sha256": "7cde298a5e99e280b0d0a8bbcab778218c9a4c44d02f897cfb060aaa77fbfb47"
+    }
+   }
+  },
+  "patched": {
+   "matches_LF_expectation": true,
+   "fixtures": {
+    "a": {
+     "bytes": "{\"q\": 1}\n",
+     "sha256": "727c16eb1b22614dc12c8605f65c1e40cf47b493998dff6537dd099b5b1b58d6"
+    },
+    "b": {
+     "bytes": "{\"q\": 1}\n",
+     "sha256": "727c16eb1b22614dc12c8605f65c1e40cf47b493998dff6537dd099b5b1b58d6"
+    },
+    "c": {
+     "bytes": "{\"q\": 2}\n",
+     "sha256": "7cde298a5e99e280b0d0a8bbcab778218c9a4c44d02f897cfb060aaa77fbfb47"
+    },
+    "crlf": {
+     "bytes": "{\"q\": 1}\r\n",
+     "sha256": "0915a234284996ec4a1100b87c875b650c002fa73f73e2a9cc006cfbc2dc60cd"
+    }
+   }
+  }
+ },
+ "patch": "965bd49ea4d6c61f5a6883f31fe8b3b9e2c906d696ba6253622e7384e7aacafe"
+}

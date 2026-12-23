@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.patch -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+*.diff -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+*.base -text
+*.gz binary
+*.png binary
+*.csv text eol=lf
+*.json text eol=lf
