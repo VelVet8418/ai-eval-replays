@@ -1,4 +1,4 @@
-"""Build index.html from five public studies. Python 3.10+, standard library only. Run from the repository root."""
+"""Build index.html from eight public studies. Python 3.10+, standard library only. Run from the repository root."""
 import csv
 import gzip
 import json
@@ -6,13 +6,23 @@ import hashlib
 import sys
 from pathlib import Path
 
-REV = "168fbf14f2f9ba275c94c231356529bf16c86a2b"
+REV = "e0c131b4bc4db5da44ccfc36c1f20e13c222eb8a"
 ROOT = Path(sys.argv[1]) if len(sys.argv)>1 else Path(".")
 OUT = Path(sys.argv[2]) if len(sys.argv)>2 else Path("index.html")
 URL = "https://github.com/VelVet8418/ai-eval-replays"
 
 
-PINS = {'3fs/results.csv': '52924aa5817366d8860458608f7f86fa66efc911177c66e11a918ff62eeb71c3', 'deepspec/cases.csv': 'dd1eb07099680f100f057ea83c26b4247d87e13470b9ab1b871475b84edd5b52', 'gbench/decisions.jsonl.gz': '2a07f671d2f0b2b450f14006cb7c5cacdcae91eea58ca792d769d5083faf9373', 'gemini/cases.csv': '9246d810a701ecbb220b804b894b9c65aac16db96a8169e0ed1804481ce6015c', 'mle/paired.csv': '9e90b114d90633078669ef3902eb93c76e76c2341f048008242a75d259d469f5'}
+PINS = {
+    "kimi/runs.csv": "148980c8d67ba40171a34e7c1f5da5357a0f6637f2d97224aff48a4d53cdebf5",
+    "3fs/results.csv": "52924aa5817366d8860458608f7f86fa66efc911177c66e11a918ff62eeb71c3",
+    "deepspec/cases.csv": "dd1eb07099680f100f057ea83c26b4247d87e13470b9ab1b871475b84edd5b52",
+    "gbench/decisions.jsonl.gz": "2a07f671d2f0b2b450f14006cb7c5cacdcae91eea58ca792d769d5083faf9373",
+    "gemini/cases.csv": "9246d810a701ecbb220b804b894b9c65aac16db96a8169e0ed1804481ce6015c",
+    "mle/paired.csv": "9e90b114d90633078669ef3902eb93c76e76c2341f048008242a75d259d469f5",
+    "deepinfer/grid.csv": "6e218b0c483a2586f526d6e2f06ea554789a335f358cbe04ede12e68facbe70e",
+    "deepinfer/boundaries.csv": "9120c0c11c1c4f2117f8c68309e5644140c63ae79bdae56588b73173ba4b4237",
+    "gpt-oss/rows.jsonl": "5fac7e12ab21798d03ae91698035fb63455834a271b2d6c87993b22b4612d1d5",
+}
 
 
 def pinned(name):
@@ -38,6 +48,12 @@ gb = [[n,json.loads(lines[n-1])] for n in (23,811,21,19,20,1,793,41,667,775)]
 assert all(r["variant"] == ("base" if i%2==0 else "patched") for i,r in enumerate(fs))
 assert [ds[i]["version"] for i in range(0,96,24)] == ["base","100","101","combined"]
 records = [list(zip(fs[::2],fs[1::2])),list(zip(*(ds[i:i+24] for i in range(0,96,24)))),gb,gm,ml]
+grid, boundaries = read("deepinfer/grid.csv"), read("deepinfer/boundaries.csv")
+reports = [json.loads(line) for line in pinned("gpt-oss/rows.jsonl").splitlines()]
+assert (len(grid),len(boundaries),len(reports)) == (32,18,34)
+runs = read("kimi/runs.csv")
+assert len(runs) == 35
+records.extend([grid+boundaries,reports,runs])
 html = r'''<!doctype html>
 <html lang="en">
 <head>
@@ -66,6 +82,33 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 @media(max-width:660px){.wrap{width:92%}.top{padding:14px 0 9px}.brand{font-size:18px;gap:8px}.brand svg{width:28px}.actions{gap:0}.actions a{display:none}.actions button{padding:6px 9px}nav{gap:5px 16px}nav button{font-size:14px;min-height:38px}.intro{gap:13px}h1{font-size:38px}#intro{font-size:15px}.board{padding:18px 14px}.key{gap:5px 13px;font-size:12px}.grid{gap:5px 3px;grid-template-columns:72px repeat(7,minmax(0,1fr))}.column{padding:3px 2px;gap:4px;font-size:12px;grid-template-rows:20px 28px 28px}.column b{font-size:14px}.labels{font-size:12px}.panel{border-radius:13px}#picker{padding:16px 14px 12px;gap:9px}.select{flex-basis:100%}.select label{font-size:13px}.select select{font-size:14px;width:100%;flex:1}.step button{min-width:36px;padding:4px 9px}.step span{min-width:50px}.step{margin-left:auto}#view{padding:0 14px 17px}.pair:first-child{padding-right:9px}.pair:last-child{padding-left:12px}.pair h2,.artifact{font-size:13px}.artifact{gap:5px}.artifact svg{width:24px;height:24px}.values{padding:14px 0;align-items:start}.value{font-size:23px;letter-spacing:-.6px}.pair small{font-size:12px}.note{font-size:15px;margin-top:14px}.bottom{grid-template-columns:minmax(0,1fr);padding:20px 0;gap:18px}footer{flex-wrap:wrap;gap:8px}.context{font-size:13px;margin-bottom:13px}}
 @media(max-width:400px){.grid{grid-template-columns:63px repeat(7,minmax(0,1fr))}.board{padding-inline:10px}.labels{font-size:11px}.value{font-size:21px}.key{gap:6px 10px}.key span{gap:4px}.artifact{flex-wrap:wrap}.pair{align-content:start}.intro h1{font-size:33px}}
 @media(max-width:440px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}nav button{min-height:36px;text-align:left}.select select{font-size:13px;padding:10px 5px}.intro{padding:21px 0 18px}}
+#highlights{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+#highlights button{border:1px solid #695f92;border-radius:7px;padding:7px 12px;line-height:1.4;color:#eeeafb;font-size:14px}
+#highlights button[aria-pressed=true]{color:var(--dark);background:var(--mint);border-color:var(--mint)}
+#highlights button:hover{border-color:white;opacity:1}
+#highlights h2{font-size:16px;margin-right:10px}
+.context code{font:600 15px/1.6 Consolas,monospace;color:var(--violet);background:#f2effe;padding:3px 6px;border-radius:4px;overflow-wrap:anywhere}
+#view .pair small{line-height:1.6}
+#view .context{overflow-wrap:anywhere}
+@media(max-width:800px){nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 5px}nav button{grid-column:span 3;min-height:39px;text-align:center}#highlights h2{width:100%}}
+@media(max-width:440px){.select{min-width:0}.select select{max-width:100%;width:0;flex:1 1 0}#highlights{display:grid;grid-template-columns:1fr 1fr;gap:8px}#highlights h2{grid-column:1/-1}#highlights button{font-size:13px;padding:8px 9px}nav button{font-size:13px}.board#highlights{padding:14px}.pair .value{overflow-wrap:normal;word-break:normal;font-size:20px}.pair small{overflow-wrap:anywhere}}
+@media(max-width:355px){nav button{font-size:12px}.pair .value{font-size:18px}}
+
+#activity{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-top:16px;padding:10px 16px;border:1px solid #dcd7ee;border-radius:12px;background:#efedf9;font-size:14px}
+#activity a{font-weight:600;display:inline-block;padding-block:4px}
+#activity h2{font-size:14px}
+
+#activity+.intro{padding-top:26px}
+.schedule{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px;text-align:right}
+.schedule caption{text-align:left;color:var(--sub);padding-bottom:8px}
+.schedule th,.schedule td{border-top:1px solid var(--line);padding:9px 5px}
+.schedule th:first-child{text-align:left}
+.schedule tbody tr:last-child{background:#f3f1fa}
+.schedule code{letter-spacing:3px;font-weight:600}
+.schedule tbody th{font-weight:600}
+#record:focus-visible{outline:3px solid var(--violet)}
+@media(max-width:660px){#activity{display:grid;grid-template-columns:1fr 1fr;gap:1px 9px;font-size:13px;padding:8px 11px;margin-top:10px}#activity h2{grid-column:1/-1;font-size:13px}#activity a{line-height:1.4}#activity+.intro{padding-top:18px}.schedule{font-size:13px}.schedule code{letter-spacing:1px}.schedule td,.schedule th{padding:8px 3px}}
+@media(max-width:440px){.schedule{font-size:12px}.schedule code{letter-spacing:0}.schedule th,.schedule td{padding:7px 2px}#activity{font-size:12px}}
 </style>
 </head>
 <body>
@@ -73,23 +116,24 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 <div class="top"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#543bbe"/><path fill="#fff" d="M7 8h6v6H7zm8 0h6v6h-6zm8 0h6v6h-6zM7 16h6v6H7zm8 0h6v6h-6zM7 24h6v5H7z"/><path fill="#9be1d0" d="m15 25 3-3 3 3 7-8 3 3-10 11z"/></svg><span id="brand"></span></div><div class="actions"><a href="@URL@/tree/@REV@" id="repo" target="_blank" rel="noopener noreferrer"></a><button id="language"></button></div></div>
 <nav id="tabs"></nav></div></header>
 <main class="wrap">
+<section id="activity" aria-labelledby="signals"><h2 id="signals"></h2></section>
 <div class="intro"><h1 id="headline"></h1><p id="intro"></p></div>
 <section class="panel">
 <div id="overview"></div>
 <div class="picker" id="picker"><div class="select"><label for="choice" id="choose"></label><select id="choice"></select></div><div id="switch"></div><div class="step"><button id="prev">←</button><span id="count"></span><button id="next">→</button></div></div>
 <div id="view" aria-live="polite"></div>
 </section>
-<section class="bottom"><div><h2 id="limit"></h2><p id="scope"></p></div><div><h2 id="source"></h2><div class="footlinks" id="links"></div><details id="details"><summary id="raw"></summary><pre id="record"></pre></details></div></section>
-<footer><span id="footer"></span><a href="@URL@/tree/@REV@" target="_blank" rel="noopener noreferrer">GitHub · 168fbf14 ↗</a></footer>
+<section class="bottom"><div><h2 id="limit"></h2><p id="scope"></p></div><div><h2 id="source"></h2><div class="footlinks" id="links"></div><details id="details"><summary id="raw"></summary><pre tabindex="0" id="record"></pre></details></div></section>
+<footer><span id="footer"></span><a href="@URL@/tree/@REV@" target="_blank" rel="noopener noreferrer">GitHub · @SHORT@ ↗</a></footer>
 </main>
 <script type="application/json" id="data">@DATA@</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
 let zh=false,study=0,variant=3;
-const pos=[0,3,0,28,0], tr=(en,cn)=>zh?cn:en;
-const names=['3FS','DeepSpec','gbench','Gemini','MLE-Bench'];
-const paths=['3fs/results.csv','deepspec/cases.csv','gbench/decisions.jsonl.gz','gemini/cases.csv','mle/paired.csv'];
+const pos=[0,3,0,28,0,34,28,3], tr=(en,cn)=>zh?cn:en;
+const names=['3FS','DeepSpec','gbench','Gemini','MLE-Bench','DeepInfer','GPT-OSS','Kimi'];
+const paths=['3fs/results.csv','deepspec/cases.csv','gbench/decisions.jsonl.gz','gemini/cases.csv','mle/paired.csv','deepinfer/grid.csv','gpt-oss/rows.jsonl','kimi/runs.csv'];
 const families={exhaust:['Retries exhausted','重试用尽'],direct:['Immediate solution','直接求解成功'],recover:['Recovered on retry','重试后成功'],stop:['Retries disabled','禁用重试'],deadline:['Time limit probe','限时探测']};
 const faults={ok:['Valid input','正常输入'],bad_line:['Malformed JSON','JSON 损坏'],bad_first:['Bad first line','首行损坏'],missing_shard:['Missing shard','分片缺失'],interrupt:['Interrupted','中断'],invalid_turn:['Empty turn','空内容']};
 const verdicts={pass:['Pass','通过'],fail:['Fail','失败'],inconclusive:['Inconclusive','无法判定']};
@@ -103,9 +147,63 @@ function copy(){return [
 [tr('Which clock decides?','以哪一端的计时为准？'),tr('Of 864 synthetic histogram pairs with non-finite counts, rejection rose from 576 to 864. Client fallback changed 192 passes to failures and 384 failures to passes.','864 对合成直方图含非有限计数，拒绝数从 576 升至 864。回退到客户端后，192 次从通过变为失败，384 次从失败变为通过。'),tr('Selected rows from 19,008 paired decisions. The grid tests a 10 ms P99 limit with synthetic summaries. It cannot establish live throughput or incident rates. Both versions accepted all 24 pairs missing both overflow buckets.','以下从 19,008 组成对判定中选取代表行。用合成汇总值检验 10 毫秒 P99 门限，不能推断线上吞吐或故障率。两侧都缺溢出桶的 24 对数据仍全部被接受。')],
 [tr('Did the audio finish?','音频真的解码完了吗？'),tr('Four decoder failures reached the command line after the change. All 28 valid audio files matched direct FFmpeg decoding byte for byte. Two damaged WAVs still returned success.','修改后，4 次解码失败反映在命令行退出码上。28 份正常音频与 FFmpeg 直接解码逐字节一致。两份损坏 WAV 仍报告成功。'),tr('Real FFmpeg on Windows, synthetic signals and simulated model sessions and audio devices. Exit status alone cannot certify complete audio. The comparison covers PCM bytes, without judging translation quality.','Windows 实跑 FFmpeg，音频信号为合成数据，模型会话与音频设备均用替身。退出码无法证明音频完整。仅核对 PCM 字节，未评估翻译质量。')],
 [tr('Keep competitions paired.','按同一批比赛配对。'),tr('For 21 pairs with missing scores set to zero, the bootstrap SD of the any-medal rate gap ranged from 1.39 to 2.87 percentage points with shared competition draws and 7.55 to 7.84 with independent draws.','21 组配对按缺失补零计算。获任意奖牌比例之差的自助法标准差，在共用比赛抽样时为 1.39 至 2.87 个百分点，在独立抽样时为 7.55 至 7.84 个百分点。'),tr('Seven groups of three fixed public reports. Complete cases require all six reports for a pair. Changing coverage changes the population. These conditional spreads cannot measure fresh-run variation or prove agent superiority. Group IDs do not indicate rank.','7 个组各固定 3 份公开报告。完整样本要求两组共 6 份报告均有记录。筛选会改变比赛集合。条件标准差无法衡量重新运行的波动，也不能证明哪个智能体更强。组号不代表名次。')]
+ ,[tr('Where did the minus go?','负号去哪了？'),tr('The AIME rule scorer accepted 1,098 negative answers as positive and rejected two correct zeros. Normalizing the minus sign fixed these errors across 17,600 synthetic decisions.','在 17,600 组合成判定中，AIME 规则评分器误收了 1,098 个负数，还误拒了两个正确的零。统一负号后，这些错误都得到修正。'),tr('The grid covers single integers. Eight separate cutoff probes still include two false accepts. Ten other formats have no assigned mathematical verdict. These examples cannot predict leaderboard changes.','网格只覆盖单个整数。另做的 8 个截断探测仍有 2 个误收。其余 10 个格式仅记录观察结果，不指定数学对错。无法据此推算榜单变化。')],
+ [tr('Missing or zero?','没分数，还是零分？'),tr('Across 34 synthetic reports, the original template hid 12 real scores and printed six zeros for absent scores. The candidate corrected both behaviors while preserving the other 16 summaries.','34 份合成报告中，原模板漏掉 12 个真实分数，又把 6 个缺失分数显示为零。候选版修正了这两类错误，另外 16 份摘要保持不变。'),tr('Real Jinja rendering of synthetic inputs. Only the display changes. Three-decimal rounding still hides tiny differences, and a metric named Score still duplicates the top-line label. Model quality was not measured.','使用真实 Jinja 模板渲染合成输入，只改变显示方式。三位小数舍入仍会掩盖微小差异，名为 Score 的辅助指标仍会和主分数同名。没有评估模型质量。')]
+,[tr('Do old scores still count?','旧分数也算进去了？'),tr('After a limited BEAM resume, stale scores pushed the mean up in 9 schedules and down in 9. In the remaining 8, no work was deferred. The candidate matched the current scores in all 26.','BEAM 限量续跑时，旧分数让 9 组均分偏高、9 组偏低。另外 8 组没有待处理项。候选版在全部 26 组中都与当时有效的分数一致。'),tr('Six synthetic answers, a deterministic judge and nine separate diagnostics. The limit caps new work. Cached scores still count. Partial means can differ from final means. Missing completion IDs defeat both versions. These runs measure bookkeeping only.','6 个合成答案、固定判分逻辑，另有 9 组诊断。上限只约束新增工作，仍会计入有效缓存。阶段均分可能与最终均分不同。缺少回答 ID 时，两版都可能漏掉替换。本实验仅验证汇总逻辑。')]
 ][study]}
 function family(r){return tr(...families[r.family])}
+function escapeText(s){let node=document.createElement('span');node.textContent=String(s);return node.innerHTML}
+function sign(r){return {unsigned:tr('Unsigned','无符号'),plus:tr('Plus','正号'),ascii:tr('ASCII minus','半角负号'),unicode:tr('Unicode minus','数学负号')}[r.sign]}
+function wrapper(r){return r.format==='boxed'?tr('Boxed','方框'):tr('Tail','末尾')}
+function special(i){
+ if(i===5)return [[34,tr('Minus fixed','保留负号')],[35,tr('Cutoff miss','截断漏判')],[14,tr('Negative zero','负零')],[40,tr('Unrated','仅观察')]];
+ if(i===6)return [[28,tr('False zero','假零分')],[27,tr('Real zero','真实零分')],[18,tr('Rounding','舍入')],[33,tr('Same label','同名指标')]];
+ if(i===7)return [[3,tr('Too high','均分偏高')],[16,tr('Too low','均分偏低')],[26,tr('Hidden split','分组相抵')],[34,tr('Missing IDs','缺少 ID')]];
+ return []
+}
+function direct(r){return r.input.score===null?tr('missing','缺失'):String(r.input.score)}
+function stratum(row){return wrapper(row)+' · '+sign(row)+' · '+(row.digits==='plain'?tr('plain','原数'):tr('padded','补零'))+' · '+(row.reference==='neighbor'?tr('next','相邻'):tr('magnitude','绝对值'))}
+const diagnostics={
+ cancel:['Balanced edits','分组相抵','The mean stays at 0.5000. Extraction and update scores move in opposite directions. Each group has two current answers, not three.','均分保持在 0.5000。信息抽取与知识更新的偏差方向相反，每组实际只有两个有效答案，原版却计入三个。'],
+ same_credit:['Same credit','分数未变','Four answer IDs changed without changing credit. Both means are 1.0000, but three of the six original scores are stale.','四个答案的 ID 变了，分数没变。均分都是 1.0000，但原版计入的六个分数里有三个已过期。'],
+ new_errors:['New errors','新答案异常','A failed request and an empty answer are pending. The candidate keeps the input warning and excludes both from the partial report.','一次请求失败和一个空答案尚待处理。候选版保留输入告警，阶段汇总中不计这两项。'],
+ old_errors:['Old errors','旧答案异常','An earlier empty answer contributes a stale zero in the original report until its replacement is scored.','替换答案尚未评分时，原版仍计入旧空答案对应的零分。'],
+ retry:['Retry','重试','One of two judge failures is retried. The original still counts a zero from the deferred retry.','两次判分失败中只有一次完成重试。原版仍计入另一次失败留下的零分。'],
+ fresh_judge_error:['Judge failure','新判分失败','A new judge failure counts as zero in both partial reports. The finishing pass retries it successfully.','本轮新发生的判分失败在两版阶段汇总中都记为零，后续重试成功。'],
+ cold:['Cold start','无缓存','Both versions score two answers. Only the original counts the pending request failure and empty answer in its error totals.','两版都只评了两个答案。原版还将尚未处理的请求失败与空答案计入错误统计。'],
+ cached:['Cache hit','命中缓存','No new calls. All six existing scores still match the current answers.','没有新增调用。六条已有分数与当前答案全部匹配。'],
+ legacy:['Missing IDs','缺少 ID','Both versions trust records without completion IDs. Even an unlimited resume reports 1.0000. Scoring the current answers from scratch would give 0.3333.','两版都信任缺少回答 ID 的旧记录。即使不限量续跑，均分仍为 1.0000。按当前答案重新计算应为 0.3333。']
+};
+function scheduleLabel(r){
+ const d=diagnostics[r.case];
+ if(d)return tr(d[0],d[1]);
+ const n=[...r.current].filter((c,i)=>r.initial[i]!==c).length;
+ return (r.case==='fall'?'1 → 0':'0 → 1')+' × '+n+tr(' · limit ',' · 上限 ')+r.limit
+}
+function scheduleView(r){
+ const d=diagnostics[r.case],gap=Number(r.base_n)-Number(r.new_n);
+ const context=tr('Initial ','初始 ')+r.initial+tr(' → current ',' → 当前 ')+r.current+tr(' · work limit ',' · 上限 ')+r.limit+tr(' · judge calls ',' · 判分调用 ')+r.calls;
+ const values=['base','new'].map((k,i)=>pair(i?last():first(),r[k+'_mean'],tr('Partial mean · n = ','阶段均分 · n = ')+r[k+'_n'],r.case==='legacy'||(!i&&gap)?'alert':'neutral')).join('');
+ const note=d?tr(d[2],d[3]):gap?tr('The original includes '+gap+' superseded '+(gap===1?'score':'scores')+'. The candidate omits pending replacements. Once all six answers have current scores, both versions report '+r.final_mean+'.','原版计入了 '+gap+' 个已失效的分数。候选版排除尚未处理的替换项。六个答案全部完成评分后，两版均分均为 '+r.final_mean+'。'):tr('All replacements fit within the limit. Both reports include six current scores.','所有替换项都能在上限内处理完，两版都计入六个有效分数。');
+ const headers=[tr('Report','汇总'),tr('Scores','分数'),tr('Mean','均分'),tr('Extract','抽取'),tr('Update','更新')];
+ const table='<table class="schedule"><caption>'+tr('Per-slot scores and group means (n). A dash marks an omitted slot.','逐项分数与分组均分（项数）。短横线表示未计入。')+'</caption><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+['base','new','final'].map((k,i)=>{
+  const cells=['even','odd'].map(g=>r[k+'_'+g]?r[k+'_'+g].replace('/',' (')+')':'—');
+  return '<tr><th scope="row">'+[first(),last(),tr('Final · both','完成后两版')][i]+'</th><td><code>'+r[k+'_scores']+'</code></td><td>'+r[k+'_mean']+'</td>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('')+'</tbody></table>';
+ const key=['F','E','J','.'].map((s,i)=>(r.initial+r.current).includes(s)?s+' = '+[tr('request failure','请求失败'),tr('empty answer','空答案'),tr('judge failure','判分失败'),tr('no history','无历史记录')][i]:'').filter(Boolean).join(' · ');
+ return '<p class="context">'+context+(key?'<br>'+key:'')+'</p><div class="values">'+values+'</div><p class="note">'+note+'</p>'+table
+}
+
 function describe(row,i){
+ if(study===7)return scheduleLabel(row);
+ if(study===5){
+  if(i>=32)return row.body+(row.trailing_spaces!=='0'?' · '+row.trailing_spaces+tr(' spaces',' 个空格'):'');
+  return wrapper(row)+' · '+({unicode:'U+2212',ascii:'ASCII -',plus:'+',unsigned:tr('none','无符号')}[row.sign])+' · '+(row.digits==='plain'?tr('plain','原数'):tr('pad','补零'))+' · '+(row.reference==='neighbor'?tr('next','相邻'):'|x|')
+ }
+ if(study===6){
+  if(row.case.startsWith('direct'))return tr('Score ','分数 ')+direct(row)+' · '+(row.input.metrics===null?tr('null metrics','指标缺失'):tr('metrics ','指标数 ')+Object.keys(row.input.metrics).length);
+  return tr(...({empty:['Empty input','空输入'],omitted:['Missing scores','没有分数'],sparse:['Sparse scores','部分缺失'],cancel:['Mean of opposite scores','正负分数相抵'],counts:['Counts only','仅统计数量'],bounds:['Min and max','最小值和最大值'],hidden:['No summary requested','不输出摘要'],defaults:['Mean and SD','均值与标准差'],mixed:['Per-field overrides','逐字段指定统计量'],'duplicate-label':['Duplicate labels','同名标签']})[row.case]);
+ }
  if(study===0)return '#'+row[0].case+' · '+family(row[0]);
  if(study===1){let r=row[0];return tr('Limit ','上限 ')+(r.limit==='all'?tr('off','不限'):r.limit)+' · '+(r.group==='existing'?tr('Existing output','已有输出'):tr(...faults[r.fault]))}
  if(study===2){let [n,r]=row;return '#'+n+' · '+tr(...verdicts[r[10][1]])+' → '+tr(...verdicts[r[11][1]])}
@@ -115,6 +213,12 @@ function describe(row,i){
 const first=()=>tr('Baseline','原版'),last=()=>tr('Candidate','候选版'),exit=v=>tr('Exit ','退出 ')+v;
 function board(){
  const head=$('overview');head.replaceChildren();
+ if(study>=5){
+  const tray=document.createElement('div');tray.id='highlights';tray.className='board';
+  const heading=document.createElement('h2');heading.textContent=tr('Key examples','关键样例');tray.append(heading);
+  for(const [i,label]of special(study)){const button=btn(label,()=>choose(i),false);button.dataset.record=i;tray.append(button)}
+  head.append(tray);return;
+ }
  if(study)return;
  head.innerHTML='<div class="board"><div class="legend"><h2>'+tr('Exit codes by placement case','各放置用例的退出码')+'</h2><div class="key">'+['bad','ok','stop'].map((c,i)=>'<span><i class="dot '+c+'"></i>'+[tr('Silent failure','误报成功'),tr('Matrix written','生成矩阵'),tr('Failure reported','报告失败')][i]+'</span>').join('')+'</div></div><div class="grid"></div></div>';
  let grid=head.querySelector('.grid');
@@ -136,6 +240,7 @@ function pair(name,value,note,color='',extra=''){
 }
 function detailsFor(row){
  let context,note,values;
+ if(study===7)return scheduleView(row);
  if(study===0){
   const a=row[0];
   context=tr(a.nodes+' nodes · '+a.width+' nodes per group · '+a.degree+' groups per node · '+a.seconds_per_window+' s per window',a.nodes+' 节点 · 每组 '+a.width+' 节点 · 每节点 '+a.degree+' 组 · 每轮 '+a.seconds_per_window+' 秒');
@@ -183,17 +288,56 @@ function detailsFor(row){
   values=pair(tr('Independent draws','独立抽样'),pp(r.independent_sd_pp),tr('Conditional bootstrap SD','条件自助法标准差'))+pair(tr('Paired draws','配对抽样'),pp(r.paired_sd_pp),tr('Conditional bootstrap SD','条件自助法标准差'),'neutral');
   note=(r.mode==='padded'?tr('Missing outcomes count as zero. ','缺失结果按零计算。'):tr('Only competitions present in all six reports are included. ','仅保留 6 份报告中都有记录的比赛。'))+tr('Pairing draws the same competitions on both sides. The gap holds the three reports in each group fixed.','配对时，两侧抽取同一批比赛。每组的 3 份报告保持固定。')
  }
+ if(study===5){
+  const r=row;
+  if('body' in r){
+   const rated=r.oracle==='reject',tagged=r.body.includes('</think>');
+   context=tr('Input ','输入 ')+'<code>'+escapeText(r.body)+'</code>'+tr(' · trailing spaces ',' · 尾随空格 ')+r.trailing_spaces+tr(' · reference ',' · 参考值 ')+r.gold+' · '+(rated?tr('Expected rejection','应拒绝'):tr('Observation only','仅记录行为'));
+   values=['base','new'].map((key,i)=>{
+    let yes=r[key+'_accept']==='1',prediction=r[key+'_pred'];
+    return pair(i?last():first(),yes?tr('Accept','接受'):tr('Reject','拒绝'),prediction?tr('Extracted ','提取结果 ')+escapeText(prediction):tr('Nothing extracted','未提取到数值'),rated?(yes?'alert':'pass'):'neutral')
+   }).join('');
+   note=!rated?tr('This format falls outside the single-integer test. The two decisions describe the parser only. Neither is graded here.','该格式超出单个整数测试范围。这里只展示解析器的两次判定，不评判其数学对错。'):tagged?tr('After the closing tag the parser reads the entire reply suffix. The candidate keeps the sign even with a long tail of spaces.','遇到结束标签后，解析器读取标签之后的全部内容。即使末尾空格很长，候选版仍保留负号。'):r.trailing_spaces==='398'?tr('Only the final 400 characters are inspected. With 398 spaces after 42, the sign is just outside that window. Both versions accept the wrong answer.','解析器只取末尾 400 个字符。42 后有 398 个空格时，负号刚好落在窗口之外。两版都误收了错误答案。'):r.body.includes('−')?tr('The signed number fits the last 400 characters exactly. The original matcher drops the Unicode minus. With one more trailing space both versions lose the sign.','带符号的数字刚好完整落在最后 400 个字符中。原版丢掉数学负号。再多一个尾随空格，两版都会丢失符号。'):tr('The ASCII minus fits in the final 400 characters, and both versions reject the negative answer.','半角负号仍在末尾 400 个字符内，两个版本都拒绝了这个负数。');
+  }else{
+   context=stratum(r)+' · '+fmt(r.pairs)+tr(' paired decisions',' 组成对判定');
+   values=['base','new'].map((k,i)=>pair(i?last():first(),fmt(r[k+'_fp'])+tr(' false accepts',' 次误收'),tr('False rejections ','误拒 ')+r[k+'_fn'],+r[k+'_fp']||+r[k+'_fn']?'alert':'pass')).join('');
+   note=tr('Corrected ','纠正 ')+fmt(r.fixed)+tr(' · regressed ',' · 退化 ')+r.regressed+tr(' · text changed with the same verdict ',' · 仅文本变化 ')+fmt(r.prediction_only)+tr('. ','。')+(r.base_fn==='1'?tr('The boxed Unicode negative zero should equal zero. Normalizing the sign restores integer comparison.','方框中的数学负零应等于零。统一符号后，整数比较恢复正常。'):r.reference==='neighbor'?tr('The reference is the next magnitude modulo 1,000. It is always different from the signed answer.','参考值是绝对值加一后对 1,000 取余，始终不同于带符号的答案。'):tr('The reference is the unsigned magnitude. A negative nonzero answer must be rejected.','参考值取绝对值。非零负数应判错。'));
+  }
+ }
+ if(study===6){
+  const r=row,x=r.input;
+  const helper=x.metrics===null?tr('absent','缺失'):Object.keys(x.metrics||{}).join(', ')||tr('empty','空');
+  context=x.samples?tr('Input scores ','输入分数 ')+(x.samples.map(s=>s[0]===null?tr('missing','缺失'):String(s[0])).join(', ')||tr('none','无'))+' · '+describe(r,0):tr('Input score ','输入分数 ')+direct(r)+tr(' · extra metrics ',' · 辅助指标 ')+helper;
+  values=[r.baseline,r.candidate].map((rows,i)=>{
+   const top=rows.find(t=>t[0]==='top'),extra=rows.filter(t=>t[0]==='metric').map(t=>escapeText(t[1])+' = '+escapeText(t[2])).join(' · ');
+   return pair(i?last():first(),top?tr('Score ','分数 ')+escapeText(top[2]):rows.length?tr('No score','无主分数'):tr('No table','无表格'),extra||tr('No extra rows','无辅助行'),!i&&!!top!==r.candidate.some(t=>t[0]==='top')?'alert':'neutral');
+  }).join('');
+  note=r.case==='duplicate-label'?tr('The bold top-line label and an auxiliary metric both read Score. The patch leaves that naming ambiguity intact.','加粗的主分数和辅助指标都叫 Score。补丁没有消除这个命名歧义。'):x.score===0.0004?tr('Rounding to three decimals displays 0.0004 as 0.0 wherever a score is shown. The underlying value survives.','保留三位小数时，0.0004 会显示为 0.0。底层数值保持不变。'):!r.baseline.length&&r.candidate.length?tr('A real score exists without auxiliary metrics. The original template hides the whole table. The candidate still prints a score even when its value is zero.','有真实分数但没有辅助指标。原模板隐藏整张表格。候选版仍显示主分数，即使分数恰好为零。'):r.baseline.length>r.candidate.length?tr('The template converted an absent top-line score to 0.0. The candidate keeps the requested metrics without inventing a score.','原模板把缺失的主分数转换成了 0.0。候选版只保留指定的辅助指标。'):tr('Both templates produce the same summary rows. The examples and aggregate values remain unchanged.','两版生成相同的摘要行，样例和聚合结果都保持不变。');
+ }
  return '<p class="context">'+context+'</p><div class="values">'+values+'</div><p class="note">'+note+'</p>'
 }
 function choose(i){
  const rows=data[study],n=rows.length;
  i=(i+n)%n;pos[study]=i;$('choice').selectedIndex=i;
- document.querySelectorAll('#overview button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ document.querySelectorAll('#overview button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===Number(b.dataset.record??k))));
  document.querySelectorAll('#switch button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k+1===variant)));
  $('view').innerHTML=detailsFor(rows[i]);
  set('record',JSON.stringify(study===2?rows[i][1]:rows[i],null,2));set('count',(i+1)+' / '+n);
 }
+const publicLinks=[["3FS #539", "https://github.com/deepseek-ai/3FS/pull/539"], ["Gemini #1700", "https://github.com/google-gemini/cookbook/pull/1700"], ["gbench #142", "https://github.com/google-deepmind/gbench/pull/142"], ["MLE-Bench #169", "https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781"]];
+function publicWork(){
+ const label=$('signals');
+ label.textContent=tr('3 PRs submitted','已提交 3 个 PR');
+ $('activity').replaceChildren(label,...publicLinks.map(([title,url],i)=>{
+  const a=link(title,'');a.href=url;
+  if(i===3)a.textContent=tr('My OpenAI MLE-Bench check ↗','我对 OpenAI MLE-Bench 的复核 ↗');
+  if(i===2)a.textContent=tr('gbench #142 · Windows JSONL test ↗','gbench #142 · Windows JSONL 测试 ↗');
+  return a
+ }));
+}
 function refresh(){
+ publicWork();
+ $('language').lang=zh?'en':'zh';
  document.documentElement.lang=zh?'zh':'en';
  set('brand',tr('AI evaluation replays','AI 评测回放'));document.title=$('brand').textContent+' · '+names[study];
  set('repo',tr('Source repository ↗','公开仓库 ↗'));set('language',tr('中文','English'));
@@ -201,9 +345,12 @@ function refresh(){
  $('tabs').replaceChildren(...names.map((name,i)=>btn(name,()=>{study=i;refresh();$('tabs').children[i].focus({preventScroll:true})},study===i)));
  const [heading,intro,limit]=copy();set('headline',heading);set('intro',intro);set('scope',limit);
  set('limit',tr('What the test covers','验证范围'));set('source',tr('Evidence','实测证据'));
- set('footer',tr('Independent offline replay. Links open the pinned public records.','独立离线回放。外部链接指向固定版本的公开记录。'));
+ set('footer',tr('Independent offline replay. Study data links use a fixed revision.','独立离线回放。研究数据链接指向固定版本。'));
  set('raw',tr('Inspect the recorded data','展开原始数据'));$('details').open=false;
  $('links').replaceChildren(link(tr('Study notes','研究说明'),paths[study].split('/')[0]+'/README.md'),link(paths[study].split('/')[1],paths[study]));
+ if(study===5)$('links').append(link('boundaries.csv','deepinfer/boundaries.csv'));
+ if(study===7)$('links').append(link(tr('Arithmetic checker','算术校验脚本'),'kimi/verify.py'));
+ if(study===2)$('links').append(link(tr('GPU validation plan · not run','GPU 验证计划 · 尚未实测'),'hardware/README.md'));
  board();
  set('choose',study===4?tr('Pair','配对'):study===3?tr('File','文件'):tr('Case','用例'));
  $('choice').replaceChildren(...data[study].map((r,i)=>new Option(describe(r,i),String(i))));
@@ -217,4 +364,4 @@ refresh();
 </script>
 </body></html>'''
 payload=json.dumps(records,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-OUT.write_text(html.replace("@URL@", URL).replace("@REV@", REV).replace("@DATA@",payload),encoding="utf8",newline="\n")
+OUT.write_text(html.replace("@URL@", URL).replace("@REV@", REV).replace("@SHORT@", REV[:8]).replace("@DATA@",payload),encoding="utf8",newline="\n")

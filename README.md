@@ -2,13 +2,13 @@
 
 When can an automated run look successful while its result is missing or incomplete? Each study pins the source revision, changes one behavior and records what still goes wrong.
 
-[Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
+[Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
 [![DeepSeek 3FS, 14 structural pairs. Five false successes become reported failures. Seven valid matrices and two already reported failures are preserved.](3fs/placement.png)](3fs/)
 
 **Start with [the five-node case](3fs/).** Every node can meet two peers, but the requested placement requires it to meet four. The original command tries twice, logs both failures and returns success without writing a matrix. The candidate propagates the last error. Two other cases genuinely recover on a third attempt.
 
-The [interactive explorer](index.html) puts the first five studies side by side. Open the downloaded HTML locally and switch between English and Chinese. It needs no account, packages or network connection. The additional studies below include separate tables and offline checks.
+The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all eight studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
 
 ## Upstream work
 
@@ -50,7 +50,7 @@ The audit works offline. It checks the Kimi schedules using exact fractions and 
 
 ## 中文摘要
 
-[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。可切换首批五项研究、逐条看原始数值。新增的两项判分与报告研究各有独立数据表。
+[在线查看八项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
 
 先看 [3FS 第 1 组](3fs/results.csv)。五个节点中，每个节点最多和两个同伴配对，却要求覆盖四个同伴。原命令两次求解都失败，没生成矩阵，退出码仍为 0。改动只在用尽重试机会后抛出最后一次错误。另两组直到第三次才找到解，改动前后都能正常输出。
 
