@@ -12,6 +12,8 @@ The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts a
 
 **New · [Explore all 465 automatic 3FS first windows](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/).** Inspect 374 explicit layouts, 72 rectangle contradictions and 19 additional exclusions. Both hosts checked all layouts against the original model in two formulations. In a [separate solver replay](3fs/intersections/) each host made 20 backend calls instead of 44, preserving all 20 successful pairs. [Offline page](3fs/intersections/index.html) · [CSV](3fs/intersections/classifications.csv)
 
+**[Check a downloaded 3FS layout](3fs/intersections/FIRST_USE.md)** with the offline checker. From v0.2.1, use `--layout FILE` and confirm that the output says `"scope": "single"`. A bare filename now fails.
+
 ## Upstream work
 
 | Contribution | Evidence sent |
@@ -83,5 +85,7 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 - [Kimi](kimi/) 的 26 组限量续跑中，原版 9 组均分偏高、9 组偏低、8 组相等。另 9 组诊断保留旧记录缺少标识时仍会混入过期分数的例子。
 
 已向 3FS、Gemini、gbench 各提交一份修改，在 OpenAI MLE-Bench #169 公开复核了他人的提案。可在[上游记录](#upstream-work)查看进展。[单卡计划](hardware/) 提议申请一张 80 GB 级 GPU，最多四个 GPU 小时。目前只用合成记录测过校验程序。
+
+从 v0.2.1 起，[下载的单份布局](3fs/intersections/FIRST_USE.md)可用 `layouts.py --layout 文件名` 单独验证。输出中 scope 应为 single。初筛表的 open 只说明第一步没有排除该项，完整结论见[最终分类表](3fs/intersections/classifications.csv)。
 
 上面的命令可离线核对数据。完整实跑方式见各项目目录。本轮聚焦 CPU 侧的结果可信度。这里的数字不能用来估算 GPU 性能或生产事故率。

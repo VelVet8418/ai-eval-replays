@@ -298,6 +298,7 @@ def new_studies():
                       for r in group) == stops["timeout_then_success"], "recovery after timeout")
     check(json.loads(command(folder, "audit.py")) == summary["comparison"], "independent audit")
     command(folder, "rectangles.py", "--check")
+    command(folder, "cli_test.py")
     result = json.loads(command(folder, "classify.py", "--check"))
     check(result["windows"] == 465 and result["evidence"] ==
           dict(layout=374, rectangle=72, gram=4, mod3=2, matching=1, cycles=12), "classification")

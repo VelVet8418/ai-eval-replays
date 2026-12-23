@@ -203,7 +203,11 @@ footer .links{gap:12px 18px;flex-wrap:wrap}
 #showLayout{display:inline-block;margin-top:9px;font-weight:600}
 #layout{margin-top:16px;scroll-margin:16px;padding:22px clamp(14px,3vw,32px);background:white;border:1px solid var(--line);border-radius:18px}
 #layout h3{font-size:22px}
-#numbering{font-size:14px;margin:7px 0 16px}
+#numbering{font-size:14px;margin:7px 0 12px}
+#offline{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 17px;font-size:14px}
+#offline summary{cursor:pointer;font-weight:600;color:var(--green)}
+#offline p{font-size:14px;margin:8px 0}
+#localcmd{display:block;white-space:normal;overflow-wrap:anywhere}
 #only{margin:0;width:19px;height:19px;accent-color:var(--purple)}
 #slots{overflow:auto;max-height:350px;border:1px solid var(--line);border-radius:10px;margin-top:14px}
 .slot{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:9px 12px;line-height:1.85;font-size:14px}
@@ -327,7 +331,7 @@ footer .links{gap:12px 18px;flex-wrap:wrap}
 <div class="axes">
 <label><span data-en="Disks" data-zh="盘数"></span><select id="v"></select></label>
 <label><span data-en="Group width" data-zh="每组盘数"></span><select id="k"></select></label></div>
-<div id="special"><button data-at="8,4" data-en="8 disks" data-zh="8 盘"></button><button data-at="10,5" data-en="10 disks" data-zh="10 盘"></button><button data-at="22,7" data-en="22 disks" data-zh="22 盘"></button></div>
+<div id="special"><button data-at="8,4" data-en="8 disks · 4 per group" data-zh="8 盘 · 每组 4 盘"></button><button data-at="10,5" data-en="10 disks · 5 per group" data-zh="10 盘 · 每组 5 盘"></button><button data-at="22,7" data-en="22 disks · 7 per group" data-zh="22 盘 · 每组 7 盘"></button></div>
 <div aria-live="polite" aria-atomic="true" id="evidence">
 <div id="result" class="tag"></div><h3 id="formula"></h3><strong id="finding"></strong><p id="reason"></p>
 <a href="#layout" id="showLayout" data-en="Inspect groups ↓" data-zh="逐盘查看分组 ↓" hidden></a></div>
@@ -342,6 +346,13 @@ footer .links{gap:12px 18px;flex-wrap:wrap}
 <section id="layout" hidden aria-labelledby="layoutTitle" tabindex="-1">
 <div class="between"><h3 id="layoutTitle"></h3><a id="json" data-en="Download layout JSON" data-zh="下载布局 JSON"></a></div>
 <p id="numbering" data-en="Disk numbers start at 1 here and at 0 in the JSON. Each row is a group, including repeated groups." data-zh="页面盘号从 1 开始，JSON 盘号从 0 开始。每行是一组，重复组也逐行保留。"></p>
+<details id="offline">
+<summary data-en="Check this file offline" data-zh="离线验收这份文件"></summary>
+<p data-en="Save the JSON beside layouts.py in 3fs/intersections in the extracted v0.2.1 or later release. Run from that folder with Python 3.10+." data-zh="解压 v0.2.1 或更新版的压缩包，在 3fs/intersections 里将 JSON 和 layouts.py 放在一起。进入该目录，用 Python 3.10 或更高版本执行下方命令。"></p>
+<code id="localcmd"></code>
+<p data-en="Look for scope = single and the disk and group sizes you chose. Without --layout the checker reads the archive." data-zh="确认输出中的 scope 为 single，且盘数和组宽与选择相符。省略 --layout 时会检查整个内置档案。"></p>
+<a href="https://github.com/VelVet8418/ai-eval-replays/releases" target="_blank" rel="noopener noreferrer" data-en="Get the release ZIP" data-zh="获取发行版压缩包"></a>
+</details>
 <div class="between">
 <div class="axes">
 <label><span data-en="Highlight disk" data-zh="高亮磁盘"></span><select id="disk"></select></label>
@@ -358,8 +369,8 @@ footer .links{gap:12px 18px;flex-wrap:wrap}
 <p data-en="Across 32 shapes and 288 windows, 7,273 layout representatives yielded 202 feasible windows. The earlier floor test excluded 81, rectangles another five. No feasible window was rejected in this search. These counts do not measure speed or production traffic." data-zh="32 种形状、288 个窗口共检查了 7,273 份代表布局，202 个窗口有解。原有下界判据排除 81 个，矩形判据另排除 5 个。这次穷举未误拒有解窗口。数据不能用来推算运行速度或生产负载。"></p></section></div>
 </main>
 <footer class="wrap"><span data-en="Independent DeepSeek 3FS study" data-zh="DeepSeek 3FS 独立复验"></span><div class="links">
-<a id="classes" download="classifications.csv" data-en="Download classifications" data-zh="下载分类表"></a>
-<a id="download" download="initial.csv" data-en="Download 465 windows" data-zh="下载 465 个首窗"></a>
+<a id="classes" download="classifications.csv" data-en="Final classifications · CSV" data-zh="最终分类 · CSV"></a>
+<a id="download" download="initial.csv" data-en="Initial screen · open is undecided · CSV" data-zh="初筛 · open 仍待查 · CSV"></a>
 <a href="https://github.com/VelVet8418/ai-eval-replays/tree/main/3fs/intersections" target="_blank" rel="noopener noreferrer" data-en="Proof and source" data-zh="证明与源码"></a></div></footer>
 <script id="payload" type="application/json">__DATA__</script>
 <script>
@@ -490,6 +501,8 @@ function layout(key,groups){
  if(!groups){
    $('slots').replaceChildren();
    $('json').removeAttribute('href');
+   $('json').removeAttribute('download');
+   put('localcmd','');
    $('disk').dataset.key='';
    return;
  }
@@ -499,6 +512,7 @@ function layout(key,groups){
  }
  put('layoutTitle',T('Layout for '+v+' disks, '+k+' per group',v+' 盘布局，每组 '+k+' 盘'));
  $('json').download='layout-'+v+'-'+k+'.json';
+ put('localcmd','python -I -B -S -X utf8 layouts.py --layout '+$('json').download);
  $('json').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({v,k,groups})+'\n');
  showGroups();
 }
