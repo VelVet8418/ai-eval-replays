@@ -1,0 +1,28 @@
+{
+  "reports": 21,
+  "groups": 7,
+  "competitions": 75,
+  "observed_rows": 1495,
+  "missing_cells": 80,
+  "marginals": 49,
+  "pairs": 21,
+  "paired_rows": 42,
+  "padded_paired_sd_pp": [
+    1.39038438,
+    2.87300476
+  ],
+  "padded_independent_sd_pp": [
+    7.54770834,
+    7.84071887
+  ],
+  "padded_sd_ratio": [
+    0.18162809,
+    0.36642109
+  ],
+  "padded_paired_sd_smaller": 21,
+  "complete_competitions": [
+    47,
+    75
+  ],
+  "max_abs_gap_shift_pp": 6.0141844
+}

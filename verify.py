@@ -117,6 +117,9 @@ def main():
     decoder()
     histograms()
     converter()
+    summary = json.loads(command("mle", "verify.py"))
+    check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
+    print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":
