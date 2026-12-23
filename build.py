@@ -1,4 +1,4 @@
-"""Build index.html from eight public studies. Python 3.10+, standard library only. Run from the repository root."""
+"""Build index.html from ten public studies. Python 3.10+, standard library only. Run from the repository root."""
 import csv
 import gzip
 import json
@@ -6,13 +6,18 @@ import hashlib
 import sys
 from pathlib import Path
 
-REV = "e0c131b4bc4db5da44ccfc36c1f20e13c222eb8a"
+REV = "d6f1467773debabb65ce38eaf0ad8511ab88ebfc"
 ROOT = Path(sys.argv[1]) if len(sys.argv)>1 else Path(".")
 OUT = Path(sys.argv[2]) if len(sys.argv)>2 else Path("index.html")
 URL = "https://github.com/VelVet8418/ai-eval-replays"
 
 
 PINS = {
+    "anthropic/examples.csv": "62750816b753e0543cea2cc6540699e4acfea3a623879461f80bbcc155163212",
+    "anthropic/grid.csv": "541b59037f62c47cd12379fbd385277320e46f2b54e1beba4b9a763372fa0081",
+    "anthropic/summary.csv": "dae920ea93dadb3fc83fc2dd43812d315f8e1b9cc4897072fcf9e90be947d1e4",
+    "glmv/cases.csv": "8e99b66f58798aaa3a639cba8a273c509e2fb0c7343e63b1de192b5ad63f183f",
+    "glmv/native-windows.json": "55c38600c1bea3506648fa64dc81924836574780c4ae2b23b880e76df6d075ae",
     "kimi/runs.csv": "148980c8d67ba40171a34e7c1f5da5357a0f6637f2d97224aff48a4d53cdebf5",
     "3fs/results.csv": "52924aa5817366d8860458608f7f86fa66efc911177c66e11a918ff62eeb71c3",
     "deepspec/cases.csv": "dd1eb07099680f100f057ea83c26b4247d87e13470b9ab1b871475b84edd5b52",
@@ -54,6 +59,89 @@ assert (len(grid),len(boundaries),len(reports)) == (32,18,34)
 runs = read("kimi/runs.csv")
 assert len(runs) == 35
 records.extend([grid+boundaries,reports,runs])
+
+
+def geoquest_cases():
+    rows = read("glmv/cases.csv")
+    native = json.loads(pinned("glmv/native-windows.json"))
+    names = ["full", "partial", "zero", "length_50", "length_51"]
+    assert len(rows) == 2 * len(names)
+    groups = [rows[:5], rows[5:]]
+    pairs = []
+    for index, (a, b) in enumerate(zip(*groups)):
+        assert a["case"] == b["case"] == names[index]
+        assert a["length"] == b["length"] and a["scripted"] == b["scripted"]
+        eligible = int(a["length"]) <= 50
+        assert bool(a["scripted"]) == eligible
+        assert a["direct"] == ("ValueError" if eligible else "0.0")
+        assert a["batch_calls"] == "0" and float(a["batch"]) == 0
+        assert int(b["batch_calls"]) == int(eligible)
+        assert b["batch"] == b["direct"] == (a["scripted"] or "0.0")
+        pairs.append([a, b])
+    # The native run appends one language control to the five CSV cases.
+    mixed = []
+    for group, version, key in zip(groups, ["base", "probe"], ["base", "candidate"]):
+        run = native[key]
+        assert all(r["version"] == version for r in group)
+        assert run["direct"] == ["ValueError" if r["direct"] == "ValueError" else float(r["direct"]) for r in group]
+        assert run["batch"] == [float(r["batch"]) for r in group] + [0.0]
+        assert run["batch_calls"] == sum(int(r["batch_calls"]) for r in group)
+        assert run["language_mix_pass"] == [1] * len(names) + [0]
+        assert run["repeat"] == run["batch"][:1] and run["vqa_exact"] == [1, 1]
+        mixed.append(dict(version=key, case="mixed", batch=run["batch"][-1],
+                          language_mix_pass=run["language_mix_pass"][-1],
+                          repeat=run["repeat"], vqa_exact=run["vqa_exact"]))
+    return pairs + [mixed]
+
+
+records.append(geoquest_cases())
+
+
+
+def skills_examples():
+    from collections import Counter
+    from itertools import product
+    from math import comb
+
+    def scores(row):
+        n = int(row["attempts_each"])
+        v = tuple(int(row[k]) for k in ("positive_1", "positive_2", "negative_1", "negative_2"))
+        passed = sum(2*c >= n if i < 2 else 2*c > n for i,c in enumerate(v))
+        correct = sum(v)
+        assert int(row["passed"]) == passed and int(row["correct"]) == correct
+        assert row["candidate_queries"] == f"{passed}/4"
+        assert row["candidate_attempts"] == row["original_test"] == f"{correct}/{4*n}"
+        return v, (passed, correct)
+
+    rows = read("anthropic/grid.csv")
+    summary = read("anthropic/summary.csv")
+    assert len(rows) == 1649 and [int(s["attempts_each"]) for s in summary] == [1,2,3,5]
+    for s in summary:
+        n = int(s["attempts_each"])
+        subset = [scores(r) for r in rows if int(r["attempts_each"]) == n]
+        assert sorted(v for v,_ in subset) == list(product(range(n+1), repeat=4))
+        counts = Counter(t for _,t in subset)
+        opposite = sum(x*y for (a,b),x in counts.items() for (c,d),y in counts.items() if a<c and b>d)
+        both = sum(comb(w,2) for w in counts.values())
+        ties = [sum(comb(w,2) for w in Counter(t[i] for _,t in subset).values())-both for i in (0,1)]
+        pairs = comb(len(subset),2)
+        same = pairs-opposite-both-sum(ties)
+        assert [len(subset),pairs,same,opposite,*ties,both] == [
+            int(s[k]) for k in ("vectors","pairs","same","opposite","queries_tie","attempts_tie","both_tie")]
+    examples = read("anthropic/examples.csv")
+    assert len(examples) == 8
+    pairs = list(zip(examples[::2], examples[1::2]))
+    for i,(a,b) in enumerate(pairs,1):
+        assert int(a["pair"]) == int(b["pair"]) == i
+        assert a["iteration"] == "A" and b["iteration"] == "B"
+        assert a["attempts_each"] == b["attempts_each"] == "3"
+        assert a["best"] == b["best"] == ("A" if scores(a)[1][0] >= scores(b)[1][0] else "B")
+    return pairs, summary
+
+
+skills, strata = skills_examples()
+records.append(skills)
+
 html = r'''<!doctype html>
 <html lang="en">
 <head>
@@ -66,7 +154,7 @@ html = r'''<!doctype html>
 :root{--paper:#f6f6fa;--ink:#211e38;--sub:#54536a;--violet:#543bbe;--dark:#272047;--line:#dedce8;--mint:#9be1d0;--peach:#ffba91}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{color:var(--violet);text-underline-offset:4px;text-decoration-thickness:1px}button:hover,a:hover{opacity:.8}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9879ff;outline-offset:3px}
-.wrap{width:min(1120px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.brand,.top,.actions,nav,.legend,.picker,footer,.footlinks{display:flex;align-items:center}.top,footer{justify-content:space-between}.top{padding:20px 0 16px}.brand{font-size:21px;font-weight:700;letter-spacing:-.65px;gap:12px}.brand svg{width:34px;height:34px}.actions{gap:22px;font-size:14px}.actions button{padding:5px 13px;border:1px solid var(--line);border-radius:8px}.actions a{text-decoration:none;color:var(--sub)}nav{gap:32px;flex-wrap:wrap}nav button{font-weight:600;color:var(--sub);font-size:15px;min-height:46px;border-bottom:3px solid transparent}nav [aria-pressed=true]{color:var(--violet);border-color:currentColor}
+.wrap{width:min(1120px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.brand,.top,.actions,nav,.legend,.picker,footer,.footlinks{display:flex;align-items:center}.top,footer{justify-content:space-between}.top{padding:20px 0 16px}.brand{font-size:21px;font-weight:700;letter-spacing:-.65px;gap:12px}.brand svg{width:34px;height:34px}.actions{gap:22px;font-size:14px}.actions button{padding:5px 13px;border:1px solid var(--line);border-radius:8px}.actions a{text-decoration:none;color:var(--sub)}nav{gap:clamp(12px,2.4vw,32px);flex-wrap:wrap}nav button{font-weight:600;color:var(--sub);font-size:15px;min-height:46px;border-bottom:3px solid transparent}nav [aria-pressed=true]{color:var(--violet);border-color:currentColor}
 .intro{display:grid;grid-template-columns:1.12fr 1fr;gap:60px;align-items:center;padding:40px 0 32px}
 h1,h2,p{margin:0}h1{font-size:clamp(40px,4.25vw,65px);letter-spacing:-.058em;line-height:1.04;text-wrap:balance}html:lang(zh) h1{font-size:clamp(34px,3.5vw,49px);line-height:1.2;letter-spacing:-.05em}
 p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden}
@@ -90,7 +178,7 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 .context code{font:600 15px/1.6 Consolas,monospace;color:var(--violet);background:#f2effe;padding:3px 6px;border-radius:4px;overflow-wrap:anywhere}
 #view .pair small{line-height:1.6}
 #view .context{overflow-wrap:anywhere}
-@media(max-width:800px){nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 5px}nav button{grid-column:span 3;min-height:39px;text-align:center}#highlights h2{width:100%}}
+@media(max-width:900px){#highlights h2{width:100%}}
 @media(max-width:440px){.select{min-width:0}.select select{max-width:100%;width:0;flex:1 1 0}#highlights{display:grid;grid-template-columns:1fr 1fr;gap:8px}#highlights h2{grid-column:1/-1}#highlights button{font-size:13px;padding:8px 9px}nav button{font-size:13px}.board#highlights{padding:14px}.pair .value{overflow-wrap:normal;word-break:normal;font-size:20px}.pair small{overflow-wrap:anywhere}}
 @media(max-width:355px){nav button{font-size:12px}.pair .value{font-size:18px}}
 
@@ -109,6 +197,12 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 #record:focus-visible{outline:3px solid var(--violet)}
 @media(max-width:660px){#activity{display:grid;grid-template-columns:1fr 1fr;gap:1px 9px;font-size:13px;padding:8px 11px;margin-top:10px}#activity h2{grid-column:1/-1;font-size:13px}#activity a{line-height:1.4}#activity+.intro{padding-top:18px}.schedule{font-size:13px}.schedule code{letter-spacing:1px}.schedule td,.schedule th{padding:8px 3px}}
 @media(max-width:440px){.schedule{font-size:12px}.schedule code{letter-spacing:0}.schedule th,.schedule td{padding:7px 2px}#activity{font-size:12px}}
+.ranks tbody tr:last-child{background:transparent}
+.ranks tbody tr.current{background:#f3f1fa}
+.rank-note{display:block;margin-top:9px;color:var(--sub)}
+#precheck{margin-top:12px}
+@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 5px}nav button{text-align:center;min-height:39px}}
+@media(max-width:510px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{min-height:36px}}
 </style>
 </head>
 <body>
@@ -123,7 +217,7 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 <div class="picker" id="picker"><div class="select"><label for="choice" id="choose"></label><select id="choice"></select></div><div id="switch"></div><div class="step"><button id="prev">←</button><span id="count"></span><button id="next">→</button></div></div>
 <div id="view" aria-live="polite"></div>
 </section>
-<section class="bottom"><div><h2 id="limit"></h2><p id="scope"></p></div><div><h2 id="source"></h2><div class="footlinks" id="links"></div><details id="details"><summary id="raw"></summary><pre tabindex="0" id="record"></pre></details></div></section>
+<section class="bottom"><div><h2 id="limit"></h2><p id="scope"></p><p id="precheck" hidden></p></div><div><h2 id="source"></h2><div class="footlinks" id="links"></div><details id="details"><summary id="raw"></summary><pre tabindex="0" id="record"></pre></details></div></section>
 <footer><span id="footer"></span><a href="@URL@/tree/@REV@" target="_blank" rel="noopener noreferrer">GitHub · @SHORT@ ↗</a></footer>
 </main>
 <script type="application/json" id="data">@DATA@</script>
@@ -131,17 +225,86 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 'use strict';
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
 let zh=false,study=0,variant=3;
-const pos=[0,3,0,28,0,34,28,3], tr=(en,cn)=>zh?cn:en;
-const names=['3FS','DeepSpec','gbench','Gemini','MLE-Bench','DeepInfer','GPT-OSS','Kimi'];
-const paths=['3fs/results.csv','deepspec/cases.csv','gbench/decisions.jsonl.gz','gemini/cases.csv','mle/paired.csv','deepinfer/grid.csv','gpt-oss/rows.jsonl','kimi/runs.csv'];
+const pos=[0,3,0,28,0,34,28,3,2,0], tr=(en,cn)=>zh?cn:en;
+const names=['3FS','DeepSpec','gbench','Gemini','MLE-Bench','DeepInfer','GPT-OSS','Kimi','GLM-V','Anthropic'];
+const paths=['3fs/results.csv','deepspec/cases.csv','gbench/decisions.jsonl.gz','gemini/cases.csv','mle/paired.csv','deepinfer/grid.csv','gpt-oss/rows.jsonl','kimi/runs.csv','glmv/cases.csv','anthropic/examples.csv'];
 const families={exhaust:['Retries exhausted','重试用尽'],direct:['Immediate solution','直接求解成功'],recover:['Recovered on retry','重试后成功'],stop:['Retries disabled','禁用重试'],deadline:['Time limit probe','限时探测']};
 const faults={ok:['Valid input','正常输入'],bad_line:['Malformed JSON','JSON 损坏'],bad_first:['Bad first line','首行损坏'],missing_shard:['Missing shard','分片缺失'],interrupt:['Interrupted','中断'],invalid_turn:['Empty turn','空内容']};
 const verdicts={pass:['Pass','通过'],fail:['Fail','失败'],inconclusive:['Inconclusive','无法判定']};
 const set=(name,text)=>$(name).textContent=text;
 function btn(label,action,pressed){let b=document.createElement('button');b.textContent=label;b.onclick=action;b.setAttribute('aria-pressed',String(pressed));return b}
-function link(label,path){let a=document.createElement('a');a.href='@URL@/blob/@REV@/'+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';return a}
+function link(label,path){let a=document.createElement('a');a.href='@URL@/'+(path.endsWith('/')?'tree':'blob')+'/@REV@/'+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';return a}
 function fmt(x){return Number(x).toLocaleString('en-US')}
-function copy(){return [
+const geoLabels={
+ full:['Full credit','满分'],partial:['Partial credit','部分得分'],zero:['Scripted zero','预设零分'],
+ length_50:['50 characters','50 个字符'],length_51:['51 characters','51 个字符'],mixed:['Language filter','混合语言过滤']
+};
+function geoCopy(){
+ const eligible=data[8].filter(([r])=>r.scripted);
+ const calls=i=>eligible.reduce((n,p)=>n+Number(p[i].batch_calls),0);
+ const failed=eligible.filter(([r])=>r.direct==='ValueError'&&Number(r.batch)===0).length;
+ return [tr('Did the judge see it?','裁判收到答案了吗？'),
+ tr('GeoQuest returned zero on '+failed+' of '+eligible.length+' eligible answers after a template error. Aligning the field names raised calls to the local mock judge from '+calls(0)+' to '+calls(1)+'.',
+ 'GeoQuest 的 '+eligible.length+' 个合规答案中，有 '+failed+' 个因模板报错被记为零分。对齐字段名后，本地模拟裁判的调用次数从 '+calls(0)+' 次增至 '+calls(1)+' 次。'),
+ tr('Synthetic answers and fixed scores. The local mock judge checks the rendered prompt. The Windows run loaded the full YAML configuration. No live model was called. Custom prompts may need separate checks.',
+ '使用合成答案和预设分数。本地模拟裁判会核对完整提示词。Windows 实测加载了完整 YAML 配置，全程未调用真实模型。自定义模板需要单独验证。')];
+}
+function geoView(row){
+ const a=row[0],mixed=a.case==='mixed';
+ const context=mixed?tr('Windows · full configuration · same answer with bilingual reasoning','Windows 完整配置 · 在同一个答案前加入中英文推理段落'):
+   tr('Answer length ','答案长度 ')+a.length+tr(' characters',' 个字符')+' · '+(a.scripted?tr('Mock score ','模拟分数 ')+a.scripted:tr('Over the length limit','超出长度上限'));
+ const values=row.map((r,i)=>{
+   const bad=r.direct==='ValueError';
+   const trace=mixed?tr('Blocked before extraction','提取前已拦截'):
+     tr('Mock calls ','模拟调用次数 ')+r.batch_calls+'<br>'+tr('Direct result ','直接调用 ')+escapeText(r.direct);
+   return pair(i?last():first(),tr('Score ','得分 ')+Number(r.batch),trace,bad?'alert':Number(r.batch_calls)?'pass':'neutral');
+ }).join('');
+ const note=mixed?
+   tr('The language filter stops both runs. Without the mixed text the same answer scores '+row[0].repeat[0]+' and '+row[1].repeat[0]+'. Both VQA exact matches still earn full credit in each version.',
+      '两版都被语言过滤器拦截。移除混合语言段落后，同一答案在原版得 '+row[0].repeat[0]+' 分，候选版得 '+row[1].repeat[0]+' 分。两版的两条 VQA 精确匹配对照都得满分。'):
+   a.case==='length_51'?tr('Both versions stop before checking the template. Compare the 50-character answer at the limit.','两版都在检查模板之前返回零分。可切换到刚好 50 个字符的答案对照。'):
+   a.case==='zero'?tr('The scores look identical. Only the candidate reached the mock judge and received the scripted zero. The baseline caught a template error and substituted zero.','两版分数相同。候选版收到了模拟裁判预设的零分，原版则因捕获模板异常而补零。'):
+   tr('The baseline requires question and label. The configured prompt uses place_name and address. The batch scorer catches the mismatch and records zero. Both templates require predict.',
+      '原版检查 question 和 label，配置中的提示词使用 place_name 和 address。批量评分捕获异常后记为零分。两版都要求 predict 字段。');
+ return '<p class="context">'+context+'</p><div class="values">'+values+'</div><p class="note">'+note+'</p>';
+}
+
+const strata=@STRATA@;
+const comparisons=[['Opposite rankings','排名相反'],['Reverse order','交换顺序'],['Query tie','按题打平'],['Same winner','排名一致']];
+function skillsCopy(){
+ const [a,b]=data[9][0],sample=strata.find(r=>r.attempts_each===a.attempts_each);
+ return [tr('Why does '+a.original_test+' beat '+b.original_test+'?',a.original_test+' 为什么赢了 '+b.original_test+'？'),
+ tr('Anthropic’s skill-creator selects the description that passes more queries. Its Test column counts correct attempts. The rankings reversed in '+fmt(sample.opposite)+' of '+fmt(sample.pairs)+' pairs with three attempts per query.',
+ 'Anthropic 的 skill-creator 按通过题数选优，报表的 Test 列却统计答对的尝试次数。每题试三次时，'+fmt(sample.pairs)+' 对组合中有 '+fmt(sample.opposite)+' 对的两种排名相反。'),
+ tr('Four held-out queries, two positive and two negative. The replay uses scripted outcomes and calls no model. Each count vector has equal weight. These counts cannot estimate real-world frequency. The proposed labels preserve the original selection and highlight.',
+ '四道留出题，两正两负。离线回放采用预设结果，未调用模型。每种正确次数组合等权计入，无法据此估计实际发生率。建议补丁标明两种口径，保留原有选优规则和高亮。')];
+}
+function skillsView(row){
+ const [a,b]=row,context=tr('Three attempts per query. Two correct attempts pass a query.','每题尝试三次，答对至少两次即通过。');
+ const values=row.map(r=>{
+   const selected=r.iteration===r.best;
+   const perQuery=[r.positive_1,r.positive_2,r.negative_1,r.negative_2].join(' · ');
+   return pair(tr('Description ','描述 ')+r.iteration+(selected?tr(' · selected',' · 选中'):''),
+       r.candidate_queries,
+       tr('Queries passed','通过题数')+'<br>'+tr('Correct attempts ','正确尝试 ')+r.candidate_attempts+
+       '<br>'+tr('By query ','各题答对次数 ')+perQuery,selected?'pass':'');
+ }).join('');
+ const winner=a.best,other=winner==='A'?'B':'A';
+ const note=a.passed===b.passed?
+   tr('Both descriptions pass all four queries. The optimizer keeps the earlier one, A, even though B has more correct attempts.','两条描述都通过四题。B 的正确尝试更多，优化器在通过题数相同时保留先出现的 A。'):
+   (Number(a.passed)-Number(b.passed))*(Number(a.correct)-Number(b.correct))<0?
+   tr(winner+' passes all four queries. '+other+' gets more attempts right but misses the last query twice. The original Test column shows only the attempt count. The highlighted winner is correct.',
+     winner+' 通过了全部四题。'+other+' 的正确尝试更多，但最后一题错了两次。原报表 Test 列只显示尝试口径，选优高亮是正确的。'):
+   tr('A gets every attempt right and B misses every one. Both measures favor A.','A 每次都答对，B 每次都答错。两种口径都选 A。');
+ const headers=[tr('Tries per query','每题次数'),tr('Pairs','组合对数'),tr('Opposite','排名相反'),tr('Tied¹','打平¹')];
+ const table='<table class="schedule ranks"><caption>'+tr('Rankings across all pairs of distinct count vectors','不同正确次数组合两两比较的排名')+'</caption><thead><tr>'+
+  headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+  strata.map(s=>'<tr'+(s.attempts_each===a.attempts_each?' class="current"':'')+'><th scope="row">'+s.attempts_each+'</th><td>'+fmt(s.pairs)+'</td><td>'+fmt(s.opposite)+'</td><td>'+fmt(Number(s.queries_tie)+Number(s.attempts_tie)+Number(s.both_tie))+'</td></tr>').join('')+
+  '</tbody></table><small class="rank-note">'+tr('¹ At least one measure ties. All remaining pairs have the same strict ranking.','¹ 至少一种口径打平。扣除打平和排名相反的组合后，其余均为同序。')+'</small>';
+ return '<p class="context">'+context+'</p><div class="values">'+values+'</div><p class="note">'+note+'</p>'+table;
+}
+
+function copy(){if(study===9)return skillsCopy();if(study===8)return geoCopy();return [
 [tr('Exit 0. No matrix.','退出码为 0，矩阵却没生成。'),tr('Five of 14 placement cases ended in silent failure. A one-line change to the 3FS command reported all five failures and preserved all seven valid matrices.','14 组放置对照中，3FS 有 5 组未生成矩阵却报告成功。改动一行后，5 组都能报告失败，7 组有效矩阵全部保留。'),tr('Real HiGHS solver, synthetic inputs, sequential placement only. The two time-limit probes are separate from the 14 structural cases. Host load can affect them. An old matrix may survive a failed rerun.','使用真实 HiGHS 求解器与合成输入，仅覆盖顺序放置。两组限时探测受机器负载影响，单独列出。失败重跑后旧矩阵仍可能存在。')],
 [tr('One row too far.','多读了一行。'),tr('Six clean conversions needed 27 rows. PR #100 reduced reads from 33 to 27. PR #101 let all four interrupted conversions retry at the same path after the input was repaired.','6 次正常转换共需 27 行。#100 将读取从 33 行降至 27 行。输入修复后，#101 让 4 类中断都能用原路径重试。'),tr('Six real local files, two synthetic rows each. Shard lookups were simulated. The combination is a local three-way merge. Every version reads a first line even at a zero or negative limit.','6 个本地文件各含 2 条合成记录，分片请求由替身模拟。组合版为本地三方合并。上限为零或负数时，各版仍会取首行。')],
 [tr('Which clock decides?','以哪一端的计时为准？'),tr('Of 864 synthetic histogram pairs with non-finite counts, rejection rose from 576 to 864. Client fallback changed 192 passes to failures and 384 failures to passes.','864 对合成直方图含非有限计数，拒绝数从 576 升至 864。回退到客户端后，192 次从通过变为失败，384 次从失败变为通过。'),tr('Selected rows from 19,008 paired decisions. The grid tests a 10 ms P99 limit with synthetic summaries. It cannot establish live throughput or incident rates. Both versions accepted all 24 pairs missing both overflow buckets.','以下从 19,008 组成对判定中选取代表行。用合成汇总值检验 10 毫秒 P99 门限，不能推断线上吞吐或故障率。两侧都缺溢出桶的 24 对数据仍全部被接受。')],
@@ -156,6 +319,8 @@ function escapeText(s){let node=document.createElement('span');node.textContent=
 function sign(r){return {unsigned:tr('Unsigned','无符号'),plus:tr('Plus','正号'),ascii:tr('ASCII minus','半角负号'),unicode:tr('Unicode minus','数学负号')}[r.sign]}
 function wrapper(r){return r.format==='boxed'?tr('Boxed','方框'):tr('Tail','末尾')}
 function special(i){
+ if(i===9)return comparisons.map((labels,n)=>[n,tr(...labels)]);
+ if(i===8)return data[8].map(([r],n)=>[n,tr(...geoLabels[r.case])]);
  if(i===5)return [[34,tr('Minus fixed','保留负号')],[35,tr('Cutoff miss','截断漏判')],[14,tr('Negative zero','负零')],[40,tr('Unrated','仅观察')]];
  if(i===6)return [[28,tr('False zero','假零分')],[27,tr('Real zero','真实零分')],[18,tr('Rounding','舍入')],[33,tr('Same label','同名指标')]];
  if(i===7)return [[3,tr('Too high','均分偏高')],[16,tr('Too low','均分偏低')],[26,tr('Hidden split','分组相抵')],[34,tr('Missing IDs','缺少 ID')]];
@@ -195,6 +360,8 @@ function scheduleView(r){
 }
 
 function describe(row,i){
+ if(study===9)return tr(...comparisons[i]);
+ if(study===8)return tr(...geoLabels[row[0].case]);
  if(study===7)return scheduleLabel(row);
  if(study===5){
   if(i>=32)return row.body+(row.trailing_spaces!=='0'?' · '+row.trailing_spaces+tr(' spaces',' 个空格'):'');
@@ -240,6 +407,8 @@ function pair(name,value,note,color='',extra=''){
 }
 function detailsFor(row){
  let context,note,values;
+ if(study===9)return skillsView(row);
+ if(study===8)return geoView(row);
  if(study===7)return scheduleView(row);
  if(study===0){
   const a=row[0];
@@ -351,8 +520,18 @@ function refresh(){
  if(study===5)$('links').append(link('boundaries.csv','deepinfer/boundaries.csv'));
  if(study===7)$('links').append(link(tr('Arithmetic checker','算术校验脚本'),'kimi/verify.py'));
  if(study===2)$('links').append(link(tr('GPU validation plan · not run','GPU 验证计划 · 尚未实测'),'hardware/README.md'));
+ $('precheck').hidden=study!==0;
+ if(study===0){
+  set('precheck',tr('A separate local precheck outside PR #539 cut solver calls from 36 to 12 on each platform. Windows and Linux each ran 20 pairs and retained all 12 successful pairs. These counts measure calls only.','独立于 PR #539 的本地预检在 Windows 和 Linux 上各跑了 20 对样例。每个平台的求解器后端调用均从 36 次降至 12 次，12 对有解样例全部保留。这里只统计调用次数，未测加速比。'));
+  $('links').append(link(tr('Placement grid','放置参数网格'),'3fs/grid/'),link(tr('Separate precheck','独立预检'),'3fs/precheck/'));
+ }
+ if(study===9)$('links').append(link(tr('All count vectors','全部次数组合'),'anthropic/grid.csv'),link(tr('Rankings','排名统计'),'anthropic/summary.csv'),link(tr('Replay','回放脚本'),'anthropic/replay.py'),link(tr('Arithmetic checker','算术校验脚本'),'anthropic/verify.py'),link(tr('Display patch','显示补丁'),'anthropic/report.patch'));
+ if(study===2)$('links').append(link(tr('JSONL test on Linux','Linux 下的 JSONL 测试'),'gbench/jsonl-linux.md'));
+ if(study===3)$('links').append(link(tr('Decoder review','解码复核'),'gemini/review/'));
+ if(study===4)$('links').append(link(tr('Sensitivity analysis','敏感性分析'),'mle/sensitivity/'));
+ if(study===8)$('links').append(link(tr('Windows results','Windows 结果'),'glmv/native-windows.json'),link(tr('Native check','原生校验脚本'),'glmv/native.py'),link(tr('Local patch','本地补丁'),'glmv/geoquest.patch'));
  board();
- set('choose',study===4?tr('Pair','配对'):study===3?tr('File','文件'):tr('Case','用例'));
+ set('choose',study===9?tr('Pair','配对'):study===4?tr('Pair','配对'):study===3?tr('File','文件'):tr('Case','用例'));
  $('choice').replaceChildren(...data[study].map((r,i)=>new Option(describe(r,i),String(i))));
  $('switch').replaceChildren(...(study===1?['#100','#101',tr('Both','合并')].map((t,i)=>btn(t,()=>{variant=i+1;choose(pos[study])},i+1===variant)):[]));
  for(const [id,en,cn]of [['prev','Previous record','上一条'],['next','Next record','下一条']])$(id).setAttribute('aria-label',tr(en,cn));
@@ -364,4 +543,4 @@ refresh();
 </script>
 </body></html>'''
 payload=json.dumps(records,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-OUT.write_text(html.replace("@URL@", URL).replace("@REV@", REV).replace("@SHORT@", REV[:8]).replace("@DATA@",payload),encoding="utf8",newline="\n")
+OUT.write_text(html.replace("@URL@", URL).replace("@REV@", REV).replace("@SHORT@", REV[:8]).replace("@STRATA@",json.dumps(strata,separators=(",",":"))).replace("@DATA@",payload),encoding="utf8",newline="\n")
