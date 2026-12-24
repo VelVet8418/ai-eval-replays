@@ -2,7 +2,9 @@
 
 [Linux cross-check of the submitted file](jsonl-linux.md) · All 98 tests in the file passed. A text-normalizing reader escaped the old Linux test and failed the new CRLF assertion.
 
-[Submitted test in gbench #142](https://github.com/google-deepmind/gbench/pull/142) · [Exact submitted patch](windows-jsonl-submitted.patch)
+[Merged PR #142](https://github.com/google-deepmind/gbench/pull/142) · [Review](https://github.com/google-deepmind/gbench/pull/142#pullrequestreview-6484884565) · [Commit on main](https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0) · [Exact submitted patch](windows-jsonl-submitted.patch)
+
+Google DeepMind merged this test on 23 December 2026 UTC. [Twelve checks succeeded and four were skipped](https://github.com/google-deepmind/gbench/pull/142/checks). The change touched one test file. Production hashing and the stress benchmark were unchanged.
 
 The submitted revision names the expected CRLF digest in a local variable to keep the assertion short. I repeated the original failure, the fix, the deliberately incorrect reader and all 98 tests in the file on Windows against that revision. The leak check passed. Ruff still reported the same existing diagnostics in the package and the same 103 in this file after allowing for shifted line numbers. The 219-test combined run below used the earlier formatting and a separate, unsubmitted histogram change.
 

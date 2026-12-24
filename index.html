@@ -352,11 +352,11 @@ function choose(i){
 const publicLinks=[["3FS #539", "https://github.com/deepseek-ai/3FS/pull/539"], ["Gemini #1700", "https://github.com/google-gemini/cookbook/pull/1700"], ["gbench #142", "https://github.com/google-deepmind/gbench/pull/142"], ["MLE-Bench #169", "https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781"]];
 function publicWork(){
  const label=$('signals');
- label.textContent=tr('3 PRs submitted','已提交 3 个 PR');
+ label.textContent=tr('Upstream work','上游贡献');
  $('activity').replaceChildren(label,...publicLinks.map(([title,url],i)=>{
   const a=link(title,'');a.href=url;
   if(i===3)a.textContent=tr('My OpenAI MLE-Bench check ↗','我对 OpenAI MLE-Bench 的复核 ↗');
-  if(i===2)a.textContent=tr('gbench #142 · Windows JSONL test ↗','gbench #142 · Windows JSONL 测试 ↗');
+  if(i===2)a.textContent=tr('gbench #142 merged ↗','gbench #142 已合并 ↗');
   return a
  }));
 }

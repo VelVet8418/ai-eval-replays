@@ -28,14 +28,16 @@ The two new patches are independent of the submitted exit-status fix. [Combined 
 
 ## Upstream work
 
-| Contribution | Evidence sent |
+**Merged into Google DeepMind gbench.** [PR #142](https://github.com/google-deepmind/gbench/pull/142) fixed a Windows test that wrote CRLF bytes but expected the digest of LF bytes. The test now checks both byte sequences. [Review](https://github.com/google-deepmind/gbench/pull/142#pullrequestreview-6484884565) · [Commit on main](https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0)
+
+| Contribution | What was tested |
 |---|---|
 | [DeepSeek 3FS #539](https://github.com/deepseek-ai/3FS/pull/539) | Report exhausted placement retries. [Two platforms](3fs/) reproduced the same CLI traces. |
 | [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) | Surface decoder errors and [six additional exception paths](gemini/review/). [34 audio fixtures](gemini/) agreed on PCM and CLI outcomes on both platforms. |
 | [DeepMind gbench #142](https://github.com/google-deepmind/gbench/pull/142) | Pin JSONL fixture bytes on Windows. The [98-test file](gbench/windows.md) covers explicit LF and CRLF. [Linux mutation check](gbench/jsonl-linux.md). |
 | [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781) | Independent review of another author's PR. All 224 existing numeric fields matched. [Author's reply](https://github.com/openai/mle-bench/pull/169#issuecomment-7984509787). |
 
-Follow those threads for review or merge status. The histogram proposal below is separate from gbench #142.
+Only the JSONL test was merged in #142. The histogram experiment below is independent. Follow the linked threads for current review status.
 
 ## Beyond the submitted changes
 
@@ -100,7 +102,7 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 - [智谱 GLM-V](glmv/) 的 GeoQuest 提示词校验和格式化字段不一致。4 个合规答案都在调用裁判前变成零分。修正后都进入了本地模拟裁判，其中一次预设得分确实为零。
 - [Kimi](kimi/) 的 26 组限量续跑中，原版 9 组均分偏高、9 组偏低、8 组相等。另 9 组诊断保留旧记录缺少标识时仍会混入过期分数的例子。
 
-已向 3FS、Gemini、gbench 各提交一份修改，在 OpenAI MLE-Bench #169 公开复核了他人的提案。可在[上游记录](#upstream-work)查看进展。[单卡计划](hardware/) 提议申请一张 80 GB 级 GPU，最多四个 GPU 小时。目前只用合成记录测过校验程序。
+[Google DeepMind gbench #142](https://github.com/google-deepmind/gbench/pull/142) 已[合入主分支](https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0)，修复 Windows 下测试文件换行与预期摘要不一致的问题。直方图实验单独记录。3FS、Gemini 的两份修改和 OpenAI MLE-Bench #169 的独立复核见[上游记录](#upstream-work)。[单卡计划](hardware/) 提议申请一张 80 GB 级 GPU，最多四个 GPU 小时。目前只用合成记录测过校验程序。
 
 从 v0.2.1 起，[下载的单份布局](3fs/intersections/FIRST_USE.md)可用 `layouts.py --layout 文件名` 单独验证。输出中 scope 应为 single。初筛表的 open 只说明第一步没有排除该项，完整结论见[最终分类表](3fs/intersections/classifications.csv)。
 
