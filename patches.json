@@ -14,6 +14,27 @@
    "quickstarts/Get_started_LiveTranslate.py"
   ]
  },
+ "gbench/itl/gbench-itl.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "40cbfde81db9009ffd22c18804799c86faefae25",
+  "sha256": "ec968ddc0550ae66faed05a83e33281d886a5682ce328109cb05ca141ec7f120",
+  "before": [
+   {
+    "path": "gbench/analysis/perf_method.py",
+    "blob": "3473e47b5cf6ef24fa2b5276b667318afea12654",
+    "length": 17741
+   },
+   {
+    "path": "tests/test_perf_method.py",
+    "blob": "80746bf48b01e8bd433b1ff64dbec6a622e5fa35",
+    "length": 11125
+   }
+  ],
+  "paths": [
+   "gbench/analysis/perf_method.py",
+   "tests/test_perf_method.py"
+  ]
+ },
  "gbench/gbench.patch": {
   "repo": "google-deepmind/gbench",
   "base": "e65c86906ed90825f182f5f43b2f4d5ba5f3837e",

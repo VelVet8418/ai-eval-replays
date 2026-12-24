@@ -245,6 +245,11 @@ def extensions():
             [0, 0, 0, 1] and results["module"]["counts"] == {"passed": 98} and
             results["related"]["counts"] == {"passed": 337, "skipped": 1}, "Linux JSONL")
     print("gbench    Linux CRLF mutation rejected by the new test. 98 passed, 337 related passes, one skip.")
+    itl = json.loads(command("gbench/itl", "verify.py"))
+    require(itl["decisions"] == 19008 and itl["http_platforms"] == ["Linux", "Windows"]
+            and (itl["pass_to_fail"], itl["fail_to_pass"]) == (192, 384)
+            and itl["tests"]["candidate_passed"] == 216, "ITL controls")
+    print("gbench    Rechecked 19,008 decisions and four HTTP controls on two systems.")
     g = csvrows("glmv/cases.csv")
     require(len(g) == 10, "GeoQuest case count")
     for host in ("windows", "linux"):
@@ -347,7 +352,7 @@ def main():
     if not __debug__:
         raise SystemExit("Enable assertions. Remove -O or -OO.")
     manifest = data("patches.json")
-    check(len(manifest) == 15, "patch count")
+    check(len(manifest) == 16, "patch count")
     for rel, row in manifest.items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
     placement()

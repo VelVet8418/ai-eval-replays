@@ -1,0 +1,152 @@
+{
+  "Linux": {
+    "baseline": [
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": false,
+        "server": "PASS",
+        "source": "server",
+        "verdict": "pass"
+      },
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": true,
+        "server": "PASS",
+        "source": "server",
+        "verdict": "pass"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": false,
+        "server": "FAIL",
+        "source": "server",
+        "verdict": "fail"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": true,
+        "server": "FAIL",
+        "source": "server",
+        "verdict": "fail"
+      }
+    ],
+    "candidate": [
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": false,
+        "server": "PASS",
+        "source": "server",
+        "verdict": "pass"
+      },
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": true,
+        "server": null,
+        "source": "client_inter_chunk",
+        "verdict": "fail"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": false,
+        "server": "FAIL",
+        "source": "server",
+        "verdict": "fail"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": true,
+        "server": null,
+        "source": "client_inter_chunk",
+        "verdict": "pass"
+      }
+    ],
+    "tests": {
+      "baseline_passed": 212,
+      "candidate_passed": 216,
+      "regression_failed": 4
+    }
+  },
+  "Windows": {
+    "baseline": [
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": false,
+        "server": "PASS",
+        "source": "server",
+        "verdict": "pass"
+      },
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": true,
+        "server": "PASS",
+        "source": "server",
+        "verdict": "pass"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": false,
+        "server": "FAIL",
+        "source": "server",
+        "verdict": "fail"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": true,
+        "server": "FAIL",
+        "source": "server",
+        "verdict": "fail"
+      }
+    ],
+    "candidate": [
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": false,
+        "server": "PASS",
+        "source": "server",
+        "verdict": "pass"
+      },
+      {
+        "fast": 99,
+        "gap_ms": 40.0,
+        "malformed": true,
+        "server": null,
+        "source": "client_inter_chunk",
+        "verdict": "fail"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": false,
+        "server": "FAIL",
+        "source": "server",
+        "verdict": "fail"
+      },
+      {
+        "fast": 98,
+        "gap_ms": 5.0,
+        "malformed": true,
+        "server": null,
+        "source": "client_inter_chunk",
+        "verdict": "pass"
+      }
+    ],
+    "tests": {
+      "baseline_passed": 212,
+      "candidate_passed": 216,
+      "regression_failed": 4
+    }
+  }
+}
