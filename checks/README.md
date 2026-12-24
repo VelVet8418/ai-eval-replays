@@ -1,28 +1,49 @@
-# Independent checks on open contributions
+# Reproducing changes across Windows and Linux
 
-These CPU replays test code contributed by the authors of the linked pull requests. The comparisons use controls on Windows and Linux. The local clock examples document a difference between platforms. Count each case once across hosts.
+Two upstream fixes and nine independent comments have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
 
-| Study | What changed | What remained |
-|---|---|---|
-| [OpenAI GPT-OSS #319](abcd/) | Adding a period after a bold answer can select a letter already ruled out. | Allowing a terminal mark in a local control recovered all 576 pairs and retained 26 existing assertions. |
-| [Google DeepMind Optax #1950](plateau/) | The candidate corrected 154 outcomes and lost 16 on a 448-case grid. | A positive float16 metric falling from 1 to 0 can halve the scale too early. |
-| [Anthropic Claude Agent SDK #1691](timestamps/) | The PR handled eight real Windows conversion errors. None of the 13 Linux local results changed. | All 13 explicit UTC controls matched on both hosts. |
-| [xAI Python SDK #279 and #286](stream/) | Both changes together preserved all 768 prefix reads in a synthetic stream test. | Whether a later chunk can omit its role in production remains open. |
-| [ONNX Runtime #34820](gathernd/) | Symbolic shape matches rose from 360 to 600 out of 600 single-node models. | All CPU values matched NumPy. Only the Python shape method was swapped. |
-| [DeepInfer #424](parsers/#deepinfer--where-an-integer-patch-disappears) | On a 49,152-case grid, layout differences from exact arithmetic dropped from 1,379 to 12. | A separate 3,042 × 1,083 boundary still loses a patch in the initial height bound. |
-| [Kimi Vendor Verifier #40](parsers/#kimi-vendor-verifier--fullwidth-punctuation-in-a-repeated-answer) | 14,400 of 14,400 selected ASCII cases returned the expected option on the PR. | With corresponding fullwidth punctuation, 1,440 matched. All 720 bare letters passed. |
-| [GLM-V #299](parsers/chart/) | Numeric strings now take the tolerance path. | 540 constructed underscore variants also received full credit. Whether to accept them is a format choice. |
+## Submitted patches
 
-The inputs target special cases. They give no estimate of production frequencies or model quality. The [platform record](platforms.json) uses SHA-256 over Python's default `json.dumps(value, sort_keys=True).encode()` for each parsed result, using just the row list for ONNX. The checker recounts saved cases and compares digests. Follow the linked studies for live replays.
+| Upstream proposal | Reproduction and limits |
+|---|---|
+| [Google DeepMind gbench #165](https://github.com/google-deepmind/gbench/pull/165) | [1,056 pairs of scrapes](../gbench/itl/) gave 19,008 decisions. Rejecting non-finite counts switched 192 passes to failures and 384 failures to passes. The proposal bumps the stress methodology version to 4. |
+| [DeepSeek TileKernels #60](https://github.com/deepseek-ai/TileKernels/pull/60) | [2,688 synthetic timings](tile/) reproduced 582 warning mismatches near the thresholds. The proposed change removed all 582 without changing recorded values or exits. Each host also ran 66 pytest sessions with accelerator imports stubbed. |
 
-```sh
+## Independent checks on other contributors' PRs
+
+| Published observation | Evidence and remaining questions |
+|---|---|
+| [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-8020162819) | [21 public reports](../mle/assembly/) give two E02 results depending on file order. With the original paths both treatments give 62%. The [interactive matrix](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) explores a missing row versus a recorded failure. |
+| [OpenAI GPT-OSS #319](https://github.com/openai/gpt-oss/pull/319#issuecomment-8020857349) | [432 of 576 pairs](abcd/) switched to a rejected letter after a terminal mark. A local control retained the declared letter and all 26 existing assertions. |
+| [Google DeepMind Optax #1950](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8020857192) | [448 cases](plateau/) revealed 154 corrections and 16 regressions. A positive float16 metric falling from 1 to 0 can halve the scale too early. |
+| [Anthropic Claude Agent SDK #1691](https://github.com/anthropics/claude-agent-sdk-python/pull/1691#issuecomment-8020857367) | The PR handled [eight real Windows conversion errors](timestamps/). All 13 Linux local results and 13 explicit UTC controls on each host stayed unchanged. |
+| [Microsoft ONNX Runtime #34820](https://github.com/microsoft/onnxruntime/pull/34820#issuecomment-8020420260) | [Symbolic shape matches](gathernd/) rose from 360 to 600 out of 600 models. All CPU values matched NumPy. Only the Python shape method was swapped. |
+| [Microsoft Qlib #2388](https://github.com/microsoft/qlib/pull/2388#issuecomment-8022046407) | [284 of 1,100 cases](qlib/) paired a peak with an earlier date on both main and the PR. A separate control kept the 936 flags and magnitudes. This predates the PR. |
+| [DeepSeek DeepInfer #424](https://github.com/deepseek-ai/DeepInfer/pull/424#issuecomment-8020422874) | On a [49,152-case grid](parsers/), layout differences from exact arithmetic dropped from 1,379 to 12. The initial height bound still loses a patch for an input of 3,042 × 1,083. |
+| [Kimi Vendor Verifier #40](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020425172) | [ASCII and fullwidth pairs](parsers/) diverged on 12,960 cases. The [author's fix](kimi-fix/) closed that gap. All 720 bare-letter controls still passed. |
+| [Z.ai GLM-V #299](https://github.com/zai-org/GLM-V/pull/299#issuecomment-8020857207) | [540 malformed underscore variants](parsers/chart/) received full credit. Whether these strings are valid input needs a format decision. |
+
+## Additional experiments
+
+- [A single set of 288 GLM-5.3-Flash replies](answers/) tested how six parsers handle six answer layouts. 287 matched the requested layout, 286 selected the right letter and 284 filled every field correctly. Preserving a stated letter and choosing a correct answer are different tests.
+- [xAI Python SDK #279 and #286](stream/) together preserved 768 synthetic prefix reads. The [144-prefix control](stream/recovery.py) isolates role recovery. It remains unclear whether later chunks can omit the role in production.
+- [Gemini Cookbook #1646](audio/) retained the expected bytes in all 252 synthetic queue traces. A single dequeue can deliver up to eight times the data of the comparison example. This test used the real SDK message type and no playback device.
+- [gbench doctor #145](doctor/) reached later checks in 28 of 36 simulated import scenarios. A local control continued in all 36.
+
+## Recheck the evidence
+
+From the repository root, run the following offline check. The root [verify.py](../verify.py) also covers gbench and MLE-Bench. Python 3.12.4 was used on both platforms.
+
+~~~sh
 python -I -B -S -X utf8 checks/verify.py
-```
+~~~
+
+[Platform records](platforms.json) and [additional comparisons](independent.json) identify matching observations and documented OS differences. Hashes cover parsed JSON serialized with Python's default `json.dumps(value, sort_keys=True).encode()`, or the exact bytes for doctor and Qlib. Each script identifies its input. Use separate environments for native reruns because the pinned dependencies differ. Recounting saved observations does not call a model or re-run the entire upstream test suite.
+
+Count a fixture once across hosts. The synthetic cases target specific branches. They do not estimate production frequencies or model quality. These independent checks used OpenAI Codex. [Sources and changes](../NOTICE.md).
 
 ## 中文摘要
 
-GPT-OSS 的问答评分和 Optax 的学习率判定各有一组新增回归。Claude 的本地时间转换在 Windows 和 Linux 表现不同。xAI 的合成分块实测依赖后续消息允许省略角色这一前提，服务端行为仍待确认。
+两份修复已提交，另有九处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。Qlib 的日期问题在主线已经存在，作为独立后续记录。讨论中的复现、作者修复和主线合并分别记录。
 
-ONNX Runtime 验证了正批维、默认值和显式零。DeepInfer 用整数等式定位了缩放前的独立取整边界。Kimi 与 GLM-V 各有一项输入格式需要项目自行决定。所有输入均为合成样例，计数按不同条件去重，不代表线上错误率。
-
-Independent checks with AI assistance, December 24, 2026. [Attributions](../NOTICE.md).
+288 条模型输出在两台机器上复评，同一份回答只计一次。另有 xAI 分块、Gemini 音频队列和 gbench 环境检查三项探索，适用条件见各目录。

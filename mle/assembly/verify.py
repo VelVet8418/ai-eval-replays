@@ -125,6 +125,8 @@ def reports():
         check(observed["123", 3][name] == ((53, 48, 47), (52, 48, 48)), "E02 SEM")
     check(observed["231", 3]["any_medal"] == ((46, 46, 46), (46, 45, 47)), "Reassignment")
     native = read("native_result.json")
+    # The Monte Carlo maximum is a recorded quantity, separate from our exact recount.
+    check(native["max_abs_mc_vs_exact_pp"] == 0.10863091, "Recorded Monte Carlo maximum")
     for scope, buckets in stats.items():
         check([dict(x) for x in buckets] == native[scope], "Report changes differ")
     check(native["revisions"] == REV and native["main_calls"] == 7 * 6 * 3 * 2 * 2, "Provenance")

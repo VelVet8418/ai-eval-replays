@@ -41,7 +41,15 @@ def additional():
             "precision controls")
     for system, host, errors in (("Windows", windows, 8), ("Linux", linux, 0)):
         rows = host["native"]["rows"]
-        require(host["native"]["system"] == system and len(rows) == 26, "native clock")
+        years = (1, 2, 1600, 1900, 1969, 1970, 2004, 2026, 2038, 3000, 3001, 3002, 9999)
+        stamps = {f"{year:04d}-01-01T00:00:00{zone}" for year in years for zone in ("", "Z")}
+        require(host["native"]["system"] == system and set(rows) == stamps, "native clock")
+        digest = hashlib.sha256(json.dumps(host["native"], sort_keys=True).encode()).hexdigest()
+        require(digest == proof["timestamp_" + system.lower()], "recorded local conversions")
+        epoch = rows["1970-01-01T00:00:00"]
+        expected = (dict(base=["OSError"] * 2, pr=[None, 123000]) if system == "Windows"
+                    else dict(base=[-28800000] * 2, pr=[-28800000] * 2))
+        require(epoch == expected, "recorded local 1970 midnight")
         changed = 0
         for stamp, case in rows.items():
             if stamp.endswith("Z"):
@@ -61,6 +69,62 @@ def additional():
             require(sum(r[key] for r in stats["matrix"].values()) ==
                     (total if key == "terminal" else 576), "letter controls")
     return dict(plateau=448, abcd=576, streams=256, clock_controls_per_system=26)
+
+
+def followups():
+    proof = read("independent.json")
+    audio = read("audio/windows.json")
+    kimi = read("kimi-fix/windows.json")
+    for key, value in (("audio", audio["rows"]), ("kimi_followup", kimi)):
+        digest = hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+        require(digest == proof[key + "_results"], key + " Linux match")
+    require(proof["audio_linux"] == dict(audio["env"], os="Linux"), "audio versions")
+    require(proof["kimi_followup_linux"] == dict(os="Linux", python="Python 3.12.4",
+                                                numpy="2.5.5"), "Kimi versions")
+    require(len(audio["rows"]) == 252, "audio traces")
+    for name, expected in (("main", 84), ("head", 252), ("reference", 252)):
+        require(sum(r[name]["queue_matches"] for r in audio["rows"]) == expected, name)
+    for rev, passed, extra, new in (("64679df", 1440, 288, 0), ("4d80de0", 14400, 2880, 7)):
+        groups = kimi[rev]["counts"]
+        for key, n, correct in (("fullwidth", 14400, passed), ("ascii", 14400, 14400),
+                                ("paired_equal", 14400, passed), ("bare", 720, 720),
+                                ("upstream_existing", 18, 18), ("upstream_new", 7, new)):
+            require(groups[key] == dict(n=n, correct=correct), key)
+        for key in ("full_parentheses", "full_letter_ascii_period", "full_letter_full_period",
+                    "ideographic_comma", "ideographic_period"):
+            require(groups[key] == dict(n=2880, correct=extra), key)
+        for key in ("lower", "word", "word_ascii", "outside_choices"):
+            require(groups["negative_" + key] == dict(n=720, correct=720), key)
+    raw = (HERE / "doctor" / "expected.json").read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == proof["doctor_outcomes"], "doctor records")
+    for folder, file in (("audio", "verify.py"), ("doctor", "run.py")):
+        subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8", file],
+                       cwd=HERE / folder, check=True, stdout=subprocess.PIPE, timeout=45)
+    for label, path in (("tile", "tile/windows.json"), ("tile_sessions", "tile/sessions.json"),
+                        ("answer_tuples", "answers/parses.json")):
+        digest = hashlib.sha256(json.dumps(read(path), sort_keys=True).encode()).hexdigest()
+        require(digest == proof[label + "_sha256"], label + " Linux match")
+    require(hashlib.sha256((HERE / "qlib/expected.json").read_bytes()).hexdigest()
+            == proof["qlib_sha256"], "Qlib Linux match")
+    require(proof["qlib_linux"] == dict(os="Linux", python="Python 3.12.4",
+                                       numpy="2.2.6", pandas="2.3.3"), "Qlib versions")
+
+    def run(folder, file="verify.py"):
+        return subprocess.check_output([sys.executable, "-I", "-B", "-S", "-X", "utf8", file],
+                                       cwd=HERE / folder, timeout=45)
+
+    tile = json.loads(run("tile"))
+    require(tile == dict(grid=2688, disagreements=582, sessions=66, warning_vs_summary=[8, 0]),
+            "threshold controls")
+    answers = json.loads(run("answers"))
+    require([answers[k] for k in ("requests", "valid", "correct", "all_fields", "tokens")]
+            == [288, 287, 286, 284, 40430], "answer formats")
+    require(b"All 936 flags and peak magnitudes retained. 284 dates corrected." in run("qlib"),
+            "peak dates")
+    require(b"144 prefix records." in run("stream", "recovery.py"), "prefix recovery")
+    return dict(audio=252, doctor_cases=36, kimi_fullwidth_fixed=12960, tile_grid=tile["grid"],
+                tile_sessions=tile["sessions"], requests=answers["requests"], qlib_dates=284,
+                recovery_prefixes=144)
 
 
 def verify():
@@ -101,7 +165,8 @@ def verify():
             for side in ("prediction", "reference"):
                 require(items[position + "_" + side] == {score: 90}, "chart strings")
     print(json.dumps(dict(onnx=600, deepinfer_grid=49152, punctuation_pairs=14400,
-                          chart=550, systems=meta["platforms"], **additional()), sort_keys=True))
+                          chart=550, systems=meta["platforms"], **additional(), **followups()),
+                     sort_keys=True))
 
 
 if __name__ == "__main__":

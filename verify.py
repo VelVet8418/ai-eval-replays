@@ -372,6 +372,15 @@ def main():
     prompts = json.loads(command("mle/assembly/reading", "verify.py"))
     check(prompts["correct"] == 142 and prompts["prompts"] == 144, "Reading exercise")
     print("MLE       531,441 synthetic matrices, 49 histograms and 144 prompt records checked.")
+    extra = json.loads(command("checks", "verify.py"))
+    check(extra == dict(abcd=576, chart=550, clock_controls_per_system=26, deepinfer_grid=49152,
+                        onnx=600, plateau=448, punctuation_pairs=14400, streams=256, audio=252,
+                        doctor_cases=36, kimi_fullwidth_fixed=12960, tile_grid=2688,
+                        tile_sessions=66, requests=288, qlib_dates=284, recovery_prefixes=144,
+                        systems=["Windows", "Linux"]),
+          "Independent CPU replays")
+    print("Checks    Eight initial replays, 252 audio traces, 36 doctor scenarios and 144 stream prefixes.")
+    print("Checks    12,960 Kimi fixes, 288 answers, 284 corrected dates, 2,688 timings and 66 sessions per host.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":

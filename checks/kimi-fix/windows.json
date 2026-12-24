@@ -1,0 +1,146 @@
+{
+  "4d80de0": {
+    "counts": {
+      "ascii": {
+        "correct": 14400,
+        "n": 14400
+      },
+      "bare": {
+        "correct": 720,
+        "n": 720
+      },
+      "full_letter_ascii_period": {
+        "correct": 2880,
+        "n": 2880
+      },
+      "full_letter_full_period": {
+        "correct": 2880,
+        "n": 2880
+      },
+      "full_parentheses": {
+        "correct": 2880,
+        "n": 2880
+      },
+      "fullwidth": {
+        "correct": 14400,
+        "n": 14400
+      },
+      "ideographic_comma": {
+        "correct": 2880,
+        "n": 2880
+      },
+      "ideographic_period": {
+        "correct": 2880,
+        "n": 2880
+      },
+      "negative_lower": {
+        "correct": 720,
+        "n": 720
+      },
+      "negative_outside_choices": {
+        "correct": 720,
+        "n": 720
+      },
+      "negative_word": {
+        "correct": 720,
+        "n": 720
+      },
+      "negative_word_ascii": {
+        "correct": 720,
+        "n": 720
+      },
+      "paired_equal": {
+        "correct": 14400,
+        "n": 14400
+      },
+      "upstream_existing": {
+        "correct": 18,
+        "n": 18
+      },
+      "upstream_new": {
+        "correct": 7,
+        "n": 7
+      }
+    },
+    "observations_only": {
+      "Answer: B\u3002 3D rendering": "B",
+      "Answer: B\uff0e 3D rendering": "B",
+      "Answer: \u2160. 3D rendering": "I",
+      "Answer: \u2163. 3D rendering": "D",
+      "Answer: \u24b7. 3D rendering": "B",
+      "Answer\uff1a \uff22\uff0e 3D rendering": "C"
+    }
+  },
+  "64679df": {
+    "counts": {
+      "ascii": {
+        "correct": 14400,
+        "n": 14400
+      },
+      "bare": {
+        "correct": 720,
+        "n": 720
+      },
+      "full_letter_ascii_period": {
+        "correct": 288,
+        "n": 2880
+      },
+      "full_letter_full_period": {
+        "correct": 288,
+        "n": 2880
+      },
+      "full_parentheses": {
+        "correct": 288,
+        "n": 2880
+      },
+      "fullwidth": {
+        "correct": 1440,
+        "n": 14400
+      },
+      "ideographic_comma": {
+        "correct": 288,
+        "n": 2880
+      },
+      "ideographic_period": {
+        "correct": 288,
+        "n": 2880
+      },
+      "negative_lower": {
+        "correct": 720,
+        "n": 720
+      },
+      "negative_outside_choices": {
+        "correct": 720,
+        "n": 720
+      },
+      "negative_word": {
+        "correct": 720,
+        "n": 720
+      },
+      "negative_word_ascii": {
+        "correct": 720,
+        "n": 720
+      },
+      "paired_equal": {
+        "correct": 1440,
+        "n": 14400
+      },
+      "upstream_existing": {
+        "correct": 18,
+        "n": 18
+      },
+      "upstream_new": {
+        "correct": 0,
+        "n": 7
+      }
+    },
+    "observations_only": {
+      "Answer: B\u3002 3D rendering": "C",
+      "Answer: B\uff0e 3D rendering": "C",
+      "Answer: \u2160. 3D rendering": "D",
+      "Answer: \u2163. 3D rendering": "D",
+      "Answer: \u24b7. 3D rendering": "D",
+      "Answer\uff1a \uff22\uff0e 3D rendering": "C"
+    }
+  }
+}

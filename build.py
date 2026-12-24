@@ -493,14 +493,25 @@ function choose(i){
  $('view').innerHTML=detailsFor(rows[i]);
  set('record',JSON.stringify(study===2?rows[i][1]:rows[i],null,2));set('count',(i+1)+' / '+n);
 }
-const publicLinks=[["3FS #539", "https://github.com/deepseek-ai/3FS/pull/539"], ["Gemini #1700", "https://github.com/google-gemini/cookbook/pull/1700"], ["gbench #142", "https://github.com/google-deepmind/gbench/pull/142"], ["MLE-Bench #169", "https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781"]];
+const publicLinks=[
+ ["3FS #539", "https://github.com/deepseek-ai/3FS/pull/539"],
+ ["Gemini #1700", "https://github.com/google-gemini/cookbook/pull/1700"],
+ ["gbench #142", "https://github.com/google-deepmind/gbench/pull/142"],
+ ["MLE-Bench #169", "https://github.com/openai/mle-bench/pull/169#issuecomment-8020162819"],
+ ["gbench #165", "https://github.com/google-deepmind/gbench/pull/165"],
+ ["TileKernels #60", "https://github.com/deepseek-ai/TileKernels/pull/60"],
+ ["Replays", "@URL@/tree/main/checks"],
+ ["Matrix", "https://velvet8418.github.io/ai-eval-replays/mle/assembly/"]
+];
 function publicWork(){
  const label=$('signals');
  label.textContent=tr('Upstream work','上游贡献');
  $('activity').replaceChildren(label,...publicLinks.map(([title,url],i)=>{
   const a=link(title,'');a.href=url;
-  if(i===3)a.textContent=tr('My OpenAI MLE-Bench check ↗','我对 OpenAI MLE-Bench 的复核 ↗');
+  if(i===3)a.textContent=tr('MLE-Bench #169 check ↗','MLE-Bench #169 复核 ↗');
   if(i===2)a.textContent=tr('gbench #142 merged ↗','gbench #142 已合并 ↗');
+  if(i===6)a.textContent=tr('Nine review notes ↗','九条实测反馈 ↗');
+  if(i===7)a.textContent=tr('Try the seed matrix ↗','试算缺行与补零 ↗');
   return a
  }));
 }
@@ -538,7 +549,11 @@ function refresh(){
  if(study===9)$('links').append(link(tr('All count vectors','全部次数组合'),'anthropic/grid.csv'),link(tr('Rankings','排名统计'),'anthropic/summary.csv'),link(tr('Replay','回放脚本'),'anthropic/replay.py'),link(tr('Arithmetic checker','算术校验脚本'),'anthropic/verify.py'),link(tr('Display patch','显示补丁'),'anthropic/report.patch'));
  if(study===2)$('links').append(link(tr('JSONL test on Linux','Linux 下的 JSONL 测试'),'gbench/jsonl-linux.md'));
  if(study===3)$('links').append(link(tr('Decoder review','解码复核'),'gemini/review/'));
- if(study===4)$('links').append(link(tr('Sensitivity analysis','敏感性分析'),'mle/sensitivity/'));
+ if(study===4){
+  const matrix=link(tr('Interactive matrix','缺行与补零试算'),'');
+  matrix.href='mle/assembly/index.html';
+  $('links').append(link(tr('Sensitivity analysis','敏感性分析'),'mle/sensitivity/'),matrix);
+ }
  if(study===8)$('links').append(link(tr('Windows results','Windows 结果'),'glmv/native-windows.json'),link(tr('Native check','原生校验脚本'),'glmv/native.py'),link(tr('Local patch','本地补丁'),'glmv/geoquest.patch'));
  board();
  set('choose',study===9?tr('Pair','配对'):study===4?tr('Pair','配对'):study===3?tr('File','文件'):tr('Case','用例'));

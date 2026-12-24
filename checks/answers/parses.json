@@ -1,0 +1,2299 @@
+[
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "A",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "B",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "B",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "C",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "A",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "A",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "B",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "A",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "D",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "A",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "A",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "D",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "C",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "D",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "C",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "A",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "C",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "C",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "B",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "B",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "B",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "C",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "A",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "D",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "D",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "D",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "A",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "D",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "C",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ null,
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "D",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "C",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "A",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "B",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "D",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "B",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "D",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "B",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "C",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "D",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "C"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "A"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "C",
+  "pr329": "A"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "D"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "D",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "D"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "B",
+  "base": "B",
+  "before": "B",
+  "control": "B",
+  "pr319": "B",
+  "pr329": "B"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "C",
+  "base": "C",
+  "before": "C",
+  "control": "C",
+  "pr319": "C",
+  "pr329": "C"
+ },
+ {
+  "after": "A",
+  "base": "A",
+  "before": "A",
+  "control": "A",
+  "pr319": "A",
+  "pr329": "A"
+ },
+ {
+  "after": "D",
+  "base": "D",
+  "before": "D",
+  "control": "D",
+  "pr319": "D",
+  "pr329": "D"
+ }
+]

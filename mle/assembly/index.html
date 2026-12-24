@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Missing rows in MLE-Bench</title>
+<style>
+:root{--ink:#211e38;--muted:#54536a;--paper:#f6f6fa;--line:#dedce8;--violet:#543bbe;--dark:#272047;--mint:#9be1d0;--peach:#ffba91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.head{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.head,.brand,.switch,.toolbar,.legend,footer,.actions,.caption,.inline{display:flex;align-items:center}
+.head,.toolbar{justify-content:space-between}
+.head{padding:17px 0;gap:10px}
+a{color:var(--violet);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+.brand{font-size:21px;letter-spacing:-.65px;color:var(--ink);font-weight:700;gap:11px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;padding:0}
+button:hover,select:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #8162f9;outline-offset:3px}
+.actions{gap:22px;font-size:14px}
+.actions button,select{border:1px solid var(--line);border-radius:8px;background:white;padding:6px 12px;min-height:38px}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding:34px 0 29px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.1vw,50px);line-height:1.08;letter-spacing:-1.9px;font-weight:700;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-1px;line-height:1.24}
+.intro p{font-size:17px;line-height:1.57;color:var(--muted);max-width:56ch}
+.lab{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.toolbar{gap:16px;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.inline{gap:12px;font-weight:600}
+select{font-weight:500;min-width:0}
+.switch{gap:4px}
+.switch button{width:42px;height:38px;background:var(--paper);border-radius:7px;font-weight:600}
+.switch button[aria-pressed=true]{color:white;background:var(--violet)}
+#reset{color:var(--violet);font-weight:600;padding:7px 0}
+.board{display:grid;grid-template-columns:1.12fr 1fr 1fr}
+.board>section{min-width:0;padding:23px clamp(16px,2.2vw,32px) 22px}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.4px}
+.hint{color:var(--muted);margin-top:6px;font-size:14px;min-height:44px}
+.editor{background:var(--dark);color:white}
+.editor .hint,.legend{color:#e6e1ff}
+.editor button:focus-visible{outline-color:white}
+.grid{display:grid;grid-template-columns:48px repeat(4,minmax(0,1fr));gap:7px;align-items:center;margin-top:10px;text-align:center}
+.grid .col,.grid .row{font-size:13px;color:var(--muted);font-weight:600}
+.grid .row{text-align:left}
+.editor .row,.editor .col{color:#e6e1ff}
+.grid button,.grid .value{height:44px;border-radius:6px;font-size:19px;font-weight:650;display:flex;align-items:center;justify-content:center;color:var(--ink);position:relative}
+.grid button:hover{box-shadow:inset 0 0 0 2px white}
+.hit{background:var(--mint)}.miss{background:var(--peach)}
+.grid .blank{background:#40375f;border:1px dashed #a29ac6;color:white}
+.grid .filled{background:#fff;border:1.5px dashed #afa9c1;color:var(--muted)}
+.grid .shift{box-shadow:inset 0 0 0 2px var(--violet)}
+.shift::before{content:"↑";position:absolute;left:5px;font-size:14px;color:#3c2785}
+.grid .outside{opacity:.27}
+.legend{margin-top:19px;gap:7px 14px;flex-wrap:wrap;font-size:13px}
+.key{display:inline-flex;gap:5px;align-items:center}
+.key i{width:13px;height:13px;border-radius:3px}
+.key .blank{border:1px dashed #c2b9df}
+.mode+.mode{border-left:1px solid var(--line)}
+.mode .grid{grid-template-columns:repeat(4,minmax(0,1fr)) 41px}
+.sum{font-size:14px;font-weight:600}
+.mean{font-size:clamp(32px,3.3vw,41px);line-height:1.15;letter-spacing:-1.3px;font-weight:650}
+.label{font-size:13px;color:var(--muted)}
+.metric{display:flex;justify-content:space-between;align-items:flex-end;gap:4px 10px;margin-top:15px;flex-wrap:wrap}
+.sem{font-size:17px;font-weight:600;line-height:1.5}
+.mean,.sem{display:block}
+#guide{margin-top:12px;color:#e6e1ff;font-size:13px}
+.caption{border-top:1px solid var(--line);padding:18px 24px;gap:12px 26px;justify-content:space-between;flex-wrap:wrap}
+#insight{flex:1 1 350px;font-weight:600}
+#key{font-size:13px;color:var(--muted)}
+#insight.unavailable{color:#903400}
+details{padding:13px 0 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--violet);width:fit-content;max-width:100%;font-weight:600;padding:5px 0}
+details p{max-width:80ch;margin:6px 0 10px}
+.evidence{display:grid;grid-template-columns:1.16fr 1fr;gap:6%;margin-top:30px}
+.evidence article{min-width:0}
+.evidence h2{font-size:22px}
+.evidence p{font-size:15px;color:var(--muted);margin:9px 0 14px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tr.selected{background:#ece7ff;color:#422a9e;font-weight:650}
+tr.selected td:first-child{padding-left:6px}
+footer{margin:25px 0 34px;gap:11px 23px;flex-wrap:wrap;font-size:14px}
+@media(max-width:980px){
+.board>section{padding:18px 14px}
+.grid{gap:5px}
+.mode .grid{grid-template-columns:repeat(4,minmax(0,1fr)) 31px}
+.intro{gap:25px}
+.hint{min-height:63px}
+.shift::before{left:2px;font-size:12px}
+.evidence{gap:4%}
+}
+@media(max-width:800px){
+.board{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editor{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:0 20px}
+.editor .grid{grid-column:2;grid-row:1/5;margin-top:0}
+.editor .hint,.mode .hint{min-height:0}
+.editor .legend{margin-top:9px}
+.editor h2{align-self:end}
+.intro,.evidence{grid-template-columns:1fr;gap:12px}
+.intro{padding:25px 0 20px}
+.intro p{max-width:68ch;font-size:16px}
+.evidence{gap:25px}
+.mode .hint{min-height:44px}
+.toolbar{padding:12px 15px;gap:9px 16px}
+}
+@media(max-width:610px){
+.brand{font-size:18px;gap:8px}
+.brand svg{width:28px;height:28px}
+.head{padding:13px 0}
+.actions a{display:none}
+.inline:first-child{width:100%}
+.inline:first-child select{flex:1}
+.toolbar{font-size:13px}
+.editor{display:block}
+.editor .grid{margin:10px auto 0;max-width:370px}
+.editor .legend{justify-content:center;margin-top:14px}
+.editor #guide{text-align:center;margin-top:7px}
+.editor h2,.editor .hint{text-align:center}
+.mode h2{font-size:17px}
+.mode .grid{gap:4px;grid-template-columns:repeat(4,minmax(0,1fr)) 28px}
+.mode .grid .value{height:34px;font-size:16px}
+.mode .hint{font-size:13px;min-height:61px}
+.mode .grid .col,.sum{font-size:12px}
+.metric{display:block;margin-top:10px}
+.metric>div+div{margin-top:5px}
+.mean{font-size:30px}
+.board>.mode{padding:16px 10px}
+.caption{padding:14px;font-size:14px}
+.evidence h2{font-size:20px}
+th,td{font-size:13px;padding-inline:3px}
+}
+@media(max-width:400px){
+h1{font-size:32px;letter-spacing:-1px}
+.intro p{font-size:15px}
+.actions button{padding:5px 8px}
+.switch button{width:32px}
+.inline{gap:7px}
+.toolbar{gap:8px;padding:11px}
+.board>.mode{padding:14px 7px}
+.mode h2{font-size:15px}
+.mode .hint{font-size:12px;min-height:56px}
+.mode .grid{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr)) 23px}
+.mode .grid .value{font-size:14px;height:30px}
+.shift::before{font-size:10px;left:1px;top:0}
+.mean{font-size:27px}
+.sem{font-size:15px}
+.legend{gap:6px 11px}
+th,td{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="head">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#543bbe"/><path fill="#fff" d="M7 8h6v6H7zm8 0h6v6h-6zm8 0h6v6h-6zM7 16h6v6H7zm8 0h6v6h-6zM7 24h6v5H7z"/><path fill="#9be1d0" d="m15 25 3-3 3 3 7-8 3 3-10 11z"/></svg><span id="brand"></span></a>
+<div class="actions"><a href="./README.md" id="readme"></a><button id="language"></button></div></div></header>
+<main>
+<div class="intro"><h1 id="title"></h1><p id="intro"></p></div>
+<div class="lab">
+<div class="toolbar">
+<div class="inline"><label for="preset" id="example"></label><select id="preset"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="custom" disabled></option></select></div>
+<div class="inline"><span id="positions"></span><div id="steps" class="switch" role="group" aria-labelledby="positions"><button>1</button><button>2</button><button>3</button></div></div>
+<button id="reset"></button>
+</div>
+<div class="board">
+<section class="editor"><h2 id="inputs"></h2><p class="hint" id="tip"></p>
+<div class="grid" id="cells" role="group" aria-labelledby="inputs"></div>
+<div class="legend"><span class="key"><i class="hit"></i><span id="success"></span></span><span class="key"><i class="miss"></i><span id="failure"></span></span><span class="key"><i class="blank"></i><span id="missing"></span></span></div>
+<div id="guide"></div></section>
+<section class="mode" id="observed"></section><section class="mode" id="file"></section>
+</div>
+<div class="caption"><p role="status" id="insight"></p><p id="key"></p></div>
+</div>
+<details><summary id="how"></summary><p id="formula"></p><p id="contract"></p></details>
+<section class="evidence">
+<article><h2 id="gridHeading"></h2><p id="gridText"></p><table id="space"></table><p id="scope"></p></article>
+<article><h2 id="reportsHeading"></h2><p id="reportsText"></p><table id="report"></table><p id="order"></p></article>
+</section>
+<footer><a href="./README.md" id="notes"></a><a href="./NATIVE.md" id="native"></a><a href="./grid.json" id="data"></a><a href="./verify.py" id="verify"></a><a href="../inputs.json" id="inputsLink"></a><a href="https://github.com/openai/mle-bench/pull/169" rel="noreferrer">OpenAI MLE-Bench #169</a></footer>
+</main>
+<script id="calculation">
+"use strict";
+// Rows are file strings such as ["1-11","0100","----"]. Means and SEMs are percentage points.
+// The two rule objects are null if no competition has k recorded rows.
+function calculate(rows,k){
+  if(!Array.isArray(rows)||rows.length!==3||!rows.every(x=>typeof x==="string"&&/^[01-]{4}$/.test(x))||!Number.isInteger(k)||k<1||k>3)throw new RangeError("Expected three four-cell rows and k from 1 to 3");
+  const sources=[[],[],[],[]];
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++)if(rows[r][c]!=="-")sources[c].push(r);
+  const maxK=Math.max(...sources.map(x=>x.length));
+  if(k>maxK)return {available:false,maxK,observed:null,file:null};
+  function rule(pack){
+    const assembly=[],origin=[],counts=[];
+    let sum=0,squares=0;
+    for(let r=0;r<3;r++){
+      const src=[],line=[];
+      for(let c=0;c<4;c++){
+        const ix=pack?(sources[c][r]??-1):(rows[r][c]==="-"?-1:r);
+        src.push(ix);
+        line.push(ix<0?0:Number(rows[ix][c]));
+      }
+      assembly.push(line);origin.push(src);
+      if(r<k){
+        const count=line[0]+line[1]+line[2]+line[3];
+        counts.push(count);sum+=count;squares+=count*count;
+      }
+    }
+    const mean=25*sum/k,sem=k===1?0:25*Math.sqrt((k*squares-sum*sum)/(k*k*(k-1)));
+    return {assembly,origin,counts,mean,sem};
+  }
+  return {available:true,maxK,observed:rule(true),file:rule(false)};
+}
+globalThis.calculate=calculate;
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const presets=[
+  {rows:["1-11","0100","----"],k:1},
+  {rows:["1-11","0100","0000"],k:3},
+  {rows:["1011","0011","1100"],k:2},
+  {rows:["1-11","0100","----"],k:3}
+];
+let zh=false,active=0,k=1,rows=presets[0].rows.slice();
+const tr=(en,cn)=>zh?cn:en;
+const set=(id,en,cn)=>$(id).textContent=tr(en,cn);
+const columns="ABCD";
+const states={"1":"hit","0":"miss","-":"blank"};
+const next={"-":"1","1":"0","0":"-"};
+const mark=x=>x==="-"?"–":x;
+const desc=x=>x==="-"?tr("missing","缺行"):x==="1"?tr("success","成功"):tr("failure","失败");
+const pos=i=>tr("File "+(i+1),"文件 "+(i+1));
+const pct=x=>x.toFixed(2)+"%";
+const pp=x=>x.toFixed(2)+tr(" pp"," 个百分点");
+const grid=[[1,531440,251600,0],[2,529040,296080,46914],[3,401120,0,172184]];
+const names=()=>[tr("A missing win","缺行带来的胜出"),tr("Same mean, different SEM","均值相同，标准误不同"),tr("Complete records","记录齐全"),tr("Too few records","可用记录不足"),tr("Custom matrix","自定义矩阵")];
+function table(id,titles,body){
+  $(id).innerHTML="<thead><tr>"+titles.map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr></thead><tbody>"+body.map(row=>"<tr>"+row.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody>";
+}
+function language(){
+  document.documentElement.lang=zh?"zh-CN":"en";
+  document.title=tr("Which result comes first? · MLE-Bench","哪条记录排在前面？ · MLE-Bench");
+  set("brand","AI evaluation replays","AI 评测回放");
+  set("readme","Study notes","研究说明");
+  set("language","中文","English");
+  $("language").lang=zh?"en":"zh-CN";
+  set("title","Which result comes first?","哪条记录排在前面？");
+  set("intro","In MLE-Bench, a missing row can move a later win into the first run. Edit four competitions across three files and compare two ways to count the same results.","在 MLE-Bench 中，一条缺失的记录可能让后面的成功被计入第一次运行。修改三份文件中四项比赛的记录，看看两种补行方式如何改变结果。");
+  set("example","Example","示例");
+  names().forEach((v,i)=>$("preset").options[i].textContent=v);
+  set("positions","Positions to count (k)","计入前 k 位");
+  set("reset","Reset","重置");
+  set("inputs","Files in path order","按路径排序的文件");
+  set("tip","Click a cell to cycle through the three states.","点击格子，循环切换三种状态。");
+  set("success","Success","成功");set("failure","Failure","失败");set("missing","Missing","缺行");
+  set("key","↑ Moved up   ·   Dashed 0 = padding","↑ 前移记录　虚线 0 表示补零");
+  set("how","How the mean and seed SEM are calculated","均值和运行间标准误怎么算");
+  set("formula","For each of the first k positions, divide its success count by four. The mean averages those rates. Seed SEM is their sample standard deviation divided by √k, in percentage points (pp). The upstream convention gives zero at k = 1.","每一位的成功数除以 4，得到这一位的成功率。均值取前 k 位成功率的平均。运行间标准误是这些成功率的样本标准差除以 √k，单位为百分点。按上游约定，k = 1 时记为 0。");
+  set("contract","The upstream method takes observed results in order for each competition, then pads at the end. Filling gaps in place assumes one file per run and at most one result per competition in that file. Upstream experiments can split a run across files, so the right choice depends on how the reports were produced.","上游按比赛顺序收集已有记录，再从末尾补零。原位补零假设一份文件对应一次运行，同一比赛每份文件最多一条记录。上游实验允许一次运行分散在多份文件中，如何补行取决于报告生成方式。");
+  set("gridHeading","All 531,441 possible matrices","全部 531,441 种矩阵");
+  set("gridText","Each of the 12 cells has three possible states. The highlighted row compares the two rules at your selected k across all available matrices.","12 个格子各有 3 种状态。高亮行按当前选择的 k 汇总所有可用矩阵，比较两种规则。");
+  table("space",["k",tr("Available","可用矩阵"),tr("Mean changed","均值改变"),tr("Same mean, SEM changed","均值相同，标准误改变")],grid.map(r=>r.map(x=>x.toLocaleString("en-US"))));
+  set("scope","These are exhaustive counts for this small example. They do not estimate how often real experiments are affected.","这是小型示例的穷举计数，不能用于估计真实实验受影响的频率。");
+  set("reportsHeading","What 21 public reports show","21 份公开报告的结果");
+  set("reportsText","Seven groups of three files cover 75 competitions. Of 1,575 possible entries, 80 are absent. For group E02, the two-position medal rate depends on file order.","7 组各 3 份文件，覆盖 75 项比赛。1,575 个位置中缺少 80 条记录。E02 组前两位的获奖率随文件顺序改变。");
+  table("report",[tr("E02 at k = 2","E02，k = 2"),tr("Observed first","逐项拼接"),tr("Fill in place","原位补零")],[[tr("Original paths","原始路径"),"62.00%","62.00%"],[tr("Manifest order","清单顺序"),"61.33%","60.67%"]]);
+  set("order","Assigning file contents to sorted names changes the order. Reversing the command-line arguments alone has no effect. These are sensitivity checks on the same data.","把文件内容按清单顺序分配给排序后的文件名会改变结果。仅颠倒命令行参数无效。此处使用同一组数据做敏感性检查。");
+  set("notes","Study notes","研究说明");set("native","Native replay","原生复验");set("data","Grid counts","穷举计数");set("verify","Offline verifier","离线校验器");set("inputsLink","Report manifest","报告清单");
+  render();
+}
+function edit(r,c){
+  rows[r]=rows[r].slice(0,c)+next[rows[r][c]]+rows[r].slice(c+1);
+  render();
+}
+const cells=$("cells");
+cells.append(document.createElement("span"));
+for(const c of columns){
+  const x=document.createElement("span");x.className="col";x.textContent=c;cells.append(x);
+}
+for(let r=0;r<3;r++){
+  const label=document.createElement("span");label.className="row";label.id="row"+r;cells.append(label);
+  for(let c=0;c<4;c++){
+    const b=document.createElement("button");
+    b.id="cell"+r+c;b.onclick=()=>edit(r,c);cells.append(b);
+  }
+}
+function mode(id,res){
+  const observed=id==="observed";
+  const title=observed?tr("Observed first","逐项拼接"):tr("Fill in place","原位补零");
+  const hint=observed?tr("Move records up each column. Pad the end with zeros.","每列已有记录前移，在末尾补零。"):tr("Keep each file in its slot. Replace gaps with zeros.","保持文件原位，缺行直接补零。");
+  let out='<h2>'+title+'</h2><p class="hint">'+hint+'</p><div class="grid" role="group" aria-label="'+title+'">';
+  for(const c of columns)out+='<span class="col">'+c+'</span>';
+  out+='<span class="col" title="'+tr("Success count","成功数")+'">Σ</span>';
+  for(let r=0;r<3;r++){
+    for(let c=0;c<4;c++){
+      if(!res){out+='<span class="value filled outside">–</span>';continue}
+      const src=res.origin[r][c],value=res.assembly[r][c];
+      const type=src<0?"filled":states[value]+(src!==r?" shift":"");
+      const label=tr("Position "+(r+1),"第 "+(r+1)+" 位")+" · "+columns[c]+" · "+(src<0?tr("Padded zero","补零"):pos(src)+" · "+desc(String(value)))+(r>=k?tr(" · Excluded"," · 未计入"):"");
+      out+='<span role="img" aria-label="'+label+'" title="'+label+'" class="value '+type+(r>=k?" outside":"")+'">'+value+'</span>';
+    }
+    out+='<span class="sum">'+(res&&r<k?res.counts[r]+"/4":"–")+'</span>';
+  }
+  $(id).innerHTML=out+'</div><div class="metric"><div><span class="label">'+tr("Mean","均值")+'</span><strong class="mean">'+(res?pct(res.mean):"–")+'</strong></div><div><span class="label">'+tr("Seed SEM","运行间标准误")+'</span><strong class="sem">'+(res?pp(res.sem):"–")+'</strong></div></div>';
+}
+function render(){
+  const result=calculate(rows,k);
+  $("preset").value=rows.join("")===presets[active].rows.join("")&&k===presets[active].k?String(active):"custom";
+  for(let r=0;r<3;r++){
+    $("row"+r).textContent=pos(r);
+    for(let c=0;c<4;c++){
+      const cell=$("cell"+r+c),v=rows[r][c];
+      cell.textContent=mark(v);cell.className=states[v];
+      const label=pos(r)+" · "+columns[c]+" · "+desc(v)+tr(". Change to ","，切换为")+desc(next[v]);
+      cell.setAttribute("aria-label",label);cell.title=label;
+    }
+  }
+  [...$("steps").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i+1===k)));
+  [...$("space").tBodies[0].rows].forEach((r,i)=>r.classList.toggle("selected",i+1===k));
+  mode("observed",result.observed);mode("file",result.file);
+  set("guide","Counting the first "+k+" of 3 positions.","仅计入前 "+k+" 位，共 3 位。");
+  $("insight").classList.toggle("unavailable",!result.available);
+  if(!result.available){
+    const fix=result.maxK?tr("Choose k ≤ "+result.maxK+" or add records in one column.","将 k 调至 "+result.maxK+" 或更小，也可在同一列补充记录。"):tr("Add at least "+k+" recorded result(s) in a single column.","请在同一列中至少填入 "+k+" 条记录。");
+    set("guide","No column has "+k+" records.","没有一列含有 "+k+" 条记录。");
+    $("insight").textContent=tr("k = "+k+" is unavailable. ","当前无法取 k = "+k+"。")+fix;
+    return;
+  }
+  const a=result.observed,b=result.file;
+  const gap=a.mean-b.mean;
+  if(gap>0){
+    let winner="";
+    for(let c=0;c<4;c++)for(let r=0;r<k;r++)if(!winner&&a.assembly[r][c]===1&&a.origin[r][c]>=k){
+      const source=a.origin[r][c];
+      winner=tr(columns[c]+" moves a win from file "+(source+1)+" into position "+(r+1)+". ",columns[c]+" 列将文件 "+(source+1)+" 中的成功移至第 "+(r+1)+" 位。");
+    }
+    $("insight").textContent=winner+tr("The mean rises by "+pp(gap)+".","均值提高 "+pp(gap)+"。");
+  }else if(a.sem!==b.sem){
+    set("insight","The total wins agree. Their distribution across positions changes the seed SEM.","成功总数相同，各位成功数的分布不同，因此运行间标准误改变。");
+  }else{
+    set("insight","Both rules give the same mean and seed SEM for this selection.","在当前输入下，两种规则的均值和运行间标准误都相同。");
+  }
+}
+function choose(i){active=i;rows=presets[i].rows.slice();k=presets[i].k;render()}
+$("preset").onchange=e=>choose(Number(e.target.value));
+$("reset").onclick=()=>choose(active);
+[...$("steps").children].forEach((b,i)=>b.onclick=()=>{k=i+1;render()});
+$("language").onclick=()=>{zh=!zh;language()};
+language();
+</script>
+</body>
+</html>

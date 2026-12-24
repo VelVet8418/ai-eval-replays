@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+
+def _check_accelerators():
+    """Report visible accelerators when supported by installed packages."""
+    print("\nAccelerators:")
+
+    try:
+        import torch
+    except (ImportError, OSError, RuntimeError) as exc:
+        if isinstance(exc, ModuleNotFoundError) and exc.name == "torch":
+            print("[INFO] PyTorch is not installed; accelerator detection skipped.")
+        else:
+            print("[WARN] PyTorch could not be loaded; accelerator detection skipped.")
+        return
+
+    try:
+        if torch.cuda.is_available():
+            count = torch.cuda.device_count()
+            print(f"[ OK ] CUDA available ({count} device(s))")
+            return
+
+        xpu = getattr(torch, "xpu", None)
+        if xpu is not None and xpu.is_available():
+            print(f"[ OK ] XPU available ({xpu.device_count()} device(s))")
+            return
+
+        print("[INFO] No supported accelerator detected.")
+    except Exception:
+        print("[WARN] Accelerator availability could not be determined.")
+
+
+def run_doctor(evals=None, results_dir=Path("./results")):
+    """Run local, read-only environment checks."""
+    print("gbench doctor")
+    print("Read-only diagnostics. No benchmarks, downloads, or network checks.")
+    print()
+
+    ok = True
+
+    print(f"Operating system: {platform.system()} {platform.release()}")
+
+    if sys.version_info >= MIN_PYTHON:
+        print(f"[ OK ] Python {platform.python_version()}")
+    else:
+        print("[FAIL] Python 3.11 or newer is required.")
+        ok = False
+
+    project = _project_metadata()
+    project_version = project.get("version")
+    installed_version = _version("gbench")
+
+    version = installed_version or project_version
+    if version:
+        print(f"gbench version: {version}")
+    else:
+        print("gbench version: unavailable")
+
+    print("\nCore dependencies:")
+    ok = _check_core_dependencies() and ok
+
+    _check_serving_components()
+    _check_accelerators()
+    _check_docker()
+    _check_disk(results_dir)
+
+    ok = _resolve_suites(evals) and ok
+
+    print("\nNext steps:")
+    if ok:
+        print("- Core environment checks passed.")
+    else:
+        print("- Resolve the reported issues before running benchmarks.")
+
+    print("- Configure a serving backend for local model execution.")
+    print("- Use --remote-endpoint when benchmarking a remote server.")
+    print("- Check Docker availability for suites that require containers.")
+
+    print("\nDoctor result: " + ("PASS" if ok else "ISSUES FOUND"))
+    return 0 if ok else 1

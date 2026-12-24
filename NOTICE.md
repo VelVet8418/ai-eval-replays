@@ -1,5 +1,8 @@
 # Sources and changes
 
+- The [TileKernels study](checks/tile/) includes two changes against DeepSeek's [MIT-licensed code](checks/tile/TILEKERNELS-LICENSE). Source inputs for that replay and the [Kimi follow-up](checks/kimi-fix/) are provided by the reader. The [model format exercise](checks/answers/) uses independent synthetic tables. It stores only finite labels and counts.
+- [Gemini audio](checks/audio/) and [gbench doctor](checks/doctor/) include function excerpts by Google LLC under [Apache 2.0](licenses/Apache-2.0.txt). Formatting and the local doctor control are described in the individual reports. See the [gbench notice](licenses/NOTICE-gbench.txt). [Qlib](checks/qlib/) contains four extracts, two modified to pair the peak and its date, under Microsoft's [MIT license](checks/qlib/QLIB-LICENSE).
+
 - [Optax scheduler check](checks/plateau/) includes two unmodified upstream modules under the [Apache 2.0 license](checks/plateau/OPTAX-LICENSE). Two local controls change only the arithmetic in memory. The [xAI streaming check](checks/stream/) uses two method extracts under [Apache 2.0](checks/stream/XAI-LICENSE). The [Claude Agent SDK](checks/timestamps/) and [GPT-OSS grader](checks/abcd/) use local source files supplied by the reader. Their notes identify the source revisions and terms.
 
 - [Independent CPU checks](checks/) include two pinned Microsoft ONNX Runtime source snapshots and an adapted method under [MIT](checks/gathernd/ONNXRUNTIME-LICENSE). The [DeepInfer and Kimi notes](checks/parsers/NOTICE.md) and [GLM-V sources](checks/parsers/chart/) link to upstream terms. Their source files are supplied separately by the reader.

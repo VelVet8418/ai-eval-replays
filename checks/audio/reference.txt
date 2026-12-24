@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+async def receive_audio(self):
+    """Read from the websocket and write PCM chunks to the output queue."""
+    try:
+        # session.receive() yields responses for one turn then returns.
+        # The outer while True re-enters it for every subsequent turn.
+        while True:
+            async for response in self.session.receive():
+                server_content = response.server_content
+                if server_content is None:
+                    continue
+
+                # Clear the playback queue on interruption, but don't skip
+                # the rest of this response — a transcription may arrive
+                # on the same message.
+                if server_content.interrupted:
+                    while not self.audio_in_queue.empty():
+                        self.audio_in_queue.get_nowait()
+
+                # Process ALL parts in each server event — a single event
+                # can contain multiple content parts simultaneously.
+                if server_content.model_turn:
+                    for part in server_content.model_turn.parts:
+                        if part.inline_data:
+                            self.audio_in_queue.put_nowait(part.inline_data.data)
+
+                if server_content.input_transcription:
+                    print(f"\nYou: {server_content.input_transcription.text}", end="")
+
+                if server_content.output_transcription:
+                    print(f"\nGemini: {server_content.output_transcription.text}", end="")
+    except asyncio.CancelledError:
+        pass

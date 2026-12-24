@@ -2,7 +2,7 @@
 
 **The order of the files explains two different answers for the same 21 reports.** With the original paths, the two-run E02 any-medal rate is **62.00% in both treatments**. Assign the same three files to names in manifest order and the rates are **61.33% and 60.67%**. This reproduces the numbers in the [PR author's follow-up](https://github.com/openai/mle-bench/pull/169#issuecomment-8019405853) without assuming how they ran their test.
 
-[Input digests](../inputs.json) · [Aggregated counts](patterns.csv) · [Native rerun](NATIVE.md) · [Independent offline check](verify.py) · [中文摘要](#中文摘要)
+[Interactive matrix](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [Offline HTML](index.html) · [Input digests](../inputs.json) · [Aggregated counts](patterns.csv) · [Native rerun](NATIVE.md) · [Independent offline check](verify.py) · [中文摘要](#中文摘要)
 
 ## Two plausible contracts
 

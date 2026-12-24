@@ -1,0 +1,1062 @@
+{
+ "head": [
+  {
+   "case": "missing",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "missing",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "missing",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "missing",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "nested_missing",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "nested_missing",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "nested_missing",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "nested_missing",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "import_error",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "import_error",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "import_error",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "import_error",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": false
+  },
+  {
+   "case": "os_error",
+   "core": false,
+   "suite": false,
+   "exit": "OSError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "os_error",
+   "core": false,
+   "suite": true,
+   "exit": "OSError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "os_error",
+   "core": true,
+   "suite": false,
+   "exit": "OSError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "os_error",
+   "core": true,
+   "suite": true,
+   "exit": "OSError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "runtime_error",
+   "core": false,
+   "suite": false,
+   "exit": "RuntimeError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "runtime_error",
+   "core": false,
+   "suite": true,
+   "exit": "RuntimeError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "runtime_error",
+   "core": true,
+   "suite": false,
+   "exit": "RuntimeError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "runtime_error",
+   "core": true,
+   "suite": true,
+   "exit": "RuntimeError",
+   "order": [
+    "torch"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": false,
+   "label_matches": false
+  },
+  {
+   "case": "probe_error",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  }
+ ],
+ "control": [
+  {
+   "case": "missing",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "missing",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "missing",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "missing",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "nested_missing",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "nested_missing",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "nested_missing",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "nested_missing",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "import_error",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "import_error",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "import_error",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "import_error",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "os_error",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "os_error",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "os_error",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "os_error",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "runtime_error",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "runtime_error",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "runtime_error",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "runtime_error",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "probe_error",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cpu",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "cuda",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": false,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": false,
+   "suite": true,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": true,
+   "suite": false,
+   "exit": 1,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 1,
+   "completed_correctly": true,
+   "label_matches": true
+  },
+  {
+   "case": "xpu",
+   "core": true,
+   "suite": true,
+   "exit": 0,
+   "order": [
+    "torch",
+    "docker",
+    "disk",
+    "suites"
+   ],
+   "expected_exit": 0,
+   "completed_correctly": true,
+   "label_matches": true
+  }
+ ]
+}

@@ -1,5 +1,19 @@
 {
   "abcd_results": "531085a92d614f780bc7d4f3d7399123d08c1b595828d4e68ac56f2298c4c55a",
+  "answer_tuples_sha256": "01560918ed7124ca5e0f4fa213621fe864fde600c477d67dce879205cc775be2",
+  "audio_linux": {
+    "google_genai": "3.2.0",
+    "os": "Linux",
+    "python": "3.12.4"
+  },
+  "audio_results": "704c1fbac218de01ab0c44a584815782dbe7e3ea6073bcbab3dcac1a018e0d04",
+  "doctor_outcomes": "344b48b70ad685f39c7d5b58925605693a000bab4986aff7798e538e1d815f34",
+  "kimi_followup_linux": {
+    "numpy": "2.5.5",
+    "os": "Linux",
+    "python": "Python 3.12.4"
+  },
+  "kimi_followup_results": "755d8ce1f16900f4478f4856384431ce84a0857076ab874fb81749c5c28b1aa3",
   "plateau_linux": {
     "backend": "cpu",
     "jax": "0.12.2",
@@ -10,6 +24,17 @@
     "x64": true
   },
   "plateau_rows": "bc3c0fa92bbaab13de7e23116e8e6d0da415bf96cbc27cef059f43720db85321",
+  "qlib_linux": {
+    "numpy": "2.2.6",
+    "os": "Linux",
+    "pandas": "2.3.3",
+    "python": "Python 3.12.4"
+  },
+  "qlib_sha256": "be4b7d8943d46f29572778092f45e12b8cbfabd35e5dc34a35717ed1018e3601",
   "stream_rows": "b21bea3234be14d89e871e862f7ea4bd9b759d63a51eac039165d6120adf36c3",
-  "timestamp_precision": "d3e8e801a5ce1d30f69b70fc8c1a79c8b3efd8349e18acd5eb85a004d4883fac"
+  "tile_sessions_sha256": "9f92b3d9b3416520645b4e67913e4dd37e116c12a9bf28002996ad5585a43e4e",
+  "tile_sha256": "1873968dfd123174cda8abe067a444bc99033be05616e09e9a43a32d1f378904",
+  "timestamp_linux": "274d306d147194026dac533ba90ab0f4e73ff89e1f3c8eda96f1644da280c7ac",
+  "timestamp_precision": "d3e8e801a5ce1d30f69b70fc8c1a79c8b3efd8349e18acd5eb85a004d4883fac",
+  "timestamp_windows": "cec9a442826ece3d81389e9d575f72e6d9c49ef43692ec0181805092e02eccb8"
 }

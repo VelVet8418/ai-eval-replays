@@ -2,6 +2,10 @@
 
 A synthetic, offline CPU check of [xai-sdk-python #279](https://github.com/xai-org/xai-sdk-python/pull/279) and [#286](https://github.com/xai-org/xai-sdk-python/pull/286) on 2026-12-24. OpenAI Codex assisted with the experiment and analysis.
 
+## A score can disappear and reappear
+
+The [recovery check](recovery.py) selects 144 prefix records from the existing traces. The third chunk restores the role without adding a score. With #279 and a score only on the first chunk, the public score count goes from 1 to 0 and back to 1 while the raw count stays 1. Repeating the role on the middle chunk keeps that score visible. This is a local control for [issue #283](https://github.com/xai-org/xai-sdk-python/issues/283). Whether the service sends this pattern remains unconfirmed.
+
 ## Conditional finding
 
 [Issue #283](https://github.com/xai-org/xai-sdk-python/issues/283) explicitly asks whether a later delta may omit its role. That wire behavior is unconfirmed. The experiment assumes an initial assistant role persists when subsequent deltas omit it. All inputs are local protobuf fixtures. The figures below are coverage counts for that assumption. They say nothing about how often such inputs occur in production.
