@@ -1,0 +1,51 @@
+{
+  "all_orders": [
+    {
+      "comparisons": 294,
+      "competition_sd": 22,
+      "mean": 22,
+      "seed_sem": 0
+    },
+    {
+      "comparisons": 294,
+      "competition_sd": 26,
+      "mean": 26,
+      "seed_sem": 28
+    },
+    {
+      "comparisons": 294,
+      "competition_sd": 0,
+      "mean": 0,
+      "seed_sem": 19
+    }
+  ],
+  "change_flags_equal": 2646,
+  "legacy_values_equal": 8064,
+  "main_calls": 504,
+  "max_abs_mc_vs_exact_pp": 0.10863091,
+  "path_order": [
+    {
+      "comparisons": 49,
+      "competition_sd": 4,
+      "mean": 4,
+      "seed_sem": 0
+    },
+    {
+      "comparisons": 49,
+      "competition_sd": 4,
+      "mean": 4,
+      "seed_sem": 4
+    },
+    {
+      "comparisons": 49,
+      "competition_sd": 0,
+      "mean": 0,
+      "seed_sem": 2
+    }
+  ],
+  "reference_values_equal": 8820,
+  "revisions": [
+    "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+    "8d3d3a013f98d4d407fa8773fd29a737d2010786"
+  ]
+}

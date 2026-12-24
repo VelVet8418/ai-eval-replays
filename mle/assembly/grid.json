@@ -1,0 +1,36 @@
+{
+  "by_k": [
+    {
+      "available": 531440,
+      "changed_positions": 251600,
+      "competition_sd": 227152,
+      "mean": 251600,
+      "same_mean_different_sem": 0,
+      "seed_sem": 0,
+      "unavailable": 1
+    },
+    {
+      "available": 529040,
+      "changed_positions": 369665,
+      "competition_sd": 273304,
+      "mean": 296080,
+      "same_mean_different_sem": 46914,
+      "seed_sem": 295384,
+      "unavailable": 2401
+    },
+    {
+      "available": 401120,
+      "changed_positions": 261856,
+      "competition_sd": 0,
+      "mean": 0,
+      "same_mean_different_sem": 172184,
+      "seed_sem": 172184,
+      "unavailable": 130321
+    }
+  ],
+  "matrices": 531441,
+  "revisions": [
+    "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+    "8d3d3a013f98d4d407fa8773fd29a737d2010786"
+  ]
+}

@@ -31,7 +31,8 @@ def digest(table):
     return sha256(json.dumps(table, separators=(",", ":")).encode()).hexdigest()
 
 
-def load(repo=None, projection=None):
+def load(repo=None, projection=None, *, path_order=False):
+    """Return scores in manifest order or the aggregator's lexicographic path order."""
     manifest = json.loads((ROOT / "inputs.json").read_bytes())
     if projection:
         data = json.loads(Path(projection).read_bytes())
@@ -59,6 +60,7 @@ def load(repo=None, projection=None):
     require(len(set(ids)) == len(ids) == 75, "Expected 75 unique competitions")
     require(sha256("\n".join(ids).encode()).hexdigest() == SPLIT_HASH, "Split mismatch")
     groups = {}
+    order = {}
     for item in manifest:
         group = item["group"]
         h = item["sha256"]
@@ -66,6 +68,8 @@ def load(repo=None, projection=None):
             obj = by_hash[h]
             require(obj["verified_lfs"] is True, "Report has no prior LFS verification")
             rows = obj["rows"]
+            if path_order:
+                path = obj["path"]
         else:
             path = paths[item["pointer"]]
             url = f"https://media.githubusercontent.com/media/openai/mle-bench/{REV}/{path}"
@@ -79,5 +83,17 @@ def load(repo=None, projection=None):
         table = project(rows, ids)
         require(digest(table) == item["projection"], "Score projection mismatch")
         groups.setdefault(group, []).append(table)
+        if path_order:
+            order.setdefault(group, []).append(path)
     require(len(groups) == 7 and all(len(g) == 3 for g in groups.values()), "Bad manifest")
+    if path_order:
+        # Indexed from 1 in each group's original input manifest. This also guards
+        # against projections that preserve the scores but silently reorder runs.
+        expected = dict(E01="132", E02="321", E03="213", E04="123",
+                        E05="123", E06="312", E07="231")
+        for key, paths in order.items():
+            require(len(set(paths)) == 3, "Duplicate report path")
+            indices = sorted(range(3), key=paths.__getitem__)
+            require("".join(str(i+1) for i in indices) == expected[key], "Path order mismatch")
+            groups[key] = [groups[key][i] for i in indices]
     return groups

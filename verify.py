@@ -367,6 +367,11 @@ def main():
     summary = json.loads(command("mle", "verify.py"))
     check(summary == data("mle/summary.json") and summary["reports"] == 21, "MLE-Bench analysis")
     print("MLE       49 marginal statistics and 42 pair-by-coverage rows checked offline.")
+    assembly = json.loads(command("mle/assembly", "verify.py"))
+    check(assembly["matrices"] == 531441 and assembly["histograms"] == 49, "Seed assembly")
+    prompts = json.loads(command("mle/assembly/reading", "verify.py"))
+    check(prompts["correct"] == 142 and prompts["prompts"] == 144, "Reading exercise")
+    print("MLE       531,441 synthetic matrices, 49 histograms and 144 prompt records checked.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":
