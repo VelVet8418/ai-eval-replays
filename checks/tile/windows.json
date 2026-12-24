@@ -1,0 +1,74 @@
+{
+  "custom": {
+    "failure_without_warning": 20,
+    "mismatches_after": 0,
+    "n": 1344,
+    "unchanged_exit_codes": 1344,
+    "warning_without_failure": 274
+  },
+  "default": {
+    "failure_without_warning": 36,
+    "mismatches_after": 0,
+    "n": 1344,
+    "unchanged_exit_codes": 1344,
+    "warning_without_failure": 252
+  },
+  "examples": [
+    {
+      "baseline_us": 20,
+      "main": {
+        "exit": 0,
+        "recorded_us": 21.0,
+        "warned": true
+      },
+      "patch": {
+        "exit": 0,
+        "recorded_us": 21.0,
+        "warned": false
+      },
+      "raw_us": 21.004
+    },
+    {
+      "baseline_us": 15,
+      "main": {
+        "exit": 1,
+        "recorded_us": 15.8,
+        "warned": false
+      },
+      "patch": {
+        "exit": 1,
+        "recorded_us": 15.8,
+        "warned": true
+      },
+      "raw_us": 15.799
+    },
+    {
+      "baseline_us": 20,
+      "main": {
+        "exit": 0,
+        "recorded_us": 21.0,
+        "warned": false
+      },
+      "patch": {
+        "exit": 0,
+        "recorded_us": 21.0,
+        "warned": false
+      },
+      "raw_us": 21.0
+    },
+    {
+      "baseline_us": 20,
+      "main": {
+        "exit": 1,
+        "recorded_us": 21.01,
+        "warned": true
+      },
+      "patch": {
+        "exit": 1,
+        "recorded_us": 21.01,
+        "warned": true
+      },
+      "raw_us": 21.01
+    }
+  ]
+}

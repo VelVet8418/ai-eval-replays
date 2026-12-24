@@ -1,0 +1,1036 @@
+[
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": true
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": true
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": true
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": true
+ },
+ {
+  "case": 0,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 1,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": false
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 1,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": false
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": false
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 1,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": false
+ },
+ {
+  "case": 1,
+  "classified": true,
+  "exit": 1,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 2,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 1,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 1,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 1,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 3,
+  "classified": true,
+  "exit": 1,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.01
+  },
+  "warned": true
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 4,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 1,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 1,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 1,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 5,
+  "classified": false,
+  "exit": 1,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 21.0
+  },
+  "warned": false
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 1,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 1,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 1,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 6,
+  "classified": true,
+  "exit": 1,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 15.8
+  },
+  "warned": true
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "none",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": false,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "case": 7,
+  "classified": false,
+  "exit": 0,
+  "fixed": true,
+  "mode": "missing-regression",
+  "record": {
+   "kernel": "demo",
+   "operation": "step",
+   "param_id": null,
+   "params": {},
+   "source_file": "test_case.py",
+   "time_us": 20.99
+  },
+  "warned": false
+ },
+ {
+  "failed": 2,
+  "fixed": false,
+  "passed": 2
+ },
+ {
+  "failed": 0,
+  "fixed": true,
+  "passed": 4
+ }
+]
