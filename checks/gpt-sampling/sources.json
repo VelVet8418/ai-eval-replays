@@ -1,0 +1,38 @@
+{
+  "293-__main__.py": {
+    "sha256": "47baa45770a4b435a46443fbc3e404e39b182c2e9e210faf4147288bc018d1f5",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/448aa30d0485c52fbab429e7740f1c6b9fe49a44/gpt_oss/evals/__main__.py"
+  },
+  "293-cli_utils.py": {
+    "sha256": "743a6622561472e9e4b2804023d641a13cca5a91e925f02f7ba9a899592bcd14",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/448aa30d0485c52fbab429e7740f1c6b9fe49a44/gpt_oss/evals/cli_utils.py"
+  },
+  "295-aime_eval.py": {
+    "sha256": "584d89f7f693c76f5f19a3c86f379f012e88fd22dc797e5cdee8b38a2a6859fb",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/d3dfa8a936d81d096fd8f0c625621fc6078ed155/gpt_oss/evals/aime_eval.py"
+  },
+  "295-gpqa_eval.py": {
+    "sha256": "cc5715398f605ad82bf7a227cd85eb6b8b48ad68daa53f0dacdf0d10d9b692b3",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/d3dfa8a936d81d096fd8f0c625621fc6078ed155/gpt_oss/evals/gpqa_eval.py"
+  },
+  "295-report.py": {
+    "sha256": "88f84bcdbab82e8553b1713ca4d7a03398a1ad7115fd93e3801f10232cc1a008",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/d3dfa8a936d81d096fd8f0c625621fc6078ed155/gpt_oss/evals/report.py"
+  },
+  "base-__main__.py": {
+    "sha256": "b5d36aa75d7e090ce7b3112278bb8e2d104948de31d5e37eeaf1de58b9bd837d",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/__main__.py"
+  },
+  "base-aime_eval.py": {
+    "sha256": "d396a16ec7e2dc834a4e7d8086a08d48f788733af203ca3fac67a0c5f393768b",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/aime_eval.py"
+  },
+  "base-gpqa_eval.py": {
+    "sha256": "8bb7e2115903f8f1d8b9f23def6c19816b8c073c5ac5d8b8dd928f2ede3fe06c",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/gpqa_eval.py"
+  },
+  "base-report.py": {
+    "sha256": "50522c2b2eeabfee743c561020487cc0428ff2407547165e7061668acb7cbd64",
+    "url": "https://raw.githubusercontent.com/openai/gpt-oss/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/report.py"
+  }
+}

@@ -501,7 +501,9 @@ const publicLinks=[
  ["gbench #165", "https://github.com/google-deepmind/gbench/pull/165"],
  ["TileKernels #60", "https://github.com/deepseek-ai/TileKernels/pull/60"],
  ["Replays", "@URL@/tree/main/checks"],
- ["Matrix", "https://velvet8418.github.io/ai-eval-replays/mle/assembly/"]
+ ["Matrix", "https://velvet8418.github.io/ai-eval-replays/mle/assembly/"],
+ ["DeepEP", "checks/deepep/orders/index.html"],
+ ["Ranking", "mle/assembly/ranking/index.html"]
 ];
 function publicWork(){
  const label=$('signals');
@@ -510,8 +512,10 @@ function publicWork(){
   const a=link(title,'');a.href=url;
   if(i===3)a.textContent=tr('MLE-Bench #169 check ↗','MLE-Bench #169 复核 ↗');
   if(i===2)a.textContent=tr('gbench #142 merged ↗','gbench #142 已合并 ↗');
-  if(i===6)a.textContent=tr('Ten review notes ↗','十条实测反馈 ↗');
+  if(i===6)a.textContent=tr('Eleven review notes ↗','十一条实测反馈 ↗');
   if(i===7)a.textContent=tr('Try the seed matrix ↗','试算缺行与补零 ↗');
+  if(i===8)a.textContent=tr('Move a DeepEP mask ↗','移动 DeepEP 掩码 ↗');
+  if(i===9)a.textContent=tr('Explore eight rank reversals ↗','查看八次排名翻转 ↗');
   return a
  }));
 }

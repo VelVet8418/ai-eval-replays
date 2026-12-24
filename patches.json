@@ -275,5 +275,68 @@
    "deploy/data_placement/src/model/data_placement.py",
    "deploy/data_placement/tests/test_peer_traffic.py"
   ]
+ },
+ "checks/qlib/native/fix.patch": {
+  "repo": "microsoft/qlib",
+  "base": "8a165037314818e6d6b93dc165841e5582063a74",
+  "sha256": "86d6201f99fc9ac6330ab014801fe0bd87baef0c15b07116c6cd19eee74a38a4",
+  "before": [
+   {
+    "path": "scripts/check_data_health.py",
+    "blob": "ef4d9d715fae2a5ab55b0d32730b55f0f9ae4a5b",
+    "length": 10854
+   }
+  ],
+  "paths": [
+   "scripts/check_data_health.py"
+  ]
+ },
+ "checks/qlib/native/tests.patch": {
+  "repo": "microsoft/qlib",
+  "base": "8a165037314818e6d6b93dc165841e5582063a74",
+  "sha256": "902f97e7f7668c36253565e69e6a2366ae800ea03c0d8863a732cd22488ac10a",
+  "before": [],
+  "paths": [
+   "tests/test_check_data_health.py"
+  ]
+ },
+ "gbench/clock/stub-clock.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "40cbfde81db9009ffd22c18804799c86faefae25",
+  "sha256": "1c7bd283b9a0c6c00b6c9a675d24c7788a65ca3aa756008c74e3fada17b5ddd8",
+  "before": [
+   {
+    "path": "tests/test_perf_stubs.py",
+    "blob": "54d7dac0537886a3f28aed2c3e73dde201c4b440",
+    "length": 15119
+   }
+  ],
+  "paths": [
+   "tests/test_perf_stubs.py"
+  ]
+ },
+ "checks/tile/warning.patch": {
+  "repo": "deepseek-ai/TileKernels",
+  "base": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+  "sha256": "76eec1a986ca1294ae44bed5964ccf378265eb6a1c985279c8ee6c8240aa10b1",
+  "before": [
+   {
+    "path": "tile_kernels/testing/pytest/benchmark.py",
+    "blob": "ef2d2f6f171d97e6a163b013d91476f3d5956493",
+    "length": 35246
+   }
+  ],
+  "paths": [
+   "tile_kernels/testing/pytest/benchmark.py"
+  ]
+ },
+ "checks/tile/tests.patch": {
+  "repo": "deepseek-ai/TileKernels",
+  "base": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+  "sha256": "398434d0f5653530025e509440d4d5614ede9bc4b0af3ac05c04dd0d6b8908e2",
+  "before": [],
+  "paths": [
+   "tests/testing/test_benchmark_warning.py"
+  ]
  }
 }

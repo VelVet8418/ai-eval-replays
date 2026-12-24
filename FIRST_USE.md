@@ -1,0 +1,37 @@
+# First run on Windows or Linux
+
+Use a complete checkout or extracted source ZIP. Open PowerShell or a terminal in its root. The commands below use Python 3.12 with no site packages. They do not install dependencies, contact a model or fetch a PR.
+
+## Start with one result
+
+| Question | Command from the repository root | What to look for |
+|---|---|---|
+| Which file order changes a ranking? | `python -I -B -S -X utf8 mle/assembly/ranking/verify.py` | [Eight reversals](mle/assembly/ranking/) for one pair and one metric when orders vary independently. The original paths give zero. |
+| Can two counting errors cancel? | `python -I -B -S -X utf8 checks/deepep/orders/independent_oracle.py` | [2,952 cancellations](checks/deepep/orders/) across 24,576 positional permutations of 4,096 matrices. |
+| How many calls would the CLI make? | `python -I -B -S -X utf8 checks/gpt-sampling/verify.py` | [384 configurations and 96 routes](checks/gpt-sampling/), with 12,736 fake calls in all. |
+| Does the date belong to the largest step? | `python -I -B -S -X utf8 checks/qlib/native/verify.py` | [5,647 wrong dates to zero](checks/qlib/native/) with 17,737 flags preserved. |
+
+Keep the directory tree intact. For example, the ranking verifier reads its parent’s `patterns.csv`. The DeepEP replay uses its parent’s `test_counts.py`. The [ranking page](mle/assembly/ranking/index.html) and [routing page](checks/deepep/orders/index.html) also work from disk.
+
+For the full check, add Git 2.28+ to PATH and leave space in a writable temporary directory. Run `python -I -B -S -X utf8 verify.py`. The last line starts with `Recorded results agree.` Live inference, the full upstream suites and native dependency environments are separate experiments.
+
+## Try an incorrect record
+
+Run `python -I -B -S -X utf8 test_replays.py` from the same directory. It creates disposable copies and verifies 12 clean commands and 21 deliberately altered records across eight studies. Every negative control checks the diagnostic as well as the exit code. Some changes are rejected by a pinned digest, others by recomputing a count. The two checks have different purposes. This script leaves the source records intact.
+
+## What first-use testing changed
+
+A Codex agent tried four studies in a separate Windows copy under a path with spaces and Chinese characters. It checked 26 local documentation targets and exercised the two interactive pages in both languages at 320 and 1,280 pixels. That agent had also worked on the sampling harness. This was an internal first-use exercise.
+
+- A POSIX-only download example and a missing `cmp` command blocked a native rerun in PowerShell. The [new runner](checks/gpt-sampling/rerun.py) works in either shell. In `checks/gpt-sampling`, run `python -I -B -S -X utf8 rerun.py inputs --fetch` to download nine pinned public source files. Omit `--fetch` if they are already present. The network step is optional.
+- A raw byte comparison on Windows added one carriage return per row including the header, 385 and 97 bytes respectively. The runner normalizes CRLF to LF before comparing the CSVs. Fresh downloads on both hosts reproduced the original tables. The [table checker](checks/gpt-sampling/verify.py) separately rejects altered counts, missing rows and duplicate substitutions.
+- The ranking page now has keyboard-accessible links to the study, exact counts, verifier and reading experiment. Its [browser test](mle/assembly/ranking/accept.py) checked 15,876 cells and nine summaries in Chromium, Firefox and WebKit, in both languages at eight widths without HTTP requests.
+- The sampling notes now show all four multiplication signs in the 384-case design.
+
+A second exercise found four altered records that passed individual checks. Two altered timing traces and a swap of two response times could preserve summary checks. The standalone verifiers now also check the full decompressed data. The doctor checker also distinguishes JSON `false` from integer `0`. The [Qlib native recipe](checks/qlib/native/#reproduce) now stops on a failed replay. Eight simulated shell outcomes covered success and failures during installation, patching, replay or pytest. This shell check tests error handling only.
+
+## 中文使用说明
+
+先完整解压，在根目录打开 PowerShell。上表的四条命令只用 Python 标准库。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 12 条正常命令，逐一修改 21 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
+
+两次内部智能体验收分别检查首次使用和错误数据。首次体验促成了跨平台重跑命令、CSV 换行处理、证据链接和乱码修正。第二次补齐了单独运行时对原始记录、布尔值类型及命令失败的检查。原生重跑、离线重算与模拟错误分别记录，不能替代上游评审。

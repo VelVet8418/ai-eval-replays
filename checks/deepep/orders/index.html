@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DeepEP #864 · Counting reduction reads</title>
+<style>
+:root{--ink:#241f41;--paper:#f5f5fa;--muted:#565478;--line:#d9daea;--purple:#5535b7;--mint:#98edd6;--peach:#ffbc91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1100px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.brand,.flex,.top,.keys,.presets,.switch,footer{display:flex;align-items:center}
+nav,.top{justify-content:space-between;gap:8px}
+nav{padding:14px 0}
+.brand{font-size:20px;font-weight:700;gap:10px;letter-spacing:-.5px}
+a{color:var(--purple);text-underline-offset:4px}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #9180fc;outline-offset:3px}
+.switch{border:1px solid var(--line);border-radius:8px;padding:3px}
+.switch button,.presets button{padding:6px 13px;font-size:14px;font-weight:600;border-radius:6px;min-height:34px}
+.switch button[aria-pressed=true],.presets button[aria-pressed=true]{background:var(--purple);color:white}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,4.3vw,54px);line-height:1.08;letter-spacing:-.04em;margin:34px 0 12px;max-width:21em;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.015em;line-height:1.25}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:78ch}
+.presets,footer{flex-wrap:wrap;gap:7px}
+.presets{margin:24px 0 12px}
+.presets button{border:1px solid var(--line);background:white}
+.lab{display:grid;grid-template-columns:1.04fr 1fr;border-radius:15px;overflow:hidden;background:white;box-shadow:0 4px 20px #3027530e}
+.lab>section{padding:clamp(16px,2.5vw,32px);min-width:0}
+h2{font-size:22px;line-height:1.24;letter-spacing:-.025em}
+.small{font-size:14px;color:var(--muted)}
+#swap{background:#eeeafb;color:#49269f;border-radius:7px;padding:10px 13px;font-size:14px;font-weight:650}
+button:hover{filter:brightness(.94)}
+.route{display:grid;grid-template-columns:4.1em repeat(3,1fr);gap:9px;align-items:center;margin:17px 0 10px}
+.rowname{font-weight:600;font-size:15px}
+.cell{position:relative;border-radius:8px;background:#f0effb;border:1px solid #d8d2f3;padding:9px 0;line-height:1.25;min-width:0}
+.cell b{font-size:24px}
+.cell span{font-size:13px;color:#514786;display:block;margin-top:3px}
+.cell.mask{background:repeating-linear-gradient(120deg,#fff6ef 0 5px,#ffe8d9 5px 7px);border-color:#eab795}
+.cell.mask span{color:#883808}
+.cell:first-of-type{box-shadow:inset 0 3px 0 var(--purple)}
+.keys{gap:7px;margin:12px 0 8px}
+.keys button{flex:1;border:1px solid var(--line);border-radius:6px;min-height:40px;display:flex;gap:3px;align-items:center;justify-content:center}
+.keys i{width:8px;height:17px;background:#7254bf;border-radius:2px}
+.keys i[data-r="3"]{background:#227a76}
+.keys i[data-r="4"]{background:#4373ae}
+.keys i[data-r="-1"]{background:none;border:1px dashed #ab4417}
+.keys button[aria-pressed=true]{outline:2px solid var(--purple);outline-offset:-2px;background:#f3f0ff}
+.sublabel{font-size:14px;margin-top:17px;font-weight:650}
+.results{background:#29214c;color:white}
+.results .small{color:#d4ceef}
+.count{color:var(--mint);font-size:30px;font-weight:700}
+.rows{margin:14px 0 17px}
+.metric{display:grid;grid-template-columns:minmax(108px,1fr) minmax(90px,1.3fr) 1.2em 3em;gap:8px;align-items:center;padding:10px 0;font-size:15px}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.bar i{height:18px;background:#483e6b;border-radius:3px}
+.bar i.filled{background:var(--mint)}
+.bad i.filled{background:var(--peach)}
+.metric b,.metric strong{text-align:right}
+.metric strong{color:var(--mint);font-size:14px}
+.bad strong{color:var(--peach)}
+.message{border-top:1px solid #544977;padding-top:15px;line-height:1.46}
+.message b{color:var(--mint);font-size:19px}
+#reason{margin-top:5px;color:#eeeaff;font-size:15px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:32px 0}
+.notes p{margin-top:10px;color:#504e69}
+.notes b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 0 35px;gap:10px 20px;font-size:14px}
+footer p{width:100%;color:var(--muted)}
+@media(max-width:820px){.lab,.notes{grid-template-columns:1fr}.notes{gap:22px}.lab>section{padding:22px}main,nav{width:min(94%,620px)}}
+@media(max-width:460px){nav{padding:10px 0}.brand{font-size:17px;gap:6px}.brand svg{width:25px}.switch button,.presets button{padding:5px 8px;font-size:13px}.presets{margin-top:16px;gap:5px}h1{margin-top:22px}.lab>section{padding:15px 12px}.route{grid-template-columns:3.6em repeat(3,1fr);gap:5px;margin-top:11px}.rowname{font-size:13px}.metric{grid-template-columns:minmax(86px,1fr) 1fr 13px 34px;gap:5px;font-size:13px}.bar{gap:2px}.metric strong{font-size:12px}.cell b{font-size:21px}.keys{gap:4px}.keys i{width:6px}#swap{padding:9px 7px;font-size:13px}h2{font-size:18px}.small{font-size:13px}.notes{padding:25px 5px}.count{font-size:24px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#5535b7"/><path d="M6 8h7l6 16h7M6 24h7l6-16h7" fill="none" stroke="#a9f4df" stroke-width="3"/></svg>DeepEP #864</div><div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh">中文</button></div></nav></header>
+<main>
+<h1 id="headline"></h1><p class="lead" id="lead"></p>
+<div class="presets" id="presets"></div>
+<div class="lab">
+<section>
+<div class="top"><h2 id="routes"></h2><button id="swap"></button></div>
+<div class="route" id="matrix"></div>
+<p id="hint" class="small"></p>
+<p id="orderLabel" class="sublabel"></p>
+<div class="keys" id="orders"></div>
+<p class="small" id="orderHint"></p>
+</section>
+<section class="results" aria-live="polite" aria-atomic="true">
+<div class="top"><h2 id="target"></h2><span class="count" id="reference"></span></div>
+<div class="small" id="breakdown"></div>
+<div class="rows" id="metrics"></div>
+<div class="message"><b id="status"></b><p id="reason"></p></div>
+</section></div>
+<div class="notes"><section><h2 id="why"></h2><p id="detail"></p><p id="scope"></p></section>
+<section><h2 id="grid"></h2><p id="findings"></p><p id="limit"></p></section></div>
+<footer>
+<a id="pr" href="https://github.com/deepseek-ai/DeepEP/pull/864"></a>
+<a id="study" href="README.md"></a>
+<a id="records" href="observations.jsonl.gz" download></a>
+<a id="parent" href="../README.md"></a>
+<p id="credit"></p>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const choices=[-1,0,3,4];
+const examples=[[-1,0,3,0,0,0],[0,3,4,0,0,0],[-1,-1,0,3,4,-1],[-1,-1,-1,-1,-1,-1],[0,0,0,3,3,3]];
+let zh=false, cells=examples[0].slice(), order=0;
+const t=(a,b)=>zh?b:a;
+const expert=(r,i)=>r<0?-1:r*32+i%3;
+function arrange(c,k){
+  return [...perms[k],3,4,5].map(i=>expert(c[i],i));
+}
+function count(ids){
+  const ranks=ids.map(x=>x<0?-1:Math.floor(x/32));
+  const [a,b]=[0,3].map(i=>new Set(ranks.slice(i,i+3).filter(r=>r>=0)).size);
+  const d=Number(a>0)+Number(b>0), m=Number(ids[0]<0), y=a+b;
+  return {a,b,d,m,y,values:[d+m,d,y+m,y]};
+}
+function button(parent,id,click){
+  const el=document.createElement('button');
+  el.id=id; el.onclick=click;parent.append(el);return el;
+}
+function pressed(el,on){el.setAttribute('aria-pressed',String(on))}
+examples.forEach((ex,i)=>button($('presets'),'preset'+i,()=>{cells=ex.slice();order=0;render()}));
+for(let i=0;i<6;i++){
+  if(i%3===0){
+    const label=document.createElement('span');
+    label.className='rowname';label.id='token'+i/3;$('matrix').append(label);
+  }
+  button($('matrix'),'cell'+i,()=>{
+    const j=i<3?perms[order][i]:i;
+    cells[j]=choices[(choices.indexOf(cells[j])+1)%4];render();
+  });
+  button($('orders'),'order'+i,()=>{order=i;render()});
+}
+$('swap').onclick=()=>{
+  const [a,b,c]=perms[order];order=perms.findIndex(p=>p[0]===b&&p[1]===a&&p[2]===c);render();
+};
+$('zh').onclick=()=>{zh=true;render()};
+$('en').onclick=()=>{zh=false;render()};
+function render(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title='DeepEP #864 · '+t('Counting reduction reads','归约读取计数');
+  pressed($('zh'),zh);pressed($('en'),!zh);
+  const texts={
+    headline:t('When two counting errors cancel','两处计数偏差，怎样恰好抵消？'),
+    lead:t('Swap the first two experts. The destinations stay the same. Does the original read count change?','交换前两个专家，目标集合不变。原版的读取数会变吗？'),
+    routes:t('Expert IDs','专家编号'),swap:t('⇄ Swap first two','⇄ 交换前两项'),
+    hint:t('Click any cell to cycle through a mask and ranks 0, 3, 4. A mask (−1) skips that expert.','点击任意一格，在掩码和秩 0、3、4 之间循环。掩码（−1）表示忽略该专家。'),
+    orderLabel:t('Six orders for token A','词元 A 的六种排列'),
+    orderHint:t('Dashed bars mark masks. Each button reorders the same three expert IDs.','虚线代表掩码。每个按钮只调整三个专家编号的位置。'),
+    target:t('Expected reads','预期读取数'),
+    why:t('What counts as one read?','一次读取如何计算？'),
+    detail:t('Each token needs one read per distinct destination rank. The original code grouped by domain instead, collapsing all active ranks for a token into one. If the very first expert is masked, substituting its key for ignored entries also adds one spurious read across the whole call.','每个词元在每个不同的目标秩上读一次。原版按域分组，把一个词元的所有活跃秩合成一次。若左上角为掩码，用它的键替换被忽略项还会让整次调用多算一次。'),
+    scope:t('One logical domain, 8 ranks and 256 experts. Each rank holds 32 experts. Hybrid mode and multiple reduction are on. Layout is compact and local traffic is included.','固定为单逻辑域、8 个秩、256 个专家，每个秩 32 个专家。开启混合模式和多重归约，使用紧凑布局，计入本地流量。'),
+    grid:t('4,096 matrices × 6 orders','4,096 个矩阵 × 6 种排列'),
+    findings:t('Across 24,576 arrangements, the original missed 20,040 counts. Filtering masks alone missed 21,672 and changing grouping alone missed 6,144. Both changes together matched every count. The two errors cancelled in 2,952 arrangements. Repeated positions include duplicates.','共 24,576 次排列。原版错 20,040 次，仅过滤掩码错 21,672 次，仅改分组错 6,144 次，两处同时改动后全部符合预期。两种偏差在 2,952 次排列中抵消。相同掩码会产生重复排列。'),
+    limit:t('This offline model computes the arithmetic for these settings. It runs no PyTorch or GPU code and makes no estimate of production error rates or bandwidth.','本页离线模拟上述条件下的数学关系，浏览器不运行 PyTorch 或 GPU 代码，结果不能估计线上错误率或带宽。'),
+    pr:t('Original PR #864','原始 PR #864'),study:t('Order experiment','排列实验说明'),records:t('Observations (.jsonl.gz)','逐项记录（.jsonl.gz）'),parent:t('CPU replay','CPU 复验'),
+    credit:t('Diagnosis and fix by the author of DeepEP #864. Independent replay and interactive model prepared with OpenAI Codex.','问题定位和修复归功于 DeepEP #864 原作者。独立复验与交互模拟由 OpenAI Codex 协助完成。')
+  };
+  for(const [id,s] of Object.entries(texts))$(id).textContent=s;
+  const ids=arrange(cells,order), {a,b,d,m,y,values}=count(ids);
+  const labels=zh?['误差抵消','无掩码','多掩码','全部屏蔽','同秩重复']:['Cancellation','No masks','Multiple masks','All masked','Repeated ranks'];
+  labels.forEach((s,i)=>{
+    const el=$('preset'+i);el.textContent=s;
+    pressed(el,order===0&&examples[i].every((v,k)=>v===cells[k]));
+  });
+  for(let j=0;j<2;j++)$('token'+j).textContent=t('Token ','词元 ')+(j?'B':'A');
+  ids.forEach((v,i)=>{
+    const el=$('cell'+i), desc=v<0?t('Mask','掩码'):t('Rank ','秩 ')+Math.floor(v/32);
+    el.className='cell'+(v<0?' mask':'');el.dataset.expert=v;
+    el.innerHTML='<b>'+v+'</b><span>'+desc+'</span>';
+    el.setAttribute('aria-label',$('token'+Number(i>=3)).textContent+' · '+(i%3+1)+' · '+v+' · '+desc+t(' · Cycle choice',' · 切换选项'));
+  });
+  perms.forEach((p,i)=>{
+    const el=$('order'+i), names=arrange(cells,i).slice(0,3);
+    el.innerHTML=p.map(j=>'<i data-r="'+cells[j]+'"></i>').join('');
+    el.title=t('Order ','排列 ')+(i+1)+' · '+names.join(', ');
+    el.setAttribute('aria-label',el.title);pressed(el,order===i);
+  });
+  $('reference').textContent=y;
+  $('breakdown').textContent=t('Distinct ranks by token','按词元统计不同的秩')+'　A '+a+' + B '+b+' = '+y;
+  const variants=zh?['原版','仅过滤掩码','仅改分组','原作者修复']:['Original','Filter masks','Group by rank','Both fixes'];
+  $('metrics').innerHTML=values.map((v,i)=>{
+    const err=v-y;
+    return '<div class="metric'+(err?' bad':'')+'"><span>'+variants[i]+'</span><span class="bar" aria-hidden="true">'+
+      Array.from({length:6},(_,j)=>'<i class="'+(j<v?'filled':'')+'"></i>').join('')+'</span><b>'+v+'</b><strong>'+
+      (err?(err>0?'+':'')+err:t('OK','正确'))+'</strong></div>';
+  }).join('');
+  const loss=y-d;
+  $('status').textContent=m&&loss===1?t('Two errors cancel','两处误差恰好抵消'):
+    values[0]===y?t('All four counts agree','四种计数一致'):
+    values[0]<y?t('The original undercounts','原版少算了'):t('The original overcounts','原版多算了');
+  $('reason').textContent=t('Grouping by domain loses '+loss+'. The first position '+(m?'is masked and adds 1.':'is active and adds 0.'),
+    '按域合并少算 '+loss+' 次。首格'+(m?'是掩码，多算 1 次。':'有效，没有额外计数。'))+
+    ' '+y+' − '+loss+' + '+m+' = '+values[0]+t(' in the original.','（原版）。');
+}
+render();
+</script>
+</body>
+</html>

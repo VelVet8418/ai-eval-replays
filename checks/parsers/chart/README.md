@@ -1,8 +1,10 @@
 # Which strings count as numeric chart answers?
 
+**Update.** The [author's revision](revision/) sends all 540 malformed pairs below to the fallback branch on both CPU hosts. The older results below describe `c354254`. The updated study covers 842 distinct inputs and both valid and malformed separators.
+
 [GLM-V #299](https://github.com/zai-org/GLM-V/pull/299) restores numeric comparisons for string inputs in ChartVerifier. A second effect is easy to miss. Python's Decimal constructor removes underscores before parsing, including repeated ones. At [c354254](https://github.com/zai-org/GLM-V/blob/c354254d02d579fda6a8d047d97bfab06c51e93c/glmv_reward/src/glmv_reward/verifiers/chart_verifier.py#L77-L118), `1__0` receives full credit against `10`.
 
-For each integer from 10 through 99, we tried a leading underscore, a trailing underscore and two consecutive underscores between digits. We swapped prediction and reference for each pair. All **540** cases reached the fallback on the base revision and scored **1.0** directly on the proposed revision. Whether to allow those formats is an input policy question. These synthetic examples say nothing about prevalence in chart datasets.
+For each integer from 10 through 99, we tried a leading underscore, a trailing underscore and two consecutive underscores between digits. We swapped prediction and reference for each pair. All **540** cases reached the fallback on the base revision and scored **1.0** directly on the earlier revision. These synthetic examples say nothing about prevalence in chart datasets.
 
 ## Ten controls
 

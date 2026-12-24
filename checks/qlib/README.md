@@ -1,5 +1,7 @@
 # Qlib data health checker peak-date replay
 
+[Submitted fix #2454](https://github.com/microsoft/qlib/pull/2454) · [Complete-script recheck and four tests](native/). The original 1,100 comparisons below are a separate, earlier study. The submitted patch selects the first peak by position.
+
 Independent, offline comparison for the checker discussed in [microsoft/qlib #854](https://github.com/microsoft/qlib/issues/854). OpenAI Codex assisted with the local patch, synthetic fixtures, tests and analysis. No provider, model, market data, trading simulation or network call is involved.
 
 ## Finding

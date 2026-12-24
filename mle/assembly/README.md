@@ -4,6 +4,8 @@
 
 [Interactive matrix](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [Offline HTML](index.html) · [Input digests](../inputs.json) · [Aggregated counts](patterns.csv) · [Native rerun](NATIVE.md) · [Independent offline check](verify.py) · [中文摘要](#中文摘要)
 
+**[Can missing entries change a pairwise ranking?](ranking/)** All three prefixes preserved every strict direction under the original paths. With distinct file orders for the two groups, eight first-position comparisons reversed, all for a single pair on the above-median metric. [Try the file orders](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/).
+
 ## Two plausible contracts
 
 The upstream [reader](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/experiments/aggregate_grading_reports.py#L198-L220) sorts file paths. For each competition, its [seed builder](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/experiments/aggregate_grading_reports.py#L69-L133) takes the first *k* available rows. With `--pad-missing`, it pads at the end. A missing row consumes no slot. An observed failure consumes one.

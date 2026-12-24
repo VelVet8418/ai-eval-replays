@@ -164,8 +164,18 @@ def verify():
         for position in ("leading", "trailing", "doubled"):
             for side in ("prediction", "reference"):
                 require(items[position + "_" + side] == {score: 90}, "chart strings")
+    revised = read("parsers/chart/revision/result.json")
+    stamp = "42350e872fb7e515753cdf4f6f660d1bf203a1cee4d9585234c901de26bd0ea5"
+    require(revised["ordered_sha256"] == stamp and revised["unique_inputs"] == 842,
+            "chart revision observations")
+    require(revised["groups"]["original_540"]["revised"] ==
+            dict(full=0, zero=0, fallback=540), "malformed separators")
+    report = subprocess.check_output([sys.executable, "-I", "-B", "-S", "-X", "utf8", "verify.py"],
+                                     cwd=HERE / "parsers/chart/revision", timeout=45)
+    require(report.decode().strip() == f"Offline oracle 849 cases, 842 unique inputs, {stamp}",
+            "chart revision oracle")
     print(json.dumps(dict(onnx=600, deepinfer_grid=49152, punctuation_pairs=14400,
-                          chart=550, systems=meta["platforms"], **additional(), **followups()),
+                          chart=550, chart_revision=849, systems=meta["platforms"], **additional(), **followups()),
                      sort_keys=True))
 
 

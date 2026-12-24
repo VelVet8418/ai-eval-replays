@@ -1,13 +1,21 @@
 # Reproducing changes across Windows and Linux
 
-Two proposed fixes and ten independent comments have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
+Four submitted changes and eleven independent review notes have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
+
+The [checks verifier](verify.py) includes the updated GLM-V parser. The [repository verifier](../verify.py) also runs the DeepEP counter and permutation studies. Preserve the parent directories for those checks.
 
 ## Submitted patches
 
 | Upstream proposal | Reproduction and limits |
 |---|---|
+| [Microsoft Qlib #2454](https://github.com/microsoft/qlib/pull/2454) | [23,390 checks](qlib/native/) on the full checker script. Date errors fell from 5,647 to 0. Alert counts and magnitudes stayed unchanged. |
+| [Google DeepMind gbench #173](https://github.com/google-deepmind/gbench/pull/173) | [Separate client and server checks](../gbench/clock/END_TO_END.md). The revised test caught four injected faults on each host, with no production diff. |
 | [Google DeepMind gbench #165](https://github.com/google-deepmind/gbench/pull/165) | [1,056 pairs of scrapes](../gbench/itl/) gave 19,008 decisions. Rejecting non-finite counts switched 192 passes to failures and 384 failures to passes. The proposal bumps the stress methodology version to 4. |
 | [DeepSeek TileKernels #60](https://github.com/deepseek-ai/TileKernels/pull/60) | [2,688 synthetic timings](tile/) reproduced 582 warning mismatches near the thresholds. The proposed change removed all 582 without changing recorded values or exits. Each host also ran 66 pytest sessions with accelerator imports stubbed. |
+
+## Standalone reproductions
+
+These additional studies have no new upstream submission here. [GPT-OSS sample counts](gpt-sampling/) follows both individual changes through a local composition. [DeepInfer window accounting](deepinfer-window/) checks a proposed measurement against per-request receipts. [Reading rankings](../mle/assembly/ranking/reading/) uses synthetic pairs to isolate presentation and truncation effects.
 
 ## Independent checks on other contributors' PRs
 
@@ -15,21 +23,22 @@ Two proposed fixes and ten independent comments have a public record below. **Th
 |---|---|
 | [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-8020162819) | [21 public reports](../mle/assembly/) give two E02 results depending on file order. With the original paths both treatments give 62%. The [interactive matrix](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) explores a missing row versus a recorded failure. |
 | [OpenAI GPT-OSS #319](https://github.com/openai/gpt-oss/pull/319#issuecomment-8020857349) | [432 of 576 pairs](abcd/) switched to a rejected letter after a terminal mark. A local control retained the declared letter and all 26 existing assertions. |
+| [Google DeepMind gbench #145](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317) | [Full wheel installs](doctor/metadata/WHOLE.md) passed `uv pip check` on both hosts. The doctor exited 1 when an optional extra was absent and 0 after adding that one package. A compound marker made the installed check select 11 requirements for a 10-dependency core. |
 | [Google DeepMind Optax #1950](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8020857192) | [448 cases](plateau/) revealed 154 corrections and 16 regressions. A positive float16 metric falling from 1 to 0 can halve the scale too early. |
 | [Anthropic Claude Agent SDK #1691](https://github.com/anthropics/claude-agent-sdk-python/pull/1691#issuecomment-8020857367) | The PR handled [eight real Windows conversion errors](timestamps/). All 13 Linux local results and 13 explicit UTC controls on each host stayed unchanged. |
 | [Microsoft ONNX Runtime #34820](https://github.com/microsoft/onnxruntime/pull/34820#issuecomment-8020420260) | [Symbolic shape matches](gathernd/) rose from 360 to 600 out of 600 models. All CPU values matched NumPy. Only the Python shape method was swapped. |
 | [Microsoft Qlib #2388](https://github.com/microsoft/qlib/pull/2388#issuecomment-8022046407) | [284 of 1,100 cases](qlib/) paired a peak with an earlier date on both main and the PR. A separate control kept the 936 flags and magnitudes. This predates the PR. |
-| [DeepSeek DeepEP #864](https://github.com/deepseek-ai/DeepEP/pull/864#issuecomment-8022933357) | [131,072 CPU comparisons](deepep/) found 60,464 mismatches on the base and zero on the head. Even without masks, ignoring local traffic could add a row in a single logical domain. No bandwidth measurement. |
+| [DeepSeek DeepEP #864](https://github.com/deepseek-ai/DeepEP/pull/864#issuecomment-8022933357) | [131,072 CPU comparisons](deepep/) found 60,464 mismatches on the base and zero on the head. With multiple reduction off, ignoring local traffic could add a row in a single domain even without masks. [Reordering tests](deepep/orders/) isolate the other path. No bandwidth measurement. |
 | [DeepSeek DeepInfer #424](https://github.com/deepseek-ai/DeepInfer/pull/424#issuecomment-8020422874) | On a [49,152-case grid](parsers/), layout differences from exact arithmetic dropped from 1,379 to 12. The initial height bound still loses a patch for an input of 3,042 × 1,083. |
 | [Kimi Vendor Verifier #40](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020425172) | [ASCII and fullwidth pairs](parsers/) diverged on 12,960 cases. The [author's fix](kimi-fix/) closed that gap. All 720 bare-letter controls still passed. |
-| [Z.ai GLM-V #299](https://github.com/zai-org/GLM-V/pull/299#issuecomment-8020857207) | [540 malformed underscore variants](parsers/chart/) received full credit. Whether these strings are valid input needs a format decision. |
+| [Z.ai GLM-V #299](https://github.com/zai-org/GLM-V/pull/299#issuecomment-8020857207) | All [540 malformed comparisons](parsers/chart/) switched from direct full credit to fallback on the [author's revision](parsers/chart/revision/). Two identical strings still short-circuit. |
 
 ## Additional experiments
 
 - [A single set of 288 GLM-5.3-Flash replies](answers/) tested how six parsers handle six answer layouts. 287 matched the requested layout, 286 selected the right letter and 284 filled every field correctly. Preserving a stated letter and choosing a correct answer are different tests.
 - [xAI Python SDK #279 and #286](stream/) together preserved 768 synthetic prefix reads. The [144-prefix control](stream/recovery.py) isolates role recovery. It remains unclear whether later chunks can omit the role in production.
 - [Gemini Cookbook #1646](audio/) retained the expected bytes in all 252 synthetic queue traces. A single dequeue can deliver up to eight times the data of the comparison example. This test used the real SDK message type and no playback device.
-- [gbench doctor #145](doctor/) reached later checks in 28 of 36 simulated import scenarios. A local control continued in all 36.
+- [An earlier gbench doctor snapshot](doctor/) reached later checks in 28 of 36 simulated import scenarios. A local control continued in all 36.
 
 ## Recheck the evidence
 
@@ -45,6 +54,6 @@ Count a fixture once across hosts. The synthetic cases target specific branches.
 
 ## 中文摘要
 
-两份修复已提交，另有十处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。Qlib 的日期问题在主线已经存在，作为独立后续记录。讨论中的复现、作者修复和主线合并分别记录。
+四份独立改动已提交，另有十一处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。智谱 GLM-V 作者更新下划线规则后，双端复验的原有 540 对输入都转入回退分支。Qlib 的日期问题在主线已经存在，已在 #2454 独立提交修复。gbench #173 是单独的测试改动。[#145 的完整安装对照](doctor/metadata/WHOLE.md)显示，未启用可选功能时，核心依赖检查多选了一项。讨论中的复现、作者修复和主线合并分别记录。
 
 288 条模型输出在两台机器上复评，同一份回答只计一次。另有 xAI 分块、Gemini 音频队列和 gbench 环境检查三项探索，适用条件见各目录。

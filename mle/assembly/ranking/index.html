@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MLE-Bench · Pairwise ranking</title>
+<style>
+:root{--ink:#211e38;--night:#272047;--purple:#5638b9;--muted:#5c5970;--line:#dcdbe9;--mint:#9be5ca;--peach:#ffbc94;--paper:#f5f5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.48 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main{width:min(1112px,92%);margin:auto}
+nav,.brand,.language,.tools,.row,.split,.key,.gridkey,.modes,.small{display:flex;align-items:center}
+nav,.split,.tools{justify-content:space-between;gap:12px}
+nav{min-height:67px}
+.brand{gap:10px;font-size:20px;letter-spacing:-.6px;font-weight:700}
+.brand svg{width:33px;height:33px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0;border-radius:7px}
+button:focus-visible,select:focus-visible{outline:3px solid #7d51ee;outline-offset:3px}
+button:hover,select:hover{filter:brightness(.94)}
+.language,.modes{border:1px solid var(--line);padding:3px;border-radius:10px;background:#f6f5fb}
+.language button,.modes button{flex:1;min-height:35px;font-weight:600;font-size:14px;padding:3px 12px;white-space:nowrap}
+button[aria-pressed=true]{background:var(--purple);color:white}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(33px,4vw,49px);letter-spacing:-1.8px;line-height:1.1;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.8px;line-height:1.25}
+h2{font-size:23px;letter-spacing:-.5px;line-height:1.25}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:center;margin:34px 0 27px}
+.intro p,p,.help{color:var(--muted)}
+.intro p{max-width:54ch;font-size:17px}
+.shell,.below{display:grid;grid-template-columns:40% 60%;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #211e3807}
+.shell>* , .below>*{min-width:0}
+.settings{padding:23px 26px}
+.controls{display:grid;grid-template-columns:1fr 120px;gap:14px}
+label,.label{font-size:14px;color:var(--muted);font-weight:600;display:block}
+select{display:block;width:100%;min-width:0;font-weight:600;color:var(--ink);height:42px;background:white;border:1px solid #c7c5d8;padding:0 9px;margin-top:5px;font-size:16px}
+.modes{margin:6px 0 16px}
+.modes button{padding:3px 7px}
+#prefix{margin:5px 0 0}
+#prefix button{min-width:0;padding:0}
+.settingHead{margin:17px 0 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px 17px}
+.choices label span:before{content:"";display:inline-block;width:10px;height:10px;background:#23805f;border-radius:50%;margin-right:6px}
+.choices label.b span:before{background:#d27536;border-radius:2px}
+select:disabled{opacity:.65;cursor:default;background:#f2f1f6}
+.help{font-size:14px;margin-top:13px;line-height:1.42}
+.viz{background:var(--night);color:white;padding:26px 33px;display:flex;flex-direction:column;justify-content:center}
+.tag{color:#d6cafa;background:#463a79;font-size:14px;border-radius:6px;font-weight:600;padding:4px 10px}
+.tag[data-kind=strict_flip]{color:#2b1845;background:var(--peach)}
+#unit{color:#d1cce5;font-size:14px}
+.chartHeads{margin-top:24px;font-weight:600;font-size:19px}
+.plot{position:relative;display:grid;grid-template-columns:116px 1fr 116px;height:161px}
+.wires{width:100%;height:100%;overflow:visible}
+.wires line{stroke-width:4;vector-effect:non-scaling-stroke}
+.side{position:relative;height:100%}
+.stamp{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:6px;transform:translateY(-50%);font-size:17px;font-weight:650}
+.stamp strong{font:700 35px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-1px}
+.stamp.a{color:var(--mint)}.stamp.b{color:var(--peach)}
+.side:last-child .stamp{flex-direction:row-reverse}
+.duo{display:grid;font-size:15px;line-height:1.3}
+.duo span:first-child{color:var(--mint)}.duo span:last-child{color:var(--peach)}
+#story{border-top:1px solid #544c75;padding-top:16px;font-size:17px;font-weight:500;line-height:1.5;color:white;min-height:68px}
+.tools{margin:17px 0 24px;flex-wrap:wrap}
+.examples{display:flex;gap:8px;flex-wrap:wrap}
+.examples button{border:1px solid #ccc6e6;background:white;color:var(--purple);font-weight:600;min-height:41px;padding:6px 14px;font-size:15px}
+#flip{background:var(--purple);border-color:var(--purple);color:white}
+#reset{font-size:15px;color:var(--muted);padding:8px;text-decoration:underline;text-underline-offset:4px}
+.below{grid-template-columns:1fr 1fr}
+.below>section{padding:28px 30px}
+.below>section+section{border-left:1px solid var(--line)}
+.below p{font-size:15px;margin-top:10px;max-width:62ch}
+.matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0}
+.matrix button,.matrix span{display:flex;align-items:center;justify-content:center;min-height:34px;font-size:14px;font-weight:650}
+.matrix span{color:var(--muted);font-family:Consolas,monospace}
+.matrix .tile{background:#eeecf7;color:#554d72;border-radius:5px;font-size:18px}
+.matrix .tile[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.matrix .tile.strict_flip,.key.strict_flip{background:#5738b7;color:white}
+.matrix .tile.tie_created,.key.tie_created{background:#9de5ce;color:#163d31}
+.matrix .tile.tie_split,.key.tie_split{background:#ffd0ae;color:#743812}
+.matrix .tile.tie_stable,.key.tie_stable{background:#d8d4ec;color:#443a64}
+.gridkey{gap:9px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{gap:5px}
+.key{justify-content:center;width:22px;height:22px;border-radius:4px;font-weight:700;background:#eeecf7}
+#why{margin:17px 0 23px;padding-left:13px;border-left:3px solid #815fd2;font-size:16px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:var(--muted);font-size:13px;font-weight:600}
+tfoot{font-size:13px}
+footer{font-size:14px;color:var(--muted);padding:24px 0 34px}
+.evidence{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0}
+.evidence a{color:var(--ink,#242239);font-weight:650;line-height:1.75;text-underline-offset:4px}
+.evidence a:focus-visible{outline:3px solid #7454da;outline-offset:3px;border-radius:3px}
+@media(max-width:950px){.shell{grid-template-columns:44% 56%}.viz{padding:22px}.settings{padding:20px}.intro{gap:25px}.plot{grid-template-columns:98px 1fr 98px}.below>section{padding:22px}.modes button{padding:3px 5px}.stamp strong{font-size:30px}.controls{grid-template-columns:minmax(0,1fr) 100px}}
+@media(max-width:800px){.intro,.shell,.below{grid-template-columns:1fr}.intro{margin:24px 0;gap:12px}.intro p{max-width:none;font-size:16px}.viz{grid-row:1}.below>section+section{border:0;border-top:1px solid var(--line)}.settings{padding:20px 23px}.controls{grid-template-columns:minmax(0,1fr) 34%}.chartHeads{margin-top:15px}.plot{height:132px}.matrix button{min-height:40px}.tools{gap:5px}.choices{grid-template-columns:1fr 1fr}.intro h1{font-size:34px}.tools{margin-bottom:14px}}
+@media(max-width:480px){.brand{font-size:17px;gap:6px}.brand svg{width:27px;height:27px}nav{min-height:57px}.language button{font-size:13px;padding:2px 8px}.intro{margin:19px 0 17px}.intro h1{font-size:30px;letter-spacing:-.9px}.intro p{font-size:15px}.viz,.settings,.below>section{padding:17px 15px}.plot{grid-template-columns:76px 1fr 76px;height:121px}.stamp strong{font-size:26px}.stamp,.duo,.tag,#unit{font-size:13px}.chartHeads{font-size:16px}.wires line{stroke-width:3}.split{gap:6px}#story{font-size:15px;padding-top:12px;min-height:0}.controls,.choices{gap:9px}.modes button{font-size:13px;padding:0 4px}.modes{margin-bottom:11px}.settingHead{margin-top:12px}select{padding:0 4px;font-size:14px}.examples{gap:6px}.examples button{font-size:13px;padding:5px 9px}.matrix{gap:4px}.matrix span{font-size:12px}.matrix button{min-height:35px}.below p{font-size:14px}th,td{font-size:12px;padding:7px 3px}h2{font-size:21px}.choices label,.label,label{font-size:13px}}
+.plot{grid-template-rows:minmax(0,1fr);flex:none}.wires{min-width:0;min-height:0}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#5234b3"/><path d="M7 9H11L23 25H27" fill="none" stroke="#ffbc94" stroke-width="3"/><path d="M7 25H11L23 9H27" fill="none" stroke="#9be5ca" stroke-width="3"/></svg>MLE-Bench</div><div class="language"><button id="en" lang="en">English</button><button id="zh" lang="zh">中文</button></div></nav></header>
+<main>
+<div class="intro"><h1 id="headline"></h1><p id="dek"></p></div>
+<div class="shell">
+<section class="settings">
+<div class="controls"><label><span id="metricLabel"></span><select id="metric"></select></label><div><div class="label" id="prefixLabel"></div><div class="modes" id="prefix" role="group" aria-labelledby="prefixLabel"><button id="k1">1</button><button id="k2">2</button><button id="k3">3</button></div></div></div>
+<div class="label settingHead" id="modeLabel"></div>
+<div class="modes" role="group" aria-labelledby="modeLabel"><button id="path"></button><button id="shared"></button><button id="independent"></button></div>
+<div class="choices">
+<label><span id="leftLabel"></span><select id="left"></select></label>
+<label class="b"><span id="rightLabel"></span><select id="right"></select></label>
+<label><span id="pLabel"></span><select id="p"></select></label>
+<label class="b"><span id="qLabel"></span><select id="q"></select></label>
+</div><p id="orderHelp" class="help"></p>
+</section>
+<section class="viz" aria-live="polite" aria-atomic="true">
+<div class="split"><span id="verdict" class="tag"></span><span id="unit"></span></div>
+<div class="split chartHeads"><span id="occ"></span><span id="file"></span></div>
+<div class="plot"><div class="side" id="from"></div><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="wires"></svg><div class="side" id="to"></div></div>
+<p id="story"></p>
+</section>
+</div>
+<div class="tools"><div class="examples"><button id="flip"></button><button id="split"></button><button id="tie"></button></div><button id="reset"></button></div>
+<div class="below">
+<section>
+<h2 id="mapTitle"></h2><p id="mapHelp"></p>
+<div class="matrix" id="matrix"></div><div class="gridkey" id="legend"></div>
+</section>
+<section>
+<h2 id="whyTitle"></h2>
+<p id="rule1"></p><p id="rule2"></p><p id="why"></p>
+<h2 id="scope"></h2>
+<table id="summary"></table>
+<p id="scopeNote"></p>
+</section>
+</div>
+<footer><div id="credit"></div><div class="evidence">
+<a id="methods" href="README.md">Study notes</a><a id="saved" href="result.json">Exact counts</a>
+<a id="audit" href="verify.py">Offline verifier</a><a id="reader" href="reading/README.md">Reading experiment</a>
+</div></footer>
+</main>
+<script id="inputs" type="application/json">{"groups":{"E01":{"submission_exists":{"101":1,"111":74},"valid_submission":{"101":1,"111":74},"above_median":{"000":20,"001":2,"010":1,"011":1,"100":2,"101":1,"110":1,"111":47},"gold_medal":{"000":47,"001":3,"010":3,"011":2,"100":2,"101":1,"110":3,"111":14},"silver_medal":{"000":51,"001":7,"010":3,"011":1,"100":4,"101":2,"110":2,"111":5},"bronze_medal":{"000":56,"001":3,"010":3,"011":2,"100":1,"101":2,"110":6,"111":2},"any_medal":{"000":28,"010":1,"011":2,"100":1,"110":1,"111":42}},"E02":{"submission_exists":{"---":22,"-11":1,"1--":4,"1-0":1,"111":47},"valid_submission":{"---":22,"-11":1,"1--":4,"1-0":1,"111":47},"above_median":{"---":22,"-00":1,"0--":2,"000":1,"1--":2,"1-0":1,"111":46},"gold_medal":{"---":22,"-00":1,"0--":4,"000":16,"001":1,"010":1,"011":2,"1-0":1,"100":1,"101":8,"111":18},"silver_medal":{"---":22,"-00":1,"0--":4,"0-0":1,"000":26,"010":8,"011":1,"100":2,"101":1,"111":9},"bronze_medal":{"---":22,"-00":1,"0--":4,"0-0":1,"000":38,"010":2,"100":1,"101":1,"110":1,"111":4},"any_medal":{"---":22,"-00":1,"0--":4,"000":1,"1-0":1,"110":1,"111":45}},"E03":{"submission_exists":{"111":75},"valid_submission":{"111":75},"above_median":{"000":19,"001":1,"100":3,"111":52},"gold_medal":{"000":51,"001":3,"011":2,"100":1,"101":1,"110":3,"111":14},"silver_medal":{"000":46,"001":3,"010":5,"011":5,"100":5,"110":2,"111":9},"bronze_medal":{"000":59,"001":1,"011":2,"100":5,"101":3,"110":1,"111":4},"any_medal":{"000":27,"100":1,"111":47}},"E04":{"submission_exists":{"111":75},"valid_submission":{"111":75},"above_median":{"000":17,"001":1,"010":2,"110":1,"111":54},"gold_medal":{"000":46,"001":2,"010":1,"011":1,"101":1,"110":3,"111":21},"silver_medal":{"000":55,"001":4,"010":2,"011":3,"100":1,"101":3,"110":3,"111":4},"bronze_medal":{"000":60,"001":2,"010":1,"100":4,"110":3,"111":5},"any_medal":{"000":26,"010":1,"100":1,"101":1,"110":1,"111":45}},"E05":{"submission_exists":{"101":1,"111":74},"valid_submission":{"000":1,"111":74},"above_median":{"000":16,"001":2,"011":2,"100":1,"111":54},"gold_medal":{"000":40,"001":3,"010":2,"011":2,"101":4,"110":2,"111":22},"silver_medal":{"000":53,"001":4,"010":4,"100":3,"101":2,"110":2,"111":7},"bronze_medal":{"000":65,"001":2,"010":1,"011":1,"100":2,"110":1,"111":3},"any_medal":{"000":24,"001":3,"101":1,"110":1,"111":46}},"E06":{"submission_exists":{"000":1,"111":74},"valid_submission":{"000":1,"111":74},"above_median":{"000":22,"001":1,"010":1,"011":4,"101":1,"110":2,"111":44},"gold_medal":{"000":49,"011":3,"100":2,"101":1,"111":20},"silver_medal":{"000":58,"001":1,"010":1,"011":5,"100":2,"101":2,"110":1,"111":5},"bronze_medal":{"000":65,"001":1,"010":1,"011":1,"100":1,"101":1,"110":1,"111":4},"any_medal":{"000":29,"010":1,"011":5,"101":4,"110":1,"111":35}},"E07":{"submission_exists":{"---":1,"-11":1,"111":73},"valid_submission":{"---":1,"-11":1,"111":73},"above_median":{"---":1,"-00":1,"000":14,"001":3,"010":1,"011":2,"100":1,"110":1,"111":51},"gold_medal":{"---":1,"-00":1,"000":44,"001":4,"011":4,"100":1,"101":1,"111":19},"silver_medal":{"---":1,"-00":1,"000":48,"001":1,"010":3,"011":1,"100":6,"110":5,"111":9},"bronze_medal":{"---":1,"-00":1,"000":62,"001":2,"010":2,"100":3,"101":2,"111":2},"any_medal":{"---":1,"-00":1,"000":23,"001":2,"100":2,"101":1,"110":3,"111":42}}},"outcomes":[{"path":{"strict_flip":0,"tie_split":3,"tie_created":0,"strict_stable":121,"tie_stable":23},"shared":{"strict_flip":0,"tie_split":10,"tie_created":1,"strict_stable":738,"tie_stable":133},"independent":{"strict_flip":8,"tie_split":58,"tie_created":6,"strict_stable":4446,"tie_stable":774}},{"path":{"strict_flip":0,"tie_split":3,"tie_created":0,"strict_stable":135,"tie_stable":9},"shared":{"strict_flip":0,"tie_split":16,"tie_created":0,"strict_stable":794,"tie_stable":72},"independent":{"strict_flip":0,"tie_split":84,"tie_created":4,"strict_stable":4812,"tie_stable":392}},{"path":{"strict_flip":0,"tie_split":0,"tie_created":0,"strict_stable":142,"tie_stable":5},"shared":{"strict_flip":0,"tie_split":0,"tie_created":0,"strict_stable":852,"tie_stable":30},"independent":{"strict_flip":0,"tie_split":0,"tie_created":0,"strict_stable":5112,"tie_stable":180}}]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('inputs').textContent);
+const groups=Object.keys(data.groups), metrics=Object.keys(data.groups[groups[0]]);
+const orders=['123','132','213','231','312','321'], modes=['path','shared','independent'];
+const keys=['strict_flip','tie_split','tie_created','strict_stable','tie_stable'], symbols=['×','≠','=','→','∥'];
+const names={
+ submission_exists:['Submission exists','已有提交'],valid_submission:['Valid submission','有效提交'],
+ above_median:['Above median','高于中位数'],gold_medal:['Gold medal','金牌'],silver_medal:['Silver medal','银牌'],
+ bronze_medal:['Bronze medal','铜牌'],any_medal:['Any medal','任意奖牌']};
+const initial={left:'E02',right:'E06',metric:'above_median',k:1,p:'213',q:'123',mode:'independent'};
+let state={...initial}, zh=false;
+const t=(a,b)=>zh?b:a;
+const set=(id,text)=>$(id).textContent=text;
+const pressed=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const fmt=n=>n.toLocaleString('en-US');
+const scores=new Map();
+function totals(g,m,k,order){
+ const id=[g,m,k,order].join('/');
+ if(!scores.has(id)){
+  let a=0,b=0;
+  for(const [pattern,n] of Object.entries(data.groups[g][m])){
+   let seen=0;
+   for(let j=0;j<3;j++){
+    const value=pattern[+order[j]-1];
+    if(value==='-')continue;
+    if(value==='1'){if(j<k)b+=n;if(seen<k)a+=n;}
+    seen++;
+   }
+  }
+  scores.set(id,[a,b]);
+ }
+ return scores.get(id);
+}
+function compare(s){
+ const [a,b]=totals(s.left,s.metric,s.k,s.p),[c,d]=totals(s.right,s.metric,s.k,s.q);
+ const x=Math.sign(a-c),y=Math.sign(b-d);
+ const kind=x*y<0?0:!x&&y?1:x&&!y?2:x?3:4;
+ return [a,b,c,d,kind];
+}
+function* cases(k){
+ for(const metric of metrics)for(let i=0;i<groups.length;i++)for(const right of groups.slice(i+1))
+ for(const p of orders)for(const q of orders)yield {left:groups[i],right,metric,k,p,q,mode:'independent'};
+}
+const examples=[[],[],[]];
+for(const k of [1,2,3])for(const item of cases(k)){
+ const label=compare(item)[4];
+ if(label<3)examples[label].push(item);
+}
+function labels(){
+ return zh?['严格翻转','平局拆开','变成平局','次序不变','仍为平局']:['Strict reversal','Tie broken','New tie','Same leader','Still tied'];
+}
+function select(id,values,translate=v=>v,blocked=null){
+ $(id).replaceChildren(...values.map(v=>{
+  const o=new Option(translate(v),v); o.disabled=v===blocked; return o;
+ }));
+ $(id).value=state[id];
+}
+function controls(){
+ const s=state;
+ document.documentElement.lang=t('en','zh-CN');
+ document.title=t('MLE-Bench · Pairwise ranking','MLE-Bench · 两组排名对照');
+ pressed('en',!zh);pressed('zh',zh);
+ set('headline',t('Can a missing result change who leads?','缺一条记录，领先者会变吗？'));
+ set('dek',t('Compare two ways to count missing results across 21 public reports. The seven groups are anonymous. These scenarios explore possible rankings, not an official leaderboard.','用 21 份公开报告，比较两种处理缺失记录的方法。七组报告均已匿名，以下为假设置序下的两两对照，不代表官方榜单。'));
+ set('metricLabel',t('Metric','指标')); set('prefixLabel',t('Positions (k)','前几轮 (k)'));
+ set('modeLabel',t('File order','文件顺序'));
+ set('path',t('Original','原路径'));set('shared',t('Shared','共用顺序'));set('independent',t('Separate','分别排序'));
+ for(const mode of modes)pressed(mode,s.mode===mode);
+ for(const k of [1,2,3])pressed('k'+k,s.k===k);
+ set('leftLabel',t('Group A','甲组'));set('rightLabel',t('Group B','乙组'));
+ set('pLabel',t('Order for ','顺序 · ')+s.left);set('qLabel',t('Order for ','顺序 · ')+s.right);
+ select('metric',metrics,m=>t(...names[m]));select('left',groups,v=>v,s.right);select('right',groups,v=>v,s.left);
+ select('p',orders,v=>v.split('').join(' → '));select('q',orders,v=>v.split('').join(' → '));
+ $('p').disabled=s.mode==='path';$('q').disabled=s.mode!=='independent';
+ set('orderHelp',s.mode==='path'?t('Original paths put each group’s files in order 123. Choose Shared or Separate to try other assignments.','原路径下各组文件顺序都是 123。选择共用顺序或分别排序，可试验其他排列。'):
+ s.mode==='shared'?t('Choose the first order to apply it to both groups. The numbers refer to each group’s sorted file paths.','修改甲组顺序，两组会同步变化。文件编号按各组的原始路径排序。'):
+ t('File numbers follow each group’s sorted paths. Order 213 uses file 2 first, then 1, then 3.','文件按各组原始路径编号。213 表示先用文件 2，再用 1，最后用 3。'));
+ const ix=examples[0].findIndex(v=>Object.keys(v).every(key=>key==='mode'||s[key]===v[key]));
+ set('flip',ix<0?t('Show a reversal','查看翻转'):t('Next reversal','下个翻转')+' · '+(ix+1)+'/8');
+ set('split',t('Break a tie','拆开平局'));set('tie',t('Find a new tie','变成平局'));set('reset',t('Reset example','重置示例'));
+}
+function side(id,a,b){
+ const {left,right}=state;
+ const tag=(cls,g,val,pos)=>'<div class="stamp '+cls+'" style="top:'+pos+'%"><span>'+g+'</span><strong>'+val+'</strong></div>';
+ $(id).innerHTML=a===b?tag('', '<span class="duo"><span>'+left+'</span><span>'+right+'</span></span>', a,50):
+ tag('a',left,a,a>b?25:75)+tag('b',right,b,a>b?75:25);
+}
+function draw(){
+ const {left:l,right:r,k,metric}=state,[a,b,c,d,kind]=compare(state);
+ set('occ',t('Occurrence','按出现顺序'));set('file',t('File','按文件位置'));
+ set('verdict',labels()[kind]);$('verdict').dataset.kind=keys[kind];
+ set('unit',t('Count out of ','总计 ')+75*k+t('',' 个位置'));
+ side('from',a,c);side('to',b,d);
+ const line=(y,z,color)=>'<line x1="7" y1="'+y+'" x2="93" y2="'+z+'" stroke="'+color+'" stroke-linecap="round"/>';
+ const h=(x,y)=>50-25*Math.sign(x-y);
+ $('wires').innerHTML=kind===4?line(50,50,'#d6d1ef'):line(h(a,c),h(b,d),'#9be5ca')+line(h(c,a),h(d,b),'#ffbc94');
+ const margin=(u,v)=>u===v?t('a tie','两组持平'):(u>v?l:r)+t(' ahead by ',' 领先 ')+Math.abs(u-v);
+ set('story',t(names[metric][0]+' · Occurrence gives '+margin(a,c)+'. File gives '+margin(b,d)+'.',
+ names[metric][1]+' · 按出现顺序，'+margin(a,c)+'。按文件位置，'+margin(b,d)+'。'));
+ set('whyTitle',t('What moved?','分数为何变化？'));
+ set('rule1',t('Occurrence skips missing rows in each task, takes the first '+k+' observed result'+(k>1?'s':'')+' and pads the end with zeros. A recorded failure uses a slot.','按出现顺序，每项任务跳过缺失，取前 '+k+' 条观测，不足时在末尾补零。已记录的失败占一个位置。'));
+ set('rule2',t('File keeps each missing row as a zero in its original position, then takes the first '+k+' file'+(k>1?'s':'')+'. Lines show relative order, not the size of the gap.','按文件位置，每个缺失项在原位计零，再取前 '+k+' 个文件。连线只表示相对次序，间距不代表分差。'));
+ const loss=(g,n)=>g+(n?t(' loses '+n+' when missing slots stay in place',' 在原位补零后减少 '+n):t(' stays unchanged',' 不变'));
+ set('why',k===3?t('Both rules count every observed success once all three positions are included.','取满三轮后，两种规则都保留每次成功。'):loss(l,a-b)+t('. ','，')+loss(r,c-d)+t('.','。'));
+}
+function map(){
+ const {left:l,right:r,p,q}=state;
+ set('mapTitle',t('All 36 order pairs','全部 36 种顺序组合'));
+ set('mapHelp',t('Rows set '+l+'’s order. Columns set '+r+'’s order. Select a square to try that pair in Separate mode.','行表示 '+l+' 的文件顺序，列表示 '+r+' 的文件顺序。点击任意格会切换到分别排序。'));
+ const nodes=['<span>↘</span>',...orders.map(o=>'<span>'+o+'</span>')];
+ for(const i of orders){
+  nodes.push('<span>'+i+'</span>');
+  for(const j of orders){
+   const kind=compare({...state,p:i,q:j})[4];
+   const desc=l+' '+i+' · '+r+' '+j+' · '+labels()[kind];
+   nodes.push('<button class="tile '+keys[kind]+'" data-p="'+i+'" data-q="'+j+'" aria-pressed="'+(p===i&&q===j)+'" aria-label="'+desc+'" title="'+desc+'">'+symbols[kind]+'</button>');
+  }
+ }
+ const focused=document.activeElement.closest('.tile');
+ $('matrix').innerHTML=nodes.join('');
+ if(focused)$('matrix').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+ $('legend').innerHTML=labels().map((v,i)=>'<span class="small"><span class="key '+keys[i]+'">'+symbols[i]+'</span>'+v+'</span>').join('');
+}
+function summary(){
+ const k=state.k;
+ set('scope',t('Across all metrics at k = ','全部指标 · k = ')+k);
+ let table='<thead><tr>'+[t('Order','顺序'),t('Total','总数'),t('Flips','翻转'),t('Ties split','拆平'),t('New ties','变平')].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>';
+ for(const m of modes){
+  const v=data.outcomes[k-1][m];
+  table+='<tr><th scope="row">'+$(m).textContent+'</th>'+[Object.values(v).reduce((x,y)=>x+y,0),v.strict_flip,v.tie_split,v.tie_created].map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>';
+ }
+ $('summary').innerHTML=table+'</tbody>';
+ set('scopeNote',t('Each row covers 21 group pairs and 7 metrics. The three scopes overlap. All 8 reversals occur at k = 1 for E02 and E06 on Above median.','每行覆盖 21 个组对和 7 项指标，三种范围有重叠。8 次翻转都在 k = 1，来自 E02 与 E06 的高于中位数指标。'));
+ set('methods',t('Study notes','研究说明'));set('saved',t('Exact counts','精确结果'));set('audit',t('Offline verifier','离线核验脚本'));set('reader',t('Reading experiment','读表实验'));
+ set('credit',t('MLE-Bench #169 · Anonymous three-file histograms · Offline calculation · OpenAI Codex assisted with this independent analysis.','MLE-Bench #169 · 匿名三文件频数表 · 离线计算 · OpenAI Codex 协助完成独立分析。'));
+}
+function render(){controls();draw();map();summary();}
+for(const id of ['en','zh'])$(id).onclick=()=>{zh=id==='zh';render();};
+for(const k of [1,2,3])$('k'+k).onclick=()=>{state.k=k;render();};
+for(const mode of modes)$(mode).onclick=()=>{
+ state.mode=mode;
+ if(mode==='path')state.p='123';
+ if(mode!=='independent')state.q=state.p;
+ render();
+};
+for(const id of ['left','right','p','q','metric'])$(id).onchange=()=>{
+ state[id]=$(id).value;
+ if(state.mode==='shared')state.q=state.p;
+ render();
+};
+$('matrix').onclick=e=>{
+ const el=e.target.closest('button');
+ if(!el)return;
+ Object.assign(state,{p:el.dataset.p,q:el.dataset.q,mode:'independent'});render();
+};
+function choose(n){
+ const list=examples[n];
+ const current=list.findIndex(v=>Object.keys(v).every(key=>key==='mode'||state[key]===v[key]));
+ state={...list[(current+1)%list.length]};render();
+}
+['flip','split','tie'].forEach((id,i)=>$(id).onclick=()=>choose(i));
+$('reset').onclick=()=>{state={...initial};render();};
+render();
+</script>
+</body>
+</html>

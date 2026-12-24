@@ -1,0 +1,1019 @@
+{
+  "direction": "occurrence_to_file",
+  "patterns_sha256": "5f6d38e3cbeec48ed5c3552dcc34dacf981a4e315ba755e9e5fd1bdb458dcd2f",
+  "by_k": {
+    "1": {
+      "synthetic": {
+        "eligible": 531440,
+        "ordered_pairs": 282427942160,
+        "outcomes": {
+          "strict_flip": 12040745472,
+          "tie_split": 42056236512,
+          "tie_created": 47461418752,
+          "strict_stable": 145638950526,
+          "tie_stable": 35230590898
+        },
+        "joint": [
+          [
+            0,
+            0,
+            38415
+          ],
+          [
+            1,
+            0,
+            43904
+          ],
+          [
+            1,
+            1,
+            98784
+          ],
+          [
+            2,
+            0,
+            18816
+          ],
+          [
+            2,
+            1,
+            84672
+          ],
+          [
+            2,
+            2,
+            95256
+          ],
+          [
+            3,
+            0,
+            3584
+          ],
+          [
+            3,
+            1,
+            24192
+          ],
+          [
+            3,
+            2,
+            54432
+          ],
+          [
+            3,
+            3,
+            40824
+          ],
+          [
+            4,
+            0,
+            256
+          ],
+          [
+            4,
+            1,
+            2304
+          ],
+          [
+            4,
+            2,
+            7776
+          ],
+          [
+            4,
+            3,
+            11664
+          ],
+          [
+            4,
+            4,
+            6561
+          ]
+        ]
+      },
+      "reports": {
+        "path": {
+          "comparisons": 147,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 3,
+            "tie_created": 0,
+            "strict_stable": 121,
+            "tie_stable": 23
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 1,
+              "tie_created": 0,
+              "strict_stable": 14,
+              "tie_stable": 6
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 2,
+              "tie_created": 0,
+              "strict_stable": 15,
+              "tie_stable": 4
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 18,
+              "tie_stable": 3
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 20,
+              "tie_stable": 1
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 18,
+              "tie_stable": 3
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 15,
+              "tie_stable": 6
+            }
+          },
+          "flips": []
+        },
+        "shared": {
+          "comparisons": 882,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 10,
+            "tie_created": 1,
+            "strict_stable": 738,
+            "tie_stable": 133
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 2,
+              "tie_created": 0,
+              "strict_stable": 84,
+              "tie_stable": 40
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 4,
+              "tie_created": 0,
+              "strict_stable": 88,
+              "tie_stable": 34
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 120,
+              "tie_stable": 6
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 1,
+              "tie_created": 0,
+              "strict_stable": 119,
+              "tie_stable": 6
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 118,
+              "tie_stable": 8
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 110,
+              "tie_stable": 16
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 3,
+              "tie_created": 1,
+              "strict_stable": 99,
+              "tie_stable": 23
+            }
+          },
+          "flips": []
+        },
+        "independent": {
+          "comparisons": 5292,
+          "outcomes": {
+            "strict_flip": 8,
+            "tie_split": 58,
+            "tie_created": 6,
+            "strict_stable": 4446,
+            "tie_stable": 774
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 20,
+              "tie_created": 0,
+              "strict_stable": 520,
+              "tie_stable": 216
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 28,
+              "tie_created": 0,
+              "strict_stable": 528,
+              "tie_stable": 200
+            },
+            "above_median": {
+              "strict_flip": 8,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 692,
+              "tie_stable": 56
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 2,
+              "tie_created": 2,
+              "strict_stable": 714,
+              "tie_stable": 38
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 692,
+              "tie_stable": 64
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 640,
+              "tie_stable": 116
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 8,
+              "tie_created": 4,
+              "strict_stable": 660,
+              "tie_stable": 84
+            }
+          },
+          "flips": [
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "213",
+              "123",
+              49,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "213",
+              "132",
+              49,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "231",
+              "123",
+              48,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "231",
+              "132",
+              48,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "312",
+              "123",
+              48,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "312",
+              "132",
+              48,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "321",
+              "123",
+              48,
+              46,
+              47,
+              47
+            ],
+            [
+              "above_median",
+              "E02",
+              "E06",
+              "321",
+              "132",
+              48,
+              46,
+              47,
+              47
+            ]
+          ]
+        }
+      }
+    },
+    "2": {
+      "synthetic": {
+        "eligible": 529040,
+        "ordered_pairs": 279882792560,
+        "outcomes": {
+          "strict_flip": 10645076048,
+          "tie_split": 33274568688,
+          "tie_created": 36638925284,
+          "strict_stable": 177298422718,
+          "tie_stable": 22025799822
+        },
+        "joint": [
+          [
+            0,
+            0,
+            6305
+          ],
+          [
+            1,
+            0,
+            8492
+          ],
+          [
+            1,
+            1,
+            28648
+          ],
+          [
+            2,
+            0,
+            4278
+          ],
+          [
+            2,
+            1,
+            34608
+          ],
+          [
+            2,
+            2,
+            56964
+          ],
+          [
+            3,
+            0,
+            956
+          ],
+          [
+            3,
+            1,
+            15456
+          ],
+          [
+            3,
+            2,
+            60396
+          ],
+          [
+            3,
+            3,
+            65032
+          ],
+          [
+            4,
+            0,
+            80
+          ],
+          [
+            4,
+            1,
+            3016
+          ],
+          [
+            4,
+            2,
+            23196
+          ],
+          [
+            4,
+            3,
+            58840
+          ],
+          [
+            4,
+            4,
+            46758
+          ],
+          [
+            5,
+            1,
+            216
+          ],
+          [
+            5,
+            2,
+            3780
+          ],
+          [
+            5,
+            3,
+            18648
+          ],
+          [
+            5,
+            4,
+            34676
+          ],
+          [
+            5,
+            5,
+            21720
+          ],
+          [
+            6,
+            2,
+            216
+          ],
+          [
+            6,
+            3,
+            2376
+          ],
+          [
+            6,
+            4,
+            8502
+          ],
+          [
+            6,
+            5,
+            12384
+          ],
+          [
+            6,
+            6,
+            6372
+          ],
+          [
+            7,
+            3,
+            96
+          ],
+          [
+            7,
+            4,
+            752
+          ],
+          [
+            7,
+            5,
+            2088
+          ],
+          [
+            7,
+            6,
+            2484
+          ],
+          [
+            7,
+            7,
+            1080
+          ],
+          [
+            8,
+            4,
+            16
+          ],
+          [
+            8,
+            5,
+            96
+          ],
+          [
+            8,
+            6,
+            216
+          ],
+          [
+            8,
+            7,
+            216
+          ],
+          [
+            8,
+            8,
+            81
+          ]
+        ]
+      },
+      "reports": {
+        "path": {
+          "comparisons": 147,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 3,
+            "tie_created": 0,
+            "strict_stable": 135,
+            "tie_stable": 9
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 1,
+              "tie_created": 0,
+              "strict_stable": 18,
+              "tie_stable": 2
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 2,
+              "tie_created": 0,
+              "strict_stable": 17,
+              "tie_stable": 2
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 20,
+              "tie_stable": 1
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 17,
+              "tie_stable": 4
+            }
+          },
+          "flips": []
+        },
+        "shared": {
+          "comparisons": 882,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 16,
+            "tie_created": 0,
+            "strict_stable": 794,
+            "tie_stable": 72
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 4,
+              "tie_created": 0,
+              "strict_stable": 100,
+              "tie_stable": 22
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 8,
+              "tie_created": 0,
+              "strict_stable": 98,
+              "tie_stable": 20
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 124,
+              "tie_stable": 2
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 4,
+              "tie_created": 0,
+              "strict_stable": 120,
+              "tie_stable": 2
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 116,
+              "tie_stable": 10
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 120,
+              "tie_stable": 6
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 116,
+              "tie_stable": 10
+            }
+          },
+          "flips": []
+        },
+        "independent": {
+          "comparisons": 5292,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 84,
+            "tie_created": 4,
+            "strict_stable": 4812,
+            "tie_stable": 392
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 24,
+              "tie_created": 0,
+              "strict_stable": 616,
+              "tie_stable": 116
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 48,
+              "tie_created": 0,
+              "strict_stable": 588,
+              "tie_stable": 120
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 740,
+              "tie_stable": 16
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 12,
+              "tie_created": 4,
+              "strict_stable": 728,
+              "tie_stable": 12
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 720,
+              "tie_stable": 36
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 716,
+              "tie_stable": 40
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 704,
+              "tie_stable": 52
+            }
+          },
+          "flips": []
+        }
+      }
+    },
+    "3": {
+      "synthetic": {
+        "eligible": 401120,
+        "ordered_pairs": 160896853280,
+        "outcomes": {
+          "strict_flip": 0,
+          "tie_split": 0,
+          "tie_created": 0,
+          "strict_stable": 132973166380,
+          "tie_stable": 27923686900
+        },
+        "joint": [
+          [
+            0,
+            0,
+            1695
+          ],
+          [
+            1,
+            1,
+            12228
+          ],
+          [
+            2,
+            2,
+            39654
+          ],
+          [
+            3,
+            3,
+            76352
+          ],
+          [
+            4,
+            4,
+            97101
+          ],
+          [
+            5,
+            5,
+            85824
+          ],
+          [
+            6,
+            6,
+            54006
+          ],
+          [
+            7,
+            7,
+            24372
+          ],
+          [
+            8,
+            8,
+            7839
+          ],
+          [
+            9,
+            9,
+            1760
+          ],
+          [
+            10,
+            10,
+            264
+          ],
+          [
+            11,
+            11,
+            24
+          ],
+          [
+            12,
+            12,
+            1
+          ]
+        ]
+      },
+      "reports": {
+        "path": {
+          "comparisons": 147,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 0,
+            "tie_created": 0,
+            "strict_stable": 142,
+            "tie_stable": 5
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 19,
+              "tie_stable": 2
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 19,
+              "tie_stable": 2
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 21,
+              "tie_stable": 0
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 20,
+              "tie_stable": 1
+            }
+          },
+          "flips": []
+        },
+        "shared": {
+          "comparisons": 882,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 0,
+            "tie_created": 0,
+            "strict_stable": 852,
+            "tie_stable": 30
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 114,
+              "tie_stable": 12
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 114,
+              "tie_stable": 12
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 126,
+              "tie_stable": 0
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 126,
+              "tie_stable": 0
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 126,
+              "tie_stable": 0
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 126,
+              "tie_stable": 0
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 120,
+              "tie_stable": 6
+            }
+          },
+          "flips": []
+        },
+        "independent": {
+          "comparisons": 5292,
+          "outcomes": {
+            "strict_flip": 0,
+            "tie_split": 0,
+            "tie_created": 0,
+            "strict_stable": 5112,
+            "tie_stable": 180
+          },
+          "by_metric": {
+            "submission_exists": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 684,
+              "tie_stable": 72
+            },
+            "valid_submission": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 684,
+              "tie_stable": 72
+            },
+            "above_median": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 756,
+              "tie_stable": 0
+            },
+            "gold_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 756,
+              "tie_stable": 0
+            },
+            "silver_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 756,
+              "tie_stable": 0
+            },
+            "bronze_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 756,
+              "tie_stable": 0
+            },
+            "any_medal": {
+              "strict_flip": 0,
+              "tie_split": 0,
+              "tie_created": 0,
+              "strict_stable": 720,
+              "tie_stable": 36
+            }
+          },
+          "flips": []
+        }
+      }
+    }
+  }
+}

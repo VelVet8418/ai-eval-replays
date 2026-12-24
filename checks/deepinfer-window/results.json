@@ -1,0 +1,102 @@
+{
+  "local": {
+    "clean_match": true,
+    "controls": {
+      "replace": {
+        "changed_histogram": 72,
+        "cross_request": 40,
+        "rejected": 72,
+        "same_lengths": 72,
+        "same_request": 32,
+        "touches_final": 16
+      },
+      "swap": {
+        "changed_histogram": 0,
+        "cross_request": 20,
+        "rejected": 36,
+        "same_lengths": 36,
+        "same_request": 16,
+        "touches_final": 15
+      }
+    },
+    "delivered": 9,
+    "end_ms": 1100,
+    "ids": {
+      "A": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "B": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ]
+    },
+    "start_ms": 100
+  },
+  "upstream": {
+    "flush": {
+      "flushed_steps": [
+        [
+          11
+        ],
+        []
+      ],
+      "retained_steps": [
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ],
+      "window": {}
+    },
+    "shared": {
+      "flushed_steps": [
+        [],
+        []
+      ],
+      "retained_steps": [
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ],
+      "window": {
+        "tokens": 5,
+        "window_seconds": 0.25,
+        "window_steps": 1
+      }
+    },
+    "staggered": {
+      "flushed_steps": [
+        [],
+        []
+      ],
+      "retained_steps": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "window": {}
+    }
+  }
+}

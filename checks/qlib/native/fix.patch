@@ -1,0 +1,11 @@
+diff --git a/scripts/check_data_health.py b/scripts/check_data_health.py
+--- a/scripts/check_data_health.py
++++ b/scripts/check_data_health.py
+@@ -149,5 +149,6 @@
+                     threshold = self.large_step_threshold_volume if col == "volume" else self.large_step_threshold_price
+                     if pct_change.max() > threshold:
+-                        large_steps = pct_change[pct_change > threshold]
++                        # Keep the first peak in input order when changes tie.
++                        large_steps = pct_change.iloc[[pct_change.argmax()]]
+                         result_dict["instruments"].append(filename)
+                         result_dict["col_name"].append(col)

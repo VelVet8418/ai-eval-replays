@@ -13,7 +13,9 @@ Use EP8 with 256 experts and one token routed to `[0, 1, 32, 33, 64, 65]`. Set `
 | 2 × 4 | 1 | Compact | 3 → 3 | 3 → 3 |
 | 2 × 4 | 1 | Expanded | 6 → 6 | 6 → 6 |
 
-The original implementation replaces ignored destinations with a copy of the first key. When **all** destinations are local, that leaves one unique key for the whole call. Cycling the first row's expert positions across 1, 2, 32 and 4,096 tokens retained a one-row discrepancy in the single-domain case. Including local traffic instead reaches the existing explicit zero. Multiple reduction uses the unchanged dispatch input to count scale-out rows.
+The original implementation replaces ignored destinations with a copy of the first key. When **all** destinations are local, that leaves one unique key for the whole call. For batches of 1, 2, 32 and 4,096 tokens, we kept the first row fixed and cyclically shifted each subsequent row by its index. The single-domain discrepancy remained one row per call. Including local traffic instead reaches the existing explicit zero. Multiple reduction uses the unchanged dispatch input to count scale-out rows.
+
+**A separate test of reduction reads.** With multiple reduction switched on, [moving the mask](orders/) can expose two errors that previously cancelled. Keeping all expert choices fixed, the original count changed on 2,304 of 4,096 matrices. [Try the example online](https://velvet8418.github.io/ai-eval-replays/checks/deepep/orders/).
 
 ## Paired CPU replay
 

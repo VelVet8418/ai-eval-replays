@@ -1,0 +1,385 @@
+profile,optimize,task,mode,input,num_examples,repeats,fixed_debug,reads,selected,calls,status
+base,0,aime25,cli,,,8,0,2,48,48,ok
+base,0,aime25,cli,0,0,8,0,2,48,48,ok
+base,0,aime25,cli,2,2,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,cli,-1,-1,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,cli,6,6,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,cli,7,7,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,direct1,,,1,0,2,6,6,ok
+base,0,aime25,direct1,0,0,1,0,2,6,6,ok
+base,0,aime25,direct1,2,2,1,0,2,2,2,ok
+base,0,aime25,direct1,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+base,0,aime25,direct1,6,6,1,0,2,6,6,ok
+base,0,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+base,0,aime25,debug,,5,1,0,2,5,5,ok
+base,0,aime25,debug,0,0,1,0,2,6,6,ok
+base,0,aime25,debug,2,2,1,0,2,2,2,ok
+base,0,aime25,debug,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+base,0,aime25,debug,6,6,1,0,2,6,6,ok
+base,0,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+base,0,aime25,defaults,,,4,0,2,24,24,ok
+base,0,aime25,defaults,0,0,4,0,2,24,24,ok
+base,0,aime25,defaults,2,2,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,defaults,-1,-1,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,defaults,6,6,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,aime25,defaults,7,7,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,cli,,,8,0,1,48,48,ok
+base,0,gpqa,cli,0,0,8,0,1,48,48,ok
+base,0,gpqa,cli,2,2,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,cli,-1,-1,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,cli,6,6,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,cli,7,7,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,direct1,,,1,0,1,6,6,ok
+base,0,gpqa,direct1,0,0,1,0,1,6,6,ok
+base,0,gpqa,direct1,2,2,1,0,1,2,2,ok
+base,0,gpqa,direct1,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+base,0,gpqa,direct1,6,6,1,0,1,6,6,ok
+base,0,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+base,0,gpqa,debug,,5,1,1,1,1,1,ok
+base,0,gpqa,debug,0,0,1,1,1,1,1,ok
+base,0,gpqa,debug,2,2,1,1,1,1,1,ok
+base,0,gpqa,debug,-1,-1,1,1,1,1,1,ok
+base,0,gpqa,debug,6,6,1,1,1,1,1,ok
+base,0,gpqa,debug,7,7,1,1,1,1,1,ok
+base,0,gpqa,defaults,,,8,0,1,48,48,ok
+base,0,gpqa,defaults,0,0,8,0,1,48,48,ok
+base,0,gpqa,defaults,2,2,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,defaults,-1,-1,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,defaults,6,6,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,0,gpqa,defaults,7,7,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,aime25,cli,,,8,0,2,48,48,ok
+293,0,aime25,cli,0,,8,0,2,48,48,ok
+293,0,aime25,cli,2,2,1,0,2,2,2,ok
+293,0,aime25,cli,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+293,0,aime25,cli,6,6,1,0,2,6,6,ok
+293,0,aime25,cli,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+293,0,aime25,direct1,,,1,0,2,6,6,ok
+293,0,aime25,direct1,0,0,1,0,2,6,6,ok
+293,0,aime25,direct1,2,2,1,0,2,2,2,ok
+293,0,aime25,direct1,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+293,0,aime25,direct1,6,6,1,0,2,6,6,ok
+293,0,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+293,0,aime25,debug,,5,1,0,2,5,5,ok
+293,0,aime25,debug,0,5,1,0,2,5,5,ok
+293,0,aime25,debug,2,2,1,0,2,2,2,ok
+293,0,aime25,debug,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+293,0,aime25,debug,6,6,1,0,2,6,6,ok
+293,0,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+293,0,aime25,defaults,,,4,0,2,24,24,ok
+293,0,aime25,defaults,0,0,4,0,2,24,24,ok
+293,0,aime25,defaults,2,2,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,aime25,defaults,-1,-1,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,aime25,defaults,6,6,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,aime25,defaults,7,7,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,gpqa,cli,,,8,0,1,48,48,ok
+293,0,gpqa,cli,0,,8,0,1,48,48,ok
+293,0,gpqa,cli,2,2,1,0,1,2,2,ok
+293,0,gpqa,cli,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+293,0,gpqa,cli,6,6,1,0,1,6,6,ok
+293,0,gpqa,cli,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+293,0,gpqa,direct1,,,1,0,1,6,6,ok
+293,0,gpqa,direct1,0,0,1,0,1,6,6,ok
+293,0,gpqa,direct1,2,2,1,0,1,2,2,ok
+293,0,gpqa,direct1,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+293,0,gpqa,direct1,6,6,1,0,1,6,6,ok
+293,0,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+293,0,gpqa,debug,,5,1,1,1,1,1,ok
+293,0,gpqa,debug,0,5,1,0,1,5,5,ok
+293,0,gpqa,debug,2,2,1,0,1,2,2,ok
+293,0,gpqa,debug,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+293,0,gpqa,debug,6,6,1,0,1,6,6,ok
+293,0,gpqa,debug,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+293,0,gpqa,defaults,,,8,0,1,48,48,ok
+293,0,gpqa,defaults,0,0,8,0,1,48,48,ok
+293,0,gpqa,defaults,2,2,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,gpqa,defaults,-1,-1,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,gpqa,defaults,6,6,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+293,0,gpqa,defaults,7,7,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,aime25,cli,,,8,0,2,48,48,ok
+295,0,aime25,cli,0,0,8,0,0,0,0,ok
+295,0,aime25,cli,2,2,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,aime25,cli,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+295,0,aime25,cli,6,6,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,aime25,cli,7,7,8,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,aime25,direct1,,,1,0,2,6,6,ok
+295,0,aime25,direct1,0,0,1,0,0,0,0,ok
+295,0,aime25,direct1,2,2,1,0,2,2,2,ok
+295,0,aime25,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+295,0,aime25,direct1,6,6,1,0,2,6,6,ok
+295,0,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+295,0,aime25,debug,,5,1,0,2,5,5,ok
+295,0,aime25,debug,0,0,1,0,0,0,0,ok
+295,0,aime25,debug,2,2,1,0,2,2,2,ok
+295,0,aime25,debug,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+295,0,aime25,debug,6,6,1,0,2,6,6,ok
+295,0,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+295,0,aime25,defaults,,,4,0,2,24,24,ok
+295,0,aime25,defaults,0,0,4,0,0,0,0,ok
+295,0,aime25,defaults,2,2,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,aime25,defaults,-1,-1,4,0,0,,0,ValueError num_examples must be non-negative
+295,0,aime25,defaults,6,6,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,aime25,defaults,7,7,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,gpqa,cli,,,8,0,1,48,48,ok
+295,0,gpqa,cli,0,0,8,0,0,0,0,ok
+295,0,gpqa,cli,2,2,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,gpqa,cli,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+295,0,gpqa,cli,6,6,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,gpqa,cli,7,7,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,gpqa,direct1,,,1,0,1,6,6,ok
+295,0,gpqa,direct1,0,0,1,0,0,0,0,ok
+295,0,gpqa,direct1,2,2,1,0,1,2,2,ok
+295,0,gpqa,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+295,0,gpqa,direct1,6,6,1,0,1,6,6,ok
+295,0,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+295,0,gpqa,debug,,5,1,1,1,1,1,ok
+295,0,gpqa,debug,0,0,1,1,1,1,1,ok
+295,0,gpqa,debug,2,2,1,1,1,1,1,ok
+295,0,gpqa,debug,-1,-1,1,1,1,1,1,ok
+295,0,gpqa,debug,6,6,1,1,1,1,1,ok
+295,0,gpqa,debug,7,7,1,1,1,1,1,ok
+295,0,gpqa,defaults,,,8,0,1,48,48,ok
+295,0,gpqa,defaults,0,0,8,0,0,0,0,ok
+295,0,gpqa,defaults,2,2,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,gpqa,defaults,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+295,0,gpqa,defaults,6,6,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+295,0,gpqa,defaults,7,7,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+pair,0,aime25,cli,,,8,0,2,48,48,ok
+pair,0,aime25,cli,0,,8,0,2,48,48,ok
+pair,0,aime25,cli,2,2,1,0,2,2,2,ok
+pair,0,aime25,cli,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,0,aime25,cli,6,6,1,0,2,6,6,ok
+pair,0,aime25,cli,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+pair,0,aime25,direct1,,,1,0,2,6,6,ok
+pair,0,aime25,direct1,0,0,1,0,0,0,0,ok
+pair,0,aime25,direct1,2,2,1,0,2,2,2,ok
+pair,0,aime25,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,0,aime25,direct1,6,6,1,0,2,6,6,ok
+pair,0,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+pair,0,aime25,debug,,5,1,0,2,5,5,ok
+pair,0,aime25,debug,0,5,1,0,2,5,5,ok
+pair,0,aime25,debug,2,2,1,0,2,2,2,ok
+pair,0,aime25,debug,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,0,aime25,debug,6,6,1,0,2,6,6,ok
+pair,0,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+pair,0,aime25,defaults,,,4,0,2,24,24,ok
+pair,0,aime25,defaults,0,0,4,0,0,0,0,ok
+pair,0,aime25,defaults,2,2,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+pair,0,aime25,defaults,-1,-1,4,0,0,,0,ValueError num_examples must be non-negative
+pair,0,aime25,defaults,6,6,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+pair,0,aime25,defaults,7,7,4,0,2,,0,AssertionError n_repeats only supported for num_examples = None
+pair,0,gpqa,cli,,,8,0,1,48,48,ok
+pair,0,gpqa,cli,0,,8,0,1,48,48,ok
+pair,0,gpqa,cli,2,2,1,0,1,2,2,ok
+pair,0,gpqa,cli,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,0,gpqa,cli,6,6,1,0,1,6,6,ok
+pair,0,gpqa,cli,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+pair,0,gpqa,direct1,,,1,0,1,6,6,ok
+pair,0,gpqa,direct1,0,0,1,0,0,0,0,ok
+pair,0,gpqa,direct1,2,2,1,0,1,2,2,ok
+pair,0,gpqa,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,0,gpqa,direct1,6,6,1,0,1,6,6,ok
+pair,0,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+pair,0,gpqa,debug,,5,1,1,1,1,1,ok
+pair,0,gpqa,debug,0,5,1,0,1,5,5,ok
+pair,0,gpqa,debug,2,2,1,0,1,2,2,ok
+pair,0,gpqa,debug,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,0,gpqa,debug,6,6,1,0,1,6,6,ok
+pair,0,gpqa,debug,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+pair,0,gpqa,defaults,,,8,0,1,48,48,ok
+pair,0,gpqa,defaults,0,0,8,0,0,0,0,ok
+pair,0,gpqa,defaults,2,2,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+pair,0,gpqa,defaults,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+pair,0,gpqa,defaults,6,6,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+pair,0,gpqa,defaults,7,7,8,0,1,,0,AssertionError n_repeats only supported for num_examples = None
+base,1,aime25,cli,,,8,0,2,48,48,ok
+base,1,aime25,cli,0,0,8,0,2,48,48,ok
+base,1,aime25,cli,2,2,8,0,2,16,16,ok
+base,1,aime25,cli,-1,-1,8,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,cli,6,6,8,0,2,48,48,ok
+base,1,aime25,cli,7,7,8,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,direct1,,,1,0,2,6,6,ok
+base,1,aime25,direct1,0,0,1,0,2,6,6,ok
+base,1,aime25,direct1,2,2,1,0,2,2,2,ok
+base,1,aime25,direct1,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,direct1,6,6,1,0,2,6,6,ok
+base,1,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,debug,,5,1,0,2,5,5,ok
+base,1,aime25,debug,0,0,1,0,2,6,6,ok
+base,1,aime25,debug,2,2,1,0,2,2,2,ok
+base,1,aime25,debug,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,debug,6,6,1,0,2,6,6,ok
+base,1,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,defaults,,,4,0,2,24,24,ok
+base,1,aime25,defaults,0,0,4,0,2,24,24,ok
+base,1,aime25,defaults,2,2,4,0,2,8,8,ok
+base,1,aime25,defaults,-1,-1,4,0,2,,0,ValueError Sample larger than population or is negative
+base,1,aime25,defaults,6,6,4,0,2,24,24,ok
+base,1,aime25,defaults,7,7,4,0,2,,0,ValueError Sample larger than population or is negative
+base,1,gpqa,cli,,,8,0,1,48,48,ok
+base,1,gpqa,cli,0,0,8,0,1,48,48,ok
+base,1,gpqa,cli,2,2,8,0,1,16,16,ok
+base,1,gpqa,cli,-1,-1,8,0,1,,0,ValueError Sample larger than population or is negative
+base,1,gpqa,cli,6,6,8,0,1,48,48,ok
+base,1,gpqa,cli,7,7,8,0,1,,0,ValueError Sample larger than population or is negative
+base,1,gpqa,direct1,,,1,0,1,6,6,ok
+base,1,gpqa,direct1,0,0,1,0,1,6,6,ok
+base,1,gpqa,direct1,2,2,1,0,1,2,2,ok
+base,1,gpqa,direct1,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+base,1,gpqa,direct1,6,6,1,0,1,6,6,ok
+base,1,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+base,1,gpqa,debug,,5,1,1,1,1,1,ok
+base,1,gpqa,debug,0,0,1,1,1,1,1,ok
+base,1,gpqa,debug,2,2,1,1,1,1,1,ok
+base,1,gpqa,debug,-1,-1,1,1,1,1,1,ok
+base,1,gpqa,debug,6,6,1,1,1,1,1,ok
+base,1,gpqa,debug,7,7,1,1,1,1,1,ok
+base,1,gpqa,defaults,,,8,0,1,48,48,ok
+base,1,gpqa,defaults,0,0,8,0,1,48,48,ok
+base,1,gpqa,defaults,2,2,8,0,1,16,16,ok
+base,1,gpqa,defaults,-1,-1,8,0,1,,0,ValueError Sample larger than population or is negative
+base,1,gpqa,defaults,6,6,8,0,1,48,48,ok
+base,1,gpqa,defaults,7,7,8,0,1,,0,ValueError Sample larger than population or is negative
+293,1,aime25,cli,,,8,0,2,48,48,ok
+293,1,aime25,cli,0,,8,0,2,48,48,ok
+293,1,aime25,cli,2,2,1,0,2,2,2,ok
+293,1,aime25,cli,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,cli,6,6,1,0,2,6,6,ok
+293,1,aime25,cli,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,direct1,,,1,0,2,6,6,ok
+293,1,aime25,direct1,0,0,1,0,2,6,6,ok
+293,1,aime25,direct1,2,2,1,0,2,2,2,ok
+293,1,aime25,direct1,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,direct1,6,6,1,0,2,6,6,ok
+293,1,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,debug,,5,1,0,2,5,5,ok
+293,1,aime25,debug,0,5,1,0,2,5,5,ok
+293,1,aime25,debug,2,2,1,0,2,2,2,ok
+293,1,aime25,debug,-1,-1,1,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,debug,6,6,1,0,2,6,6,ok
+293,1,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,defaults,,,4,0,2,24,24,ok
+293,1,aime25,defaults,0,0,4,0,2,24,24,ok
+293,1,aime25,defaults,2,2,4,0,2,8,8,ok
+293,1,aime25,defaults,-1,-1,4,0,2,,0,ValueError Sample larger than population or is negative
+293,1,aime25,defaults,6,6,4,0,2,24,24,ok
+293,1,aime25,defaults,7,7,4,0,2,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,cli,,,8,0,1,48,48,ok
+293,1,gpqa,cli,0,,8,0,1,48,48,ok
+293,1,gpqa,cli,2,2,1,0,1,2,2,ok
+293,1,gpqa,cli,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,cli,6,6,1,0,1,6,6,ok
+293,1,gpqa,cli,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,direct1,,,1,0,1,6,6,ok
+293,1,gpqa,direct1,0,0,1,0,1,6,6,ok
+293,1,gpqa,direct1,2,2,1,0,1,2,2,ok
+293,1,gpqa,direct1,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,direct1,6,6,1,0,1,6,6,ok
+293,1,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,debug,,5,1,1,1,1,1,ok
+293,1,gpqa,debug,0,5,1,0,1,5,5,ok
+293,1,gpqa,debug,2,2,1,0,1,2,2,ok
+293,1,gpqa,debug,-1,-1,1,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,debug,6,6,1,0,1,6,6,ok
+293,1,gpqa,debug,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,defaults,,,8,0,1,48,48,ok
+293,1,gpqa,defaults,0,0,8,0,1,48,48,ok
+293,1,gpqa,defaults,2,2,8,0,1,16,16,ok
+293,1,gpqa,defaults,-1,-1,8,0,1,,0,ValueError Sample larger than population or is negative
+293,1,gpqa,defaults,6,6,8,0,1,48,48,ok
+293,1,gpqa,defaults,7,7,8,0,1,,0,ValueError Sample larger than population or is negative
+295,1,aime25,cli,,,8,0,2,48,48,ok
+295,1,aime25,cli,0,0,8,0,0,0,0,ok
+295,1,aime25,cli,2,2,8,0,2,16,16,ok
+295,1,aime25,cli,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+295,1,aime25,cli,6,6,8,0,2,48,48,ok
+295,1,aime25,cli,7,7,8,0,2,,0,ValueError Sample larger than population or is negative
+295,1,aime25,direct1,,,1,0,2,6,6,ok
+295,1,aime25,direct1,0,0,1,0,0,0,0,ok
+295,1,aime25,direct1,2,2,1,0,2,2,2,ok
+295,1,aime25,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+295,1,aime25,direct1,6,6,1,0,2,6,6,ok
+295,1,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+295,1,aime25,debug,,5,1,0,2,5,5,ok
+295,1,aime25,debug,0,0,1,0,0,0,0,ok
+295,1,aime25,debug,2,2,1,0,2,2,2,ok
+295,1,aime25,debug,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+295,1,aime25,debug,6,6,1,0,2,6,6,ok
+295,1,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+295,1,aime25,defaults,,,4,0,2,24,24,ok
+295,1,aime25,defaults,0,0,4,0,0,0,0,ok
+295,1,aime25,defaults,2,2,4,0,2,8,8,ok
+295,1,aime25,defaults,-1,-1,4,0,0,,0,ValueError num_examples must be non-negative
+295,1,aime25,defaults,6,6,4,0,2,24,24,ok
+295,1,aime25,defaults,7,7,4,0,2,,0,ValueError Sample larger than population or is negative
+295,1,gpqa,cli,,,8,0,1,48,48,ok
+295,1,gpqa,cli,0,0,8,0,0,0,0,ok
+295,1,gpqa,cli,2,2,8,0,1,16,16,ok
+295,1,gpqa,cli,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+295,1,gpqa,cli,6,6,8,0,1,48,48,ok
+295,1,gpqa,cli,7,7,8,0,1,,0,ValueError Sample larger than population or is negative
+295,1,gpqa,direct1,,,1,0,1,6,6,ok
+295,1,gpqa,direct1,0,0,1,0,0,0,0,ok
+295,1,gpqa,direct1,2,2,1,0,1,2,2,ok
+295,1,gpqa,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+295,1,gpqa,direct1,6,6,1,0,1,6,6,ok
+295,1,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+295,1,gpqa,debug,,5,1,1,1,1,1,ok
+295,1,gpqa,debug,0,0,1,1,1,1,1,ok
+295,1,gpqa,debug,2,2,1,1,1,1,1,ok
+295,1,gpqa,debug,-1,-1,1,1,1,1,1,ok
+295,1,gpqa,debug,6,6,1,1,1,1,1,ok
+295,1,gpqa,debug,7,7,1,1,1,1,1,ok
+295,1,gpqa,defaults,,,8,0,1,48,48,ok
+295,1,gpqa,defaults,0,0,8,0,0,0,0,ok
+295,1,gpqa,defaults,2,2,8,0,1,16,16,ok
+295,1,gpqa,defaults,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+295,1,gpqa,defaults,6,6,8,0,1,48,48,ok
+295,1,gpqa,defaults,7,7,8,0,1,,0,ValueError Sample larger than population or is negative
+pair,1,aime25,cli,,,8,0,2,48,48,ok
+pair,1,aime25,cli,0,,8,0,2,48,48,ok
+pair,1,aime25,cli,2,2,1,0,2,2,2,ok
+pair,1,aime25,cli,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,1,aime25,cli,6,6,1,0,2,6,6,ok
+pair,1,aime25,cli,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+pair,1,aime25,direct1,,,1,0,2,6,6,ok
+pair,1,aime25,direct1,0,0,1,0,0,0,0,ok
+pair,1,aime25,direct1,2,2,1,0,2,2,2,ok
+pair,1,aime25,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,1,aime25,direct1,6,6,1,0,2,6,6,ok
+pair,1,aime25,direct1,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+pair,1,aime25,debug,,5,1,0,2,5,5,ok
+pair,1,aime25,debug,0,5,1,0,2,5,5,ok
+pair,1,aime25,debug,2,2,1,0,2,2,2,ok
+pair,1,aime25,debug,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,1,aime25,debug,6,6,1,0,2,6,6,ok
+pair,1,aime25,debug,7,7,1,0,2,,0,ValueError Sample larger than population or is negative
+pair,1,aime25,defaults,,,4,0,2,24,24,ok
+pair,1,aime25,defaults,0,0,4,0,0,0,0,ok
+pair,1,aime25,defaults,2,2,4,0,2,8,8,ok
+pair,1,aime25,defaults,-1,-1,4,0,0,,0,ValueError num_examples must be non-negative
+pair,1,aime25,defaults,6,6,4,0,2,24,24,ok
+pair,1,aime25,defaults,7,7,4,0,2,,0,ValueError Sample larger than population or is negative
+pair,1,gpqa,cli,,,8,0,1,48,48,ok
+pair,1,gpqa,cli,0,,8,0,1,48,48,ok
+pair,1,gpqa,cli,2,2,1,0,1,2,2,ok
+pair,1,gpqa,cli,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,1,gpqa,cli,6,6,1,0,1,6,6,ok
+pair,1,gpqa,cli,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+pair,1,gpqa,direct1,,,1,0,1,6,6,ok
+pair,1,gpqa,direct1,0,0,1,0,0,0,0,ok
+pair,1,gpqa,direct1,2,2,1,0,1,2,2,ok
+pair,1,gpqa,direct1,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,1,gpqa,direct1,6,6,1,0,1,6,6,ok
+pair,1,gpqa,direct1,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+pair,1,gpqa,debug,,5,1,1,1,1,1,ok
+pair,1,gpqa,debug,0,5,1,0,1,5,5,ok
+pair,1,gpqa,debug,2,2,1,0,1,2,2,ok
+pair,1,gpqa,debug,-1,-1,1,0,0,,0,ValueError num_examples must be non-negative
+pair,1,gpqa,debug,6,6,1,0,1,6,6,ok
+pair,1,gpqa,debug,7,7,1,0,1,,0,ValueError Sample larger than population or is negative
+pair,1,gpqa,defaults,,,8,0,1,48,48,ok
+pair,1,gpqa,defaults,0,0,8,0,0,0,0,ok
+pair,1,gpqa,defaults,2,2,8,0,1,16,16,ok
+pair,1,gpqa,defaults,-1,-1,8,0,0,,0,ValueError num_examples must be non-negative
+pair,1,gpqa,defaults,6,6,8,0,1,48,48,ok
+pair,1,gpqa,defaults,7,7,8,0,1,,0,ValueError Sample larger than population or is negative

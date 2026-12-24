@@ -4,6 +4,8 @@ At a 10 ms P99 target, [gbench 40cbfde8](https://github.com/google-deepmind/gben
 
 [Candidate patch](gbench-itl.patch) · [HTTP records](checks.json) · [Linux grid](linux.json) · [Windows grid](windows.json) · [Earlier study](../) · [中文摘要](#中文摘要)
 
+A [separate timer study](../clock/) reproduces a noisy client-side assertion both with and without this change. Its suggested test change is separate from PR #165. Neither experiment ran a real model server.
+
 ## Four local HTTP comparisons
 
 [The probe](probe_loopback.py) reads two `/metrics` snapshots from the upstream loopback stub. It feeds them and synthetic request records through the stress runner's cohort and rate checks. Each row uses 100 scripted server observations. The `+Inf` bucket edge is valid. Its **count** is the field we vary.

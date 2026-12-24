@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "base_equal": 4536,
+    "base_over": 1320,
+    "base_under": 18720,
+    "base_unstable": 2304,
+    "cancelled": 2952,
+    "group_only_equal": 18432,
+    "group_only_over": 6144,
+    "group_only_under": 0,
+    "group_only_unstable": 2304,
+    "head_equal": 24576,
+    "head_over": 0,
+    "head_under": 0,
+    "head_unstable": 0,
+    "mask_only_equal": 2904,
+    "mask_only_over": 0,
+    "mask_only_under": 21672,
+    "mask_only_unstable": 0,
+    "matrices": 4096,
+    "ordered": 24576
+  },
+  "sha256": "dac59c20e69a87312f714945d0629585457513ff77535c8f6a5dab10aeee20c1"
+}

@@ -1,0 +1,269 @@
+{
+  "2304": {
+    "attempts": 1158,
+    "budget": 2304,
+    "chosen": "prefixes",
+    "chosen_vs_rows": {
+      "bootstrap_pp": [
+        3.703704,
+        27.777778
+      ],
+      "delta_pp": 15.740741,
+      "equal": 51,
+      "losses": 20,
+      "sign_p": 0.033143967787505446,
+      "wins": 37
+    },
+    "consumed": {
+      "input": 280816,
+      "output": 600699
+    },
+    "holdout": {
+      "checklist": {
+        "both_parsed": 100,
+        "both_sides": 38,
+        "file_ok": 139,
+        "flip_correct": 25,
+        "flip_n": 48,
+        "input": 54626,
+        "letters_exact": 123,
+        "occurrence_ok": 153,
+        "output": 134254,
+        "p50_ms": 5913.5,
+        "p95_ms": 13351.75,
+        "pairs": 108,
+        "parsed": 207,
+        "prompts": 216,
+        "strict_correct": 37,
+        "strict_n": 48,
+        "swap_consistent": 44,
+        "tie_correct": 61,
+        "tie_n": 120,
+        "tokens": 188880,
+        "truncated": 3
+      },
+      "columns": {
+        "both_parsed": 104,
+        "both_sides": 46,
+        "file_ok": 163,
+        "flip_correct": 32,
+        "flip_n": 48,
+        "input": 50682,
+        "letters_exact": 140,
+        "occurrence_ok": 167,
+        "output": 152283,
+        "p50_ms": 8461.5,
+        "p95_ms": 15528.0,
+        "pairs": 108,
+        "parsed": 212,
+        "prompts": 216,
+        "strict_correct": 37,
+        "strict_n": 48,
+        "swap_consistent": 50,
+        "tie_correct": 71,
+        "tie_n": 120,
+        "tokens": 202965,
+        "truncated": 2
+      },
+      "prefixes": {
+        "both_parsed": 102,
+        "both_sides": 61,
+        "file_ok": 170,
+        "flip_correct": 34,
+        "flip_n": 48,
+        "input": 57672,
+        "letters_exact": 159,
+        "occurrence_ok": 187,
+        "output": 11380,
+        "p50_ms": 1413.5,
+        "p95_ms": 2746.0,
+        "pairs": 108,
+        "parsed": 210,
+        "prompts": 216,
+        "strict_correct": 42,
+        "strict_n": 48,
+        "swap_consistent": 61,
+        "tie_correct": 83,
+        "tie_n": 120,
+        "tokens": 69052,
+        "truncated": 0
+      },
+      "rows": {
+        "both_parsed": 100,
+        "both_sides": 44,
+        "file_ok": 151,
+        "flip_correct": 24,
+        "flip_n": 48,
+        "input": 47714,
+        "letters_exact": 130,
+        "occurrence_ok": 161,
+        "output": 144826,
+        "p50_ms": 6633.0,
+        "p95_ms": 15562.25,
+        "pairs": 108,
+        "parsed": 208,
+        "prompts": 216,
+        "strict_correct": 40,
+        "strict_n": 48,
+        "swap_consistent": 51,
+        "tie_correct": 66,
+        "tie_n": 120,
+        "tokens": 192540,
+        "truncated": 0
+      }
+    },
+    "model_requests": 1152,
+    "parsed": 1116,
+    "retry_status": {
+      "0": 6
+    },
+    "truncated": 9
+  },
+  "256": {
+    "attempts": 1161,
+    "budget": 256,
+    "chosen": "prefixes",
+    "chosen_vs_rows": {
+      "bootstrap_pp": [
+        50.925926,
+        65.740741
+      ],
+      "delta_pp": 58.333333,
+      "equal": 45,
+      "losses": 0,
+      "sign_p": 2.168404344971009e-19,
+      "wins": 63
+    },
+    "consumed": {
+      "input": 280816,
+      "output": 225541
+    },
+    "holdout": {
+      "checklist": {
+        "both_parsed": 3,
+        "both_sides": 0,
+        "file_ok": 12,
+        "flip_correct": 0,
+        "flip_n": 48,
+        "input": 54626,
+        "letters_exact": 6,
+        "occurrence_ok": 17,
+        "output": 53151,
+        "p50_ms": 3453.0,
+        "p95_ms": 4562.25,
+        "pairs": 108,
+        "parsed": 37,
+        "prompts": 216,
+        "strict_correct": 3,
+        "strict_n": 48,
+        "swap_consistent": 1,
+        "tie_correct": 3,
+        "tie_n": 120,
+        "tokens": 107777,
+        "truncated": 178
+      },
+      "columns": {
+        "both_parsed": 9,
+        "both_sides": 1,
+        "file_ok": 38,
+        "flip_correct": 5,
+        "flip_n": 48,
+        "input": 50682,
+        "letters_exact": 28,
+        "occurrence_ok": 39,
+        "output": 51279,
+        "p50_ms": 3250.0,
+        "p95_ms": 4406.5,
+        "pairs": 108,
+        "parsed": 62,
+        "prompts": 216,
+        "strict_correct": 9,
+        "strict_n": 48,
+        "swap_consistent": 2,
+        "tie_correct": 14,
+        "tie_n": 120,
+        "tokens": 101961,
+        "truncated": 151
+      },
+      "prefixes": {
+        "both_parsed": 102,
+        "both_sides": 64,
+        "file_ok": 175,
+        "flip_correct": 35,
+        "flip_n": 48,
+        "input": 57672,
+        "letters_exact": 161,
+        "occurrence_ok": 191,
+        "output": 10582,
+        "p50_ms": 1375.0,
+        "p95_ms": 2535.25,
+        "pairs": 108,
+        "parsed": 210,
+        "prompts": 216,
+        "strict_correct": 35,
+        "strict_n": 48,
+        "swap_consistent": 66,
+        "tie_correct": 91,
+        "tie_n": 120,
+        "tokens": 68254,
+        "truncated": 2
+      },
+      "rows": {
+        "both_parsed": 2,
+        "both_sides": 1,
+        "file_ok": 16,
+        "flip_correct": 0,
+        "flip_n": 48,
+        "input": 47714,
+        "letters_exact": 6,
+        "occurrence_ok": 13,
+        "output": 53300,
+        "p50_ms": 3531.0,
+        "p95_ms": 4784.75,
+        "pairs": 108,
+        "parsed": 30,
+        "prompts": 216,
+        "strict_correct": 5,
+        "strict_n": 48,
+        "swap_consistent": 2,
+        "tie_correct": 1,
+        "tie_n": 120,
+        "tokens": 101014,
+        "truncated": 186
+      }
+    },
+    "model_requests": 1152,
+    "parsed": 438,
+    "retry_status": {
+      "0": 7,
+      "429": 2
+    },
+    "truncated": 704
+  },
+  "long_vs_short": {
+    "checklist": {
+      "delta_pp": 35.185185,
+      "equal": 70,
+      "losses": 0,
+      "wins": 38
+    },
+    "columns": {
+      "delta_pp": 41.666667,
+      "equal": 63,
+      "losses": 0,
+      "wins": 45
+    },
+    "prefixes": {
+      "delta_pp": -2.777778,
+      "equal": 69,
+      "losses": 21,
+      "wins": 18
+    },
+    "rows": {
+      "delta_pp": 39.814815,
+      "equal": 65,
+      "losses": 0,
+      "wins": 43
+    }
+  }
+}

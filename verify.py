@@ -1,4 +1,4 @@
-"""Audit the recorded evidence with Python 3.10+ and Git. No API or network."""
+"""Audit the recorded evidence with Python 3.11+ and Git. No API or network."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import csv, gzip, hashlib, json, re, subprocess, sys, tempfile
@@ -348,11 +348,71 @@ def assigned_placements():
     print("3FS       1,800 distinct labeled inputs. Recomputed 16 batch timings at four worker counts.")
 
 
+def followups():
+    # These checks only replay saved, public observations. API traffic is disabled by design.
+    path = "mle/assembly/ranking"
+    command(path, "verify.py")
+    command(path, "embed.py")
+    rank = data(path + "/result.json")
+    hosts = [data(path + "/" + name + ".json") for name in ("windows", "linux")]
+    digest = sha((ROOT / path / "result.json").read_bytes().replace(b"\r\n", b"\n"))
+    check(digest == "76bac45fbeff7475024f9c86177c084b0524d069a078cb9acdcf59b6f2807b61"
+          and all(x["expected_sha256"] == digest for x in hosts), "ranking target")
+    check([x["platform"] for x in hosts] == ["win32", "linux"] and
+          hosts[0]["summary"] == hosts[1]["summary"], "native ranking agreement")
+    summary = hosts[0]["summary"]
+    check((summary["matrices"], summary["grid_builds"], summary["report_builds"]) ==
+          (531441, 2125764, 168), "builder counts")
+    for i, cell in enumerate(summary["prefixes"], 1):
+        part = rank["by_k"][str(i)]
+        expected = [0, 0, 8 if i == 1 else 0]
+        check([part["reports"][q]["outcomes"]["strict_flip"] for q in ("path", "shared", "independent")]
+              == expected, "strict reversals")
+        check(cell["k"] == i and cell["strict_flip"] == part["synthetic"]["outcomes"]["strict_flip"] and
+              cell["eligible"] * (cell["eligible"] - 1) == part["synthetic"]["ordered_pairs"], "weighted pairs")
+    check(len(summary["prefixes"]) == 3, "three values of k")
+    print("Ranks     2,125,764 grid builds and 168 report builds per host. Eight independent-order reversals.")
+    path += "/reading"
+    labels = gzip.decompress((ROOT / path / "labels.json.gz").read_bytes())
+    check(sha(labels) == "cfa9d19ec645f9b6e6b0c09cb8c77d15e3f8de122a8a97b6776e170bff0989c3", "ranking labels")
+    runs = json.loads(command(path, "verify.py"))
+    check(runs == data(path + "/result.json"), "recorded paired scores")
+    for key, expected in [("256", (1, 64, 63, 0)), ("2304", (44, 61, 37, 20))]:
+        r = runs[key]
+        a, b = r["holdout"], r["chosen_vs_rows"]
+        check(r["model_requests"] == 1152 and r["chosen"] == "prefixes" and
+              (a["rows"]["both_sides"], a["prefixes"]["both_sides"], b["wins"], b["losses"]) == expected,
+              "reading pairs at cap " + key)
+    print("Reading   2,304 recorded completions. Four formats, two output limits and 108 held-out pairs.")
+    a = command("checks/qlib/native", "verify.py")
+    check(b"23390 checks" in a and b"10 -> 0 wrong labels" in a, "Qlib date and CSV counts")
+    print("Qlib      23,390 decisions, 17,737 flags, 5,647 wrong dates to zero. 18 CSV cases.")
+    a = command("checks/gpt-sampling", "verify.py")
+    check(b"384 cases, 3400 fake calls" in a and b"96 cases, 9336 fake calls" in a, "sample budgets")
+    print("GPT-OSS   384 isolated cases and 96 CLI routes. 12,736 simulated calls per host.")
+    a = command("checks/deepinfer-window", "verify.py")
+    check(b"3 upstream windows" in a and b"108 local ID controls" in a, "shared token intervals")
+    print("DeepInfer Three metric windows and 108 local negative controls for caller receipts.")
+    doctor = command("checks/doctor/metadata", "verify.py")
+    check(b"installed 11, source 10, applicable without extras 10" in doctor, "doctor markers")
+    wheel = command("checks/doctor/metadata", "verify_whole.py")
+    check(wheel.count(b"uv pip check 0 -> 0, gbench --doctor 1 -> 0") == 2, "doctor CLI outcomes")
+    print("Doctor    22 metadata cases per host and two full wheel installations. One optional package isolated.")
+    timers = json.loads(command("gbench/clock", "audit.py"))
+    check([timers[key]["observed_below_3_2ms"] for key in ("Windows", "Linux")] == [896, 0], "timers")
+    obs = gzip.decompress((ROOT / "gbench/clock/observations.json.gz").read_bytes())
+    check(sha(obs) == "81271c92b7dc863bc4e0e77c3e0fcef29235e204cd325a194e0ab86ba3ac1ac2", "stub timings")
+    check(b"84 timed tests, 25200 completed requests" in command("gbench/clock", "recheck.py"), "stub checks")
+    print("gbench    84 timed tests, 25,200 loopback requests, 201,600 server waits and 24 paired cohorts.")
+
+
 def main():
+    if sys.version_info < (3, 11):
+        raise SystemExit("Use Python 3.11+ for the gbench TOML reader. Python 3.12 was tested.")
     if not __debug__:
         raise SystemExit("Enable assertions. Remove -O or -OO.")
     manifest = data("patches.json")
-    check(len(manifest) == 16, "patch count")
+    check(len(manifest) == 21, "patch count")
     for rel, row in manifest.items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
     placement()
@@ -373,6 +433,12 @@ def main():
           "1986df97d60b651dad823277e280e950ee0342ca46f867b3888c7409a958b38b",
           "DeepEP logical counts")
     print("DeepEP    Reconstructed 131,072 routing comparisons and 768 unmasked controls.")
+    orders = json.loads(command("checks/deepep/orders", "replay.py"))
+    counts = orders["counts"]
+    check(orders["sha256"] == "dac59c20e69a87312f714945d0629585457513ff77535c8f6a5dab10aeee20c1"
+          and [counts[k] for k in ("ordered", "base_under", "base_over", "cancelled", "head_equal")]
+          == [24576, 18720, 1320, 2952, 24576], "DeepEP order sensitivity")
+    print("DeepEP    Verified 24,576 permutations and 2,952 cancellations against row multiplicities.")
     more_studies()
     replication()
     extensions()
@@ -387,7 +453,7 @@ def main():
     check(prompts["correct"] == 142 and prompts["prompts"] == 144, "Reading exercise")
     print("MLE       531,441 synthetic matrices, 49 histograms and 144 prompt records checked.")
     extra = json.loads(command("checks", "verify.py"))
-    check(extra == dict(abcd=576, chart=550, clock_controls_per_system=26, deepinfer_grid=49152,
+    check(extra == dict(abcd=576, chart=550, chart_revision=849, clock_controls_per_system=26, deepinfer_grid=49152,
                         onnx=600, plateau=448, punctuation_pairs=14400, streams=256, audio=252,
                         doctor_cases=36, kimi_fullwidth_fixed=12960, tile_grid=2688,
                         tile_sessions=66, requests=288, qlib_dates=284, recovery_prefixes=144,
@@ -395,6 +461,8 @@ def main():
           "Independent CPU replays")
     print("Checks    Eight initial replays, 252 audio traces, 36 doctor scenarios and 144 stream prefixes.")
     print("Checks    12,960 Kimi fixes, 288 answers, 284 corrected dates, 2,688 timings and 66 sessions per host.")
+    print("GLM-V     Checked three chart revisions on 849 cases, including 540 restored fallbacks.")
+    followups()
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":

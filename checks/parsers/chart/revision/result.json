@@ -1,0 +1,131 @@
+{
+  "revisions": [
+    "base",
+    "earlier",
+    "revised"
+  ],
+  "cases": 849,
+  "unique_inputs": 842,
+  "ordered_sha256": "42350e872fb7e515753cdf4f6f660d1bf203a1cee4d9585234c901de26bd0ea5",
+  "groups": {
+    "original_540": {
+      "base": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 540
+      },
+      "earlier": {
+        "full": 540,
+        "zero": 0,
+        "fallback": 0
+      },
+      "revised": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 540
+      }
+    },
+    "author_malformed": {
+      "base": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 16
+      },
+      "earlier": {
+        "full": 12,
+        "zero": 4,
+        "fallback": 0
+      },
+      "revised": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 16
+      }
+    },
+    "author_valid": {
+      "base": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 2
+      },
+      "earlier": {
+        "full": 2,
+        "zero": 0,
+        "fallback": 0
+      },
+      "revised": {
+        "full": 2,
+        "zero": 0,
+        "fallback": 0
+      }
+    },
+    "original_controls": {
+      "base": {
+        "full": 1,
+        "zero": 0,
+        "fallback": 9
+      },
+      "earlier": {
+        "full": 5,
+        "zero": 2,
+        "fallback": 3
+      },
+      "revised": {
+        "full": 5,
+        "zero": 2,
+        "fallback": 3
+      }
+    },
+    "extension_malformed": {
+      "base": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 240
+      },
+      "earlier": {
+        "full": 120,
+        "zero": 120,
+        "fallback": 0
+      },
+      "revised": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 240
+      }
+    },
+    "extension_valid": {
+      "base": {
+        "full": 0,
+        "zero": 0,
+        "fallback": 40
+      },
+      "earlier": {
+        "full": 20,
+        "zero": 20,
+        "fallback": 0
+      },
+      "revised": {
+        "full": 20,
+        "zero": 20,
+        "fallback": 0
+      }
+    },
+    "exact_malformed": {
+      "base": {
+        "full": 1,
+        "zero": 0,
+        "fallback": 0
+      },
+      "earlier": {
+        "full": 1,
+        "zero": 0,
+        "fallback": 0
+      },
+      "revised": {
+        "full": 1,
+        "zero": 0,
+        "fallback": 0
+      }
+    }
+  }
+}

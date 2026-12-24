@@ -1,0 +1,361 @@
+{
+  "runs": [
+    {
+      "checks": 23390,
+      "csv": null,
+      "failed": [
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values0-2024-01-03-3.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[volume-values1-2024-01-03-9.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values2-2024-01-03-0.875]"
+      ],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 1,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "4a8fa2b012f2b80ba47b766a9013bbdf82db37176dc837233d093dd734fed681",
+      "system": "Linux",
+      "version": "main",
+      "wrong_dates": {
+        "close": 1406,
+        "high": 1406,
+        "low": 1406,
+        "open": 1406,
+        "volume": 23
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": null,
+      "failed": [
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values0-2024-01-03-3.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[volume-values1-2024-01-03-9.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values2-2024-01-03-0.875]"
+      ],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 1,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "4a8fa2b012f2b80ba47b766a9013bbdf82db37176dc837233d093dd734fed681",
+      "system": "Windows",
+      "version": "main",
+      "wrong_dates": {
+        "close": 1406,
+        "high": 1406,
+        "low": 1406,
+        "open": 1406,
+        "volume": 23
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": null,
+      "failed": [],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 4,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "385c163fd2202b63c8f00a431d245bcc4b1f9109e346d41770c230b68e36429a",
+      "system": "Linux",
+      "version": "candidate",
+      "wrong_dates": {
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": null,
+      "failed": [],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 4,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "385c163fd2202b63c8f00a431d245bcc4b1f9109e346d41770c230b68e36429a",
+      "system": "Windows",
+      "version": "candidate",
+      "wrong_dates": {
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": {
+        "date_column": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 5
+        },
+        "row_index": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 5
+        }
+      },
+      "failed": [
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values0-2024-01-03-3.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[volume-values1-2024-01-03-9.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values2-2024-01-03-0.875]"
+      ],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 11,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "a7d69f777995121fba98ad28fa20bd0ddb8c7762e634d70ddce26797366f7a84",
+      "system": "Linux",
+      "version": "pr2388",
+      "wrong_dates": {
+        "close": 1406,
+        "high": 1406,
+        "low": 1406,
+        "open": 1406,
+        "volume": 23
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": {
+        "date_column": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 5
+        },
+        "row_index": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 5
+        }
+      },
+      "failed": [
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values0-2024-01-03-3.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[volume-values1-2024-01-03-9.0]",
+        "tests/test_check_data_health.py::test_large_step_reports_first_peak[close-values2-2024-01-03-0.875]"
+      ],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 11,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "a7d69f777995121fba98ad28fa20bd0ddb8c7762e634d70ddce26797366f7a84",
+      "system": "Windows",
+      "version": "pr2388",
+      "wrong_dates": {
+        "close": 1406,
+        "high": 1406,
+        "low": 1406,
+        "open": 1406,
+        "volume": 23
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": {
+        "date_column": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 0
+        },
+        "row_index": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 0
+        }
+      },
+      "failed": [],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 14,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "a319113ee1e48c762c5fc50ae96af7c0f51f339febe70e8922cadd2ddee3a342",
+      "system": "Linux",
+      "version": "combined",
+      "wrong_dates": {
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      }
+    },
+    {
+      "checks": 23390,
+      "csv": {
+        "date_column": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 0
+        },
+        "row_index": {
+          "files": 9,
+          "flags": 7,
+          "mismatched_flags": 0,
+          "mismatched_magnitudes": 0,
+          "wrong_labels": 0
+        }
+      },
+      "failed": [],
+      "flags": 17737,
+      "mismatched_flags": 0,
+      "mismatched_magnitudes": 0,
+      "pandas": "2.3.3",
+      "passed": 14,
+      "python": "3.12.4",
+      "sequences": 4678,
+      "sha256": "a319113ee1e48c762c5fc50ae96af7c0f51f339febe70e8922cadd2ddee3a342",
+      "system": "Windows",
+      "version": "combined",
+      "wrong_dates": {
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      }
+    }
+  ],
+  "linux_four_process_batch": {
+    "wall_s": 15.299,
+    "cpu_s": 56.217
+  },
+  "pytest_launches": [
+    {
+      "system": "Windows",
+      "numpy": "2.2.6",
+      "jobs": [
+        {
+          "variant": "superseded_import",
+          "cwd": "tests",
+          "exit": 2,
+          "outcome": "ModuleNotFoundError"
+        },
+        {
+          "variant": "main",
+          "cwd": "tests",
+          "exit": 1,
+          "outcome": "3 failed, 1 passed"
+        },
+        {
+          "variant": "candidate",
+          "cwd": "tests",
+          "exit": 0,
+          "outcome": "4 passed"
+        },
+        {
+          "variant": "candidate",
+          "cwd": ".",
+          "exit": 0,
+          "outcome": "4 passed"
+        }
+      ]
+    },
+    {
+      "system": "Linux",
+      "numpy": "2.2.6",
+      "jobs": [
+        {
+          "variant": "superseded_import",
+          "cwd": "tests",
+          "exit": 2,
+          "outcome": "ModuleNotFoundError"
+        },
+        {
+          "variant": "main",
+          "cwd": "tests",
+          "exit": 1,
+          "outcome": "3 failed, 1 passed"
+        },
+        {
+          "variant": "candidate",
+          "cwd": "tests",
+          "exit": 0,
+          "outcome": "4 passed"
+        },
+        {
+          "variant": "candidate",
+          "cwd": ".",
+          "exit": 0,
+          "outcome": "4 passed"
+        }
+      ],
+      "wall_s": 3.771,
+      "cpu_s": 12.66
+    },
+    {
+      "system": "Linux",
+      "numpy": "1.26.4",
+      "jobs": [
+        {
+          "variant": "superseded_import",
+          "cwd": "tests",
+          "exit": 2,
+          "outcome": "ModuleNotFoundError"
+        },
+        {
+          "variant": "main",
+          "cwd": "tests",
+          "exit": 1,
+          "outcome": "3 failed, 1 passed"
+        },
+        {
+          "variant": "candidate",
+          "cwd": "tests",
+          "exit": 0,
+          "outcome": "4 passed"
+        },
+        {
+          "variant": "candidate",
+          "cwd": ".",
+          "exit": 0,
+          "outcome": "4 passed"
+        }
+      ],
+      "wall_s": 3.692,
+      "cpu_s": 12.621
+    }
+  ],
+  "formatting": {
+    "black": "25.12.0",
+    "line_length": 120,
+    "unchanged_files": 2
+  }
+}
