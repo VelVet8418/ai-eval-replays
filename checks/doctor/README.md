@@ -2,7 +2,7 @@
 
 Independent, AI-assisted functional experiment on [google-deepmind/gbench #145](https://github.com/google-deepmind/gbench/pull/145), head 77c98e3d691ba07887b5988c515cbe325d15f87b. The feature was still under review when sampled on 2026-12-24. The local control is a hypothetical follow-up only.
 
-For the [full wheel and CLI reproduction](metadata/WHOLE.md) on the newer `52a0e43` revision, see the [separate upstream observation](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317). This page keeps the earlier import simulations separate.
+For the [full wheel and CLI reproduction](metadata/WHOLE.md) on the newer `52a0e43` revision, see the [separate upstream observation](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317). The [author’s later revision](metadata/revision/) passed the installed-wheel check without the optional package. This page keeps the earlier import simulations separate.
 
 ## Reproduce
 

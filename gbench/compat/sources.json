@@ -1,0 +1,34 @@
+{
+  "base": "40cbfde81db9009ffd22c18804799c86faefae25",
+  "prs": {
+    "165": {
+      "diff_sha256": "de188e387b6c314294c3f2963be735f81f0d4ab54f7ae1cb262492c190184168",
+      "head": "10fdd7348baa4cc648e8720a1eb63321ab230172",
+      "python_files": [
+        "gbench/analysis/perf_method.py",
+        "tests/test_perf_method.py"
+      ]
+    },
+    "168": {
+      "diff_sha256": "270645b9c0f0385f8bcb2c041ab7cee2686a1a5b371eda0705f8f384ddf23308",
+      "head": "3514febd113606eaebb2d00a8245307f5a7e25b3",
+      "python_files": [
+        "gbench/analysis/perf_method.py",
+        "gbench/core/scaffold.py",
+        "gbench/runners/specdec.py",
+        "tests/test_scaffold_runner_inputs.py",
+        "tests/test_specdec_runner.py"
+      ]
+    },
+    "173": {
+      "diff_sha256": "75b89bdf86c42073ec35690fe1718d89e9bfa2f4e2c778217b3b8e7464f94231",
+      "head": "7cafc97ac2c93eba19866105168a07b0725ef96e",
+      "python_files": [
+        "tests/test_perf_stubs.py"
+      ]
+    }
+  },
+  "replay_sha256": "74b46ce4ac24d20d6430d8e51b776b63b74617944b83c6d5f176948bad702058",
+  "repository": "google-deepmind/gbench",
+  "seed": 20261223
+}

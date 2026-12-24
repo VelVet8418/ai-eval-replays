@@ -2,6 +2,8 @@
 
 An offline study of [google-deepmind/gbench #145](https://github.com/google-deepmind/gbench/pull/145) at [52a0e43](https://github.com/google-deepmind/gbench/blob/52a0e4310a22c6a943dd055ebacbc84b39531984/gbench/doctor.py). The PR was open when checked on 2026-12-24. [The maintainer](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8010793431) asked to land it before considering separate version-checking work. No changes to the PR are proposed here. Presence checking is the scope of this snapshot.
 
+**Update at [c6740f0](revision/).** The PR author's new filter selected ten requirements from the same 65 declarations. Both installed CLIs passed with core dependencies alone. All observations below refer to the original 52a0e43 experiment.
+
 The [full wheel and CLI experiment](WHOLE.md) independently checks the installed-path finding in two fresh environments. The [upstream comment](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317) covers the optional dependency only. The synthetic matrix below also covers version boundaries and a source fallback.
 
 ## Installed metadata selects one additional dependency
@@ -49,10 +51,13 @@ The verifier checks source and declaration digests and replays both hosts' expec
 To repeat the comparison with packaging, use a fresh CPython 3.12 environment and a POSIX shell. Run from this directory. Fetching the public source and dependencies needs network access. The collection itself reads local files.
 
 ~~~sh
+set -eu
 work=$(mktemp -d)
-git clone https://github.com/google-deepmind/gbench.git "$work/repo"
-git -C "$work/repo" fetch origin refs/pull/145/head
-git -C "$work/repo" checkout --detach 52a0e4310a22c6a943dd055ebacbc84b39531984
+rev=52a0e4310a22c6a943dd055ebacbc84b39531984
+git init -q "$work/repo"
+git -C "$work/repo" fetch --depth=1 https://github.com/google-deepmind/gbench.git "$rev"
+test "$(git -C "$work/repo" rev-parse FETCH_HEAD)" = "$rev"
+git -C "$work/repo" checkout --detach "$rev"
 python -m pip install setuptools==80.9.0
 python -m pip install --no-build-isolation --no-deps --target "$work/install" "$work/repo"
 python -m pip install --only-binary=:all: --no-deps --target "$work/deps" packaging==26.4 pydantic==2.14.4

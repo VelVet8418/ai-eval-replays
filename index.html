@@ -59,6 +59,8 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 #precheck{margin-top:12px}
 @media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 5px}nav button{text-align:center;min-height:39px}}
 @media(max-width:510px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{min-height:36px}}
+#companions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;line-height:1.6;margin:8px 0;color:inherit}
+#companions a{text-decoration:underline;text-underline-offset:3px;color:inherit}
 </style>
 </head>
 <body>
@@ -374,6 +376,16 @@ function publicWork(){
   if(i===9)a.textContent=tr('Explore eight rank reversals ↗','查看八次排名翻转 ↗');
   return a
  }));
+ document.getElementById('companions')?.remove();
+ const note=document.createElement('span');
+ note.id='companions';
+ note.textContent=tr('Downloaded just this file? Open online','只下载了本页？可在线打开');
+ for (const [name,path] of [[tr('Matrix','缺行试算'),'mle/assembly/'],[tr('Ranking','排名'),'mle/assembly/ranking/'],[tr('DeepEP routing','DeepEP 路由'),'checks/deepep/orders/']]){
+  const a=link(name,'');
+  a.href='https://velvet8418.github.io/ai-eval-replays/'+path;
+  note.append(' ',a);
+ }
+ if(location.protocol==='file:')$('activity').after(note);
 }
 function refresh(){
  publicWork();

@@ -397,13 +397,29 @@ def followups():
     check(b"installed 11, source 10, applicable without extras 10" in doctor, "doctor markers")
     wheel = command("checks/doctor/metadata", "verify_whole.py")
     check(wheel.count(b"uv pip check 0 -> 0, gbench --doctor 1 -> 0") == 2, "doctor CLI outcomes")
-    print("Doctor    22 metadata cases per host and two full wheel installations. One optional package isolated.")
+    revision = command("checks/doctor/metadata/revision", "verify.py")
+    check(revision.count(b"core-only exit 1 -> 0, with control 0 -> 0") == 2 and
+          revision.count(b"source tests 16/16, installed tests 15/16") == 2, "updated doctor")
+    prior = data("checks/doctor/metadata/whole.json")
+    newer = data("checks/doctor/metadata/revision/results.json")
+    check(all(newer["hosts"][os_name]["before"] == prior[os_name] for os_name in ("Windows", "Linux")),
+          "reused original doctor observations")
+    print("Doctor    Two revisions per host. Core-only exit 1 to 0. Source tests 16/16 and installed tests 15/16.")
+    stream = json.loads(command("gemini/receiver", "replay.py"))
+    check(len(stream) == 12 and stream == data("gemini/receiver/results.json"), "receiver records")
+    check([r["sent"] for r in stream if r["case"] == "receive_error"] ==
+          [[1, 2, 3, 4], [1], [1, 2, 3, 4]], "receiver cancellation")
+    print("Gemini    Four mock stream scenarios each for the base script, submitted script and notebook.")
     timers = json.loads(command("gbench/clock", "audit.py"))
     check([timers[key]["observed_below_3_2ms"] for key in ("Windows", "Linux")] == [896, 0], "timers")
     obs = gzip.decompress((ROOT / "gbench/clock/observations.json.gz").read_bytes())
     check(sha(obs) == "81271c92b7dc863bc4e0e77c3e0fcef29235e204cd325a194e0ab86ba3ac1ac2", "stub timings")
     check(b"84 timed tests, 25200 completed requests" in command("gbench/clock", "recheck.py"), "stub checks")
     print("gbench    84 timed tests, 25,200 loopback requests, 201,600 server waits and 24 paired cohorts.")
+    combined = command("gbench/compat", "verify.py")
+    check(b"48/48 and 50/50 on each host, 6 code orders, 1056 pairs, 19008 decisions" in combined,
+          "gbench joint checks")
+    print("gbench    48/48 and 50/50 integration tests per host. Six patch orders and three ITL comparisons.")
 
 
 def main():

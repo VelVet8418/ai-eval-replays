@@ -2,7 +2,7 @@
 
 **[New replay on 40cbfde8](itl/)**. Two HTTP examples show how a NaN overflow count can reverse the verdict in either direction. The smaller patch has four new regression cases and 216 passing tests on each system. The [merged JSONL fixture fix](windows.md) covers a separate test.
 
-[Candidate patch](gbench.patch) · [Compact input and output rows](decisions.jsonl.gz) · [Separate Windows test](windows.md)
+[Integration with SpecDec and the timing tests](compat/) · [Candidate patch](gbench.patch) · [Compact input and output rows](decisions.jsonl.gz) · [Separate Windows test](windows.md)
 
 On a deterministic synthetic grid, the candidate patch rejected **864 of 864** histogram pairs with a non-finite count. The pinned baseline rejected **576**. Of 15,552 paired decisions in that group, **192** went from pass to fail and **384** from fail to pass. Switching to the client can move the verdict either way.
 

@@ -1,4 +1,4 @@
-"""Check how eight local replays respond to altered evidence. No network or extra packages."""
+"""Check how local replays respond to altered evidence. No network or extra packages."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import gzip
@@ -18,6 +18,9 @@ GROUPS = {
     "checks/deepep/orders": ("replay", "independent_oracle"),
     "checks/parsers/chart/revision": ("verify",),
     "checks/doctor/metadata": ("verify", "verify_whole"),
+    "checks/doctor/metadata/revision": ("verify",),
+    "gbench/compat": ("verify",),
+    "gemini/receiver": ("replay",),
 }
 
 
@@ -88,6 +91,16 @@ def controls():
         edit = replace_once(b'"doctor_return": false', b'"doctor_return": ' + replacement)
         yield doctor, "verify", "results.json", edit, "records for Linux"
     yield doctor, "verify_whole", "whole.json", replace_once(b"385", b"384"), "whole.json"
+    for old, new in [(b'"cli_exit": 0', b'"cli_exit": 1'), (b"15 passed", b"16 passed")]:
+        yield doctor + "/revision", "verify", "results.json", replace_once(old, new), "record checksum"
+
+    joint = "gbench/compat"
+    yield joint, "verify", "linux.json", replace_once(b"8a5faf45bb", b"0a5faf45bb"), "six orders"
+    yield joint, "verify", "windows.json", replace_once(b'"after_fail": 96', b'"after_fail": 95'), "ITL records"
+    yield joint, "verify", "sources.json", replace_once(b"3514febd", b"0014febd"), "commit, diff and file manifest"
+    for old, new in [(b'"run_return": 0', b'"run_return": false'),
+                     (b'"display_requested": true', b'"display_requested": false')]:
+        yield "gemini/receiver", "replay", "results.json", replace_once(old, new), "Unexpected control flow"
 
 
 def run(job):
@@ -102,6 +115,11 @@ def run(job):
                 shutil.copyfile(item, work / item.name)
         if folder == "checks/deepep/orders":
             shutil.copyfile(source.parent / "test_counts.py", work.parent / "test_counts.py")
+        if folder == "gbench/compat":
+            adjacent = work.parent / "itl"
+            adjacent.mkdir()
+            for filename in ("replay.py", "linux.json", "windows.json"):
+                shutil.copyfile(source.parent / "itl" / filename, adjacent / filename)
         if name:
             path = work / name
             raw = path.read_bytes()
@@ -124,7 +142,7 @@ def run(job):
 def main():
     clean = [(folder, script, None, None, None) for folder, scripts in GROUPS.items() for script in scripts]
     changed = list(controls())
-    if (len(clean), len(changed)) != (12, 21):
+    if (len(clean), len(changed)) != (15, 28):
         raise ValueError("test count")
     with ThreadPoolExecutor(max_workers=4) as pool:
         passed = list(pool.map(run, clean))

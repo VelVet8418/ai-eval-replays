@@ -1,0 +1,823 @@
+{
+  "histograms": {
+    "168->pair": {
+      "groups": {
+        "blind_spot": {
+          "after_fail": 96,
+          "after_inconclusive": 216,
+          "after_pass": 120,
+          "after_rejected": 0,
+          "before_rejected": 0,
+          "decisions": 432,
+          "fail_to_pass": 0,
+          "pairs": 24,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "healthy": {
+          "after_fail": 96,
+          "after_inconclusive": 216,
+          "after_pass": 120,
+          "after_rejected": 0,
+          "before_rejected": 0,
+          "decisions": 432,
+          "fail_to_pass": 0,
+          "pairs": 24,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "integrity": {
+          "after_fail": 432,
+          "after_inconclusive": 1296,
+          "after_pass": 864,
+          "after_rejected": 144,
+          "before_rejected": 144,
+          "decisions": 2592,
+          "fail_to_pass": 0,
+          "pairs": 144,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "nonfinite": {
+          "after_fail": 2592,
+          "after_inconclusive": 7776,
+          "after_pass": 5184,
+          "after_rejected": 864,
+          "before_rejected": 576,
+          "decisions": 15552,
+          "fail_to_pass": 384,
+          "pairs": 864,
+          "pass_to_fail": 192,
+          "server_to_client": 2304,
+          "source_changed": 5184
+        }
+      },
+      "rows_sha256": "d2b3ed3ceed57bd00ad1eb191d5d04ea1c4c31f434be0b703e5bd57186f658fd",
+      "unique_pairs": 1056
+    },
+    "168->triple": {
+      "groups": {
+        "blind_spot": {
+          "after_fail": 96,
+          "after_inconclusive": 216,
+          "after_pass": 120,
+          "after_rejected": 0,
+          "before_rejected": 0,
+          "decisions": 432,
+          "fail_to_pass": 0,
+          "pairs": 24,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "healthy": {
+          "after_fail": 96,
+          "after_inconclusive": 216,
+          "after_pass": 120,
+          "after_rejected": 0,
+          "before_rejected": 0,
+          "decisions": 432,
+          "fail_to_pass": 0,
+          "pairs": 24,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "integrity": {
+          "after_fail": 432,
+          "after_inconclusive": 1296,
+          "after_pass": 864,
+          "after_rejected": 144,
+          "before_rejected": 144,
+          "decisions": 2592,
+          "fail_to_pass": 0,
+          "pairs": 144,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "nonfinite": {
+          "after_fail": 2592,
+          "after_inconclusive": 7776,
+          "after_pass": 5184,
+          "after_rejected": 864,
+          "before_rejected": 576,
+          "decisions": 15552,
+          "fail_to_pass": 384,
+          "pairs": 864,
+          "pass_to_fail": 192,
+          "server_to_client": 2304,
+          "source_changed": 5184
+        }
+      },
+      "rows_sha256": "d2b3ed3ceed57bd00ad1eb191d5d04ea1c4c31f434be0b703e5bd57186f658fd",
+      "unique_pairs": 1056
+    },
+    "base->165": {
+      "groups": {
+        "blind_spot": {
+          "after_fail": 96,
+          "after_inconclusive": 216,
+          "after_pass": 120,
+          "after_rejected": 0,
+          "before_rejected": 0,
+          "decisions": 432,
+          "fail_to_pass": 0,
+          "pairs": 24,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "healthy": {
+          "after_fail": 96,
+          "after_inconclusive": 216,
+          "after_pass": 120,
+          "after_rejected": 0,
+          "before_rejected": 0,
+          "decisions": 432,
+          "fail_to_pass": 0,
+          "pairs": 24,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "integrity": {
+          "after_fail": 432,
+          "after_inconclusive": 1296,
+          "after_pass": 864,
+          "after_rejected": 144,
+          "before_rejected": 144,
+          "decisions": 2592,
+          "fail_to_pass": 0,
+          "pairs": 144,
+          "pass_to_fail": 0,
+          "server_to_client": 0,
+          "source_changed": 0
+        },
+        "nonfinite": {
+          "after_fail": 2592,
+          "after_inconclusive": 7776,
+          "after_pass": 5184,
+          "after_rejected": 864,
+          "before_rejected": 576,
+          "decisions": 15552,
+          "fail_to_pass": 384,
+          "pairs": 864,
+          "pass_to_fail": 192,
+          "server_to_client": 2304,
+          "source_changed": 5184
+        }
+      },
+      "rows_sha256": "d2b3ed3ceed57bd00ad1eb191d5d04ea1c4c31f434be0b703e5bd57186f658fd",
+      "unique_pairs": 1056
+    }
+  },
+  "host": "Linux",
+  "orders": {
+    "165+168+173": "8a5faf45bb6f35ee94d9d7c0e6c05b59a444699a0a35da00704b3340f4a0e0b0",
+    "165+173+168": "8a5faf45bb6f35ee94d9d7c0e6c05b59a444699a0a35da00704b3340f4a0e0b0",
+    "168+165+173": "8a5faf45bb6f35ee94d9d7c0e6c05b59a444699a0a35da00704b3340f4a0e0b0",
+    "168+173+165": "8a5faf45bb6f35ee94d9d7c0e6c05b59a444699a0a35da00704b3340f4a0e0b0",
+    "173+165+168": "8a5faf45bb6f35ee94d9d7c0e6c05b59a444699a0a35da00704b3340f4a0e0b0",
+    "173+168+165": "8a5faf45bb6f35ee94d9d7c0e6c05b59a444699a0a35da00704b3340f4a0e0b0"
+  },
+  "pair": {
+    "by_file": {
+      "test_perf_method": {
+        "passed": 33
+      },
+      "test_scaffold_runner_inputs": {
+        "passed": 4
+      },
+      "test_specdec_runner": {
+        "passed": 11
+      }
+    },
+    "cases": [
+      [
+        "test_perf_method",
+        "test_bootstrap_batches_preserve_seeded_percentiles[100]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_bootstrap_batches_preserve_seeded_percentiles[10]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_counter_example_that_v1_got_wrong",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_existing_fixture_still_20ms",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_gate_reports_numeric_upper_edge_and_bucket_label",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_impossible_deltas_are_refused[before0-after0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_impossible_deltas_are_refused[before1-after1]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_impossible_deltas_are_refused[before2-after2]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_limit_below_smallest_edge_is_indeterminate",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_limit_between_edges_is_indeterminate_when_bucket_straddles",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_limit_on_an_edge_is_exact",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_methodology_record_shape",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_multi_token_chunks_become_per_token_gaps",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[99.0-100.0-nan]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[99.0-inf-inf]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[99.0-nan-100.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[nan-100.0-100.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_one_iteration_cv_is_not_assessed",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_overflow_bucket_label",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_parse_metrics_sums_engines_and_skips_external",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_per_token_tpot_uses_the_server_token_count",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[101.0_0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[101.0_1]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[107.008_0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[107.008_1]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[107.008_2]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[2.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[65.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[75.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[85.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[95.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_slow_hardware_bucket_label_in_seconds",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_synthetic_stall_the_v1_sum_hid",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_methodology_bump_moves_the_serving_id[SERVING]",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_methodology_bump_moves_the_serving_id[SERVING_MULTIMODAL]",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_methodology_bump_moves_the_stress_id",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_specdec_bump_moves_only_the_specdec_id",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_each_concurrency_point_sends_its_own_cache_salt",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_managed_baseline_and_specdec_points_are_isolated_too",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_missing_prefix_cache_counters_are_null_not_zero[None]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_missing_prefix_cache_counters_are_null_not_zero[no_prefix_cache]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_non_vllm_server_gets_no_cache_salt",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_counters_are_each_points_own",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_metrics_edges[before0-after0-expected0]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_metrics_edges[before1-after1-expected1]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_metrics_edges[before2-after2-expected2]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_sweep_order_does_not_change_a_points_result",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_warmup_cannot_warm_the_measured_prompts",
+        "passed"
+      ]
+    ],
+    "exit": 0,
+    "packages": "3.12.4 8.2.1 2.5.5 3.14.5"
+  },
+  "triple": {
+    "by_file": {
+      "test_perf_method": {
+        "passed": 33
+      },
+      "test_perf_stubs": {
+        "passed": 2
+      },
+      "test_scaffold_runner_inputs": {
+        "passed": 4
+      },
+      "test_specdec_runner": {
+        "passed": 11
+      }
+    },
+    "cases": [
+      [
+        "test_perf_method",
+        "test_bootstrap_batches_preserve_seeded_percentiles[100]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_bootstrap_batches_preserve_seeded_percentiles[10]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_counter_example_that_v1_got_wrong",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_existing_fixture_still_20ms",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_gate_reports_numeric_upper_edge_and_bucket_label",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_impossible_deltas_are_refused[before0-after0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_impossible_deltas_are_refused[before1-after1]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_impossible_deltas_are_refused[before2-after2]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_limit_below_smallest_edge_is_indeterminate",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_limit_between_edges_is_indeterminate_when_bucket_straddles",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_limit_on_an_edge_is_exact",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_methodology_record_shape",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_multi_token_chunks_become_per_token_gaps",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[99.0-100.0-nan]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[99.0-inf-inf]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[99.0-nan-100.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_nonfinite_histogram_counts_are_refused[nan-100.0-100.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_one_iteration_cv_is_not_assessed",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_overflow_bucket_label",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_parse_metrics_sums_engines_and_skips_external",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_per_token_tpot_uses_the_server_token_count",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[101.0_0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[101.0_1]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[107.008_0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[107.008_1]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[107.008_2]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[2.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[65.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[75.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[85.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_saved_histograms_land_in_the_known_bucket[95.0]",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_slow_hardware_bucket_label_in_seconds",
+        "passed"
+      ],
+      [
+        "test_perf_method",
+        "test_synthetic_stall_the_v1_sum_hid",
+        "passed"
+      ],
+      [
+        "test_perf_stubs",
+        "test_stress_point_end_to_end_against_the_stub[False]",
+        "passed"
+      ],
+      [
+        "test_perf_stubs",
+        "test_stress_point_end_to_end_against_the_stub[True]",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_methodology_bump_moves_the_serving_id[SERVING]",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_methodology_bump_moves_the_serving_id[SERVING_MULTIMODAL]",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_methodology_bump_moves_the_stress_id",
+        "passed"
+      ],
+      [
+        "test_scaffold_runner_inputs",
+        "test_a_specdec_bump_moves_only_the_specdec_id",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_each_concurrency_point_sends_its_own_cache_salt",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_managed_baseline_and_specdec_points_are_isolated_too",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_missing_prefix_cache_counters_are_null_not_zero[None]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_missing_prefix_cache_counters_are_null_not_zero[no_prefix_cache]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_non_vllm_server_gets_no_cache_salt",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_counters_are_each_points_own",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_metrics_edges[before0-after0-expected0]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_metrics_edges[before1-after1-expected1]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_prefix_cache_metrics_edges[before2-after2-expected2]",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_sweep_order_does_not_change_a_points_result",
+        "passed"
+      ],
+      [
+        "test_specdec_runner",
+        "test_warmup_cannot_warm_the_measured_prompts",
+        "passed"
+      ]
+    ],
+    "exit": 0,
+    "packages": "3.12.4 8.2.1 2.5.5 3.14.5"
+  },
+  "variants": {
+    "165": {
+      "serving": {
+        "cache_telemetry": 2,
+        "payload": 3,
+        "reporting": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      },
+      "stress": {
+        "cache_telemetry": 2,
+        "gate": 4,
+        "itl_metric": 4,
+        "payload": 3,
+        "reporting": 2,
+        "schedule": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      }
+    },
+    "168": {
+      "serving": {
+        "cache_telemetry": 2,
+        "payload": 3,
+        "reporting": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      },
+      "specdec": {
+        "specdec_payload": 2,
+        "tpot_metric": 2
+      },
+      "stress": {
+        "cache_telemetry": 2,
+        "gate": 4,
+        "itl_metric": 3,
+        "payload": 3,
+        "reporting": 2,
+        "schedule": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      }
+    },
+    "base": {
+      "serving": {
+        "cache_telemetry": 2,
+        "payload": 3,
+        "reporting": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      },
+      "stress": {
+        "cache_telemetry": 2,
+        "gate": 4,
+        "itl_metric": 3,
+        "payload": 3,
+        "reporting": 2,
+        "schedule": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      }
+    },
+    "pair": {
+      "serving": {
+        "cache_telemetry": 2,
+        "payload": 3,
+        "reporting": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      },
+      "specdec": {
+        "specdec_payload": 2,
+        "tpot_metric": 2
+      },
+      "stress": {
+        "cache_telemetry": 2,
+        "gate": 4,
+        "itl_metric": 4,
+        "payload": 3,
+        "reporting": 2,
+        "schedule": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      }
+    },
+    "triple": {
+      "serving": {
+        "cache_telemetry": 2,
+        "payload": 3,
+        "reporting": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      },
+      "specdec": {
+        "specdec_payload": 2,
+        "tpot_metric": 2
+      },
+      "stress": {
+        "cache_telemetry": 2,
+        "gate": 4,
+        "itl_metric": 4,
+        "payload": 3,
+        "reporting": 2,
+        "schedule": 2,
+        "serving_transport": 2,
+        "tpot_metric": 2
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ The [checks verifier](verify.py) includes the updated GLM-V parser. The [reposit
 
 ## Standalone reproductions
 
-These additional studies have no new upstream submission here. [GPT-OSS sample counts](gpt-sampling/) follows both individual changes through a local composition. [DeepInfer window accounting](deepinfer-window/) checks a proposed measurement against per-request receipts. [Reading rankings](../mle/assembly/ranking/reading/) uses synthetic pairs to isolate presentation and truncation effects.
+These additional studies have no new upstream submission here. [Testing #165 with #168 and #173](../gbench/compat/) reproduced the 19,008 decisions across three comparisons on each host. [GPT-OSS sample counts](gpt-sampling/) follows both individual changes through a local composition. [DeepInfer window accounting](deepinfer-window/) checks a proposed measurement against per-request receipts. [Reading rankings](../mle/assembly/ranking/reading/) uses synthetic pairs to isolate presentation and truncation effects.
 
 ## Independent checks on other contributors' PRs
 
@@ -23,7 +23,7 @@ These additional studies have no new upstream submission here. [GPT-OSS sample c
 |---|---|
 | [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-8020162819) | [21 public reports](../mle/assembly/) give two E02 results depending on file order. With the original paths both treatments give 62%. The [interactive matrix](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) explores a missing row versus a recorded failure. |
 | [OpenAI GPT-OSS #319](https://github.com/openai/gpt-oss/pull/319#issuecomment-8020857349) | [432 of 576 pairs](abcd/) switched to a rejected letter after a terminal mark. A local control retained the declared letter and all 26 existing assertions. |
-| [Google DeepMind gbench #145](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317) | [Full wheel installs](doctor/metadata/WHOLE.md) passed `uv pip check` on both hosts. The doctor exited 1 when an optional extra was absent and 0 after adding that one package. A compound marker made the installed check select 11 requirements for a 10-dependency core. |
+| [Google DeepMind gbench #145](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317) | [Full wheel installs](doctor/metadata/WHOLE.md) passed `uv pip check` on both hosts. The doctor exited 1 when an optional extra was absent and 0 after adding that one package. A compound marker made the installed check select 11 requirements for a 10-dependency core. [After the PR author’s fix](doctor/metadata/revision/), the core-only CLI returned 0 on both hosts. |
 | [Google DeepMind Optax #1950](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8020857192) | [448 cases](plateau/) revealed 154 corrections and 16 regressions. A positive float16 metric falling from 1 to 0 can halve the scale too early. |
 | [Anthropic Claude Agent SDK #1691](https://github.com/anthropics/claude-agent-sdk-python/pull/1691#issuecomment-8020857367) | The PR handled [eight real Windows conversion errors](timestamps/). All 13 Linux local results and 13 explicit UTC controls on each host stayed unchanged. |
 | [Microsoft ONNX Runtime #34820](https://github.com/microsoft/onnxruntime/pull/34820#issuecomment-8020420260) | [Symbolic shape matches](gathernd/) rose from 360 to 600 out of 600 models. All CPU values matched NumPy. Only the Python shape method was swapped. |
@@ -54,6 +54,6 @@ Count a fixture once across hosts. The synthetic cases target specific branches.
 
 ## 中文摘要
 
-四份独立改动已提交，另有十一处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。智谱 GLM-V 作者更新下划线规则后，双端复验的原有 540 对输入都转入回退分支。Qlib 的日期问题在主线已经存在，已在 #2454 独立提交修复。gbench #173 是单独的测试改动。[#145 的完整安装对照](doctor/metadata/WHOLE.md)显示，未启用可选功能时，核心依赖检查多选了一项。讨论中的复现、作者修复和主线合并分别记录。
+四份独立改动已提交，另有十一处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。智谱 GLM-V 作者更新下划线规则后，双端复验的原有 540 对输入都转入回退分支。Qlib 的日期问题在主线已经存在，已在 #2454 独立提交修复。gbench #173 是单独的测试改动。[#145 的完整安装对照](doctor/metadata/WHOLE.md)显示，旧版在未启用可选功能时多选了一项。[原作者修改后](doctor/metadata/revision/)，两端都只选中 10 项，诊断通过。讨论中的复现、作者修复和主线合并分别记录。
 
 288 条模型输出在两台机器上复评，同一份回答只计一次。另有 xAI 分块、Gemini 音频队列和 gbench 环境检查三项探索，适用条件见各目录。

@@ -1,0 +1,176 @@
+[
+  {
+    "target": "main",
+    "case": "success",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": null,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "main",
+    "case": "clean_end",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": null,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "main",
+    "case": "receive_error",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": null,
+    "receiver_error": true,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "main",
+    "case": "decoder_8",
+    "sent": [],
+    "run_return": null,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "pr",
+    "case": "success",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": 0,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "pr",
+    "case": "clean_end",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": 0,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "pr",
+    "case": "receive_error",
+    "sent": [
+      1
+    ],
+    "run_return": 1,
+    "receiver_error": true,
+    "session_error": true,
+    "stream_finished": false,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "pr",
+    "case": "decoder_8",
+    "sent": [],
+    "run_return": 1,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": false,
+    "translation_complete": false,
+    "display_requested": false
+  },
+  {
+    "target": "notebook",
+    "case": "success",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": null,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": true,
+    "display_requested": true
+  },
+  {
+    "target": "notebook",
+    "case": "clean_end",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": null,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": true,
+    "display_requested": true
+  },
+  {
+    "target": "notebook",
+    "case": "receive_error",
+    "sent": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "run_return": null,
+    "receiver_error": true,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": true,
+    "display_requested": true
+  },
+  {
+    "target": "notebook",
+    "case": "decoder_8",
+    "sent": [],
+    "run_return": null,
+    "receiver_error": false,
+    "session_error": false,
+    "stream_finished": true,
+    "translation_complete": true,
+    "display_requested": true
+  }
+]

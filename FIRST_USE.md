@@ -10,14 +10,17 @@ Use a complete checkout or extracted source ZIP. Open PowerShell or a terminal i
 | Can two counting errors cancel? | `python -I -B -S -X utf8 checks/deepep/orders/independent_oracle.py` | [2,952 cancellations](checks/deepep/orders/) across 24,576 positional permutations of 4,096 matrices. |
 | How many calls would the CLI make? | `python -I -B -S -X utf8 checks/gpt-sampling/verify.py` | [384 configurations and 96 routes](checks/gpt-sampling/), with 12,736 fake calls in all. |
 | Does the date belong to the largest step? | `python -I -B -S -X utf8 checks/qlib/native/verify.py` | [5,647 wrong dates to zero](checks/qlib/native/) with 17,737 flags preserved. |
+| Does the doctor need an optional package? | `python -I -B -S -X utf8 checks/doctor/metadata/revision/verify.py` | [Both hosts pass](checks/doctor/metadata/revision/) with core dependencies after the PR author's update. |
+| Can the gbench changes be combined? | `python -I -B -S -X utf8 gbench/compat/verify.py` | [48 and 50 selected tests](gbench/compat/) on each host. |
+| Does a receive exception stop the sender? | `python -I -B -S -X utf8 gemini/receiver/replay.py` | The [proposed script](gemini/receiver/) sent one of four chunks under the controlled failure schedule. |
 
-Keep the directory tree intact. For example, the ranking verifier reads its parent’s `patterns.csv`. The DeepEP replay uses its parent’s `test_counts.py`. The [ranking page](mle/assembly/ranking/index.html) and [routing page](checks/deepep/orders/index.html) also work from disk.
+Keep the directory tree intact. The integration check reads its sibling directory `gbench/itl`. For example, the ranking verifier reads its parent’s `patterns.csv`. The DeepEP replay uses its parent’s `test_counts.py`. The [ranking page](mle/assembly/ranking/index.html) and [routing page](checks/deepep/orders/index.html) also work from disk.
 
 For the full check, add Git 2.28+ to PATH and leave space in a writable temporary directory. Run `python -I -B -S -X utf8 verify.py`. The last line starts with `Recorded results agree.` Live inference, the full upstream suites and native dependency environments are separate experiments.
 
 ## Try an incorrect record
 
-Run `python -I -B -S -X utf8 test_replays.py` from the same directory. It creates disposable copies and verifies 12 clean commands and 21 deliberately altered records across eight studies. Every negative control checks the diagnostic as well as the exit code. Some changes are rejected by a pinned digest, others by recomputing a count. The two checks have different purposes. This script leaves the source records intact.
+Run `python -I -B -S -X utf8 test_replays.py` from the same directory. It creates disposable copies and verifies 15 clean commands and 28 deliberately altered records across eleven studies. Every negative control checks the diagnostic as well as the exit code. Some changes are rejected by a pinned digest, others by recomputing a count. The two checks have different purposes. This script leaves the source records intact.
 
 ## What first-use testing changed
 
@@ -32,6 +35,6 @@ A second exercise found four altered records that passed individual checks. Two 
 
 ## 中文使用说明
 
-先完整解压，在根目录打开 PowerShell。上表的四条命令只用 Python 标准库。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 12 条正常命令，逐一修改 21 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
+先完整解压，在根目录打开 PowerShell。上表的七条命令只用 Python 标准库。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
 
 两次内部智能体验收分别检查首次使用和错误数据。首次体验促成了跨平台重跑命令、CSV 换行处理、证据链接和乱码修正。第二次补齐了单独运行时对原始记录、布尔值类型及命令失败的检查。原生重跑、离线重算与模拟错误分别记录，不能替代上游评审。

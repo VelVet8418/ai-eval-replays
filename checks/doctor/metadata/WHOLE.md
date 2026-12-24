@@ -2,6 +2,8 @@
 
 At [gbench PR #145 head 52a0e43](https://github.com/google-deepmind/gbench/blob/52a0e4310a22c6a943dd055ebacbc84b39531984/gbench/doctor.py#L52-L92), installing the full wheel without extras produced a clean `uv pip check` but `gbench --doctor` exited with status 1. The [upstream report](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317) covers this installation behavior. Both systems gave the same single failure.
 
+[Follow-up at c6740f0](revision/). The PR author changed the marker filter and added a regression test. The revised CLI passed in the core-only configuration on both hosts. The installation steps below reproduce the historical failure.
+
 ~~~text
 [FAIL] tree-sitter-python is not installed.
 ~~~
@@ -17,7 +19,7 @@ Both machines used CPython 3.12.4, uv 0.9.21, setuptools 80.9.0 and wheel 0.45.1
 
 ## Why the extra is selected
 
-The [original review](https://github.com/google-deepmind/gbench/pull/145#pullrequestreview-6484938544) asks for installed package metadata with extras filtered out. The current filter checks for `extra ==` immediately after the semicolon. One wheel entry instead starts with a parenthesized platform expression.
+The [original review](https://github.com/google-deepmind/gbench/pull/145#pullrequestreview-6484938544) asks for installed package metadata with extras filtered out. At this revision, the filter checks for `extra ==` immediately after the semicolon. One wheel entry instead starts with a parenthesized platform expression.
 
 ~~~text
 tree-sitter-python==0.21.0; (platform_machine != "ARM64" and platform_machine != "aarch64" and platform_machine != "arm64") and extra == "evals"
@@ -43,7 +45,7 @@ work=$(mktemp -d)
 cd "$work"
 rev=52a0e4310a22c6a943dd055ebacbc84b39531984
 git init -q mirror
-git -C mirror fetch --depth=1 https://github.com/google-deepmind/gbench.git refs/pull/145/head
+git -C mirror fetch --depth=1 https://github.com/google-deepmind/gbench.git "$rev"
 test "$(git -C mirror rev-parse FETCH_HEAD)" = "$rev"
 git -C mirror -c core.autocrlf=false -c core.eol=lf archive --format=zip --output=../source.zip "$rev"
 python -m zipfile -e source.zip source
@@ -65,7 +67,7 @@ uv pip install --python runtime/bin/python --only-binary :all: --no-deps tree-si
 check_doctor 0
 ~~~
 
-The PR head guard stops if the branch moves. Use the pinned commit from a trusted checkout in that case. On Windows use the virtual environments' Scripts directories and executable names. Transitive package versions are recorded in the JSON and can change on a fresh resolution. The console command ran outside the checkout with an isolated home directory and no torch installation. No source changes, test doubles, extras, accelerator workloads or full upstream tests were used in this experiment. It applies to this PR snapshot and packaging configuration. OpenAI Codex assisted with the experiment and report.
+This fetch names the historical commit because the PR has moved. Verify that the fetched object matches the pinned ID. If the server disallows fetching that object, use a trusted checkout containing it. On Windows use the virtual environments' Scripts directories and executable names. Transitive package versions are recorded in the JSON and can change on a fresh resolution. The console command ran outside the checkout with an isolated home directory and no torch installation. No source changes, test doubles, extras, accelerator workloads or full upstream tests were used in this experiment. It applies to this PR snapshot and packaging configuration. OpenAI Codex assisted with the experiment and report.
 
 ## 中文摘要
 
