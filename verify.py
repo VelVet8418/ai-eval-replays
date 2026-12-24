@@ -492,10 +492,17 @@ def main():
     revision = command("checks/abcd/revision", "verify.py")
     check(b"576 pairs, 287 matched replies and 8 pytest runs." in revision, "GPT-OSS revision")
     print("GPT-OSS   Author revision on 576 pairs, 287 parsed replies and 8 recorded pytest runs.")
+    sdk = "checks/timestamps/sdk"
+    check(b"8 Windows fallbacks, 185/185 and 188/188 suite passes, targeted 1/3 -> 3/3."
+          in command(sdk, "verify.py"), "Native SDK records")
+    check(b"14 edited records and 3 invalid commands rejected offline."
+          in command(sdk, "test_offline.py"), "SDK negative controls")
+    print("Claude    Four source trees on two hosts. The three timestamp cases went from 1/3 to 3/3.")
     wording = "checks/abcd/revision/wording"
-    record = json.loads(command(wording, "verify.py"))
-    check(record == json.loads(command(wording, "oracle.py")) == data(wording + "/results.json"),
+    check(command(wording, "verify.py", "--cross-check").strip() ==
+          b"Both scorers match results.json. 384 replies, 55 matched pairs, 89 Answer switches.",
           "Independent wording counts")
+    record = data(wording + "/results.json")
     check([record["arms"][name]["changed"] for name in ("standard", "open", "option", "answer")]
           == [0, 0, 0, 89] and record["paired"]["n"] == 55 and record["recorded_attempts"] == 385,
           "Word choice and matched responses")

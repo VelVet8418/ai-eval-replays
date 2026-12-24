@@ -7,6 +7,7 @@ from hashlib import sha256
 import argparse
 import json
 import runpy
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -129,10 +130,24 @@ def calculate(parsers=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--inputs", type=Path, help="optional pinned GPT-OSS source files")
+    cli.add_argument("--cross-check", action="store_true",
+                     help="compare both offline scorers with results.json and print a short summary")
     args = cli.parse_args()
     if not __debug__:
         raise SystemExit("Enable assertions")
     result = calculate(check_inputs(args.inputs) if args.inputs else None)
     need(json.dumps(load("results.json"), sort_keys=True) == json.dumps(result, sort_keys=True),
          "saved summary")
-    print(json.dumps(result, sort_keys=True, indent=2))
+    rendered = json.dumps(result, sort_keys=True, indent=2)
+    if args.cross_check:
+        independent = subprocess.check_output(
+            [sys.executable, "-I", "-B", "-S", "-X", "utf8", "oracle.py"], cwd=ROOT, timeout=120
+        ).replace(b"\r\n", b"\n")
+        expected = (rendered + "\n").encode("utf-8")
+        need(independent == expected, "independent scorer output differs")
+        need((ROOT / "results.json").read_bytes().replace(b"\r\n", b"\n") == expected,
+             "saved output differs after newline normalization")
+        print(f"Both scorers match results.json. {result['prompts']} replies, "
+              f"{result['paired']['n']} matched pairs, {result['arms']['answer']['changed']} Answer switches.")
+    else:
+        print(rendered)

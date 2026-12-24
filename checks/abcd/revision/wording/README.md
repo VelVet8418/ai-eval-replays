@@ -52,7 +52,13 @@ GLM-5.3-Flash returned 384 HTTP 200 responses in 385 attempts on December 24, 20
 
 ## Reproduce
 
-Use Python 3.11 or newer. From this directory the two offline checks print the same JSON when their counts agree. [The main verifier](verify.py) replays the plan, binds the observation digest and counts choices. [An independent verifier](oracle.py) reconstructs the orderings and gold choices without importing the plan.
+Use Python 3.11 or newer. From the **repository root** this single offline command runs both scorers and checks their full output against [the saved result](results.json). It exits with an error on disagreement.
+
+~~~sh
+python -I -B -S -X utf8 checks/abcd/revision/wording/verify.py --cross-check
+~~~
+
+For a detailed comparison, start in **`checks/abcd/revision/wording`**. The two commands below print JSON independently. Compare the output as well as the exit codes. The independent scorer does not read the saved result. [The main verifier](verify.py) replays the plan, binds the observation digest and counts choices. [An independent verifier](oracle.py) reconstructs the orderings and gold choices without importing the plan.
 
 ~~~sh
 python -I -B -S -X utf8 verify.py

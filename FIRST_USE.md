@@ -8,6 +8,10 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| What changed when the SDK handled local timestamp errors? | `python -I -B -S -X utf8 checks/timestamps/sdk/verify.py` | [Four source trees](checks/timestamps/sdk/) on two hosts, with 8 native Windows fallbacks and all 188 selected tests passing on the revised code. |
+| Can one word change a parsed answer? | `python -I -B -S -X utf8 checks/abcd/revision/wording/verify.py --cross-check` | [Two scorers](checks/abcd/revision/wording/) agree on 384 replies and 55 matched pairs. |
+| Did the next shell command run after the solver failed? | `python -I -B -S -X utf8 3fs/shell/verify.py` | [Nine archived outcomes](3fs/shell/) including three timeouts that left the old matrix intact. |
+| When does an initial rounding decision change a layout? | `python -I -B -S -X utf8 checks/parsers/rounding/verify.py` | [278 layout changes](checks/parsers/rounding/) across 144,662 distinct geometries. Both policies respected the budget. |
 | Which file order changes a ranking? | `python -I -B -S -X utf8 mle/assembly/ranking/verify.py` | [Eight reversals](mle/assembly/ranking/) for one pair and one metric when orders vary independently. The original paths give zero. |
 | Can two counting errors cancel? | `python -I -B -S -X utf8 checks/deepep/orders/independent_oracle.py` | [2,952 cancellations](checks/deepep/orders/) across 24,576 positional permutations of 4,096 matrices. |
 | How many calls would the CLI make? | `python -I -B -S -X utf8 checks/gpt-sampling/verify.py` | [384 configurations and 96 routes](checks/gpt-sampling/), with 12,736 fake calls in all. |

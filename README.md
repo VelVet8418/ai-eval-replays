@@ -102,6 +102,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 ## 中文摘要
 
+[Claude Agent SDK #1691](checks/timestamps/sdk/) 在 Windows 和 Linux 分别用四个代码版本做对照。修订版的两个测试文件在两端均通过 188/188。用同样的三项新增回归测试对比，通过数从 1 项增至 3 项。首条日期无效、下一条有效时，精简读取和内存摘要对创建时间的处理原本就有区别。
+
 [GPT-OSS 否定句实测](checks/abcd/revision/wording/)中，普通提问和自由解释各 96 条，两版判定均无变化。指定排除句以 Answer 开头时，89 条判定变化。[逐一检查 55 个严格配对样例](https://velvet8418.github.io/ai-eval-replays/checks/abcd/revision/wording/)可区分题目得分和原答案保留率。[3FS 的 Bash 复验](3fs/shell/)另确认，即使旧矩阵还在，求解失败也能让后续命令停止。
 
 [首次使用与验收记录](FIRST_USE.md)提供 Windows 和 Linux 复测命令，支持按固定版本下载并核对 GPT-OSS 与 DeepInfer 源码。新一轮 [DeepInfer #424 复验](checks/parsers/rounding/)中，144,662 组独立输入的最终缩放都符合作者测试采用的定义。改为精确初始上限后，278 组布局变化，两版均未超预算。

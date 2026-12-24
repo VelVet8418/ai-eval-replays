@@ -2,6 +2,8 @@
 
 [Anthropic PR #1691](https://github.com/anthropics/claude-agent-sdk-python/pull/1691) catches failures converting local timestamps outside the platform's supported range. This independent CPU replay tests the conversion helper and JSONL tail reader with synthetic timestamp strings. The local-time conversion is real. Only the fallback clock is frozen at 123 seconds.
 
+The [SDK follow-up](sdk/) imports pinned versions of the package. It covers four source trees, the two upstream session test files and a second record after a failed timestamp. The three new cases went from 1/3 to 3/3 on each system. A malformed first date already produced different creation times in the lite reader and the in-memory fold.
+
 ## Native range
 
 On Windows with CPython 3.12.4, **8 of 13** timezone-naive inputs raised OSError on the base in both paths. The proposed change returned None in the helper and 123000 in the tail reader for all eight. All five previously successful local conversions stayed unchanged. **13 of 13** corresponding UTC timestamps retained the exact expected epoch value in both paths and both revisions.
