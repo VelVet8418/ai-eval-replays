@@ -9,6 +9,8 @@ Answer: **D**.
 
 On Windows and Linux, the revised parser recovered all 432 previously missed declarations in the 576-pair grid. It also preserved the chosen letter in all 48 previously collected replies with the requested bold period layout. A separate constructed example shows a limit of the new same-line explanation rule.
 
+A [separate 384-response check](wording/) found zero changed decisions on 96 standard prompts and on 96 free-worded rejection prompts. The difference appeared with a prescribed template. [Compare the 55 matched pairs](wording/index.html).
+
 ## A rejected answer can look like a declaration
 
 ~~~text
@@ -80,7 +82,20 @@ python -I -B -S verify.py
 
 The [independent checker](verify.py) reconstructs the expected tables and validates [all saved aggregates](results.json) and focused pytest counts. It requires no network, API keys, upstream code or installed packages. It does not authenticate previous API responses or run pytest. In the priority table each vector gives old and new counts with the rejection first, then old and new with the rejection last. For observed layouts the four values are matched records, correct choices, preserved before and preserved after.
 
-For a parser replay, keep the repository directory structure and save the five linked inputs byte-for-byte under their link names in INPUT_DIR.
+### Replay the upstream parsers
+
+Open a terminal at the repository root and keep the directory structure intact. [The first command](../../rerun.py) downloads missing files from two fixed GitHub commits. Omit `--fetch` for a fully offline replay once the files are present.
+
+~~~sh
+python -I -B -S -X utf8 checks/rerun.py gpt-oss ../gpt-oss-inputs --fetch
+python -I -B -S -X utf8 checks/rerun.py gpt-oss ../gpt-oss-inputs
+~~~
+
+Both commands check the five SHA-256 digests, replay the parsers and compare the complete output with [results.json](results.json). Expect `Example A -> D` and `Bold-period replies preserved 0 -> 48`. Existing files are never overwritten. If a digest differs, inspect the named file or use a fresh directory. These commands run neither the model nor pytest.
+
+### Manual input setup
+
+Alternatively, save the five linked inputs byte-for-byte under their link names in INPUT_DIR and run the manual command below from `checks/abcd/revision`.
 
 - [21b8bef-abcd_grader.txt](https://raw.githubusercontent.com/openai/gpt-oss/21b8bef38186f51ac7b0abd66b205ea22fa71ad2/gpt_oss/evals/abcd_grader.py)
 - [21b8bef-tests.txt](https://raw.githubusercontent.com/openai/gpt-oss/21b8bef38186f51ac7b0abd66b205ea22fa71ad2/tests/gpt_oss/evals/test_abcd_grader.py)

@@ -424,7 +424,7 @@ def followups():
 
 def main():
     if sys.version_info < (3, 11):
-        raise SystemExit("Use Python 3.11+ for the gbench TOML reader. Python 3.12 was tested.")
+        raise SystemExit("Python 3.11+ required. Try py -3.12 on Windows or python3.12 on Linux.")
     if not __debug__:
         raise SystemExit("Enable assertions. Remove -O or -OO.")
     manifest = data("patches.json")
@@ -479,9 +479,28 @@ def main():
     print("Checks    12,960 Kimi fixes, 288 answers, 284 corrected dates, 2,688 timings and 66 sessions per host.")
     print("GLM-V     Checked three chart revisions on 849 cases, including 540 restored fallbacks.")
     followups()
+    shell = command("3fs/shell", "verify.py")
+    check(b"9 shell outcomes, 3 preserved matrices" in shell, "placement shell control flow")
+    print("3FS       Nine Bash outcomes including three preserved matrices after timeouts.")
+    tests = command("checks", "test_rerun.py")
+    check(b"8 offline helper checks passed." in tests and b"2 sources (1 downloaded)" in tests,
+          "Source helper cache controls")
+    bounds = command("checks/parsers/rounding", "verify.py")
+    check(b"144662 unique geometry inputs, 278 policy differences and 16 core changes" in bounds,
+          "DeepInfer initial bounds")
+    print("DeepInfer 144,662 distinct inputs, 278 layouts changed by the choice of bounds.")
     revision = command("checks/abcd/revision", "verify.py")
     check(b"576 pairs, 287 matched replies and 8 pytest runs." in revision, "GPT-OSS revision")
     print("GPT-OSS   Author revision on 576 pairs, 287 parsed replies and 8 recorded pytest runs.")
+    wording = "checks/abcd/revision/wording"
+    record = json.loads(command(wording, "verify.py"))
+    check(record == json.loads(command(wording, "oracle.py")) == data(wording + "/results.json"),
+          "Independent wording counts")
+    check([record["arms"][name]["changed"] for name in ("standard", "open", "option", "answer")]
+          == [0, 0, 0, 89] and record["paired"]["n"] == 55 and record["recorded_attempts"] == 385,
+          "Word choice and matched responses")
+    command(wording, "build.py", "--check")
+    print("GPT-OSS   384 new responses. Zero switches for 192 unprescribed layouts, 55 matched pairs.")
     folder = "mle/assembly/ranking/reading/confirmation"
     fresh = json.loads(command(folder, "verify.py"))
     audit = json.loads(command(folder, "oracle.py"))

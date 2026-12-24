@@ -2,6 +2,8 @@
 
 Use a complete checkout or extracted source ZIP. Open PowerShell or a terminal in its root. The commands below use Python 3.12 with no site packages. They do not install dependencies, contact a model or fetch a PR.
 
+First run `python --version`. The repository requires Python 3.11 or newer. A fresh Linux test machine had only Python 3.10 on its default path. If you have Python 3.12 installed, you can replace `python` with `python3.12` on Linux or `py -3.12` on Windows. Run `git --version` before the full repository check.
+
 ## Start with one result
 
 | Question | Command from the repository root | What to look for |
@@ -12,11 +14,24 @@ Use a complete checkout or extracted source ZIP. Open PowerShell or a terminal i
 | Does the date belong to the largest step? | `python -I -B -S -X utf8 checks/qlib/native/verify.py` | [5,647 wrong dates to zero](checks/qlib/native/) with 17,737 flags preserved. |
 | Does the doctor need an optional package? | `python -I -B -S -X utf8 checks/doctor/metadata/revision/verify.py` | [Both hosts pass](checks/doctor/metadata/revision/) with core dependencies after the PR author's update. |
 | Can the gbench changes be combined? | `python -I -B -S -X utf8 gbench/compat/verify.py` | [48 and 50 selected tests](gbench/compat/) on each host. |
-| Does a receive exception stop the sender? | `python -I -B -S -X utf8 gemini/receiver/replay.py` | The [proposed script](gemini/receiver/) sent one of four chunks under the controlled failure schedule. |
+| Does a receive exception stop the sender? | `python -I -B -S -X utf8 gemini/receiver/replay.py` | The [merged script](gemini/receiver/) sent one of four chunks under the controlled failure schedule. |
 
 Keep the directory tree intact. The integration check reads its sibling directory `gbench/itl`. For example, the ranking verifier reads its parent’s `patterns.csv`. The DeepEP replay uses its parent’s `test_counts.py`. The [ranking page](mle/assembly/ranking/index.html) and [routing page](checks/deepep/orders/index.html) also work from disk.
 
 For the full check, add Git 2.28+ to PATH and leave space in a writable temporary directory. Run `python -I -B -S -X utf8 verify.py`. The last line starts with `Recorded results agree.` Live inference, the full upstream suites and native dependency environments are separate experiments.
+
+## Compare two upstream revisions
+
+To check the saved data offline, run `python -I -B -S -X utf8 checks/abcd/revision/verify.py` or `python -I -B -S -X utf8 checks/parsers/rounding/verify.py`. To execute the relevant functions from the original source, [the optional helper](checks/rerun.py) retrieves five [GPT-OSS](checks/abcd/revision/) files or four [DeepInfer](checks/parsers/rounding/) files. The source files stay in a directory beside the checkout. Set another path if the parent directory is read-only.
+
+~~~sh
+python -I -B -S -X utf8 checks/rerun.py gpt-oss ../gpt-oss-inputs --fetch
+python -I -B -S -X utf8 checks/rerun.py deepinfer ../deepinfer-inputs --fetch
+~~~
+
+Remove `--fetch` to run from local files only. Both runs verify SHA-256 before executing selected functions, keep existing files intact and compare the output with the full stored result. A missing file or digest mismatch stops the offline run. Neither experiment requires a model or a GPU. The helper's own tests use local stand-ins for HTTP.
+
+The GPT-OSS source command also prepares the optional [wording replay](checks/abcd/revision/wording/). Run `python -I -B -S -X utf8 checks/abcd/revision/wording/verify.py --inputs ../gpt-oss-inputs` from the repository root. It checks the 222 reconstructible response formats. No model calls are made.
 
 ## Try an incorrect record
 
@@ -35,6 +50,8 @@ A second exercise found four altered records that passed individual checks. Two 
 
 ## 中文使用说明
 
-先完整解压，在根目录打开 PowerShell。上表的七条命令只用 Python 标准库。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
+先完整解压，在根目录打开终端。运行 `python --version` 确认版本至少为 3.11。若系统默认版本偏低，可将命令中的 `python` 换成已安装的 Windows `py -3.12` 或 Linux `python3.12`。首表的七条命令只用 Python 标准库。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
 
-两次内部智能体验收分别检查首次使用和错误数据。首次体验促成了跨平台重跑命令、CSV 换行处理、证据链接和乱码修正。第二次补齐了单独运行时对原始记录、布尔值类型及命令失败的检查。原生重跑、离线重算与模拟错误分别记录，不能替代上游评审。
+上方 [GPT-OSS](checks/abcd/revision/) 与 [DeepInfer](checks/parsers/rounding/) 两条带 `--fetch` 的命令会下载固定版本的 5 个或 4 个缺失文件，并校验每份文件的 SHA-256。去掉这个选项后即可离线复测。GPT-OSS 应显示 A → D 和 0 → 48。DeepInfer 应显示 1,379 → 12 和 278 个布局差异。修改过的输入会触发报错，工具不会覆盖已有文件。
+
+独立智能体验收检查了首次使用和错误数据。首次体验促成了跨平台重跑命令、CSV 换行处理、证据链接和乱码修正。第二次补齐了单独运行时对原始记录、布尔值类型及命令失败的检查。原生重跑、离线重算与模拟错误分别记录，不能替代上游评审。

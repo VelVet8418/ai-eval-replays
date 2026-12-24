@@ -1,0 +1,83 @@
+{
+  "base": [
+    {
+      "exit": 0,
+      "next_step": true,
+      "failed_windows": 0,
+      "matrices": {
+        "DataPlacementModel-EC-v_6-b_4-r_2-k_3-\u03bb_1-lb_1-ub_0/incidence_matrix.pickle": "634a418dcb9ed59d728314b84258acbd4fd47cc76688632c779860488e808980"
+      },
+      "signal": "saved solution to"
+    },
+    {
+      "exit": 0,
+      "next_step": true,
+      "failed_windows": 2,
+      "matrices": {
+        "DataPlacementModel-EC-v_6-b_4-r_2-k_3-\u03bb_1-lb_1-ub_0/incidence_matrix.pickle": "634a418dcb9ed59d728314b84258acbd4fd47cc76688632c779860488e808980"
+      },
+      "signal": "maxTimeLimit"
+    },
+    {
+      "exit": 0,
+      "next_step": true,
+      "failed_windows": 2,
+      "matrices": {},
+      "signal": "infeasible"
+    }
+  ],
+  "539": [
+    {
+      "exit": 0,
+      "next_step": true,
+      "failed_windows": 0,
+      "matrices": {
+        "DataPlacementModel-EC-v_6-b_4-r_2-k_3-\u03bb_1-lb_1-ub_0/incidence_matrix.pickle": "634a418dcb9ed59d728314b84258acbd4fd47cc76688632c779860488e808980"
+      },
+      "signal": "saved solution to"
+    },
+    {
+      "exit": 1,
+      "next_step": false,
+      "failed_windows": 2,
+      "matrices": {
+        "DataPlacementModel-EC-v_6-b_4-r_2-k_3-\u03bb_1-lb_1-ub_0/incidence_matrix.pickle": "634a418dcb9ed59d728314b84258acbd4fd47cc76688632c779860488e808980"
+      },
+      "signal": "maxTimeLimit"
+    },
+    {
+      "exit": 1,
+      "next_step": false,
+      "failed_windows": 2,
+      "matrices": {},
+      "signal": "infeasible"
+    }
+  ],
+  "539+541": [
+    {
+      "exit": 0,
+      "next_step": true,
+      "failed_windows": 0,
+      "matrices": {
+        "DataPlacementModel-EC-v_6-b_4-r_2-k_3-\u03bb_1-lb_1-ub_0/incidence_matrix.pickle": "634a418dcb9ed59d728314b84258acbd4fd47cc76688632c779860488e808980"
+      },
+      "signal": "saved solution to"
+    },
+    {
+      "exit": 1,
+      "next_step": false,
+      "failed_windows": 2,
+      "matrices": {
+        "DataPlacementModel-EC-v_6-b_4-r_2-k_3-\u03bb_1-lb_1-ub_0/incidence_matrix.pickle": "634a418dcb9ed59d728314b84258acbd4fd47cc76688632c779860488e808980"
+      },
+      "signal": "maxTimeLimit"
+    },
+    {
+      "exit": 1,
+      "next_step": false,
+      "failed_windows": 2,
+      "matrices": {},
+      "signal": "infeasible"
+    }
+  ]
+}

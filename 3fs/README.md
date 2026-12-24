@@ -1,5 +1,7 @@
 # 3FS sequential placement and process exit status
 
+**[Can the next command run after a failed solve?](shell/)** In nine Linux checks the baseline reached a marker after both failures. The proposed exit code stopped the shell each time. A pre-existing matrix still had the same bytes after a timeout.
+
 **[Explore 465 initial windows](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/)** · [Explicit layouts and proofs](intersections/) cover every automatic EC window for 3 through 32 disks with width from 2 to v−1. A separate candidate cut real backend calls from 44 to 20 per host on a selected workload. It is outside #539.
 
 [Earliest feasible windows](intersections/retries/) · [Five-disk groups at 123–131 nodes](scale/) · [Fitted model bounds](bounds/) · [Paired peer-count timings](traffic/) · [Compatibility with #539](compat/)

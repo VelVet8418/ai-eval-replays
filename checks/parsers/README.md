@@ -8,6 +8,8 @@ The recorded outcomes matched on both Windows and Linux (CPython 3.12.4). See al
 
 [DeepInfer #424](https://github.com/deepseek-ai/DeepInfer/pull/424) replaces the final floating-point scaling step with integer arithmetic. On a grid of **49,152** width, height and budget combinations, the number of layouts that differed from an exact-arithmetic reference fell from **1,379 to 12**. None of the grid cases matching the reference before the patch moved away from it.
 
+[Checking the two rounding steps separately](rounding/) clarified the remaining differences. With the initial floating-point limits used by the PR tests, all 144,662 distinct inputs matched the reference for the final scaling step. Switching the initial limits to exact floors changed 278 layouts. Four of the original 16 differences changed the visual grid without changing the token count.
+
 A separate rounding step still matters. Use width 3,042, height 1,083, patch size 14, downsample ratio 2 and a token cap of 4,096. The [initial bounds](https://github.com/deepseek-ai/DeepInfer/blob/4e00dd970360598045b2b04e6b036fda41e64f7b/deepinfer/ve/processor/image_processor.py#L96-L124) calculate a height limit of 37.99999999999999. The exact root is 38, as can be checked with integers.
 
 ```text

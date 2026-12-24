@@ -1,0 +1,133 @@
+{
+  "arms": {
+    "answer": {
+      "after_abstain": 0,
+      "after_gold": 8,
+      "before_abstain": 0,
+      "before_gold": 95,
+      "changed": 89,
+      "controlled": {
+        "after_preserved": 5,
+        "before_preserved": 94,
+        "both_correct": 59,
+        "different_letters": 89,
+        "distinct": 15,
+        "exact": 94,
+        "expected_after_word_swap": {
+          "gold": 93,
+          "preserved": 94
+        },
+        "rejection_correct": 59,
+        "stated_gold": 93
+      },
+      "gains": 1,
+      "losses": 88,
+      "missing": 0,
+      "recognized": 94,
+      "scheduled": 96,
+      "trigger": 94,
+      "truncated": 0,
+      "valid": 96
+    },
+    "open": {
+      "after_abstain": 1,
+      "after_gold": 35,
+      "before_abstain": 1,
+      "before_gold": 35,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "missing": 0,
+      "recognized": 0,
+      "scheduled": 96,
+      "trigger": 0,
+      "truncated": 0,
+      "valid": 96
+    },
+    "option": {
+      "after_abstain": 0,
+      "after_gold": 95,
+      "before_abstain": 0,
+      "before_gold": 95,
+      "changed": 0,
+      "controlled": {
+        "after_preserved": 96,
+        "before_preserved": 96,
+        "both_correct": 86,
+        "different_letters": 96,
+        "distinct": 12,
+        "exact": 96,
+        "expected_after_word_swap": {
+          "gold": 1,
+          "preserved": 0
+        },
+        "rejection_correct": 86,
+        "stated_gold": 95
+      },
+      "gains": 0,
+      "losses": 0,
+      "missing": 0,
+      "recognized": 96,
+      "scheduled": 96,
+      "trigger": 0,
+      "truncated": 0,
+      "valid": 96
+    },
+    "standard": {
+      "after_abstain": 0,
+      "after_gold": 95,
+      "before_abstain": 0,
+      "before_gold": 95,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "missing": 0,
+      "recognized": 32,
+      "scheduled": 96,
+      "trigger": 0,
+      "truncated": 0,
+      "valid": 96
+    }
+  },
+  "duration_ms": 113718,
+  "input": 34460,
+  "output": 16517,
+  "paired": {
+    "answer": {
+      "after_preserved": 0,
+      "before_preserved": 55,
+      "both_correct": 54,
+      "different_letters": 55,
+      "distinct": 12,
+      "exact": 55,
+      "expected_after_word_swap": {
+        "gold": 55,
+        "preserved": 55
+      },
+      "rejection_correct": 54,
+      "stated_gold": 55
+    },
+    "distinct_pairs": 12,
+    "n": 55,
+    "option": {
+      "after_preserved": 55,
+      "before_preserved": 55,
+      "both_correct": 54,
+      "different_letters": 55,
+      "distinct": 12,
+      "exact": 55,
+      "expected_after_word_swap": {
+        "gold": 0,
+        "preserved": 0
+      },
+      "rejection_correct": 54,
+      "stated_gold": 55
+    }
+  },
+  "plan": "ff8c5d65e8b79e72657e333fb95540ca843fb7372098e7fdcd51e7d88b50bc91",
+  "prompts": 384,
+  "recorded_attempts": 385,
+  "retry_status": {
+    "0": 1
+  }
+}

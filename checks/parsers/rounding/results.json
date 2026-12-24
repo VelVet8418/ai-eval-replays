@@ -1,0 +1,345 @@
+{
+  "diagnostics": {
+    "base_diff": 1379,
+    "different_from_float_bound_policy": 278,
+    "grid_calls": 49152,
+    "pr_diff": 12
+  },
+  "specs": {
+    "test_geometry_is_stable": [
+      8,
+      56
+    ],
+    "test_min_pixels_and_max_wh_ratio_change_the_layout": [
+      1,
+      4
+    ],
+    "test_solve_resize_ratio_matches_exact_rational_floor": [
+      4,
+      20
+    ],
+    "test_solve_resize_ratio_never_produces_zero_dimensions": [
+      5,
+      35
+    ]
+  },
+  "summary": {
+    "changed_roots": [
+      [
+        1024,
+        480,
+        2044,
+        "x",
+        15,
+        63,
+        28,
+        119,
+        902,
+        29,
+        126,
+        1010
+      ],
+      [
+        1024,
+        481,
+        1800,
+        "y",
+        16,
+        60,
+        31,
+        118,
+        1005,
+        32,
+        119,
+        1022
+      ],
+      [
+        1024,
+        846,
+        1050,
+        "y",
+        28,
+        35,
+        54,
+        68,
+        954,
+        56,
+        69,
+        1017
+      ],
+      [
+        1024,
+        993,
+        841,
+        "y",
+        34,
+        29,
+        66,
+        56,
+        954,
+        68,
+        57,
+        1017
+      ],
+      [
+        1024,
+        994,
+        784,
+        "y",
+        35,
+        28,
+        68,
+        54,
+        947,
+        70,
+        55,
+        1010
+      ],
+      [
+        1024,
+        1497,
+        864,
+        "y",
+        41,
+        24,
+        79,
+        46,
+        945,
+        82,
+        47,
+        1010
+      ],
+      [
+        1024,
+        1540,
+        511,
+        "x",
+        55,
+        18,
+        108,
+        35,
+        992,
+        108,
+        36,
+        992
+      ],
+      [
+        1024,
+        1953,
+        511,
+        "x",
+        62,
+        16,
+        122,
+        31,
+        994,
+        122,
+        32,
+        994
+      ],
+      [
+        2048,
+        845,
+        1859,
+        "x",
+        30,
+        66,
+        58,
+        127,
+        1922,
+        60,
+        132,
+        2048
+      ],
+      [
+        2048,
+        995,
+        1568,
+        "y",
+        35,
+        56,
+        69,
+        110,
+        1982,
+        70,
+        110,
+        1982
+      ],
+      [
+        2048,
+        1769,
+        957,
+        "x",
+        61,
+        33,
+        120,
+        64,
+        1954,
+        122,
+        66,
+        2048
+      ],
+      [
+        2048,
+        1830,
+        1023,
+        "x",
+        60,
+        33,
+        118,
+        65,
+        1982,
+        118,
+        66,
+        1982
+      ],
+      [
+        4096,
+        3030,
+        2187,
+        "y",
+        74,
+        54,
+        146,
+        106,
+        3924,
+        148,
+        106,
+        3977
+      ],
+      [
+        4096,
+        3042,
+        1083,
+        "y",
+        106,
+        38,
+        207,
+        74,
+        3887,
+        212,
+        75,
+        4068
+      ],
+      [
+        4096,
+        4041,
+        2809,
+        "y",
+        76,
+        53,
+        149,
+        104,
+        3954,
+        152,
+        105,
+        4083
+      ],
+      [
+        4096,
+        8134,
+        1458,
+        "y",
+        150,
+        27,
+        290,
+        52,
+        3798,
+        300,
+        53,
+        4079
+      ]
+    ],
+    "groups": {
+      "extended": {
+        "bound_x": 180,
+        "bound_y": 490,
+        "changed": 250,
+        "extreme_same": 4,
+        "fallback": 9959,
+        "layout_x": 73,
+        "layout_y": 177,
+        "n": 9959,
+        "other_axis": 415,
+        "same_discrete": 1,
+        "sha256": "48df964539886622457fb5644ce698a660addc728ab6a6e18ce35088cc5b43d5",
+        "token_equal": 40,
+        "token_up": 210
+      },
+      "extended_neighbors": {
+        "fallback": 39713,
+        "n": 39826,
+        "sha256": "b14889c9df94068ae59bf1014b7054d0da4681c21f14c36f7141b044d4910471"
+      },
+      "fixed_sizes": {
+        "fallback": 24350,
+        "n": 43264,
+        "sha256": "3ab3403e3f5975e12a60838367fde67c941d48815cb7fdefa876a658868d0c60"
+      },
+      "grid": {
+        "bound_x": 12,
+        "bound_y": 1,
+        "changed": 12,
+        "fallback": 43743,
+        "layout_x": 11,
+        "layout_y": 1,
+        "n": 49152,
+        "other_axis": 1,
+        "sha256": "ffc5fa470c6bab63722e3357bea4d181aa4aedc03189ebdac48a13a7b30b3dad",
+        "token_up": 12
+      },
+      "neighbors_1024": {
+        "fallback": 605,
+        "n": 608,
+        "sha256": "737488934ce3f224db244b239a520daf824c337fa7f5a02158455b248e90a2e8"
+      },
+      "neighbors_2048": {
+        "fallback": 819,
+        "n": 820,
+        "sha256": "f68a815b6cb945514cc045957acceb16b72a801626ba4331add30f8e6a60cbc1"
+      },
+      "neighbors_4096": {
+        "fallback": 834,
+        "n": 834,
+        "sha256": "86fbc99453642250bce50452e956fdad62d6a3cdb6ec726af62e41a52f53c5ad"
+      },
+      "roots_1024": {
+        "bound_x": 3,
+        "bound_y": 8,
+        "changed": 8,
+        "fallback": 152,
+        "layout_x": 3,
+        "layout_y": 5,
+        "n": 152,
+        "other_axis": 3,
+        "sha256": "2af639ec394108e7b3c2e4436585f891d607edfc123558b26e463380d06f2c2e",
+        "token_equal": 2,
+        "token_up": 6
+      },
+      "roots_2048": {
+        "bound_x": 5,
+        "bound_y": 6,
+        "changed": 4,
+        "fallback": 205,
+        "layout_x": 3,
+        "layout_y": 1,
+        "n": 205,
+        "other_axis": 7,
+        "sha256": "e14868c8cb7f176399cfac0497422ad4dd51ed5dc4e914f0479d8d6b411d81a9",
+        "token_equal": 2,
+        "token_up": 2
+      },
+      "roots_4096": {
+        "bound_x": 3,
+        "bound_y": 5,
+        "changed": 4,
+        "fallback": 209,
+        "layout_y": 4,
+        "n": 209,
+        "other_axis": 4,
+        "sha256": "ae8d569c22ad2e362cf43a08b8006b4c78c4d8fe6528b49770bf4f8f7dabbd7a",
+        "token_up": 4
+      }
+    }
+  }
+}

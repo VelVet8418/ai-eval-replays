@@ -505,7 +505,9 @@ const publicLinks=[
  ["Replays", "@URL@/tree/main/checks"],
  ["Matrix", "https://velvet8418.github.io/ai-eval-replays/mle/assembly/"],
  ["DeepEP", "checks/deepep/orders/index.html"],
- ["Ranking", "mle/assembly/ranking/index.html"]
+ ["Ranking", "mle/assembly/ranking/index.html"],
+ ["Wording", "checks/abcd/revision/wording/index.html"],
+ ["Reading", "mle/assembly/ranking/reading/confirmation/index.html"]
 ];
 function publicWork(){
  const label=$('signals');
@@ -519,13 +521,15 @@ function publicWork(){
   if(i===7)a.textContent=tr('Try the seed matrix ↗','试算缺行与补零 ↗');
   if(i===8)a.textContent=tr('Move a DeepEP mask ↗','移动 DeepEP 掩码 ↗');
   if(i===9)a.textContent=tr('Explore eight rank reversals ↗','查看八次排名翻转 ↗');
+  if(i===10)a.textContent=tr('Change one word in a rejection ↗','试换排除句的首词 ↗');
+  if(i===11)a.textContent=tr('Compare three table formats ↗','比较三种读表格式 ↗');
   return a
  }));
  document.getElementById('companions')?.remove();
  const note=document.createElement('span');
  note.id='companions';
  note.textContent=tr('Downloaded just this file? Open online','只下载了本页？可在线打开');
- for (const [name,path] of [[tr('Matrix','缺行试算'),'mle/assembly/'],[tr('Ranking','排名'),'mle/assembly/ranking/'],[tr('DeepEP routing','DeepEP 路由'),'checks/deepep/orders/']]){
+ for (const [name,path] of [[tr('Matrix','缺行试算'),'mle/assembly/'],[tr('Ranking','排名'),'mle/assembly/ranking/'],[tr('DeepEP routing','DeepEP 路由'),'checks/deepep/orders/'],[tr('Wording','排除句措辞'),'checks/abcd/revision/wording/'],[tr('Table formats','读表格式'),'mle/assembly/ranking/reading/confirmation/']]){
   const a=link(name,'');
   a.href='https://velvet8418.github.io/ai-eval-replays/'+path;
   note.append(' ',a);

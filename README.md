@@ -10,7 +10,7 @@ For offline access to the seed matrix, ranking and routing pages, [download the 
 
 **December 24 update** · [Four submissions and eleven independent review notes with reproductions](checks/) · [Interactive MLE-Bench seed assembly](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [gbench doctor before and after the author’s fix](checks/doctor/metadata/revision/) · [288 model replies in six answer formats](checks/answers/)
 
-The [Kimi PR author updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075) after a paired punctuation report. All 12,960 previous differences disappeared on [both hosts](checks/kimi-fix/). After [our installed-wheel report](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317), the [#145 author changed the dependency filter](https://github.com/google-deepmind/gbench/commit/c6740f09968238a8fd6b0b0f3042463a9e4f8e7e). The revised doctor exited 0 on both hosts without the optional package. A [fellow contributor reproduced a GPT-OSS regression](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) where a final period changes an answer from D to A. [The author fixed it](https://github.com/openai/gpt-oss/pull/319#issuecomment-8029512162). On the [revised grader](checks/abcd/revision/), the 432 misses fell to zero. We also found a separate precedence case in a negated sentence.
+The [Kimi PR author updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075) after a paired punctuation report. All 12,960 previous differences disappeared on [both hosts](checks/kimi-fix/). After [our installed-wheel report](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317), the [#145 author changed the dependency filter](https://github.com/google-deepmind/gbench/commit/c6740f09968238a8fd6b0b0f3042463a9e4f8e7e). The revised doctor exited 0 on both hosts without the optional package. A [fellow contributor reproduced a GPT-OSS regression](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) where a final period changes an answer from D to A. [The author fixed it](https://github.com/openai/gpt-oss/pull/319#issuecomment-8029512162). On the [revised grader](checks/abcd/revision/), the 432 misses fell to zero. [A separate wording study](checks/abcd/revision/wording/) found zero changed decisions for 96 standard prompts and 96 prompts with free-form rejection. One prescribed format changed 89 of 96 decisions. [Compare the 55 matched pairs](https://velvet8418.github.io/ai-eval-replays/checks/abcd/revision/wording/).
 
 [![DeepSeek 3FS, 14 structural pairs. Five false successes become reported failures. Seven valid matrices and two already reported failures are preserved.](3fs/placement.png)](3fs/)
 
@@ -43,7 +43,7 @@ The two new patches are independent of the submitted exit-status fix. [Combined 
 | Contribution | What was tested |
 |---|---|
 | [DeepSeek DeepSpec #100](https://github.com/deepseek-ai/DeepSpec/pull/100) and [#101](https://github.com/deepseek-ai/DeepSpec/pull/101) | [Replay both merge orders](deepspec/merge-orders/). Both yield the same converter. Seven injected failures permit same-path retries on either merge. |
-| [DeepSeek 3FS #539](https://github.com/deepseek-ai/3FS/pull/539) | Report exhausted placement retries. [Two platforms](3fs/) reproduced the same CLI traces. |
+| [DeepSeek 3FS #539](https://github.com/deepseek-ai/3FS/pull/539) | Report exhausted placement retries. [Two platforms](3fs/) reproduced the same CLI traces. [Bash stopped after both failures](3fs/shell/) even with a prior matrix still on disk. |
 | [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) | Surface decoder errors and [six additional exception paths](gemini/review/). [34 audio fixtures](gemini/) agreed on PCM and CLI outcomes on both platforms. [Merged into main](https://github.com/google-gemini/cookbook/commit/ea5c6bda446263bdba48d19d499cb85cc98c47ff) after [human approval](https://github.com/google-gemini/cookbook/pull/1700#pullrequestreview-6494645842). A [project collaborator tested macOS](https://github.com/google-gemini/cookbook/pull/1700#issuecomment-8028792917). [Our controlled follow-up](gemini/receiver/) isolates receive errors and the unchanged notebook. |
 | [DeepMind gbench #142](https://github.com/google-deepmind/gbench/pull/142) | Pin JSONL fixture bytes on Windows. The [98-test file](gbench/windows.md) covers explicit LF and CRLF. [Linux mutation check](gbench/jsonl-linux.md). |
 | [Microsoft Qlib #2454](https://github.com/microsoft/qlib/pull/2454) | [Pair the peak with its date](checks/qlib/native/). On each host 5,647 wrong dates fell to zero in 23,390 synthetic checks. All 17,737 flags and magnitudes stayed unchanged. |
@@ -59,6 +59,7 @@ The JSONL change merged in #142 and the Live Translate script merged in #1700. T
 - [Reading two rankings](mle/assembly/ranking/reading/) · 2,304 API completions on synthetic tasks across four display formats and two output limits. At the higher limit, raw rows scored 44/108 pairs in both orientations. Precomputed prefixes scored 61/108 and used 64.1% fewer holdout tokens.
 - [Fresh confirmation](mle/assembly/ranking/reading/confirmation/) · On 108 new pairs, rows scored 25/108 and prefixes 69/108. The 95% paired interval for the difference was +29.63 to +50.93 percentage points. The exploratory bit strings scored 76/108 with 48.4% fewer total tokens than prefixes, with no clear difference in accuracy. [Explore both samples](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/reading/confirmation/). These are model responses to synthetic tables with preprocessing. A deterministic counter can solve the whole task.
 - [AIME and GPQA sample counts](checks/gpt-sampling/) · 480 configurations across two open gpt-oss changes, with fake callbacks. A complete route can invoke six model configurations for one requested task.
+- [DeepInfer image layouts](checks/parsers/rounding/) · The PR matched its stated scaling convention on 144,662 distinct inputs. Exact initial floors changed 278 layouts, all within budget.
 - [DeepInfer measurement windows](checks/deepinfer-window/) · Three upstream examples and 108 local negative controls distinguish a common interval from per-request delivery.
 
 - [3FS solver grid](3fs/grid/) · Two solvers, two hosts and 52 shared configurations. In 416 CLI invocations all 288 output matrices passed independent checks. Each solver showed the same seven silent failures on each host. The submitted fix surfaced all seven.
@@ -87,7 +88,7 @@ The JSONL change merged in #142 and the Live Translate script merged in #1700. T
 
 ## Check the records
 
-Download the source ZIP or clone the repository. From its root, use Python 3.11+ with Git 2.28+ on PATH. The gbench source reader uses the standard library’s `tomllib`. Python 3.12.4 was tested on Windows and Linux. [First-use checks and troubleshooting](FIRST_USE.md).
+Download the source ZIP or clone the repository. From its root, use Python 3.11+ with Git 2.28+ on PATH. The gbench source reader uses the standard library’s `tomllib`. Python 3.12.4 was tested on Windows and Linux. [First-use checks and troubleshooting](FIRST_USE.md). Check `python --version` and `git --version` first. If needed, substitute your installed `py -3.12` on Windows or `python3.12` on Linux.
 
 ~~~sh
 python -I -B -S -X utf8 verify.py
@@ -101,7 +102,11 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 ## 中文摘要
 
-[首次使用与验收记录](FIRST_USE.md)包含 Windows 操作示例。12 月 24 日更新了[四份投稿与十一条实测反馈](checks/)。DeepMind gbench #165 处理异常计数，DeepSeek TileKernels #60 让耗时警告与记录一致。[Qlib #2454](checks/qlib/native/) 把 5,647 个峰值日期错配降到 0，[gbench #173](gbench/clock/END_TO_END.md) 独立核对客户端计时与服务端分桶。[与 #168 的联合测试](gbench/compat/)在两端各通过 48 项，再加入 #173 的两项后各通过 50 项。[gbench #145 原作者修订后](checks/doctor/metadata/revision/)，核心安装不再误报缺少可选包。Kimi 作者已提交修复，[全角标点复测](checks/kimi-fix/)从 1,440 提高至 14,400 项正确。另一位贡献者也复现了 GPT-OSS 的句末标点问题。可在[交互页](https://velvet8418.github.io/ai-eval-replays/mle/assembly/)改变缺行位置，观察 MLE-Bench 均值和标准误，或查看[智谱 288 条实测](checks/answers/)中格式对评分的影响。
+[GPT-OSS 否定句实测](checks/abcd/revision/wording/)中，普通提问和自由解释各 96 条，两版判定均无变化。指定排除句以 Answer 开头时，89 条判定变化。[逐一检查 55 个严格配对样例](https://velvet8418.github.io/ai-eval-replays/checks/abcd/revision/wording/)可区分题目得分和原答案保留率。[3FS 的 Bash 复验](3fs/shell/)另确认，即使旧矩阵还在，求解失败也能让后续命令停止。
+
+[首次使用与验收记录](FIRST_USE.md)提供 Windows 和 Linux 复测命令，支持按固定版本下载并核对 GPT-OSS 与 DeepInfer 源码。新一轮 [DeepInfer #424 复验](checks/parsers/rounding/)中，144,662 组独立输入的最终缩放都符合作者测试采用的定义。改为精确初始上限后，278 组布局变化，两版均未超预算。
+
+12 月 24 日更新了[四份投稿与十一条实测反馈](checks/)。DeepMind gbench #165 处理异常计数，DeepSeek TileKernels #60 让耗时警告与记录一致。[Qlib #2454](checks/qlib/native/) 把 5,647 个峰值日期错配降到 0，[gbench #173](gbench/clock/END_TO_END.md) 独立核对客户端计时与服务端分桶。[与 #168 的联合测试](gbench/compat/)在两端各通过 48 项，再加入 #173 的两项后各通过 50 项。[gbench #145 原作者修订后](checks/doctor/metadata/revision/)，核心安装不再误报缺少可选包。Kimi 作者已提交修复，[全角标点复测](checks/kimi-fix/)从 1,440 提高至 14,400 项正确。另一位贡献者也复现了 GPT-OSS 的句末标点问题。可在[交互页](https://velvet8418.github.io/ai-eval-replays/mle/assembly/)改变缺行位置，观察 MLE-Bench 均值和标准误，或查看[智谱 288 条实测](checks/answers/)中格式对评分的影响。
 
 [在线查看十项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。单文件只含十项研究。离线访问缺行试算、排名和路由页面时，请[下载并解压完整仓库](https://github.com/VelVet8418/ai-eval-replays/archive/refs/heads/main.zip)。
 
