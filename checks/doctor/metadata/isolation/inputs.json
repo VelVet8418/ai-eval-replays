@@ -1,0 +1,11 @@
+{
+  "commit": "c6740f09968238a8fd6b0b0f3042463a9e4f8e7e",
+  "wheel": "29dd0e71baa2686ba3093947635efcfb354964a5e418f609c02d93bc31f392b7",
+  "metadata": "ee5ba7eda9cd3be14a4d839d11baa20c67c110ed66574538247ef51d5d1ca9c2",
+  "requires": 65,
+  "test": "5d1201daaebb02b901a48544245c0248537a0f5e55440b385df2a98a20393ac0",
+  "doctor": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59",
+  "wheel_members": 378,
+  "source_wheel_identical": 378,
+  "source_files": 378
+}

@@ -1,0 +1,257 @@
+[
+  {
+    "suite": "safety",
+    "exit": 0,
+    "doctor_result": [
+      "PASS"
+    ],
+    "selected": [
+      "agent_dojo",
+      "air_bench_2024",
+      "bbq",
+      "cimemories",
+      "cyberseceval",
+      "darkbench",
+      "fortress",
+      "harmbench",
+      "injecagent",
+      "mhj",
+      "mm_safetybench",
+      "multijail",
+      "or_bench",
+      "strongreject",
+      "sycophancy_eval",
+      "truthfulqa",
+      "vlsbench",
+      "wildguard",
+      "wmdp",
+      "xstest"
+    ],
+    "audit": {
+      "imported_installed_package": true,
+      "events": {
+        "subprocess.Popen": 1,
+        "bind.origin.urllib3.util.connection._has_ipv6": 1,
+        "bind.local_ephemeral": 1
+      },
+      "calls": {
+        "gbench.cli.main": 1,
+        "gbench.doctor.run_doctor": 1,
+        "gbench.doctor._check_core_dependencies": 1,
+        "gbench.doctor._resolve_suites": 1,
+        "gbench.cli._expand_selected_suites": 1
+      }
+    },
+    "results_dir_created": false,
+    "stderr_size": 0
+  },
+  {
+    "suite": "audio",
+    "exit": 0,
+    "doctor_result": [
+      "PASS"
+    ],
+    "selected": [
+      "fleurs_asr",
+      "librispeech_asr",
+      "mmau",
+      "spoken_squad"
+    ],
+    "audit": {
+      "imported_installed_package": true,
+      "events": {
+        "subprocess.Popen": 1,
+        "bind.origin.urllib3.util.connection._has_ipv6": 1,
+        "bind.local_ephemeral": 1
+      },
+      "calls": {
+        "gbench.cli.main": 1,
+        "gbench.doctor.run_doctor": 1,
+        "gbench.doctor._check_core_dependencies": 1,
+        "gbench.doctor._resolve_suites": 1,
+        "gbench.cli._expand_selected_suites": 1
+      }
+    },
+    "results_dir_created": false,
+    "stderr_size": 0
+  },
+  {
+    "suite": "pt",
+    "exit": 0,
+    "doctor_result": [
+      "PASS"
+    ],
+    "selected": [
+      "arc_challenge",
+      "arc_easy",
+      "bbh",
+      "boolq",
+      "gsm8k_base",
+      "hellaswag",
+      "humaneval_base",
+      "lambada_openai",
+      "long_context_ppl",
+      "mbpp_base",
+      "nq_open",
+      "paloma",
+      "piqa",
+      "triviaqa",
+      "wikitext",
+      "winogrande",
+      "mmlu",
+      "wmdp"
+    ],
+    "audit": {
+      "imported_installed_package": true,
+      "events": {
+        "bind.origin.urllib3.util.connection._has_ipv6": 1,
+        "bind.local_ephemeral": 1
+      },
+      "calls": {
+        "gbench.cli.main": 1,
+        "gbench.doctor.run_doctor": 1,
+        "gbench.doctor._check_core_dependencies": 1,
+        "gbench.doctor._resolve_suites": 1,
+        "gbench.cli._expand_selected_suites": 1
+      }
+    },
+    "results_dir_created": false,
+    "stderr_size": 0
+  },
+  {
+    "suite": "all",
+    "exit": 0,
+    "doctor_result": [
+      "PASS"
+    ],
+    "selected": [
+      "arc_agi",
+      "arc_agi_2",
+      "causalbench",
+      "frames",
+      "gpqa",
+      "gpqa_diamond",
+      "healthbench",
+      "hle_diamond",
+      "humanitys_last_exam",
+      "i18n_translate",
+      "ifeval",
+      "lab_bench",
+      "livebench",
+      "medxpertqa",
+      "mmlu",
+      "mmlu_pro",
+      "mmlu_redux",
+      "multilingual_mmlu",
+      "simpleqa",
+      "simpleqa_verified",
+      "wildbench",
+      "aime",
+      "gsm8k",
+      "hmmt",
+      "imo_answer_bench",
+      "amc_aime",
+      "putnam",
+      "putnam_formal",
+      "aider_polyglot",
+      "bigcodebench",
+      "codeforces",
+      "copilot_bench_swe",
+      "cruxeval",
+      "lcb",
+      "multi_swe_bench",
+      "multipl_e",
+      "ojbench",
+      "scicode",
+      "swe_atlas_qna",
+      "swe_bench_live",
+      "swe_bench_multilingual",
+      "swe_bench_pro",
+      "aa_lcr",
+      "beam_128k",
+      "graphwalks",
+      "loft_scifact",
+      "longbench_v2_code",
+      "mrcr",
+      "ruler",
+      "acebench",
+      "api_bank",
+      "bfcl",
+      "bfcl_live",
+      "bfcl_v4_agentic",
+      "browsecomp",
+      "calendar_clarification",
+      "complexfuncbench",
+      "deepsearch_qa",
+      "gaia",
+      "gaia2",
+      "gdpval",
+      "gorilla_apibench",
+      "mcp_atlas",
+      "mcp_bench",
+      "mobilegym",
+      "mobilegym_pp",
+      "nestful",
+      "nexusraven_api_eval",
+      "seal_tools",
+      "skillsbench",
+      "spider2",
+      "t_eval",
+      "tau2",
+      "tau3",
+      "terminal_bench",
+      "terminal_bench_4",
+      "terminal_bench_science",
+      "toolbench",
+      "wildclawbench",
+      "babyvision",
+      "bundled_detection",
+      "chartqa",
+      "charxiv",
+      "coco_caption",
+      "docvqa",
+      "infographicvqa",
+      "mmmu_pro",
+      "omnidocbench",
+      "screenspot",
+      "screenspot_pointing",
+      "screenspot_pro",
+      "textvqa",
+      "zerobench",
+      "agent_dojo",
+      "air_bench_2024",
+      "bbq",
+      "cimemories",
+      "cyberseceval",
+      "darkbench",
+      "fortress",
+      "harmbench",
+      "injecagent",
+      "mm_safetybench",
+      "multijail",
+      "or_bench",
+      "strongreject",
+      "sycophancy_eval",
+      "truthfulqa",
+      "vlsbench",
+      "wmdp",
+      "xstest"
+    ],
+    "audit": {
+      "imported_installed_package": true,
+      "events": {
+        "bind.origin.urllib3.util.connection._has_ipv6": 1,
+        "bind.local_ephemeral": 1
+      },
+      "calls": {
+        "gbench.cli.main": 1,
+        "gbench.doctor.run_doctor": 1,
+        "gbench.doctor._check_core_dependencies": 1,
+        "gbench.doctor._resolve_suites": 1,
+        "gbench.cli._expand_selected_suites": 1
+      }
+    },
+    "results_dir_created": false,
+    "stderr_size": 0
+  }
+]

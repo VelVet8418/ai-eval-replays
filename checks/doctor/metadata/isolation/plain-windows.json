@@ -1,0 +1,38 @@
+[
+  {
+    "suite": "safety",
+    "exit": 0,
+    "pass_result": true,
+    "selected_count": 20,
+    "matches_traced_names": true,
+    "results_dir_created": false,
+    "stderr_bytes": 0
+  },
+  {
+    "suite": "audio",
+    "exit": 0,
+    "pass_result": true,
+    "selected_count": 4,
+    "matches_traced_names": true,
+    "results_dir_created": false,
+    "stderr_bytes": 0
+  },
+  {
+    "suite": "pt",
+    "exit": 0,
+    "pass_result": true,
+    "selected_count": 18,
+    "matches_traced_names": true,
+    "results_dir_created": false,
+    "stderr_bytes": 0
+  },
+  {
+    "suite": "all",
+    "exit": 0,
+    "pass_result": true,
+    "selected_count": 111,
+    "matches_traced_names": true,
+    "results_dir_created": false,
+    "stderr_bytes": 0
+  }
+]

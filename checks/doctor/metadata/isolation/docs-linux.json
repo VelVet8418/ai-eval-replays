@@ -1,0 +1,191 @@
+{
+  "system": "Linux",
+  "python": "3.12.4",
+  "pytest": "8.4.2",
+  "sha256": {
+    "tests/test_shard_harness_suites.py": "4cc2b5a8de6322e2e4544db859afefe6696691816819bbea79a1df688519b84f",
+    "tests/test_shard_agentic_suites.py": "ee44ee6871fe1c4c717eb609733623effcccd354ed1d26165eccc2a87eaaacd7",
+    "docs/smoke.md": "3308f882587af9c9c00c553f687b9a6f1bac89f1d687bd7710a9304031a91422",
+    "gbench/cli.py": "9418d7b9502586a492a2274fc3927c74d98a907f32b320a958650090625fdaca",
+    "gbench/doctor.py": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59"
+  },
+  "cli": {
+    "safety": {
+      "line": 27,
+      "plain": {
+        "exit": 0,
+        "doctor": true,
+        "pass_result": true,
+        "issues": false,
+        "fail_count": 0,
+        "tree_missing": false,
+        "n": 20,
+        "first": [
+          "agent_dojo",
+          "air_bench_2024",
+          "bbq"
+        ],
+        "stderr": false
+      },
+      "traced_equal": true,
+      "trace": {
+        "calls": {
+          "gbench.cli.main": 1,
+          "gbench.doctor.run_doctor": 1,
+          "gbench.doctor._resolve_suites": 1
+        },
+        "events": {
+          "socket.__new__": 1,
+          "socket.bind": 1
+        },
+        "bindings": [
+          {
+            "origin": "urllib3.util.connection",
+            "function": "_has_ipv6",
+            "loopback": true,
+            "ephemeral": true
+          }
+        ]
+      }
+    },
+    "audio": {
+      "line": 28,
+      "plain": {
+        "exit": 0,
+        "doctor": true,
+        "pass_result": true,
+        "issues": false,
+        "fail_count": 0,
+        "tree_missing": false,
+        "n": 4,
+        "first": [
+          "fleurs_asr",
+          "librispeech_asr",
+          "mmau"
+        ],
+        "stderr": false
+      },
+      "traced_equal": true,
+      "trace": {
+        "calls": {
+          "gbench.cli.main": 1,
+          "gbench.doctor.run_doctor": 1,
+          "gbench.doctor._resolve_suites": 1
+        },
+        "events": {
+          "socket.__new__": 1,
+          "socket.bind": 1
+        },
+        "bindings": [
+          {
+            "origin": "urllib3.util.connection",
+            "function": "_has_ipv6",
+            "loopback": true,
+            "ephemeral": true
+          }
+        ]
+      }
+    },
+    "pt": {
+      "line": 29,
+      "plain": {
+        "exit": 0,
+        "doctor": true,
+        "pass_result": true,
+        "issues": false,
+        "fail_count": 0,
+        "tree_missing": false,
+        "n": 18,
+        "first": [
+          "arc_challenge",
+          "arc_easy",
+          "bbh"
+        ],
+        "stderr": false
+      },
+      "traced_equal": true,
+      "trace": {
+        "calls": {
+          "gbench.cli.main": 1,
+          "gbench.doctor.run_doctor": 1,
+          "gbench.doctor._resolve_suites": 1
+        },
+        "events": {
+          "socket.__new__": 1,
+          "socket.bind": 1
+        },
+        "bindings": [
+          {
+            "origin": "urllib3.util.connection",
+            "function": "_has_ipv6",
+            "loopback": true,
+            "ephemeral": true
+          }
+        ]
+      }
+    },
+    "all": {
+      "line": 30,
+      "plain": {
+        "exit": 0,
+        "doctor": true,
+        "pass_result": true,
+        "issues": false,
+        "fail_count": 0,
+        "tree_missing": false,
+        "n": 111,
+        "first": [
+          "arc_agi",
+          "arc_agi_2",
+          "causalbench"
+        ],
+        "stderr": false
+      },
+      "traced_equal": true,
+      "trace": {
+        "calls": {
+          "gbench.cli.main": 1,
+          "gbench.doctor.run_doctor": 1,
+          "gbench.doctor._resolve_suites": 1
+        },
+        "events": {
+          "socket.__new__": 1,
+          "socket.bind": 1
+        },
+        "bindings": [
+          {
+            "origin": "urllib3.util.connection",
+            "function": "_has_ipv6",
+            "loopback": true,
+            "ephemeral": true
+          }
+        ]
+      }
+    }
+  },
+  "tree_sitter_python": null,
+  "failures": [
+    "docs/smoke.md:27: gbench --doctor --evals safety",
+    "docs/smoke.md:28: gbench --doctor --evals audio",
+    "docs/smoke.md:29: gbench --doctor --evals pt",
+    "docs/smoke.md:30: gbench --doctor --evals all"
+  ],
+  "pytest_exit": 1,
+  "tests": {
+    "harness": "failed",
+    "[tau2]": "passed",
+    "[tau3]": "passed",
+    "[bfcl_v4_agentic]": "passed",
+    "[agent_dojo]": "passed",
+    "[complexfuncbench]": "passed",
+    "[swe_bench_live]": "passed",
+    "[swe_bench_multilingual]": "passed",
+    "[swe_bench_pro]": "passed",
+    "[multi_swe_bench]": "passed",
+    "[copilot_bench_swe]": "passed",
+    "[gaia2]": "passed",
+    "[wildclawbench]": "passed",
+    "[mcp_bench]": "passed",
+    "[mcp_atlas]": "passed"
+  }
+}

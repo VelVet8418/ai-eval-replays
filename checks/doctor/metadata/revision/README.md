@@ -15,6 +15,8 @@ tree-sitter-python==0.21.0; (platform_machine != "ARM64" and platform_machine !=
 
 The earlier filter looked for an extra comparison immediately after the semicolon. The new filter recognizes it after the machine conditions. This exercise covers this wheel's declarations only. It does not test general marker parsing, version enforcement, or every gbench command.
 
+The [reviewer acknowledged the installed-wheel case](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8037207740). An [independent follow-up](../isolation/) separates the project-name assertion from the passing missing-dependency test and reproduces the documentation failure on both systems.
+
 ## Recheck the saved evidence
 
 From this directory run the standard-library checker with Python 3.12.

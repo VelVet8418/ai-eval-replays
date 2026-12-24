@@ -1,0 +1,92 @@
+{
+  "sha": "8d4657fc9563bcdb2113f7fd8a6a450f21f0b2c6",
+  "unguarded": {
+    "165": {
+      "exit": 0,
+      "process_exit": 0,
+      "failed": [],
+      "counts": {
+        "passed": 217
+      },
+      "tests": {
+        "tests/test_perf_method.py": "45635125930932fd55c7006d3381d3247fecfc0a4f3c1cf8e7fb4aea110cb10c",
+        "tests/test_stress.py": "fadbbc9c8273ec115c3f11c5083d4f30d8dc96ef9e6ee6a1f5523015ea125670",
+        "tests/test_scaffold_runner_inputs.py": "23df6cb058836c7e84228dd3e4f879189c1a5fbca54e5fbad633c726cc0bc75c"
+      }
+    },
+    "173": {
+      "exit": 1,
+      "process_exit": 0,
+      "failed": [
+        "tests/test_perf_stubs.py::test_stress_point_end_to_end_against_the_stub[False]",
+        "tests/test_perf_stubs.py::test_stress_point_end_to_end_against_the_stub[True]"
+      ],
+      "counts": {
+        "passed": 17,
+        "failed": 2
+      },
+      "tests": {
+        "tests/test_perf_stubs.py": "1d306b5bac7c28ff439f83e484f504a570130497438e3d0211bc49d2c3d219e4"
+      }
+    }
+  },
+  "incomplete": {
+    "165": {
+      "exit": 1,
+      "missing_report": true
+    },
+    "173": {
+      "exit": 1,
+      "missing_report": true
+    }
+  },
+  "guard_only": {
+    "python": "3.12.4",
+    "pytest": "8.2.1",
+    "numpy": "2.5.5",
+    "aiohttp": "3.14.5",
+    "args": [
+      "-q",
+      "-rs",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "pytest_asyncio.plugin",
+      "-o",
+      "asyncio_default_fixture_loop_scope=function",
+      "--tb=line",
+      "tests/test_perf_stubs.py::test_stress_point_end_to_end_against_the_stub"
+    ],
+    "exit": 0,
+    "counts": {
+      "passed": 2
+    },
+    "failures": [],
+    "skipped": {},
+    "cases": {
+      "tests/test_perf_stubs.py::test_stress_point_end_to_end_against_the_stub[False]": "passed",
+      "tests/test_perf_stubs.py::test_stress_point_end_to_end_against_the_stub[True]": "passed"
+    },
+    "network_events": {
+      "socket.bind": 3,
+      "socket.getaddrinfo": 40,
+      "socket.connect": 40
+    },
+    "process_exit": 0,
+    "source_sha256": {
+      "tests/test_perf_stubs.py::test_stress_point_end_to_end_against_the_stub": "1d306b5bac7c28ff439f83e484f504a570130497438e3d0211bc49d2c3d219e4"
+    }
+  },
+  "child_import": {
+    "focus-original.txt": {
+      "nested_pytest_would_run": true,
+      "nested_worker_start_rejected": true
+    },
+    "guard.py": {
+      "nested_pytest_would_run": false
+    },
+    "child_exit": 0,
+    "parent_exit": 0,
+    "sha": "8d4657fc9563bcdb2113f7fd8a6a450f21f0b2c6"
+  }
+}

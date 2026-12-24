@@ -1,0 +1,207 @@
+{
+  "previous": "c6740f09968238a8fd6b0b0f3042463a9e4f8e7e",
+  "revision": "662b2cad1797d18f0dcb0ffa7e5d4d55ec123cde",
+  "system": "Windows",
+  "files": 1107,
+  "archive_sha256": {
+    "c6740f09968238a8fd6b0b0f3042463a9e4f8e7e": "0e73884cb3369a067ec7a27be599bf14d1e0ea5141611491d86377d604a2c68b",
+    "662b2cad1797d18f0dcb0ffa7e5d4d55ec123cde": "f929cf49d532433d611f7131cc93ff002d9f85ac50a1edfafb6f9b69a27d2ba3"
+  },
+  "changed": [
+    "docs/smoke.md",
+    "tests/test_shard_harness_suites.py"
+  ],
+  "rows": {
+    "new-new": {
+      "python": "3.12.4",
+      "pytest": "8.4.2",
+      "cases": {
+        "tests/test_shard_harness_suites.py::test_every_documented_eval_command_passes_max_output_tokens": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau3]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[bfcl_v4_agentic]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[agent_dojo]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[complexfuncbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_live]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_multilingual]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_pro]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[multi_swe_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[copilot_bench_swe]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[gaia2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[wildclawbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_atlas]": "passed"
+      },
+      "errors": [],
+      "exit": 0,
+      "matches": [],
+      "doctor": {
+        "python": "3.12.4",
+        "pytest": "8.4.2",
+        "cases": {
+          "tests/test_doctor.py::test_parse_project_metadata": "passed",
+          "tests/test_doctor.py::test_distribution_name": "passed",
+          "tests/test_doctor.py::test_missing_optional_serving_components_are_informational": "passed",
+          "tests/test_doctor.py::test_docker_check_reports_cli_availability": "passed",
+          "tests/test_doctor.py::test_disk_check_does_not_print_absolute_path": "passed",
+          "tests/test_doctor.py::test_parse_evals_and_suite_selection": "passed",
+          "tests/test_doctor.py::test_cli_parser_accepts_doctor_options": "passed",
+          "tests/test_doctor.py::test_cli_dispatches_doctor_arguments": "passed",
+          "tests/test_doctor.py::test_run_doctor_reports_environment": "passed",
+          "tests/test_doctor.py::test_doctor_resolves_safety_alias": "passed",
+          "tests/test_doctor.py::test_doctor_rejects_unknown_suite": "passed",
+          "tests/test_doctor.py::test_doctor_rejects_planned_suite": "passed",
+          "tests/test_doctor.py::test_missing_core_dependency_fails": "passed",
+          "tests/test_doctor.py::test_unavailable_dependency_metadata_fails": "passed",
+          "tests/test_doctor.py::test_disk_check_handles_invalid_path": "passed",
+          "tests/test_doctor.py::test_core_dependencies_excludes_extra_marker_after_platform_marker": "passed"
+        },
+        "errors": [],
+        "exit": 0,
+        "matches": []
+      },
+      "sha256": {
+        "tests/test_shard_harness_suites.py": "0e3c9b2093f8a0b13a9a0c0c23c4e8235850c4b82607128223bdf1024900214e",
+        "tests/test_shard_agentic_suites.py": "ee44ee6871fe1c4c717eb609733623effcccd354ed1d26165eccc2a87eaaacd7",
+        "docs/smoke.md": "4849447eb6f88729a73d2b29cf7454c3f55da7c596d51aca7e19075b01aac116",
+        "tests/test_doctor.py": "5d1201daaebb02b901a48544245c0248537a0f5e55440b385df2a98a20393ac0",
+        "gbench/cli.py": "9418d7b9502586a492a2274fc3927c74d98a907f32b320a958650090625fdaca",
+        "gbench/doctor.py": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59",
+        "pyproject.toml": "a3261fa6731c0009a065b826b969b675f3819a1e678e466bdc940c757563484f"
+      }
+    },
+    "new-old": {
+      "python": "3.12.4",
+      "pytest": "8.4.2",
+      "cases": {
+        "tests/test_shard_harness_suites.py::test_every_documented_eval_command_passes_max_output_tokens": "failed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau3]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[bfcl_v4_agentic]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[agent_dojo]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[complexfuncbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_live]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_multilingual]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_pro]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[multi_swe_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[copilot_bench_swe]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[gaia2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[wildclawbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_atlas]": "passed"
+      },
+      "errors": [],
+      "exit": 1,
+      "matches": [
+        [
+          "30",
+          "gbench --doctor --evals safety"
+        ],
+        [
+          "31",
+          "gbench --doctor --evals audio"
+        ],
+        [
+          "32",
+          "gbench --doctor --evals pt"
+        ],
+        [
+          "33",
+          "gbench --doctor --evals all"
+        ]
+      ],
+      "sha256": {
+        "tests/test_shard_harness_suites.py": "4cc2b5a8de6322e2e4544db859afefe6696691816819bbea79a1df688519b84f",
+        "tests/test_shard_agentic_suites.py": "ee44ee6871fe1c4c717eb609733623effcccd354ed1d26165eccc2a87eaaacd7",
+        "docs/smoke.md": "4849447eb6f88729a73d2b29cf7454c3f55da7c596d51aca7e19075b01aac116",
+        "tests/test_doctor.py": "5d1201daaebb02b901a48544245c0248537a0f5e55440b385df2a98a20393ac0",
+        "gbench/cli.py": "9418d7b9502586a492a2274fc3927c74d98a907f32b320a958650090625fdaca",
+        "gbench/doctor.py": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59",
+        "pyproject.toml": "a3261fa6731c0009a065b826b969b675f3819a1e678e466bdc940c757563484f"
+      }
+    },
+    "old-new": {
+      "python": "3.12.4",
+      "pytest": "8.4.2",
+      "cases": {
+        "tests/test_shard_harness_suites.py::test_every_documented_eval_command_passes_max_output_tokens": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau3]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[bfcl_v4_agentic]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[agent_dojo]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[complexfuncbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_live]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_multilingual]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_pro]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[multi_swe_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[copilot_bench_swe]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[gaia2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[wildclawbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_atlas]": "passed"
+      },
+      "errors": [],
+      "exit": 0,
+      "matches": [],
+      "sha256": {
+        "tests/test_shard_harness_suites.py": "0e3c9b2093f8a0b13a9a0c0c23c4e8235850c4b82607128223bdf1024900214e",
+        "tests/test_shard_agentic_suites.py": "ee44ee6871fe1c4c717eb609733623effcccd354ed1d26165eccc2a87eaaacd7",
+        "docs/smoke.md": "3308f882587af9c9c00c553f687b9a6f1bac89f1d687bd7710a9304031a91422",
+        "tests/test_doctor.py": "5d1201daaebb02b901a48544245c0248537a0f5e55440b385df2a98a20393ac0",
+        "gbench/cli.py": "9418d7b9502586a492a2274fc3927c74d98a907f32b320a958650090625fdaca",
+        "gbench/doctor.py": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59",
+        "pyproject.toml": "a3261fa6731c0009a065b826b969b675f3819a1e678e466bdc940c757563484f"
+      }
+    },
+    "old-old": {
+      "python": "3.12.4",
+      "pytest": "8.4.2",
+      "cases": {
+        "tests/test_shard_harness_suites.py::test_every_documented_eval_command_passes_max_output_tokens": "failed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau3]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[bfcl_v4_agentic]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[agent_dojo]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[complexfuncbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_live]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_multilingual]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_pro]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[multi_swe_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[copilot_bench_swe]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[gaia2]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[wildclawbench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_bench]": "passed",
+        "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_atlas]": "passed"
+      },
+      "errors": [],
+      "exit": 1,
+      "matches": [
+        [
+          "27",
+          "gbench --doctor --evals safety"
+        ],
+        [
+          "28",
+          "gbench --doctor --evals audio"
+        ],
+        [
+          "29",
+          "gbench --doctor --evals pt"
+        ],
+        [
+          "30",
+          "gbench --doctor --evals all"
+        ]
+      ],
+      "sha256": {
+        "tests/test_shard_harness_suites.py": "4cc2b5a8de6322e2e4544db859afefe6696691816819bbea79a1df688519b84f",
+        "tests/test_shard_agentic_suites.py": "ee44ee6871fe1c4c717eb609733623effcccd354ed1d26165eccc2a87eaaacd7",
+        "docs/smoke.md": "3308f882587af9c9c00c553f687b9a6f1bac89f1d687bd7710a9304031a91422",
+        "tests/test_doctor.py": "5d1201daaebb02b901a48544245c0248537a0f5e55440b385df2a98a20393ac0",
+        "gbench/cli.py": "9418d7b9502586a492a2274fc3927c74d98a907f32b320a958650090625fdaca",
+        "gbench/doctor.py": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59",
+        "pyproject.toml": "a3261fa6731c0009a065b826b969b675f3819a1e678e466bdc940c757563484f"
+      }
+    }
+  }
+}

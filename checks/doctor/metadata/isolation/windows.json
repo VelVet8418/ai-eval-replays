@@ -1,0 +1,187 @@
+[
+  {
+    "location": "source",
+    "metadata": "none",
+    "python": "3.12.4",
+    "pytest": "8.4.2",
+    "pyproject": true,
+    "declared": null,
+    "selected": [
+      "pandas",
+      "pyarrow",
+      "numpy",
+      "huggingface-hub",
+      "datasets",
+      "requests",
+      "pydantic>=2,<3",
+      "Pillow",
+      "aiohttp",
+      "tqdm"
+    ],
+    "passed": 16,
+    "failed": [],
+    "controls": {
+      "test_wrong_fallback": "failed",
+      "test_isolated": "passed",
+      "test_isolated_wrong": "failed"
+    },
+    "errors": {
+      "test_wrong_fallback": "AssertionError",
+      "test_isolated_wrong": "AssertionError"
+    }
+  },
+  {
+    "location": "wheel",
+    "metadata": "none",
+    "python": "3.12.4",
+    "pytest": "8.4.2",
+    "pyproject": false,
+    "declared": null,
+    "selected": [],
+    "passed": 15,
+    "failed": [
+      "test_parse_project_metadata"
+    ],
+    "controls": {
+      "test_wrong_fallback": "failed",
+      "test_isolated": "passed",
+      "test_isolated_wrong": "failed"
+    },
+    "errors": {
+      "test_parse_project_metadata": "KeyError",
+      "test_wrong_fallback": "AssertionError",
+      "test_isolated_wrong": "AssertionError"
+    }
+  },
+  {
+    "location": "source",
+    "metadata": "metadata",
+    "python": "3.12.4",
+    "pytest": "8.4.2",
+    "pyproject": true,
+    "declared": 65,
+    "selected": [
+      "pandas",
+      "pyarrow",
+      "numpy",
+      "huggingface-hub",
+      "datasets",
+      "requests",
+      "pydantic<3,>=2",
+      "Pillow",
+      "aiohttp",
+      "tqdm"
+    ],
+    "passed": 16,
+    "failed": [],
+    "controls": {
+      "test_wrong_fallback": "passed",
+      "test_isolated": "passed",
+      "test_isolated_wrong": "failed"
+    },
+    "errors": {
+      "test_isolated_wrong": "AssertionError"
+    }
+  },
+  {
+    "location": "wheel",
+    "metadata": "metadata",
+    "python": "3.12.4",
+    "pytest": "8.4.2",
+    "pyproject": false,
+    "declared": 65,
+    "selected": [
+      "pandas",
+      "pyarrow",
+      "numpy",
+      "huggingface-hub",
+      "datasets",
+      "requests",
+      "pydantic<3,>=2",
+      "Pillow",
+      "aiohttp",
+      "tqdm"
+    ],
+    "passed": 15,
+    "failed": [
+      "test_parse_project_metadata"
+    ],
+    "controls": {
+      "test_wrong_fallback": "passed",
+      "test_isolated": "passed",
+      "test_isolated_wrong": "failed"
+    },
+    "errors": {
+      "test_parse_project_metadata": "KeyError",
+      "test_isolated_wrong": "AssertionError"
+    }
+  },
+  {
+    "location": "source",
+    "metadata": "without_pandas",
+    "python": "3.12.4",
+    "pytest": "8.4.2",
+    "pyproject": true,
+    "declared": 64,
+    "selected": [
+      "pyarrow",
+      "numpy",
+      "huggingface-hub",
+      "datasets",
+      "requests",
+      "pydantic<3,>=2",
+      "Pillow",
+      "aiohttp",
+      "tqdm"
+    ],
+    "passed": 15,
+    "failed": [
+      "test_missing_core_dependency_fails"
+    ],
+    "controls": {
+      "test_wrong_fallback": "failed",
+      "test_isolated": "passed",
+      "test_isolated_wrong": "failed"
+    },
+    "errors": {
+      "test_missing_core_dependency_fails": "AssertionError",
+      "test_wrong_fallback": "AssertionError",
+      "test_isolated_wrong": "AssertionError"
+    }
+  },
+  {
+    "location": "wheel",
+    "metadata": "without_pandas",
+    "python": "3.12.4",
+    "pytest": "8.4.2",
+    "pyproject": false,
+    "declared": 64,
+    "selected": [
+      "pyarrow",
+      "numpy",
+      "huggingface-hub",
+      "datasets",
+      "requests",
+      "pydantic<3,>=2",
+      "Pillow",
+      "aiohttp",
+      "tqdm"
+    ],
+    "passed": 14,
+    "failed": [
+      "test_parse_project_metadata",
+      "test_missing_core_dependency_fails"
+    ],
+    "controls": {
+      "test_wrong_fallback": "failed",
+      "test_isolated": "passed",
+      "test_isolated_wrong": "failed"
+    },
+    "errors": {
+      "test_parse_project_metadata": "KeyError",
+      "test_missing_core_dependency_fails": "AssertionError",
+      "test_wrong_fallback": "AssertionError",
+      "test_isolated_wrong": "AssertionError"
+    }
+  }
+]

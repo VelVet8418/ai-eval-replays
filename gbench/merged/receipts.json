@@ -1,0 +1,315 @@
+{
+  "repo": "google-deepmind/gbench",
+  "checked": "2026-12-24T15:38:13Z",
+  "tip": "dcfbbc329e24d92ca7099812cf21c8e2f7ffe36e",
+  "entries": [
+    {
+      "number": 142,
+      "pr_head": "af1aa69a4a807e54cf14f7649c683c286c60ac41",
+      "url": "https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0",
+      "head": {
+        "tests/test_scaffold_runner_inputs.py": {
+          "oid": "d3d5bfe87c2386ac3ca23eb44c5afae96858d976",
+          "size": 37503
+        }
+      },
+      "merged_at": "2026-12-23T18:51:36Z",
+      "commit": "e235c2c480257d83eafb92facbb4db668044b9b0",
+      "review": "https://github.com/google-deepmind/gbench/pull/142#pullrequestreview-6484884565",
+      "sha": "e235c2c480257d83eafb92facbb4db668044b9b0",
+      "author": "VelVet8418",
+      "attributed": true,
+      "parents": [
+        "f766687e65fd7c4bb978cbd8205814a3f101ab32"
+      ],
+      "stats": {
+        "total": 13,
+        "additions": 9,
+        "deletions": 4
+      },
+      "files": [
+        "tests/test_scaffold_runner_inputs.py"
+      ],
+      "same_files": true,
+      "merged": {
+        "tests/test_scaffold_runner_inputs.py": {
+          "oid": "d3d5bfe87c2386ac3ca23eb44c5afae96858d976",
+          "size": 37503
+        }
+      },
+      "identical": true,
+      "reachable": true,
+      "main_newer": 20,
+      "checks": {
+        "SKIPPED": 4,
+        "SUCCESS": 12
+      },
+      "pytest": []
+    },
+    {
+      "number": 165,
+      "pr_head": "10fdd7348baa4cc648e8720a1eb63321ab230172",
+      "url": "https://github.com/google-deepmind/gbench/commit/b34e567e0cec461a46f2139594c7089b3dd08f31",
+      "head": {
+        "gbench/analysis/perf_method.py": {
+          "oid": "6cc6446c9e091e51eb6ad26f2b7d00252e22512c",
+          "size": 17899
+        },
+        "tests/test_perf_method.py": {
+          "oid": "7b74c81e59f3ad30e6d94993299433c959252d1b",
+          "size": 11506
+        }
+      },
+      "merged_at": "2026-12-24T15:37:17Z",
+      "commit": "b34e567e0cec461a46f2139594c7089b3dd08f31",
+      "review": "https://github.com/google-deepmind/gbench/pull/165#pullrequestreview-6497815426",
+      "feedback": "https://github.com/google-deepmind/gbench/pull/165#issuecomment-8037062543",
+      "sha": "b34e567e0cec461a46f2139594c7089b3dd08f31",
+      "author": "VelVet8418",
+      "attributed": true,
+      "parents": [
+        "f83e82a381a4191d481c7c6efde1033ac5cbb6f4"
+      ],
+      "stats": {
+        "total": 21,
+        "additions": 18,
+        "deletions": 3
+      },
+      "files": [
+        "gbench/analysis/perf_method.py",
+        "tests/test_perf_method.py"
+      ],
+      "same_files": true,
+      "merged": {
+        "gbench/analysis/perf_method.py": {
+          "oid": "6cc6446c9e091e51eb6ad26f2b7d00252e22512c",
+          "size": 17899
+        },
+        "tests/test_perf_method.py": {
+          "oid": "7b74c81e59f3ad30e6d94993299433c959252d1b",
+          "size": 11506
+        }
+      },
+      "identical": true,
+      "reachable": true,
+      "main_newer": 1,
+      "checks": {
+        "SKIPPED": 4,
+        "SUCCESS": 12
+      },
+      "pytest": [
+        {
+          "name": "pytest (3.11)",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51504249212/job/159519224458",
+          "sessions": [
+            {
+              "seconds": 721.98,
+              "counts": {
+                "passed": 11608,
+                "skipped": 123,
+                "xfailed": 2,
+                "warnings": 25
+              }
+            },
+            {
+              "seconds": 3.18,
+              "counts": {
+                "passed": 5
+              }
+            }
+          ]
+        },
+        {
+          "name": "pytest (3.12)",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51504249212/job/159519224899",
+          "sessions": [
+            {
+              "seconds": 665.36,
+              "counts": {
+                "passed": 11608,
+                "skipped": 123,
+                "xfailed": 2,
+                "warnings": 153
+              }
+            },
+            {
+              "seconds": 3.14,
+              "counts": {
+                "passed": 5
+              }
+            }
+          ]
+        },
+        {
+          "name": "pytest-macos",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51504249212/job/159519224850",
+          "sessions": [
+            {
+              "seconds": 80.95,
+              "counts": {
+                "passed": 401,
+                "skipped": 2,
+                "xfailed": 2
+              }
+            },
+            {
+              "seconds": 18.81,
+              "counts": {
+                "passed": 15
+              }
+            }
+          ]
+        },
+        {
+          "name": "pytest-windows",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51504249212/job/159519225035",
+          "sessions": [
+            {
+              "seconds": 37.11,
+              "counts": {
+                "passed": 258,
+                "skipped": 1,
+                "xfailed": 2
+              }
+            },
+            {
+              "seconds": 8.7,
+              "counts": {
+                "passed": 17,
+                "deselected": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 173,
+      "pr_head": "7cafc97ac2c93eba19866105168a07b0725ef96e",
+      "url": "https://github.com/google-deepmind/gbench/commit/dcfbbc329e24d92ca7099812cf21c8e2f7ffe36e",
+      "head": {
+        "tests/test_perf_stubs.py": {
+          "oid": "03ccdb6ac0ebb94ee1ec552efde354eccb41378a",
+          "size": 15682
+        }
+      },
+      "merged_at": "2026-12-24T15:37:54Z",
+      "commit": "dcfbbc329e24d92ca7099812cf21c8e2f7ffe36e",
+      "review": "https://github.com/google-deepmind/gbench/pull/173#pullrequestreview-6497825181",
+      "feedback": "https://github.com/google-deepmind/gbench/pull/173#issuecomment-8037088144",
+      "sha": "dcfbbc329e24d92ca7099812cf21c8e2f7ffe36e",
+      "author": "VelVet8418",
+      "attributed": true,
+      "parents": [
+        "b34e567e0cec461a46f2139594c7089b3dd08f31"
+      ],
+      "stats": {
+        "total": 22,
+        "additions": 17,
+        "deletions": 5
+      },
+      "files": [
+        "tests/test_perf_stubs.py"
+      ],
+      "same_files": true,
+      "merged": {
+        "tests/test_perf_stubs.py": {
+          "oid": "03ccdb6ac0ebb94ee1ec552efde354eccb41378a",
+          "size": 15682
+        }
+      },
+      "identical": true,
+      "reachable": true,
+      "main_newer": 0,
+      "checks": {
+        "SKIPPED": 4,
+        "SUCCESS": 12
+      },
+      "pytest": [
+        {
+          "name": "pytest (3.11)",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51545084931/job/159519697140",
+          "sessions": [
+            {
+              "seconds": 664.59,
+              "counts": {
+                "passed": 11604,
+                "skipped": 123,
+                "xfailed": 2,
+                "warnings": 25
+              }
+            },
+            {
+              "seconds": 3.02,
+              "counts": {
+                "passed": 5
+              }
+            }
+          ]
+        },
+        {
+          "name": "pytest (3.12)",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51545084931/job/159519696956",
+          "sessions": [
+            {
+              "seconds": 722.81,
+              "counts": {
+                "passed": 11604,
+                "skipped": 123,
+                "xfailed": 2,
+                "warnings": 153
+              }
+            },
+            {
+              "seconds": 3.51,
+              "counts": {
+                "passed": 5
+              }
+            }
+          ]
+        },
+        {
+          "name": "pytest-macos",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51545084931/job/159519696992",
+          "sessions": [
+            {
+              "seconds": 80.17,
+              "counts": {
+                "passed": 401,
+                "skipped": 2,
+                "xfailed": 2
+              }
+            },
+            {
+              "seconds": 15.53,
+              "counts": {
+                "passed": 15
+              }
+            }
+          ]
+        },
+        {
+          "name": "pytest-windows",
+          "job": "https://github.com/google-deepmind/gbench/actions/runs/51545084931/job/159519696974",
+          "sessions": [
+            {
+              "seconds": 30.78,
+              "counts": {
+                "passed": 258,
+                "skipped": 1,
+                "xfailed": 2
+              }
+            },
+            {
+              "seconds": 6.27,
+              "counts": {
+                "passed": 17,
+                "deselected": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

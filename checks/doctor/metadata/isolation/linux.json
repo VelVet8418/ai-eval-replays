@@ -1,0 +1,293 @@
+{
+  "revision": "c6740f09968238a8fd6b0b0f3042463a9e4f8e7e",
+  "system": "Linux",
+  "python": "3.12.4",
+  "original": "5d1201daaebb02b901a48544245c0248537a0f5e55440b385df2a98a20393ac0",
+  "doctor": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59",
+  "control": "4caaa65782ffc023577de3c38e77bca7cfa78b281cef2f9cba17040ba8226ea2",
+  "cases": {
+    "wheel": {
+      "pytest": "8.4.2",
+      "providers": [
+        "dist-info"
+      ],
+      "metadata": true,
+      "metadata_sha256": "fb70b826121cb4940be583e314ca5ef910d6c099fe78a75a1f6351b410653c46",
+      "project": false,
+      "original": {
+        "rc": 1,
+        "passed": 15,
+        "failed": [
+          "test_parse_project_metadata"
+        ],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "version:pandas",
+          "version:pyarrow",
+          "version:numpy",
+          "version:huggingface-hub",
+          "version:datasets",
+          "version:requests",
+          "version:pydantic",
+          "version:Pillow",
+          "version:aiohttp",
+          "version:tqdm"
+        ],
+        "parse_keyerror": true
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    },
+    "checkout_with_installed": {
+      "pytest": "8.4.2",
+      "providers": [
+        "egg-info",
+        "dist-info"
+      ],
+      "metadata": true,
+      "metadata_sha256": "fb70b826121cb4940be583e314ca5ef910d6c099fe78a75a1f6351b410653c46",
+      "project": true,
+      "original": {
+        "rc": 0,
+        "passed": 16,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "version:pandas",
+          "version:pyarrow",
+          "version:numpy",
+          "version:huggingface-hub",
+          "version:datasets",
+          "version:requests",
+          "version:pydantic",
+          "version:Pillow",
+          "version:aiohttp",
+          "version:tqdm"
+        ],
+        "parse_keyerror": false
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    },
+    "neither": {
+      "pytest": "8.4.2",
+      "providers": [],
+      "metadata": false,
+      "metadata_sha256": null,
+      "project": false,
+      "original": {
+        "rc": 1,
+        "passed": 15,
+        "failed": [
+          "test_parse_project_metadata"
+        ],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "project_stub",
+          "version:pandas"
+        ],
+        "parse_keyerror": true
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    },
+    "project_only": {
+      "pytest": "8.4.2",
+      "providers": [],
+      "metadata": false,
+      "metadata_sha256": null,
+      "project": true,
+      "original": {
+        "rc": 0,
+        "passed": 16,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "project_stub",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    },
+    "both": {
+      "pytest": "8.4.2",
+      "providers": [
+        "dist-info"
+      ],
+      "metadata": true,
+      "metadata_sha256": "fb70b826121cb4940be583e314ca5ef910d6c099fe78a75a1f6351b410653c46",
+      "project": true,
+      "original": {
+        "rc": 0,
+        "passed": 16,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "version:pandas",
+          "version:pyarrow",
+          "version:numpy",
+          "version:huggingface-hub",
+          "version:datasets",
+          "version:requests",
+          "version:pydantic",
+          "version:Pillow",
+          "version:aiohttp",
+          "version:tqdm"
+        ],
+        "parse_keyerror": false
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    },
+    "metadata_only": {
+      "pytest": "8.4.2",
+      "providers": [
+        "dist-info"
+      ],
+      "metadata": true,
+      "metadata_sha256": "fb70b826121cb4940be583e314ca5ef910d6c099fe78a75a1f6351b410653c46",
+      "project": false,
+      "original": {
+        "rc": 1,
+        "passed": 15,
+        "failed": [
+          "test_parse_project_metadata"
+        ],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "version:pandas",
+          "version:pyarrow",
+          "version:numpy",
+          "version:huggingface-hub",
+          "version:datasets",
+          "version:requests",
+          "version:pydantic",
+          "version:Pillow",
+          "version:aiohttp",
+          "version:tqdm"
+        ],
+        "parse_keyerror": true
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    },
+    "synthetic_without_pandas": {
+      "pytest": "8.4.2",
+      "providers": [
+        "dist-info"
+      ],
+      "metadata": true,
+      "metadata_sha256": "9520d182af66910236c7f7cb7e50b29a4366988a91917ef3883bc0a5a102331d",
+      "project": false,
+      "original": {
+        "rc": 1,
+        "passed": 14,
+        "failed": [
+          "test_parse_project_metadata",
+          "test_missing_core_dependency_fails"
+        ],
+        "target": "failed",
+        "trace": [
+          "core",
+          "requires:gbench",
+          "version:pyarrow",
+          "version:numpy",
+          "version:huggingface-hub",
+          "version:datasets",
+          "version:requests",
+          "version:pydantic",
+          "version:Pillow",
+          "version:aiohttp",
+          "version:tqdm"
+        ],
+        "parse_keyerror": true
+      },
+      "control": {
+        "rc": 0,
+        "passed": 1,
+        "failed": [],
+        "target": "passed",
+        "trace": [
+          "core",
+          "requires_stub:gbench",
+          "version:pandas"
+        ],
+        "parse_keyerror": false
+      }
+    }
+  }
+}

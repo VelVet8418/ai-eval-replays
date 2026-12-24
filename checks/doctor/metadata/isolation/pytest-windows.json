@@ -1,0 +1,50 @@
+{
+  "python": "3.12.4",
+  "pytest": "8.4.2",
+  "cases": {
+    "tests/test_shard_harness_suites.py::test_every_documented_eval_command_passes_max_output_tokens": "failed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau2]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[tau3]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[bfcl_v4_agentic]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[agent_dojo]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[complexfuncbench]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_live]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_multilingual]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[swe_bench_pro]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[multi_swe_bench]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[copilot_bench_swe]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[gaia2]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[wildclawbench]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_bench]": "passed",
+    "tests/test_shard_agentic_suites.py::test_every_documented_eval_command_passes_max_output_tokens[mcp_atlas]": "passed"
+  },
+  "errors": [],
+  "exit": 1,
+  "matches": [
+    [
+      "27",
+      "gbench --doctor --evals safety"
+    ],
+    [
+      "28",
+      "gbench --doctor --evals audio"
+    ],
+    [
+      "29",
+      "gbench --doctor --evals pt"
+    ],
+    [
+      "30",
+      "gbench --doctor --evals all"
+    ]
+  ],
+  "sha256": {
+    "tests/test_shard_harness_suites.py": "4cc2b5a8de6322e2e4544db859afefe6696691816819bbea79a1df688519b84f",
+    "tests/test_shard_agentic_suites.py": "ee44ee6871fe1c4c717eb609733623effcccd354ed1d26165eccc2a87eaaacd7",
+    "docs/smoke.md": "3308f882587af9c9c00c553f687b9a6f1bac89f1d687bd7710a9304031a91422",
+    "gbench/cli.py": "9418d7b9502586a492a2274fc3927c74d98a907f32b320a958650090625fdaca",
+    "gbench/doctor.py": "6230191cad4d21ab37b54f1c2657d653f5257d33f47c2c6e3acd1022e07beb59"
+  },
+  "markdown_count": 173,
+  "rev": "c6740f09968238a8fd6b0b0f3042463a9e4f8e7e"
+}

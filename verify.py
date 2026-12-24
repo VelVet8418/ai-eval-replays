@@ -405,6 +405,17 @@ def followups():
     check(all(newer["hosts"][os_name]["before"] == prior[os_name] for os_name in ("Windows", "Linux")),
           "reused original doctor observations")
     print("Doctor    Two revisions per host. Core-only exit 1 to 0. Source tests 16/16 and installed tests 15/16.")
+    isolation = "checks/doctor/metadata/isolation"
+    check(b"6 layouts, 24 probes" in command(isolation, "verify.py"), "installed fixtures")
+    check(b"153 ordered entries" in command(isolation, "docs.py"), "doctor suite names")
+    check(b"13 dependency and 24 documentation edits" in command(isolation, "test_offline.py"),
+          "doctor controls")
+    check(b"Doctor tests 16/16. Rejected 7 edits." in command(isolation, "revision.py"),
+          "doctor guide and scanner combinations")
+    print("Doctor    Six layouts, 24 probes, 44 rejected edits and 153 ordered entries on two hosts.")
+    check(b"216, 235 and 236" in command("gbench/merged", "verify.py"), "merged gbench cases")
+    check(b"Rejected 16 edits" in command("gbench/merged", "test_offline.py"), "gbench controls")
+    print("gbench    Three merged PRs, eight CI jobs and 216, 235 and 236 passing cases per host.")
     stream = json.loads(command("gemini/receiver", "replay.py"))
     check(len(stream) == 12 and stream == data("gemini/receiver/results.json"), "receiver records")
     check([r["sent"] for r in stream if r["case"] == "receive_error"] ==
