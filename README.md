@@ -4,7 +4,7 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
-**December 24 update** · [Two submitted fixes and nine independent reviews with reproductions](checks/) · [Interactive MLE-Bench seed assembly](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [288 model replies in six answer formats](checks/answers/)
+**December 24 update** · [Two submitted fixes and ten independent comments with reproductions](checks/) · [Interactive MLE-Bench seed assembly](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [288 model replies in six answer formats](checks/answers/)
 
 The [Kimi PR author updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075) after a paired punctuation report. All 12,960 previous differences disappeared on [both hosts](checks/kimi-fix/). A [fellow contributor reproduced a GPT-OSS regression](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) where a final period changes an answer from D to A.
 
@@ -45,7 +45,7 @@ The two new patches are independent of the submitted exit-status fix. [Combined 
 | [DeepSeek TileKernels #60](https://github.com/deepseek-ai/TileKernels/pull/60) | [Use the recorded timing in the warning](checks/tile/). Disagreements fell from 582 to zero in 2,688 threshold cases. Also verified in 66 pytest sessions per host with simulated accelerator imports. |
 | [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-8020162819) | [Initial review](https://github.com/openai/mle-bench/pull/169#issuecomment-7984185781) and [author's replication](https://github.com/openai/mle-bench/pull/169#issuecomment-8019405853). The [extended study](mle/assembly/) checks 21 public reports and all 531,441 synthetic matrices. |
 
-The JSONL change merged in #142. The histogram proposal is a separate PR. See [all nine public observations](checks/) for the other contributions and their scope. Follow the linked threads for current review status.
+The JSONL change merged in #142. The histogram proposal is a separate PR. See [all ten public observations](checks/) for the other contributions and their scope. Follow the linked threads for current review status.
 
 ## Beyond the submitted changes
 
@@ -75,7 +75,7 @@ The JSONL change merged in #142. The histogram proposal is a separate PR. See [a
 
 ## Check the records
 
-Download the source ZIP or clone the repository. From its root, run Python 3.10+ with Git on PATH.
+Download the source ZIP or clone the repository. From its root, run Python 3.10+ with Git 2.28+ on PATH.
 
 ~~~sh
 python -I -B -S -X utf8 verify.py
@@ -89,7 +89,7 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 ## 中文摘要
 
-12 月 24 日更新了[两份修复与九条实测反馈](checks/)。DeepMind gbench #165 处理异常计数，DeepSeek TileKernels #60 让耗时警告与记录一致。Kimi 作者已提交修复，[全角标点复测](checks/kimi-fix/)从 1,440 提高至 14,400 项正确。另一位贡献者也复现了 GPT-OSS 的句末标点问题。可在[交互页](https://velvet8418.github.io/ai-eval-replays/mle/assembly/)改变缺行位置，观察 MLE-Bench 均值和标准误，或查看[智谱 288 条实测](checks/answers/)中格式对评分的影响。
+12 月 24 日更新了[两份修复与十条实测反馈](checks/)。DeepMind gbench #165 处理异常计数，DeepSeek TileKernels #60 让耗时警告与记录一致。Kimi 作者已提交修复，[全角标点复测](checks/kimi-fix/)从 1,440 提高至 14,400 项正确。另一位贡献者也复现了 GPT-OSS 的句末标点问题。可在[交互页](https://velvet8418.github.io/ai-eval-replays/mle/assembly/)改变缺行位置，观察 MLE-Bench 均值和标准误，或查看[智谱 288 条实测](checks/answers/)中格式对评分的影响。
 
 [在线查看十项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
 

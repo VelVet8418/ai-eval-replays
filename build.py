@@ -510,7 +510,7 @@ function publicWork(){
   const a=link(title,'');a.href=url;
   if(i===3)a.textContent=tr('MLE-Bench #169 check ↗','MLE-Bench #169 复核 ↗');
   if(i===2)a.textContent=tr('gbench #142 merged ↗','gbench #142 已合并 ↗');
-  if(i===6)a.textContent=tr('Nine review notes ↗','九条实测反馈 ↗');
+  if(i===6)a.textContent=tr('Ten review notes ↗','十条实测反馈 ↗');
   if(i===7)a.textContent=tr('Try the seed matrix ↗','试算缺行与补零 ↗');
   return a
  }));

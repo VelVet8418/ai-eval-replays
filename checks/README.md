@@ -1,6 +1,6 @@
 # Reproducing changes across Windows and Linux
 
-Two upstream fixes and nine independent comments have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
+Two proposed fixes and ten independent comments have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
 
 ## Submitted patches
 
@@ -19,6 +19,7 @@ Two upstream fixes and nine independent comments have a public record below. **T
 | [Anthropic Claude Agent SDK #1691](https://github.com/anthropics/claude-agent-sdk-python/pull/1691#issuecomment-8020857367) | The PR handled [eight real Windows conversion errors](timestamps/). All 13 Linux local results and 13 explicit UTC controls on each host stayed unchanged. |
 | [Microsoft ONNX Runtime #34820](https://github.com/microsoft/onnxruntime/pull/34820#issuecomment-8020420260) | [Symbolic shape matches](gathernd/) rose from 360 to 600 out of 600 models. All CPU values matched NumPy. Only the Python shape method was swapped. |
 | [Microsoft Qlib #2388](https://github.com/microsoft/qlib/pull/2388#issuecomment-8022046407) | [284 of 1,100 cases](qlib/) paired a peak with an earlier date on both main and the PR. A separate control kept the 936 flags and magnitudes. This predates the PR. |
+| [DeepSeek DeepEP #864](https://github.com/deepseek-ai/DeepEP/pull/864#issuecomment-8022933357) | [131,072 CPU comparisons](deepep/) found 60,464 mismatches on the base and zero on the head. Even without masks, ignoring local traffic could add a row in a single logical domain. No bandwidth measurement. |
 | [DeepSeek DeepInfer #424](https://github.com/deepseek-ai/DeepInfer/pull/424#issuecomment-8020422874) | On a [49,152-case grid](parsers/), layout differences from exact arithmetic dropped from 1,379 to 12. The initial height bound still loses a patch for an input of 3,042 × 1,083. |
 | [Kimi Vendor Verifier #40](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020425172) | [ASCII and fullwidth pairs](parsers/) diverged on 12,960 cases. The [author's fix](kimi-fix/) closed that gap. All 720 bare-letter controls still passed. |
 | [Z.ai GLM-V #299](https://github.com/zai-org/GLM-V/pull/299#issuecomment-8020857207) | [540 malformed underscore variants](parsers/chart/) received full credit. Whether these strings are valid input needs a format decision. |
@@ -44,6 +45,6 @@ Count a fixture once across hosts. The synthetic cases target specific branches.
 
 ## 中文摘要
 
-两份修复已提交，另有九处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。Qlib 的日期问题在主线已经存在，作为独立后续记录。讨论中的复现、作者修复和主线合并分别记录。
+两份修复已提交，另有十处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。Qlib 的日期问题在主线已经存在，作为独立后续记录。讨论中的复现、作者修复和主线合并分别记录。
 
 288 条模型输出在两台机器上复评，同一份回答只计一次。另有 xAI 分块、Gemini 音频队列和 gbench 环境检查三项探索，适用条件见各目录。
