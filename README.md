@@ -6,6 +6,10 @@ When can an automated run look successful while its result is missing or incompl
 
 For offline access to the seed matrix, ranking and routing pages, [download the complete ZIP](https://github.com/VelVet8418/ai-eval-replays/archive/refs/heads/main.zip) and extract it. The single HTML file contains the ten-study explorer only.
 
+[Download the v0.4.0 release](https://github.com/VelVet8418/ai-eval-replays/releases/tag/v0.4.0) for the fixed snapshot, SHA-256 checksums, the Linux 3FS retry experiment and the two-host xAI SDK supplement.
+
+**After v0.4.0** · The [Optax author](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8035260274) changed the scheduler and added a regression test. [Replaying 448 cases](checks/plateau/revision/) on Windows and Linux confirmed that all 16 regressions from the earlier PR disappeared. A separate set of threshold probes shows where rounding still changes a learning rate decision.
+
 **Explore the evidence** · [Which of two groups leads when a report is missing?](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/) · [Two errors that cancel in DeepEP](https://velvet8418.github.io/ai-eval-replays/checks/deepep/orders/) · [GLM-V after the author’s update](checks/parsers/chart/revision/) · [A gbench timer diagnostic](gbench/clock/)
 
 **December 24 update** · [Four submissions and eleven independent review notes with reproductions](checks/) · [Interactive MLE-Bench seed assembly](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [gbench doctor before and after the author’s fix](checks/doctor/metadata/revision/) · [288 model replies in six answer formats](checks/answers/)
@@ -101,6 +105,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+[固定版 v0.4.0](https://github.com/VelVet8418/ai-eval-replays/releases/tag/v0.4.0) 包含主包、3FS 与 xAI 补充包和校验值。发布后新增的 [Optax 复验](checks/plateau/revision/)单独保存在主线。作者采纳建议，旧版新增的 16 个误判全部消除。另用 1,344 个阈值邻点检查了负数指标的舍入。
 
 [Claude Agent SDK #1691](checks/timestamps/sdk/) 在 Windows 和 Linux 分别用四个代码版本做对照。修订版的两个测试文件在两端均通过 188/188。用同样的三项新增回归测试对比，通过数从 1 项增至 3 项。首条日期无效、下一条有效时，精简读取和内存摘要对创建时间的处理原本就有区别。
 

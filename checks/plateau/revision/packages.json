@@ -1,0 +1,1316 @@
+{
+ "base": {
+  "backend": "cpu",
+  "files_sha256": "522c7f303c70684c3de5c1a9ca26e6f9b4c8c012f5232309a40aeba71b950e78",
+  "host_hashes": {
+   "Linux": "305b211089668da16d4dd1d591d6b0d637e95da9c0ee10ff964dc85ca370c146",
+   "Windows": "305b211089668da16d4dd1d591d6b0d637e95da9c0ee10ff964dc85ca370c146"
+  },
+  "jax": "0.12.2",
+  "local_modules": 74,
+  "module_sha256": "7a9aa20ae0aa63bbae1aac93f7247cc75667d7be99fdf05e9790691fd2048f29",
+  "optax": "0.2.10.dev",
+  "python": "3.12.4",
+  "rev": "c285edbf5f66c6a99758dda3e8a75513b6dd1cc5",
+  "rows": [
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.9999,
+    "x64": false
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.9999,
+    "x64": false
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     "inf",
+     0.25,
+     0.25
+    ],
+    "initial": [
+     "inf",
+     0.5,
+     0.5
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.99999999,
+    "x64": false
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     "inf",
+     0.25,
+     0.25
+    ],
+    "initial": [
+     "inf",
+     0.5,
+     0.5
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.99999999,
+    "x64": false
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.9999,
+    "x64": true
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.9999,
+    "x64": true
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     "inf",
+     0.25,
+     0.25
+    ],
+    "initial": [
+     "inf",
+     0.5,
+     0.5
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.99999999,
+    "x64": true
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     "inf",
+     0.25,
+     0.25
+    ],
+    "initial": [
+     "inf",
+     0.5,
+     0.5
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.99999999,
+    "x64": true
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   }
+  ],
+  "tree": "d78a8206e3ff842cda903566fe709e987acebc20",
+  "verified_blobs": 132
+ },
+ "head": {
+  "backend": "cpu",
+  "files_sha256": "1799d0bc85be13ecaec6128c29dd0e5d0254cb306699b2a5caa0368ebbc32d4f",
+  "host_hashes": {
+   "Linux": "4fe808eec6def0befbc9735a54f208b478781a2ec49ab0754bb57ae4eb5ee6ff",
+   "Windows": "4fe808eec6def0befbc9735a54f208b478781a2ec49ab0754bb57ae4eb5ee6ff"
+  },
+  "jax": "0.12.2",
+  "local_modules": 74,
+  "module_sha256": "512dd093be998859c4624d739068892946bddda483a457910b00452c7112b369",
+  "optax": "0.2.10.dev",
+  "python": "3.12.4",
+  "rev": "595277a9c83fedf8e3ed244c575c6241f89358a0",
+  "rows": [
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.9999,
+    "x64": false
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.9999,
+    "x64": false
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.99999999,
+    "x64": false
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.99999999,
+    "x64": false
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.3125,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.9999,
+    "x64": true
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.9999,
+    "x64": true
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.99999999,
+    "x64": true
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.99999999,
+    "x64": true
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   }
+  ],
+  "tree": "1d5926eb13a70e9e092462570967dc94c01b26f3",
+  "verified_blobs": 132
+ },
+ "updated": {
+  "backend": "cpu",
+  "files_sha256": "4b4a0f33923d50dc20a89dd2c6fa76d60c59dccf1787372b8fd2509876931974",
+  "host_hashes": {
+   "Linux": "2250b7cc460cedeef76811c51e3be37000735c18bdc575582152b900bc6f1ae5",
+   "Windows": "2250b7cc460cedeef76811c51e3be37000735c18bdc575582152b900bc6f1ae5"
+  },
+  "jax": "0.12.2",
+  "local_modules": 74,
+  "module_sha256": "a6a3eb0698d9af3bdb8af01a8acbe628e9e8bdac01455dd1636539c5edd0f1c3",
+  "optax": "0.2.10.dev",
+  "python": "3.12.4",
+  "rev": "b93a2528a55f33c4f22372d5071d9a203c3d0a36",
+  "rows": [
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.9999,
+    "x64": false
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.9999,
+    "x64": false
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.99999999,
+    "x64": false
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.99999999,
+    "x64": false
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": false
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "bf16_boundary",
+    "dtype": "bfloat16",
+    "final": [
+     -3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -3.3125
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.9999,
+    "x64": true
+   },
+   {
+    "case": "fp16_fixed",
+    "dtype": "float16",
+    "final": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.9999,
+    "x64": true
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "direct",
+    "rtol": 0.99999999,
+    "x64": true
+   },
+   {
+    "case": "fp16_extreme",
+    "dtype": "float16",
+    "final": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     1,
+     0
+    ],
+    "mode": "jit",
+    "rtol": 0.99999999,
+    "x64": true
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_negative",
+    "dtype": "bfloat16",
+    "final": [
+     -4.0,
+     1.0,
+     1.0
+    ],
+    "initial": [
+     -3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     -3,
+     -4
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "direct",
+    "rtol": 0.1,
+    "x64": true
+   },
+   {
+    "case": "ordinary_positive",
+    "dtype": "float16",
+    "final": [
+     3.0,
+     0.5,
+     0.5
+    ],
+    "initial": [
+     3.0,
+     1.0,
+     1.0
+    ],
+    "metrics": [
+     3,
+     2.75
+    ],
+    "mode": "jit",
+    "rtol": 0.1,
+    "x64": true
+   }
+  ],
+  "tree": "b66bf0a44929e7307fe363fd9fddcb936707c1d5",
+  "verified_blobs": 132
+ }
+}

@@ -24,7 +24,7 @@ These additional studies have no new upstream submission here. [Testing #165 wit
 | [OpenAI MLE-Bench #169](https://github.com/openai/mle-bench/pull/169#issuecomment-8020162819) | [21 public reports](../mle/assembly/) give two E02 results depending on file order. With the original paths both treatments give 62%. The [interactive matrix](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) explores a missing row versus a recorded failure. |
 | [OpenAI GPT-OSS #319](https://github.com/openai/gpt-oss/pull/319#issuecomment-8020857349) | [432 of 576 pairs](abcd/) switched to a rejected letter after a terminal mark. [The author revised the pattern](https://github.com/openai/gpt-oss/pull/319#issuecomment-8029512162). [Both hosts reproduced the fix](abcd/revision/) for all 432 cases. [384 new responses](abcd/revision/wording/) show a difference under one prescribed rejection layout. Standard and free-worded prompts each had zero changed decisions. |
 | [Google DeepMind gbench #145](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8027025317) | [Full wheel installs](doctor/metadata/WHOLE.md) passed `uv pip check` on both hosts. The doctor exited 1 when an optional extra was absent and 0 after adding that one package. A compound marker made the installed check select 11 requirements for a 10-dependency core. [After the PR author’s fix](doctor/metadata/revision/), the core-only CLI returned 0 on both hosts. |
-| [Google DeepMind Optax #1950](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8020857192) | [448 cases](plateau/) revealed 154 corrections and 16 regressions. A positive float16 metric falling from 1 to 0 can halve the scale too early. |
+| [Google DeepMind Optax #1950](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8020857192) | [The initial check](plateau/) found 154 corrections and 16 regressions. [The author revised the threshold](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8035260274). The [replay of b93a252](plateau/revision/) retained all 154 corrections and fixed those 16. A separate sweep isolates rounding when the metric is negative. |
 | [Anthropic Claude Agent SDK #1691](https://github.com/anthropics/claude-agent-sdk-python/pull/1691#issuecomment-8020857367) | The PR handled [eight real Windows conversion errors](timestamps/). All 13 Linux local results and 13 explicit UTC controls on each host stayed unchanged. [The SDK and its two session test files](timestamps/sdk/) passed 188/188 at the PR revision on each host. The same three new tests went from 1/3 to 3/3. |
 | [Microsoft ONNX Runtime #34820](https://github.com/microsoft/onnxruntime/pull/34820#issuecomment-8020420260) | [Symbolic shape matches](gathernd/) rose from 360 to 600 out of 600 models. All CPU values matched NumPy. Only the Python shape method was swapped. |
 | [Microsoft Qlib #2388](https://github.com/microsoft/qlib/pull/2388#issuecomment-8022046407) | [284 of 1,100 cases](qlib/) paired a peak with an earlier date on both main and the PR. A separate control kept the 936 flags and magnitudes. This predates the PR. |
@@ -46,6 +46,7 @@ From the repository root, run the following offline check. The root [verify.py](
 
 ~~~sh
 python -I -B -S -X utf8 checks/verify.py
+python -I -B -S -X utf8 checks/plateau/revision/verify.py
 ~~~
 
 [Platform records](platforms.json) and [additional comparisons](independent.json) identify matching observations and documented OS differences. Hashes cover parsed JSON serialized with Python's default `json.dumps(value, sort_keys=True).encode()`, or the exact bytes for doctor and Qlib. Each script identifies its input. Use separate environments for native reruns because the pinned dependencies differ. Recounting saved observations does not call a model or re-run the entire upstream test suite.
@@ -53,6 +54,8 @@ python -I -B -S -X utf8 checks/verify.py
 Count a fixture once across hosts. The synthetic cases target specific branches. They do not estimate production frequencies or model quality. These independent checks used OpenAI Codex. [Sources and changes](../NOTICE.md).
 
 ## 中文摘要
+
+[Optax 作者采纳了正数用例](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8035260274)，并在修订中补了回归测试。两端的[固定样例与阈值邻点](plateau/revision/)分开复核。原先的 16 个新增误判全部消除，另有一组负数输入揭示了中间舍入的问题。
 
 四份独立改动已提交，另有十一处在其他作者的 PR 下提供实测。Kimi 作者根据反馈更新了解析器，双端复验的全角差异从 12,960 降至 0。GPT-OSS 的句号问题已获另一位参与者独立复现。智谱 GLM-V 作者更新下划线规则后，双端复验的原有 540 对输入都转入回退分支。Qlib 的日期问题在主线已经存在，已在 #2454 独立提交修复。gbench #173 是单独的测试改动。[#145 的完整安装对照](doctor/metadata/WHOLE.md)显示，旧版在未启用可选功能时多选了一项。[原作者修改后](doctor/metadata/revision/)，两端都只选中 10 项，诊断通过。讨论中的复现、作者修复和主线合并分别记录。
 

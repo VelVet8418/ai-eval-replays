@@ -478,6 +478,13 @@ def main():
     print("Checks    Eight initial replays, 252 audio traces, 36 doctor scenarios and 144 stream prefixes.")
     print("Checks    12,960 Kimi fixes, 288 answers, 284 corrected dates, 2,688 timings and 66 sessions per host.")
     print("GLM-V     Checked three chart revisions on 849 cases, including 540 restored fallbacks.")
+    plateau = "checks/plateau/revision"
+    check(command(plateau, "verify.py").strip() ==
+          b"Optax on both CPUs: 446/448 original, 14/14 focused, 1162/1344 threshold probes.",
+          "revised Optax scheduler")
+    check(b"17 mutation cases rejected. Both generators agree on 1,344 coordinates."
+          in command(plateau, "test_offline.py"), "Optax negative controls")
+    print("Optax     16 regressions resolved on the 448 original rows. Rechecked 1,344 threshold probes.")
     followups()
     shell = command("3fs/shell", "verify.py")
     check(b"9 shell outcomes, 3 preserved matrices" in shell, "placement shell control flow")

@@ -2,13 +2,15 @@
 
 This is an independent, AI-assisted numerical check of [google-deepmind/optax#1950](https://github.com/google-deepmind/optax/pull/1950) on 2026-12-24. OpenAI Codex assisted with experiment design, code and analysis. The repository snapshots retain their original copyright notices and Apache 2.0 license.
 
-## Finding
+[After the author's revision](revision/) all 16 newly introduced misses disappeared on the original matrix. A separate set of 1,344 probes checks how the new arithmetic behaves near a decision boundary. The results below describe the earlier head **595277a**.
+
+## Finding at 595277a
 
 A positive metric can trigger a premature learning rate cut. Use a float16 parameter and unit update, patience 1, factor 0.5, rtol 0.9999, atol 0, and two float16 metrics 1 then 0. Both metrics are exactly representable. On both Windows and Linux CPUs, the base recorded best 0 and scale 1. The PR recorded best 1 and scale 0.5, both directly and under JIT. The new expression multiplies a weak Python scalar by a float16 array. The effective multiplier rounds to 1, so the threshold becomes zero. The previous positive expression evaluates 1 - rtol before multiplying.
 
 A second probe checks the opposite direction. With float32, rtol 0.9 and metrics 3 then 0.3, the actual second value is 0.30000001192092896. The strict improvement test fails in exact arithmetic. The base cut the scale to 0.5. The head accepted the rounded value as an improvement and kept scale 1.
 
-## Windows and Linux CPU results
+## Windows and Linux CPU results at 595277a
 
 All 448 rows matched on CPython 3.12.4 with JAX 0.12.2, x64 enabled, and the CPU backend. Each condition is counted once across hosts. The [recorded cross-check](../independent.json) stores a shared digest of the row list.
 
