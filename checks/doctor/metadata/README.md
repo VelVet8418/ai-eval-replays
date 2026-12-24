@@ -1,5 +1,7 @@
 # gbench doctor — dependency metadata and version boundaries
 
+**Merged on December 24, 2026** · [We rebuilt Jass-pvt’s merged change](merged/) on Windows and Linux. All 20 diagnostic commands passed. The earlier snapshots below document the original installation failure.
+
 An offline study of [google-deepmind/gbench #145](https://github.com/google-deepmind/gbench/pull/145) at [52a0e43](https://github.com/google-deepmind/gbench/blob/52a0e4310a22c6a943dd055ebacbc84b39531984/gbench/doctor.py). The PR was open when checked on 2026-12-24. [The maintainer](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8010793431) asked to land it before considering separate version-checking work. No changes to the PR are proposed here. Presence checking is the scope of this snapshot.
 
 **Update at [c6740f0](revision/).** The PR author's new filter selected ten requirements from the same 65 declarations. Both installed CLIs passed with core dependencies alone. All observations below refer to the original 52a0e43 experiment.

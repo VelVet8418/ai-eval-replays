@@ -12,6 +12,8 @@ For offline access to the seed matrix, ranking and routing pages, [download the 
 
 **After v0.4.0** · The [Optax author](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8035260274) changed the scheduler and added a regression test. [Replaying 448 cases](checks/plateau/revision/) on Windows and Linux confirmed that all 16 regressions from the earlier PR disappeared. A separate set of threshold probes shows where rounding still changes a learning rate decision.
 
+**Independent verification** · Jass-pvt’s [gbench #145](checks/doctor/metadata/merged/) merged after the optional dependency fix. We reported the installed-wheel failure and checked the merged code on both systems. All 20 CLI diagnostics passed.
+
 **Explore the evidence** · [Which of two groups leads when a report is missing?](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/) · [Two errors that cancel in DeepEP](https://velvet8418.github.io/ai-eval-replays/checks/deepep/orders/) · [GLM-V after the author’s update](checks/parsers/chart/revision/) · [A gbench timer diagnostic](gbench/clock/)
 
 **December 24 update** · [Four submissions and eleven independent review notes with reproductions](checks/) · [Interactive MLE-Bench seed assembly](https://velvet8418.github.io/ai-eval-replays/mle/assembly/) · [gbench doctor before and after the author’s fix](checks/doctor/metadata/revision/) · [288 model replies in six answer formats](checks/answers/)
@@ -110,7 +112,7 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 ## 中文摘要
 
-**已合入 4 份 PR**　Google DeepMind gbench 的 [#142、#165、#173](gbench/merged/) 分别覆盖 Windows 换行、异常直方图计数和计时测试。Google Gemini Cookbook [#1700](https://github.com/google-gemini/cookbook/pull/1700) 修复音频命令的错误退出。另在 [gbench #145](checks/doctor/metadata/isolation/) 复核了其他作者的修订。项目成员已在评审中[确认安装包的复现案例](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8037207740)。
+**已合入 4 份 PR**　Google DeepMind gbench 的 [#142、#165、#173](gbench/merged/) 分别覆盖 Windows 换行、异常直方图计数和计时测试。Google Gemini Cookbook [#1700](https://github.com/google-gemini/cookbook/pull/1700) 修复音频命令的错误退出。另由 Jass-pvt 提交的 [gbench #145 已合入](checks/doctor/metadata/merged/)。我们提供了安装复现，合入后双端 20 次诊断均通过。项目成员已在评审中[确认安装包的复现案例](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8037207740)。
 
 [固定版 v0.4.0](https://github.com/VelVet8418/ai-eval-replays/releases/tag/v0.4.0) 包含主包、3FS 与 xAI 补充包和校验值。发布后新增的 [Optax 复验](checks/plateau/revision/)单独保存在主线。作者采纳建议，旧版新增的 16 个误判全部消除。另用 1,344 个阈值邻点检查了负数指标的舍入。
 

@@ -413,6 +413,14 @@ def followups():
     check(b"Doctor tests 16/16. Rejected 7 edits." in command(isolation, "revision.py"),
           "doctor guide and scanner combinations")
     print("Doctor    Six layouts, 24 probes, 44 rejected edits and 153 ordered entries on two hosts.")
+    merged = "checks/doctor/metadata/merged"
+    check(command(merged, "verify.py") ==
+          b"Merged doctor: 20/20 CLI checks, 153 positions, 133 names, 16 source tests per host.\n",
+          "merged doctor results")
+    check(command(merged, "test_offline.py") ==
+          b"Rejected 41 altered records, including four matching changes in all environments.\n",
+          "merged doctor controls")
+    print("Doctor    Merged wheel passed 20 CLI checks. Verified 153 positions, 133 names and 16 source tests per host.")
     check(b"216, 235 and 236" in command("gbench/merged", "verify.py"), "merged gbench cases")
     check(b"Rejected 16 edits" in command("gbench/merged", "test_offline.py"), "gbench controls")
     print("gbench    Three merged PRs, eight CI jobs and 216, 235 and 236 passing cases per host.")

@@ -17,6 +17,7 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 | How many calls would the CLI make? | `python -I -B -S -X utf8 checks/gpt-sampling/verify.py` | [384 configurations and 96 routes](checks/gpt-sampling/), with 12,736 fake calls in all. |
 | Does the date belong to the largest step? | `python -I -B -S -X utf8 checks/qlib/native/verify.py` | [5,647 wrong dates to zero](checks/qlib/native/) with 17,737 flags preserved. |
 | Does the doctor need an optional package? | `python -I -B -S -X utf8 checks/doctor/metadata/revision/verify.py` | [Both hosts pass](checks/doctor/metadata/revision/) with core dependencies after the PR author's update. |
+| Did the fix survive the merge? | `python -I -B -S -X utf8 checks/doctor/metadata/merged/verify.py` | [The merged wheel](checks/doctor/metadata/merged/) passed all 20 diagnostics. The presets list 133 distinct names. |
 | Do the two DeepSpec fixes work together? | `python -I -B -S -X utf8 deepspec/combined/verify.py` | [1, 3, 3, 5, 5 of five methods](deepspec/combined/) on the base, each PR and both local merges. Requires Git. |
 | Does a one-row cap bound Python object conversion? | `python -I -B -S -X utf8 deepspec/parquet/verify.py` | [Three readers on LBPP](deepspec/parquet/) with 501 checks per host and 2,592 measured conversions. |
 | Can the gbench changes be combined? | `python -I -B -S -X utf8 gbench/compat/verify.py` | [48 and 50 selected tests](gbench/compat/) on each host. |
@@ -56,7 +57,7 @@ A second exercise found four altered records that passed individual checks. Two 
 
 ## 中文使用说明
 
-先完整解压，在根目录打开终端。运行 `python --version` 确认版本至少为 3.11。若系统默认版本偏低，可将命令中的 `python` 换成已安装的 Windows `py -3.12` 或 Linux `python3.12`。首表的七条命令只用 Python 标准库。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
+先完整解压，在根目录打开终端。运行 `python --version` 确认版本至少为 3.11。若系统默认版本偏低，可将命令中的 `python` 换成已安装的 Windows `py -3.12` 或 Linux `python3.12`。首表列出 14 个独立入口。核对 DeepSpec 两份修复的组合还需要 Git，其余入口可按左栏的问题直接选用。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
 
 上方 [GPT-OSS](checks/abcd/revision/) 与 [DeepInfer](checks/parsers/rounding/) 两条带 `--fetch` 的命令会下载固定版本的 5 个或 4 个缺失文件，并校验每份文件的 SHA-256。去掉这个选项后即可离线复测。GPT-OSS 应显示 A → D 和 0 → 48。DeepInfer 应显示 1,379 → 12 和 278 个布局差异。修改过的输入会触发报错，工具不会覆盖已有文件。
 
