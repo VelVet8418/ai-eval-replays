@@ -1,0 +1,100 @@
+{
+  "B_with_3D_rendering": {
+    "U+002E": [
+      "C",
+      "B"
+    ],
+    "U+003A": [
+      "C",
+      "B"
+    ],
+    "U+FF0E": [
+      "C",
+      "C"
+    ],
+    "U+FF1A": [
+      "C",
+      "C"
+    ]
+  },
+  "outputs": {
+    "28399351e21dfb5ed94d509c7fb1874b1fea7d20": {
+      "by_condition": {
+        "ascii": {
+          "correct": 1440,
+          "n": 14400
+        },
+        "bare": {
+          "correct": 720,
+          "n": 720
+        },
+        "distinct_letter": {
+          "correct": 0,
+          "n": 12960
+        },
+        "fullwidth": {
+          "correct": 1440,
+          "n": 14400
+        },
+        "letter_overlap": {
+          "correct": 1440,
+          "n": 1440
+        },
+        "plain_text_ascii": {
+          "correct": 3600,
+          "n": 3600
+        },
+        "plain_text_fullwidth": {
+          "correct": 3600,
+          "n": 3600
+        }
+      },
+      "paired": {
+        "ascii_only": 0,
+        "both": 1440,
+        "fullwidth_only": 0,
+        "n": 14400,
+        "neither": 12960
+      }
+    },
+    "64679df4d160c1920b343410079859cf8eb04e8b": {
+      "by_condition": {
+        "ascii": {
+          "correct": 14400,
+          "n": 14400
+        },
+        "bare": {
+          "correct": 720,
+          "n": 720
+        },
+        "distinct_letter": {
+          "correct": 0,
+          "n": 12960
+        },
+        "fullwidth": {
+          "correct": 1440,
+          "n": 14400
+        },
+        "letter_overlap": {
+          "correct": 1440,
+          "n": 1440
+        },
+        "plain_text_ascii": {
+          "correct": 3600,
+          "n": 3600
+        },
+        "plain_text_fullwidth": {
+          "correct": 3600,
+          "n": 3600
+        }
+      },
+      "paired": {
+        "ascii_only": 12960,
+        "both": 1440,
+        "fullwidth_only": 0,
+        "n": 14400,
+        "neither": 0
+      }
+    }
+  }
+}

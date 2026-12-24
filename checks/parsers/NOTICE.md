@@ -1,0 +1,8 @@
+# Sources and attribution
+
+These independent checks and notes were prepared using OpenAI Codex. They have no official affiliation with either project. The checkers operate on user-supplied files and verify SHA-256 before extracting the selected definitions. The recorded JSON contains synthetic test results. The upstream modules are excluded from this bundle.
+
+- [DeepInfer](https://github.com/deepseek-ai/DeepInfer/pull/424) by DeepSeek and contributors, [Apache License 2.0](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/LICENSE). The geometry being tested is defined in [image_processor.py](https://github.com/deepseek-ai/DeepInfer/blob/4e00dd970360598045b2b04e6b036fda41e64f7b/deepinfer/ve/processor/image_processor.py).
+- [Kimi Vendor Verifier](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40), Copyright (c) 2026 Moonshot AI, [MIT License](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/blob/28399351e21dfb5ed94d509c7fb1874b1fea7d20/LICENSE). The parser is defined in [mmmu_pro_vision.py](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/blob/64679df4d160c1920b343410079859cf8eb04e8b/mmmu_pro_vision.py). Credit to [passionworkeer](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8011266796) for the ASCII suffix cases and the [PR author](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8013695144) for the follow-up fix. This replay changes the separator while holding the response text fixed.
+
+The [reproduction instructions](README.md) link to the precise source revisions. Keep the downloaded files outside any published results and consult the linked licenses before redistributing upstream material.

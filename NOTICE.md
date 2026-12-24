@@ -1,5 +1,7 @@
 # Sources and changes
 
+- [Independent CPU checks](checks/) include two pinned Microsoft ONNX Runtime source snapshots and an adapted method under [MIT](checks/gathernd/ONNXRUNTIME-LICENSE). The [DeepInfer and Kimi notes](checks/parsers/NOTICE.md) and [GLM-V sources](checks/parsers/chart/) link to upstream terms. Their source files are supplied separately by the reader.
+
 - [Updated gbench replay](gbench/itl/) at [40cbfde8](https://github.com/google-deepmind/gbench/tree/40cbfde81db9009ffd22c18804799c86faefae25). The independent 2026 patch rejects non-finite ITL counts, updates the stress methodology version and adds tests. The probe uses the project's local HTTP stub. [Upstream notices](https://github.com/google-deepmind/gbench/blob/40cbfde81db9009ffd22c18804799c86faefae25/NOTICE) and [Apache 2.0](licenses/Apache-2.0.txt).
 
 Independent, AI-assisted experiments. Project names identify the code studied. No project affiliation or endorsement is implied. Results dated 2026-12-23 use synthetic inputs unless a study identifies a public source. None of the candidate diffs here is an assertion of upstream acceptance.

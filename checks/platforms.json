@@ -1,0 +1,54 @@
+{
+  "matched_sha256": {
+    "chart": "e8c9f16ca658981c8a14933c139f19562b7259e2be4c18f1414216b5bdb414ac",
+    "deep_resize": "55212c100440e1e1db09c487f1233e5e04f2866e384941bc0900f8c5cc5fe16c",
+    "gathernd_rows": "2ee905a9a7f40949649922be653023579e736066c6df00d9fd78e63512509834",
+    "kimi_punctuation": "70006d5669ccc9b12d31c9f48539d2227e9696a1207b65f46fd87def2694f9f9"
+  },
+  "onnx_linux": {
+    "cases_basepass_headpass": {
+      "0": [
+        180,
+        180,
+        180
+      ],
+      "1": [
+        120,
+        0,
+        120
+      ],
+      "2": [
+        72,
+        0,
+        72
+      ],
+      "3": [
+        36,
+        0,
+        36
+      ],
+      "4": [
+        12,
+        0,
+        12
+      ],
+      "None": [
+        180,
+        180,
+        180
+      ]
+    },
+    "numpy": "2.5.5",
+    "onnx": "1.24.0",
+    "ort": "1.32.0",
+    "os": "Linux",
+    "python": "3.12.4",
+    "sympy": "1.13.1",
+    "total": 600
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "python": "3.12.4"
+}

@@ -1,0 +1,102 @@
+{
+  "base": {
+    "decimal": {
+      "fallback": 1
+    },
+    "doubled_prediction": {
+      "fallback": 90
+    },
+    "doubled_reference": {
+      "fallback": 90
+    },
+    "exact": {
+      "1.0": 1
+    },
+    "expression": {
+      "fallback": 1
+    },
+    "grouped": {
+      "fallback": 1
+    },
+    "label": {
+      "fallback": 1
+    },
+    "leading_prediction": {
+      "fallback": 90
+    },
+    "leading_reference": {
+      "fallback": 90
+    },
+    "no_year_question": {
+      "fallback": 1
+    },
+    "nonfinite": {
+      "fallback": 1
+    },
+    "outside": {
+      "fallback": 1
+    },
+    "tolerance": {
+      "fallback": 1
+    },
+    "trailing_prediction": {
+      "fallback": 90
+    },
+    "trailing_reference": {
+      "fallback": 90
+    },
+    "year": {
+      "fallback": 1
+    }
+  },
+  "pr": {
+    "decimal": {
+      "1.0": 1
+    },
+    "doubled_prediction": {
+      "1.0": 90
+    },
+    "doubled_reference": {
+      "1.0": 90
+    },
+    "exact": {
+      "1.0": 1
+    },
+    "expression": {
+      "fallback": 1
+    },
+    "grouped": {
+      "1.0": 1
+    },
+    "label": {
+      "fallback": 1
+    },
+    "leading_prediction": {
+      "1.0": 90
+    },
+    "leading_reference": {
+      "1.0": 90
+    },
+    "no_year_question": {
+      "1.0": 1
+    },
+    "nonfinite": {
+      "fallback": 1
+    },
+    "outside": {
+      "0.0": 1
+    },
+    "tolerance": {
+      "1.0": 1
+    },
+    "trailing_prediction": {
+      "1.0": 90
+    },
+    "trailing_reference": {
+      "1.0": 90
+    },
+    "year": {
+      "0.0": 1
+    }
+  }
+}
