@@ -1,0 +1,62 @@
+{
+  "windows": [
+    {
+      "parser": "21b8bef",
+      "tests": "21b8bef",
+      "pytest": "8.4.2",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "parser": "21b8bef",
+      "tests": "07647b6",
+      "pytest": "8.4.2",
+      "passed": 26,
+      "failed": 6
+    },
+    {
+      "parser": "07647b6",
+      "tests": "21b8bef",
+      "pytest": "8.4.2",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "parser": "07647b6",
+      "tests": "07647b6",
+      "pytest": "8.4.2",
+      "passed": 32,
+      "failed": 0
+    }
+  ],
+  "linux": [
+    {
+      "parser": "21b8bef",
+      "tests": "21b8bef",
+      "pytest": "8.2.1",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "parser": "21b8bef",
+      "tests": "07647b6",
+      "pytest": "8.2.1",
+      "passed": 26,
+      "failed": 6
+    },
+    {
+      "parser": "07647b6",
+      "tests": "21b8bef",
+      "pytest": "8.2.1",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "parser": "07647b6",
+      "tests": "07647b6",
+      "pytest": "8.2.1",
+      "passed": 32,
+      "failed": 0
+    }
+  ]
+}

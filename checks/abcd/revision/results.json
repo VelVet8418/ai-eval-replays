@@ -1,0 +1,311 @@
+{
+  "existing_replies": {
+    "formats": {
+      "ascii": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "bare": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "bold": [
+        47,
+        47,
+        47,
+        47
+      ],
+      "bold_period": [
+        48,
+        48,
+        0,
+        48
+      ],
+      "fullwidth": [
+        48,
+        47,
+        48,
+        48
+      ],
+      "plain": [
+        48,
+        48,
+        48,
+        48
+      ]
+    },
+    "unique_bold_period": 12
+  },
+  "parsers": {
+    "07647b6": {
+      "added_assertions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "example": "D",
+      "formats": {
+        "comma_explanation": 192,
+        "inside": 576,
+        "inside_explanation": 576,
+        "outside": 576,
+        "outside_explanation": 576,
+        "space_explanation": 192
+      },
+      "matrix": {
+        "parentheses_answer_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 144
+        },
+        "parentheses_reason_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 144
+        },
+        "wrapped_answer_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 144
+        },
+        "wrapped_reason_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 144
+        }
+      },
+      "old_assertions": 26,
+      "old_cases": 25,
+      "prose": {
+        "inside_negated_abstentions": 0,
+        "ordinary_abstentions": 16
+      }
+    },
+    "21b8bef": {
+      "added_assertions": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "example": "A",
+      "formats": {
+        "comma_explanation": 48,
+        "inside": 0,
+        "inside_explanation": 0,
+        "outside": 144,
+        "outside_explanation": 144,
+        "space_explanation": 48
+      },
+      "matrix": {
+        "parentheses_answer_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 0
+        },
+        "parentheses_reason_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 0
+        },
+        "wrapped_answer_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 144
+        },
+        "wrapped_reason_first": {
+          "alone": 144,
+          "no_mark": 144,
+          "pairs": 144,
+          "plain": 144,
+          "terminal": 0
+        }
+      },
+      "old_assertions": 26,
+      "old_cases": 25,
+      "prose": {
+        "inside_negated_abstentions": 48,
+        "ordinary_abstentions": 16
+      }
+    }
+  },
+  "priority": {
+    "bold": {
+      "bold_incorrect": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "bold_ruled_out": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "incorrect": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "option": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "ruled_out": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "verb": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "bold_period": {
+      "bold_incorrect": [
+        0,
+        0,
+        12,
+        12
+      ],
+      "bold_ruled_out": [
+        0,
+        0,
+        12,
+        12
+      ],
+      "incorrect": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "option": [
+        0,
+        12,
+        0,
+        12
+      ],
+      "ruled_out": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "verb": [
+        0,
+        12,
+        12,
+        12
+      ]
+    },
+    "colon": {
+      "bold_incorrect": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "bold_ruled_out": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "incorrect": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "option": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "ruled_out": [
+        12,
+        0,
+        12,
+        12
+      ],
+      "verb": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "explicit": {
+      "bold_incorrect": [
+        12,
+        0,
+        12,
+        0
+      ],
+      "bold_ruled_out": [
+        12,
+        0,
+        12,
+        0
+      ],
+      "incorrect": [
+        12,
+        0,
+        12,
+        0
+      ],
+      "option": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "ruled_out": [
+        12,
+        0,
+        12,
+        0
+      ],
+      "verb": [
+        12,
+        12,
+        12,
+        12
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # When does Live Translate stop sending audio?
 
+[Cookbook #1700 merged](https://github.com/google-gemini/cookbook/commit/ea5c6bda446263bdba48d19d499cb85cc98c47ff) on December 24, 2026. The script at the merge and the reviewed head are byte-identical (11,557 bytes). The 5,551,867-byte notebook did not change between the merge parent and the merge. We retrieved the full blobs and checked the SHA-256 values against [the harness](replay.py). Below, “upstream” means the earlier comparison base and “proposed” identifies the script now in that merge.
+
 A [collaborator's test of Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700#issuecomment-8028792917) pointed out two differences worth isolating. The proposed script stops after a receive exception. The notebook still has its own implementation. This replay compares their control flow with the upstream script, using a four-chunk synthetic input.
 
 | Mock scenario | Upstream script | Proposed script | Upstream notebook |

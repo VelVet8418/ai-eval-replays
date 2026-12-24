@@ -369,6 +369,7 @@ function publicWork(){
  $('activity').replaceChildren(label,...publicLinks.map(([title,url],i)=>{
   const a=link(title,'');a.href=url;
   if(i===3)a.textContent=tr('MLE-Bench #169 check ↗','MLE-Bench #169 复核 ↗');
+  if(i===1)a.textContent=tr('Gemini #1700 merged ↗','Gemini #1700 已合并 ↗');
   if(i===2)a.textContent=tr('gbench #142 merged ↗','gbench #142 已合并 ↗');
   if(i===6)a.textContent=tr('Eleven review notes ↗','十一条实测反馈 ↗');
   if(i===7)a.textContent=tr('Try the seed matrix ↗','试算缺行与补零 ↗');

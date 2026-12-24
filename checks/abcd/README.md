@@ -1,5 +1,7 @@
 # GPT-OSS #319 · a period can change the extracted letter
 
+> **Revision update.** [The author fixed the terminal-mark example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8029512162) in `07647b6`. [See the new two-host results](revision/) for the original 576 pairs, the real response formats and a separate boundary involving negation. The comparisons below preserve the earlier snapshot.
+
 A [change to the ABCD grader](https://github.com/openai/gpt-oss/pull/319) stops a prose prefix from being taken as an answer. In a response with just one explicit answer, adding a period after a bold letter can make the parser select the option the writer ruled out.
 
 ```text

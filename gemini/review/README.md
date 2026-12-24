@@ -2,7 +2,7 @@
 
 [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) · [Cumulative change](submitted.patch) · [Nine outcomes](session.json) · [Platform records](results.json) · [Linux warning counts](watch-linux.json)
 
-A [project collaborator](https://github.com/google-gemini/cookbook/pull/1700#issuecomment-8028792917) reported macOS results and asked for a review. The [receiver experiment](../receiver/) separately compares an exception with a clean end of iteration in both scripts and the notebook.
+A [project collaborator](https://github.com/google-gemini/cookbook/pull/1700#issuecomment-8028792917) reported macOS results and asked for a review. A second collaborator [approved the change](https://github.com/google-gemini/cookbook/pull/1700#pullrequestreview-6494645842). The [merge on December 24, 2026](https://github.com/google-gemini/cookbook/commit/ea5c6bda446263bdba48d19d499cb85cc98c47ff) changed only the script. The [receiver experiment](../receiver/) separately compares an exception with a clean end of iteration in both scripts and the notebook.
 
 Six exceptions used to let the **first PR revision** finish with status zero. The [follow-up](https://github.com/google-gemini/cookbook/pull/1700/commits/bcb2e20985206ac87c1129e80a0243212f5fc08f) returns 1 on these errors. It also propagates a receive-loop exception to the task group. This check compares the first revision with the follow-up. The real decoder comparison below instead uses the upstream base and the cumulative change.
 

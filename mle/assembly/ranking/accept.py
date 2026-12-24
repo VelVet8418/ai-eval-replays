@@ -109,7 +109,8 @@ def exercise(engine, browser, oracle_rows, expected, screenshots):
             page.locator("#"+lang).click()
             assert page.locator("html").get_attribute("lang").startswith(lang)
             for key, target in (("methods", "README.md"), ("saved", "result.json"),
-                                ("audit", "verify.py"), ("reader", "reading/README.md")):
+                                ("audit", "verify.py"), ("reader", "reading/README.md"),
+                                ("fresh", "reading/confirmation/index.html")):
                 link = page.locator("#" + key)
                 assert link.is_visible() and link.get_attribute("href") == target
                 assert (ROOT / target).is_file() and link.evaluate("e => e.tabIndex >= 0")

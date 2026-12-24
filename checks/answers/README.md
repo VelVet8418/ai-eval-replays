@@ -1,5 +1,7 @@
 # Can the grader preserve a model's stated letter?
 
+> [Re-scoring the saved response formats](../abcd/revision/) with the author's `07647b6` revision recovers the selected letter on the 48 bold-period replies that the earlier parser missed. The model's choices and the number of parsed records are unchanged.
+
 One trial used 48 synthetic score tables with six requested layouts per table. In one layout, each of 48 replies contained a correct bold answer with a period and a parenthesized rejected option on the previous line. [GPT-OSS #319](../abcd/) selected the rejected option on all 48. In a different layout, [Kimi #40](../kimi-fix/) went from preserving 11 of 48 letters to all 48 after the author's fix.
 
 **One set of 288 API requests.** We sent only generated tables and formatting instructions to GLM-5.3-Flash on December 24, 2026. All 288 calls completed with HTTP 200. One output fell outside the requested layout. Of the 287 matched replies, 286 selected the right letter and 284 filled every requested field correctly. A model can name the correct option and give the wrong letter. The updated Kimi parser preserved that wrong letter too.

@@ -1,0 +1,11 @@
+# Confirmation protocol
+
+Before collecting any new labels, fix 108 new synthetic source pairs. Use six per stratum for the 18 combinations of prefix length and ordered outcome. Exclude the earlier 288 matrices, all repetitions of new matrices and all previously prepared unordered prefix pairs. Every pair appears in both orientations under all three formats. No development split or reselection. Order requests by prompt digest.
+
+The primary contrast is prefixes minus rows. These templates reproduce the high-budget conditions of the previous study. The exploratory contrast is bits minus prefixes. Bits concatenates exactly the selected slots separately by side and rule, with no task labels, scores or gold letters supplied. It also shortens the instructions, so this contrast does not isolate whitespace. Report token totals by arm, separating input and output.
+
+Use glm-5.3-flash, temperature 0.1, thinking disabled, output limit 2304. One successful completion per prompt. After trimming whitespace accept only a stop finish and exactly two uppercase letters from L, R and T. All other responses get zero credit. No retry for invalid labels or truncation. No free-text responses are stored.
+
+Credit one source pair only if all four decisions across its two orientations are correct. For each contrast compute wins, losses and ties across 108 pairs, the paired percentage-point difference, a two-sided exact sign test on discordant pairs and the descriptive percentile interval from 20,000 paired within-stratum bootstrap samples, each drawing six pairs with replacement per stratum. Use Python's Random with seed 20261224 for each contrast. No adjustment across contrasts. Do not use a failed significance test as evidence of equivalence. Report exact two-letter responses and orientation consistency separately.
+
+Target 648 completions. Allow at most 695 attempts total and four per prompt, with backoff for transient errors. Halt on consecutive 429 responses, quota errors, unexpected model or accounting, or at 650,000 reported tokens, allowing requests already in flight to finish. A halt leaves an incomplete experiment. Only successful calls have measured token counts. No billing inference.

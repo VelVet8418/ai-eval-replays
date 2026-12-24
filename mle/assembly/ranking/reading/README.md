@@ -1,5 +1,7 @@
 # Reading a ranking table under two missing-value rules
 
+> [Fresh confirmation](confirmation/) on 108 previously unseen pairs with the same high output limit. Fully correct pairs rose from 25 to 69 with prefixes. A separate exploratory bit-string format scored 76. [Explore the two samples](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/reading/confirmation/).
+
 On 108 held-out synthetic pairs, precomputing the relevant prefixes helped a reader compare the two sides in both orientations. **At the longer output limit, 44 pairs were completely correct with raw rows and 61 with prefixes.** The direct counting algorithm can solve all 108. Use it for grading.
 
 This is a reading experiment with one API model, `glm-5.3-flash`, on December 24, 2026. It is separate from the [exact calculation on 21 public reports](../) and from any official model rankings. No report contents went to the API. Codex assisted with the design, analysis and documentation.

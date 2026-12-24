@@ -479,6 +479,19 @@ def main():
     print("Checks    12,960 Kimi fixes, 288 answers, 284 corrected dates, 2,688 timings and 66 sessions per host.")
     print("GLM-V     Checked three chart revisions on 849 cases, including 540 restored fallbacks.")
     followups()
+    revision = command("checks/abcd/revision", "verify.py")
+    check(b"576 pairs, 287 matched replies and 8 pytest runs." in revision, "GPT-OSS revision")
+    print("GPT-OSS   Author revision on 576 pairs, 287 parsed replies and 8 recorded pytest runs.")
+    folder = "mle/assembly/ranking/reading/confirmation"
+    fresh = json.loads(command(folder, "verify.py"))
+    audit = json.loads(command(folder, "oracle.py"))
+    check(fresh == data(folder + "/result.json") and fresh["attempts"] == 683
+          and fresh["requests"] == 648 and fresh["retry_status"] == {"0": 35}
+          and fresh["primary"]["wins"] == 55 and fresh["primary"]["losses"] == 11
+          and [audit[k]["both_sides"] for k in ("rows", "prefixes", "bits")] == [25, 69, 76]
+          and sum(fresh["consumed"].values()) == 278143, "Confirmation")
+    command(folder, "build.py", "--check")
+    print("Reading   648 new responses, two scorers, 25/69/76 fully correct pairs and the interactive view.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":

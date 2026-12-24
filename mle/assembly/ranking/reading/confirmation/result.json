@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "bits": {
+      "both_parsed": 108,
+      "both_sides": 76,
+      "file_ok": 199,
+      "flip_correct": 39,
+      "flip_n": 48,
+      "input": 27348,
+      "letters_exact": 181,
+      "occurrence_ok": 191,
+      "output": 8211,
+      "p50_ms": 1219.0,
+      "p95_ms": 3078.5,
+      "pairs": 108,
+      "parsed": 216,
+      "prompts": 216,
+      "strict_correct": 40,
+      "strict_n": 48,
+      "swap_consistent": 77,
+      "tie_correct": 102,
+      "tie_n": 120,
+      "tokens": 35559,
+      "truncated": 0
+    },
+    "prefixes": {
+      "both_parsed": 106,
+      "both_sides": 69,
+      "file_ok": 181,
+      "flip_correct": 40,
+      "flip_n": 48,
+      "input": 57672,
+      "letters_exact": 170,
+      "occurrence_ok": 196,
+      "output": 11233,
+      "p50_ms": 1367.5,
+      "p95_ms": 3730.25,
+      "pairs": 108,
+      "parsed": 214,
+      "prompts": 216,
+      "strict_correct": 38,
+      "strict_n": 48,
+      "swap_consistent": 70,
+      "tie_correct": 92,
+      "tie_n": 120,
+      "tokens": 68905,
+      "truncated": 0
+    },
+    "rows": {
+      "both_parsed": 103,
+      "both_sides": 25,
+      "file_ok": 126,
+      "flip_correct": 17,
+      "flip_n": 48,
+      "input": 47710,
+      "letters_exact": 104,
+      "occurrence_ok": 153,
+      "output": 125969,
+      "p50_ms": 5015.5,
+      "p95_ms": 13484.0,
+      "pairs": 108,
+      "parsed": 211,
+      "prompts": 216,
+      "strict_correct": 35,
+      "strict_n": 48,
+      "swap_consistent": 31,
+      "tie_correct": 52,
+      "tie_n": 120,
+      "tokens": 173679,
+      "truncated": 1
+    }
+  },
+  "attempts": 683,
+  "consumed": {
+    "input": 132730,
+    "output": 145413
+  },
+  "exploratory": {
+    "bootstrap_pp": [
+      -3.703704,
+      16.666667
+    ],
+    "delta_pp": 6.481481,
+    "equal": 67,
+    "losses": 17,
+    "sign_p": 0.34888887944907765,
+    "wins": 24
+  },
+  "model": "glm-5.3-flash",
+  "output_cap": 2304,
+  "pairs": 108,
+  "primary": {
+    "bootstrap_pp": [
+      29.62963,
+      50.925926
+    ],
+    "delta_pp": 40.740741,
+    "equal": 42,
+    "losses": 11,
+    "sign_p": 3.601449657605633e-08,
+    "wins": 55
+  },
+  "requests": 648,
+  "retry_status": {
+    "0": 35
+  }
+}

@@ -1,5 +1,7 @@
 # Can a missing row reverse a pairwise ranking?
 
+> [Try three input formats](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/reading/confirmation/) or [inspect the new 648-request comparison](reading/confirmation/). These synthetic reading tasks are separate from the report comparisons below.
+
 **No strict reversal occurred with the original paths or any of the six shared file orders.** When each side could choose its own order, eight comparisons reversed at *k* = 1. All eight involve the same anonymous group pair and the same metric. None involve a medal metric.
 
 [Try the interactive comparison](https://velvet8418.github.io/ai-eval-replays/mle/assembly/ranking/) · [Offline page](index.html) · [Native cross-check](NATIVE.md) · [Input histograms](../patterns.csv) · [Assembly rules and original reports](../README.md) · [Exact counts](result.json) · [Offline verifier](verify.py) · [2,304 synthetic table readings](reading/) · [中文摘要](#中文摘要)
