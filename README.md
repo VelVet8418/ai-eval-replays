@@ -24,7 +24,7 @@ The [Kimi PR author updated the parser](https://github.com/MoonshotAI/Kimi-Vendo
 
 The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all ten studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
 
-**DeepSeek follow-ups** · [DeepEP logical counts](checks/deepep/) compare 131,072 routing cases and 768 controls on two CPU hosts. [Reordering one token](checks/deepep/orders/) exposed 2,952 cases where two errors cancelled. [DeepSpec integration](deepspec/merge-orders/) checks both merge orders and injects seven writer faults per converter variant.
+**DeepSeek follow-ups** · [DeepEP logical counts](checks/deepep/) compare 131,072 routing cases and 768 controls on two CPU hosts. [Reordering one token](checks/deepep/orders/) exposed 2,952 cases where two errors cancelled. [DeepSpec integration](deepspec/merge-orders/) checks both merge orders and injects seven writer faults per converter variant. [Five original regression methods](deepspec/combined/) passed 1, 3, 3, 5 and 5 times across the base, two PRs and two complete local merges.
 
 ## 3FS placement experiments
 
@@ -48,7 +48,7 @@ The two new patches are independent of the submitted exit-status fix. [Combined 
 
 | Contribution | What was tested |
 |---|---|
-| [DeepSeek DeepSpec #100](https://github.com/deepseek-ai/DeepSpec/pull/100) and [#101](https://github.com/deepseek-ai/DeepSpec/pull/101) | [Replay both merge orders](deepspec/merge-orders/). Both yield the same converter. Seven injected failures permit same-path retries on either merge. |
+| [DeepSeek DeepSpec #100](https://github.com/deepseek-ai/DeepSpec/pull/100) and [#101](https://github.com/deepseek-ai/DeepSpec/pull/101) | [Both merges](deepspec/combined/) produce the same 94-file Git tree and pass all five converter tests. The [writer fault replay](deepspec/merge-orders/) permits same-path retries after all seven simulated failures. |
 | [DeepSeek 3FS #539](https://github.com/deepseek-ai/3FS/pull/539) | Report exhausted placement retries. [Two platforms](3fs/) reproduced the same CLI traces. [Bash stopped after both failures](3fs/shell/) even with a prior matrix still on disk. |
 | [Gemini Cookbook #1700](https://github.com/google-gemini/cookbook/pull/1700) | Surface decoder errors and [six additional exception paths](gemini/review/). [34 audio fixtures](gemini/) agreed on PCM and CLI outcomes on both platforms. [Merged into main](https://github.com/google-gemini/cookbook/commit/ea5c6bda446263bdba48d19d499cb85cc98c47ff) after [human approval](https://github.com/google-gemini/cookbook/pull/1700#pullrequestreview-6494645842). A [project collaborator tested macOS](https://github.com/google-gemini/cookbook/pull/1700#issuecomment-8028792917). [Our controlled follow-up](gemini/receiver/) isolates receive errors and the unchanged notebook. |
 | [DeepMind gbench #142](https://github.com/google-deepmind/gbench/pull/142) | Pin JSONL fixture bytes on Windows. The [98-test file](gbench/windows.md) covers explicit LF and CRLF. [Linux mutation check](gbench/jsonl-linux.md). [Merged](https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0). |
@@ -126,7 +126,7 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 **协助已有作者**　[GPT-OSS 作者修正了句末标点](https://github.com/openai/gpt-oss/pull/319#issuecomment-8029512162)。复验原有 576 对构造输入，误选 432 → 0。[另一位参与者复验](https://github.com/openai/gpt-oss/pull/319#issuecomment-8038013409)也得到 576 对全部正确、32 项测试全过。另有 48 条已收集的指定排版回复，字母提取正确数 0 → 48。对 [Answer 开头的否定句](checks/abcd/revision/)另列对照。DeepEP [原作者确认了全本地样例的作用](https://github.com/deepseek-ai/DeepEP/pull/864#issuecomment-8029397981)。
 
-**DeepSeek 追加复验**　[DeepEP](checks/deepep/) 单个逻辑域关闭多重归约且忽略本地流量时，原计数仍可能多出一条跨域行。补丁在 131,072 组网格及 768 组额外对照上均符合参考值。[手动移动掩码](https://velvet8418.github.io/ai-eval-replays/checks/deepep/orders/)可观察开启多重归约时两种偏差如何相互抵消。[DeepSpec](deepspec/merge-orders/) 转换器的两种三方合并顺序得到相同源码，均通过 7 种模拟写入故障后的同路径重试。
+**DeepSeek 追加复验**　[DeepEP](checks/deepep/) 单个逻辑域关闭多重归约且忽略本地流量时，原计数仍可能多出一条跨域行。补丁在 131,072 组网格及 768 组额外对照上均符合参考值。[手动移动掩码](https://velvet8418.github.io/ai-eval-replays/checks/deepep/orders/)可观察开启多重归约时两种偏差如何相互抵消。[DeepSpec](deepspec/merge-orders/) 转换器的两种三方合并顺序得到相同源码，均通过 7 种模拟写入故障后的同路径重试。[完整工作树对照](deepspec/combined/)还确认两种合并均有 94 个文件，原始五项测试在基线、两份单独投稿和两种合并下依次通过 1、3、3、5、5 项。
 
 **3FS 交互实验**　[最早可行窗口](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/)给出了 465 份布局，首轮、第二轮、第三轮各有 374、61、30 种首次可行。[123 至 131 盘](https://velvet8418.github.io/ai-eval-replays/3fs/scale/)可查任意盘对、下载分组及矩阵。[356 对计时](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/)中，127 盘已有布局的完整校验在两轮 Linux 测量中由约 73 秒降至 32 秒，未测求解时间。
 

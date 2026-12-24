@@ -1,0 +1,960 @@
+{
+  "git": "git version 2.34.1",
+  "os": "Linux",
+  "runs": [
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.32892,
+      "tree": "base"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.22648,
+      "tree": "base"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.13987,
+      "tree": "base"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.10211,
+      "tree": "base"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.38823,
+      "tree": "base"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.25809,
+      "tree": "base"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.42455,
+      "tree": "base"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.29315,
+      "tree": "base"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.32965,
+      "tree": "100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.22994,
+      "tree": "100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.13649,
+      "tree": "100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.10113,
+      "tree": "100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.37968,
+      "tree": "100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.25209,
+      "tree": "100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "FAIL",
+        "test_source_failure_before_first_row": "FAIL"
+      },
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.45859,
+      "tree": "100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.28764,
+      "tree": "100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.32767,
+      "tree": "101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.22249,
+      "tree": "101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.13665,
+      "tree": "101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.14656,
+      "tree": "101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.38569,
+      "tree": "101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.2545,
+      "tree": "101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 1,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "FAIL",
+        "test_read_only_requested_rows": "FAIL",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.44611,
+      "tree": "101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.28952,
+      "tree": "101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.32653,
+      "tree": "100+101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.2515,
+      "tree": "100+101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.13779,
+      "tree": "100+101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.10218,
+      "tree": "100+101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.40064,
+      "tree": "100+101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.25131,
+      "tree": "100+101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.43481,
+      "tree": "100+101"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.29209,
+      "tree": "100+101"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.32523,
+      "tree": "101+100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.11.14",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.226,
+      "tree": "101+100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.13434,
+      "tree": "101+100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.12.4",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.1009,
+      "tree": "101+100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.38217,
+      "tree": "101+100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.13.11",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.25786,
+      "tree": "101+100"
+    },
+    {
+      "command": "selected",
+      "errors": [],
+      "exit": 0,
+      "missing": [],
+      "nodes": {
+        "test_existing_output_is_untouched": "ok",
+        "test_limit_at_shard_boundary": "ok",
+        "test_read_only_requested_rows": "ok",
+        "test_retry_after_invalid_row": "ok",
+        "test_source_failure_before_first_row": "ok"
+      },
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": true,
+      "seconds": 0.43246,
+      "tree": "101+100"
+    },
+    {
+      "command": "root",
+      "errors": [
+        "deepspec.data",
+        "deepspec.eval",
+        "deepspec.modeling",
+        "deepspec.trainer",
+        "deepspec.utils"
+      ],
+      "exit": 1,
+      "missing": [
+        "torch",
+        "torch",
+        "torch",
+        "torch",
+        "numpy"
+      ],
+      "nodes": {},
+      "python": "Python 3.14.2",
+      "ran": 5,
+      "reported_ok": false,
+      "seconds": 0.28879,
+      "tree": "101+100"
+    }
+  ],
+  "trees": {
+    "100": {
+      "changed": [
+        "eval_datasets/convert_eval_datasets_to_jsonl.py",
+        "tests/test_eval_dataset_limit.py"
+      ],
+      "commit": "8515eddcdefc31f4dbdbd4cebd9a47266d029b4c",
+      "count": 93,
+      "hashes": {
+        "eval_datasets/convert_eval_datasets_to_jsonl.py": "742ee439986e3486f7846de913670cca1ed5550b4a1310d5625babd8c0911a96",
+        "tests/test_eval_dataset_limit.py": "50756ea8b6c562a32617fd391effe44214b8071aa47982da654955fa1c2719b7",
+        "tests/test_eval_dataset_output.py": "fb48d2d10ee170e168a3c5764270b39d29aa64d7b12e0f90e14fa83b74a5e286"
+      },
+      "parents": [
+        "005e03b81cec38b7da6399833d609ee89a2587f2"
+      ],
+      "supplemented": [
+        "tests/test_eval_dataset_output.py"
+      ],
+      "tree": "0f30ef04ed4b2b99c2c12437f5b6e64e4e0ff883"
+    },
+    "100+101": {
+      "changed": [
+        "eval_datasets/convert_eval_datasets_to_jsonl.py",
+        "tests/test_eval_dataset_limit.py",
+        "tests/test_eval_dataset_output.py"
+      ],
+      "commit": "497659fc07dabe4f08ce76a3fb4cf661c55bc37f",
+      "count": 94,
+      "hashes": {
+        "eval_datasets/convert_eval_datasets_to_jsonl.py": "8945db7396864eabad1d4fee738a9f50c052d0e5c83b5d94c1c5bcc3b5351872",
+        "tests/test_eval_dataset_limit.py": "50756ea8b6c562a32617fd391effe44214b8071aa47982da654955fa1c2719b7",
+        "tests/test_eval_dataset_output.py": "fb48d2d10ee170e168a3c5764270b39d29aa64d7b12e0f90e14fa83b74a5e286"
+      },
+      "parents": [
+        "8515eddcdefc31f4dbdbd4cebd9a47266d029b4c",
+        "c033f0dd0c322166133e2ba84c1816fcb510a232"
+      ],
+      "supplemented": [],
+      "tree": "89c5c3c966e0d2e7dc3f9cd1b96c9dafb10f2db3"
+    },
+    "101": {
+      "changed": [
+        "eval_datasets/convert_eval_datasets_to_jsonl.py",
+        "tests/test_eval_dataset_output.py"
+      ],
+      "commit": "c033f0dd0c322166133e2ba84c1816fcb510a232",
+      "count": 93,
+      "hashes": {
+        "eval_datasets/convert_eval_datasets_to_jsonl.py": "1fca8d8e941d1f260b69e321b29f92b0fa09959618964ac0c05e3dd8f7c61360",
+        "tests/test_eval_dataset_limit.py": "50756ea8b6c562a32617fd391effe44214b8071aa47982da654955fa1c2719b7",
+        "tests/test_eval_dataset_output.py": "fb48d2d10ee170e168a3c5764270b39d29aa64d7b12e0f90e14fa83b74a5e286"
+      },
+      "parents": [
+        "005e03b81cec38b7da6399833d609ee89a2587f2"
+      ],
+      "supplemented": [
+        "tests/test_eval_dataset_limit.py"
+      ],
+      "tree": "dbdc126d52acb8254c8e1f66185c9f52a3ce30d5"
+    },
+    "101+100": {
+      "changed": [
+        "eval_datasets/convert_eval_datasets_to_jsonl.py",
+        "tests/test_eval_dataset_limit.py",
+        "tests/test_eval_dataset_output.py"
+      ],
+      "commit": "2b7c4ba8c14e4c6cf6f876c2a4b8515d3a95b023",
+      "count": 94,
+      "hashes": {
+        "eval_datasets/convert_eval_datasets_to_jsonl.py": "8945db7396864eabad1d4fee738a9f50c052d0e5c83b5d94c1c5bcc3b5351872",
+        "tests/test_eval_dataset_limit.py": "50756ea8b6c562a32617fd391effe44214b8071aa47982da654955fa1c2719b7",
+        "tests/test_eval_dataset_output.py": "fb48d2d10ee170e168a3c5764270b39d29aa64d7b12e0f90e14fa83b74a5e286"
+      },
+      "parents": [
+        "c033f0dd0c322166133e2ba84c1816fcb510a232",
+        "8515eddcdefc31f4dbdbd4cebd9a47266d029b4c"
+      ],
+      "supplemented": [],
+      "tree": "89c5c3c966e0d2e7dc3f9cd1b96c9dafb10f2db3"
+    },
+    "base": {
+      "changed": [],
+      "commit": "005e03b81cec38b7da6399833d609ee89a2587f2",
+      "count": 92,
+      "hashes": {
+        "eval_datasets/convert_eval_datasets_to_jsonl.py": "b6616836afdc8b6cab0586a146e99e2c916675c3abfb65f9328fd1000d47d9ab",
+        "tests/test_eval_dataset_limit.py": "50756ea8b6c562a32617fd391effe44214b8071aa47982da654955fa1c2719b7",
+        "tests/test_eval_dataset_output.py": "fb48d2d10ee170e168a3c5764270b39d29aa64d7b12e0f90e14fa83b74a5e286"
+      },
+      "parents": [
+        "add63baaae789416604ad0f56ff6b0a4c5a1cd60",
+        "57abb3f672ec7f89f35a6c09cef2715f057b2fde"
+      ],
+      "supplemented": [
+        "tests/test_eval_dataset_limit.py",
+        "tests/test_eval_dataset_output.py"
+      ],
+      "tree": "1a2c86b72cf45e74e10947470fc03e2bc162cfd8"
+    }
+  },
+  "versions": {
+    "3.11": "Python 3.11.14",
+    "3.12": "Python 3.12.4",
+    "3.13": "Python 3.13.11",
+    "3.14": "Python 3.14.2"
+  },
+  "work": {
+    "cpu": 10.88,
+    "end": "2026-12-24T17:03:52+00:00",
+    "start": "2026-12-24T17:03:50+00:00",
+    "wall": 1.5623,
+    "workers": 8
+  }
+}

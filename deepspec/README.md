@@ -14,6 +14,10 @@ When the next record is outside the requested prefix, [PR #100](https://github.c
 
 **A remaining boundary.** With limits 0 and −1, every version requests the first shard and consumes one line. A valid first line produces an empty file. Malformed JSON raises before the converter reaches the limit check. A future change could decide nonpositive-limit semantics before starting iteration and test both inputs.
 
+## Can both changes be used together?
+
+[Run the five original tests](combined/) against all variants and both merge orders. Two complete local merges yielded the same 94-file Git tree. On Windows and Linux, the correct test discovery directory mattered even when both commands reported five tests.
+
 ## A limit on logical reads
 
 A [separate six-case probe](read-ahead/) shows a malformed UTF-8 byte at position 8,192 can stop even the first valid record from being returned. The same byte at 8,193 was outside the observed read-ahead buffer. With a cap of one, #100 and the combination then succeeded. Linux and Windows produced matching rows. Buffering can vary by runtime.

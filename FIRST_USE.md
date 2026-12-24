@@ -17,6 +17,7 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 | How many calls would the CLI make? | `python -I -B -S -X utf8 checks/gpt-sampling/verify.py` | [384 configurations and 96 routes](checks/gpt-sampling/), with 12,736 fake calls in all. |
 | Does the date belong to the largest step? | `python -I -B -S -X utf8 checks/qlib/native/verify.py` | [5,647 wrong dates to zero](checks/qlib/native/) with 17,737 flags preserved. |
 | Does the doctor need an optional package? | `python -I -B -S -X utf8 checks/doctor/metadata/revision/verify.py` | [Both hosts pass](checks/doctor/metadata/revision/) with core dependencies after the PR author's update. |
+| Do the two DeepSpec fixes work together? | `python -I -B -S -X utf8 deepspec/combined/verify.py` | [1, 3, 3, 5, 5 of five methods](deepspec/combined/) on the base, each PR and both local merges. Requires Git. |
 | Can the gbench changes be combined? | `python -I -B -S -X utf8 gbench/compat/verify.py` | [48 and 50 selected tests](gbench/compat/) on each host. |
 | Does a receive exception stop the sender? | `python -I -B -S -X utf8 gemini/receiver/replay.py` | The [merged script](gemini/receiver/) sent one of four chunks under the controlled failure schedule. |
 

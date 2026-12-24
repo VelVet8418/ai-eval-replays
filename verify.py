@@ -453,6 +453,13 @@ def main():
           all(merged["replay"][k]["same_path_retries_ok"] == 7 for k in merged["merges"]),
           "DeepSpec integration")
     print("DeepSpec  Two converter merge orders and seven writer faults per variant checked.")
+    check(command("deepspec/combined", "verify.py") ==
+          b"Rebuilt five tree IDs. Converter tests passed 1, 3, 3, 5, 5 out of five. Both merges agree.\n",
+          "DeepSpec recorded trees and five original tests")
+    check(command("deepspec/combined", "test_offline.py") ==
+          b"Rejected 23 edits to method, branch and discovery records.\n",
+          "DeepSpec method, tree and discovery controls")
+    print("DeepSpec  Five tree IDs rebuilt. Original converter tests passed 1, 3, 3, 5 and 5 of 5.")
     ep = json.loads(command("checks/deepep", "test_counts.py"))
     check(ep["pairs"] == 131840 and ep["grid_total"] ==
           dict(pairs=131072, old_wrong=60464, new_wrong=0, old_remote_over=30720,
