@@ -359,6 +359,20 @@ def main():
     decoder()
     histograms()
     converter()
+    merged = json.loads(command("deepspec/merge-orders", "verify.py", "../inputs"))
+    check(len(merged["merges"]) == 2 and len(merged["replay"]) == 5 and
+          {v["sha256"] for v in merged["merges"].values()} ==
+          {"8945db7396864eabad1d4fee738a9f50c052d0e5c83b5d94c1c5bcc3b5351872"} and
+          all(merged["replay"][k]["same_path_retries_ok"] == 7 for k in merged["merges"]),
+          "DeepSpec integration")
+    print("DeepSpec  Two converter merge orders and seven writer faults per variant checked.")
+    ep = json.loads(command("checks/deepep", "test_counts.py"))
+    check(ep["pairs"] == 131840 and ep["grid_total"] ==
+          dict(pairs=131072, old_wrong=60464, new_wrong=0, old_remote_over=30720,
+               old_read_over=29552, old_read_under=12480) and ep["digest"] ==
+          "1986df97d60b651dad823277e280e950ee0342ca46f867b3888c7409a958b38b",
+          "DeepEP logical counts")
+    print("DeepEP    Reconstructed 131,072 routing comparisons and 768 unmasked controls.")
     more_studies()
     replication()
     extensions()

@@ -14,6 +14,8 @@ The [Kimi PR author updated the parser](https://github.com/MoonshotAI/Kimi-Vendo
 
 The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts all ten studies side by side. Open a row to inspect the values behind it, or download the HTML to use it offline in English or Chinese.
 
+**DeepSeek follow-ups** · [DeepEP logical counts](checks/deepep/) compare 131,072 routing cases and 768 controls on two CPU hosts. [DeepSpec integration](deepspec/merge-orders/) checks both merge orders and injects seven writer faults per converter variant.
+
 ## 3FS placement experiments
 
 | Question | Result | Reproduce |
@@ -90,6 +92,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 12 月 24 日更新了[两份修复与九条实测反馈](checks/)。DeepMind gbench #165 处理异常计数，DeepSeek TileKernels #60 让耗时警告与记录一致。Kimi 作者已提交修复，[全角标点复测](checks/kimi-fix/)从 1,440 提高至 14,400 项正确。另一位贡献者也复现了 GPT-OSS 的句末标点问题。可在[交互页](https://velvet8418.github.io/ai-eval-replays/mle/assembly/)改变缺行位置，观察 MLE-Bench 均值和标准误，或查看[智谱 288 条实测](checks/answers/)中格式对评分的影响。
 
 [在线查看十项研究](https://velvet8418.github.io/ai-eval-replays/)，也可[下载双语互动页](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html)，用浏览器在本地打开。每项都能切换中英文，逐条看原始数值和适用范围。
+
+**DeepSeek 追加复验**　[DeepEP](checks/deepep/) 单个逻辑域忽略本地流量时，原计数仍可能多出一条跨域行。补丁在 131,072 组网格及 768 组额外对照上均符合参考值。[DeepSpec](deepspec/merge-orders/) 转换器的两种三方合并顺序得到相同源码，均通过 7 种模拟写入故障后的同路径重试。
 
 **3FS 交互实验**　[最早可行窗口](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/)给出了 465 份布局，首轮、第二轮、第三轮各有 374、61、30 种首次可行。[123 至 131 盘](https://velvet8418.github.io/ai-eval-replays/3fs/scale/)可查任意盘对、下载分组及矩阵。[356 对计时](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/)中，127 盘已有布局的完整校验在两轮 Linux 测量中由约 73 秒降至 32 秒，未测求解时间。
 

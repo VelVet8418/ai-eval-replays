@@ -1,5 +1,7 @@
 # Sources and changes
 
+- The [DeepEP counter replay](checks/deepep/) uses two source files supplied by the reader under [DeepSeek's MIT license](https://github.com/deepseek-ai/DeepEP/blob/3667e3cefd9c254194394987fd2d98eaf209cbbc/LICENSE). The [DeepSpec integration check](deepspec/merge-orders/) uses the previously included [MIT-licensed converter inputs](deepspec/inputs/LICENSE).
+
 - The [TileKernels study](checks/tile/) includes two changes against DeepSeek's [MIT-licensed code](checks/tile/TILEKERNELS-LICENSE). Source inputs for that replay and the [Kimi follow-up](checks/kimi-fix/) are provided by the reader. The [model format exercise](checks/answers/) uses independent synthetic tables. It stores only finite labels and counts.
 - [Gemini audio](checks/audio/) and [gbench doctor](checks/doctor/) include function excerpts by Google LLC under [Apache 2.0](licenses/Apache-2.0.txt). Formatting and the local doctor control are described in the individual reports. See the [gbench notice](licenses/NOTICE-gbench.txt). [Qlib](checks/qlib/) contains four extracts, two modified to pair the peak and its date, under Microsoft's [MIT license](checks/qlib/QLIB-LICENSE).
 

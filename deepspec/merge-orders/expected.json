@@ -1,0 +1,61 @@
+{
+  "merges": {
+    "100_then_101": {
+      "bytes": 12212,
+      "git_merge": "clean",
+      "merge_file_equal": true,
+      "second_diff_apply_check": "context_mismatch",
+      "sha256": "8945db7396864eabad1d4fee738a9f50c052d0e5c83b5d94c1c5bcc3b5351872"
+    },
+    "101_then_100": {
+      "bytes": 12212,
+      "git_merge": "clean",
+      "merge_file_equal": true,
+      "second_diff_apply_check": "context_mismatch",
+      "sha256": "8945db7396864eabad1d4fee738a9f50c052d0e5c83b5d94c1c5bcc3b5351872"
+    }
+  },
+  "replay": {
+    "100": {
+      "existing_preserved": 2,
+      "faults_propagated": 7,
+      "incomplete_removed": 0,
+      "same_path_retries_ok": 0,
+      "sibling_preserved": true,
+      "stopped_before_missing_shard": true
+    },
+    "100_then_101": {
+      "existing_preserved": 2,
+      "faults_propagated": 7,
+      "incomplete_removed": 7,
+      "same_path_retries_ok": 7,
+      "sibling_preserved": true,
+      "stopped_before_missing_shard": true
+    },
+    "101": {
+      "existing_preserved": 2,
+      "faults_propagated": 7,
+      "incomplete_removed": 7,
+      "same_path_retries_ok": 7,
+      "sibling_preserved": true,
+      "stopped_before_missing_shard": false
+    },
+    "101_then_100": {
+      "existing_preserved": 2,
+      "faults_propagated": 7,
+      "incomplete_removed": 7,
+      "same_path_retries_ok": 7,
+      "sibling_preserved": true,
+      "stopped_before_missing_shard": true
+    },
+    "base": {
+      "existing_preserved": 2,
+      "faults_propagated": 7,
+      "incomplete_removed": 0,
+      "same_path_retries_ok": 0,
+      "sibling_preserved": true,
+      "stopped_before_missing_shard": false
+    }
+  },
+  "workspace_removed": true
+}
