@@ -1,0 +1,36 @@
+def check_large_step_changes(self) -> Optional[pd.DataFrame]:
+    """Check if there are any large step changes above the threshold in the OHLCV columns."""
+    result_dict = {
+        "instruments": [],
+        "col_name": [],
+        "date": [],
+        "pct_change": [],
+    }
+    for filename, df in self.data.items():
+        for col in ["open", "high", "low", "close", "volume"]:
+            if col in df.columns:
+                pct_change = df[col].pct_change(fill_method=None).abs()
+                threshold = self.large_step_threshold_volume if col == "volume" else self.large_step_threshold_price
+                max_change = pct_change.max()
+                if max_change > threshold:
+                    large_steps = pct_change[pct_change == max_change]
+                    result_dict["instruments"].append(filename)
+                    result_dict["col_name"].append(col)
+                    first_index = large_steps.index[0]
+                    if isinstance(first_index, tuple):
+                        date = first_index[-1]
+                    elif "date" in df.columns:
+                        date = df.loc[first_index, "date"]
+                    else:
+                        date = first_index
+                    result_dict["date"].append(
+                        date.strftime("%Y-%m-%d") if hasattr(date, "strftime") else str(date)
+                    )
+                    result_dict["pct_change"].append(max_change)
+
+    result_df = pd.DataFrame(result_dict).set_index("instruments")
+    if not result_df.empty:
+        return result_df
+    else:
+        logger.info(f"✅ There are no large step changes in the OHLCV column above the threshold.")
+        return None
