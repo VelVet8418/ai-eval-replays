@@ -26,6 +26,8 @@ The [interactive explorer](https://velvet8418.github.io/ai-eval-replays/) puts a
 
 **DeepSeek follow-ups** · [DeepEP logical counts](checks/deepep/) compare 131,072 routing cases and 768 controls on two CPU hosts. [Reordering one token](checks/deepep/orders/) exposed 2,952 cases where two errors cancelled. [DeepSpec integration](deepspec/merge-orders/) checks both merge orders and injects seven writer faults per converter variant. [Five original regression methods](deepspec/combined/) passed 1, 3, 3, 5 and 5 times across the base, two PRs and two complete local merges.
 
+[DeepSpec Parquet limits](deepspec/parquet/) · A one-row request still converted 162 LBPP rows to Python objects. Slicing cut conversion time on small requests across both hosts. Full reads had mixed results. See the real partition, a synthetic scale test and the error behavior that changed.
+
 ## 3FS placement experiments
 
 | Question | Result | Reproduce |
@@ -127,6 +129,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **协助已有作者**　[GPT-OSS 作者修正了句末标点](https://github.com/openai/gpt-oss/pull/319#issuecomment-8029512162)。复验原有 576 对构造输入，误选 432 → 0。[另一位参与者复验](https://github.com/openai/gpt-oss/pull/319#issuecomment-8038013409)也得到 576 对全部正确、32 项测试全过。另有 48 条已收集的指定排版回复，字母提取正确数 0 → 48。对 [Answer 开头的否定句](checks/abcd/revision/)另列对照。DeepEP [原作者确认了全本地样例的作用](https://github.com/deepseek-ai/DeepEP/pull/864#issuecomment-8029397981)。
 
 **DeepSeek 追加复验**　[DeepEP](checks/deepep/) 单个逻辑域关闭多重归约且忽略本地流量时，原计数仍可能多出一条跨域行。补丁在 131,072 组网格及 768 组额外对照上均符合参考值。[手动移动掩码](https://velvet8418.github.io/ai-eval-replays/checks/deepep/orders/)可观察开启多重归约时两种偏差如何相互抵消。[DeepSpec](deepspec/merge-orders/) 转换器的两种三方合并顺序得到相同源码，均通过 7 种模拟写入故障后的同路径重试。[完整工作树对照](deepspec/combined/)还确认两种合并均有 94 个文件，原始五项测试在基线、两份单独投稿和两种合并下依次通过 1、3、3、5、5 项。
+
+[DeepSpec 读取 Parquet](deepspec/parquet/)　真实 LBPP Python 文件共 162 行。三种读取方式在每端各通过 167 个上限的输出检查。只取 1 或 16 行时，先读全表再切片在两端都更快。全量读取没有稳定提速，两个实验方案都会改变部分合成错误的触发条件。
 
 **3FS 交互实验**　[最早可行窗口](https://velvet8418.github.io/ai-eval-replays/3fs/intersections/retries/)给出了 465 份布局，首轮、第二轮、第三轮各有 374、61、30 种首次可行。[123 至 131 盘](https://velvet8418.github.io/ai-eval-replays/3fs/scale/)可查任意盘对、下载分组及矩阵。[356 对计时](https://velvet8418.github.io/ai-eval-replays/3fs/traffic/)中，127 盘已有布局的完整校验在两轮 Linux 测量中由约 73 秒降至 32 秒，未测求解时间。
 

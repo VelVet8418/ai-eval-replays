@@ -18,6 +18,10 @@ When the next record is outside the requested prefix, [PR #100](https://github.c
 
 [Run the five original tests](combined/) against all variants and both merge orders. Two complete local merges yielded the same 94-file Git tree. On Windows and Linux, the correct test discovery directory mattered even when both commands reported five tests.
 
+## Does the Parquet reader stop at a requested prefix?
+
+The [LBPP comparison](parquet/) measures how many rows reach Python when the converter writes only a prefix. For the real 162-row file, an experimental slice improved the one-row and 16-row cases. Both alternatives changed some synthetic error outcomes. Neither is included in the submitted PRs.
+
 ## A limit on logical reads
 
 A [separate six-case probe](read-ahead/) shows a malformed UTF-8 byte at position 8,192 can stop even the first valid record from being returned. The same byte at 8,193 was outside the observed read-ahead buffer. With a cap of one, #100 and the combination then succeeded. Linux and Windows produced matching rows. Buffering can vary by runtime.

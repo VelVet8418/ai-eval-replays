@@ -460,6 +460,13 @@ def main():
           b"Rejected 23 edits to method, branch and discovery records.\n",
           "DeepSpec method, tree and discovery controls")
     print("DeepSpec  Five tree IDs rebuilt. Original converter tests passed 1, 3, 3, 5 and 5 of 5.")
+    check(command("deepspec/parquet", "verify.py") ==
+          b"Checked 501 LBPP conversions per host and 2,592 timed conversions across two rounds.\n",
+          "DeepSpec LBPP outcomes and paired timings")
+    check(command("deepspec/parquet", "test_offline.py") ==
+          b"Rejected 37 altered Parquet records, including three matching errors on both hosts.\n",
+          "DeepSpec Parquet measurement controls")
+    print("DeepSpec  Parquet readers agreed on 167 limits per host. Rechecked 2,592 timed conversions.")
     ep = json.loads(command("checks/deepep", "test_counts.py"))
     check(ep["pairs"] == 131840 and ep["grid_total"] ==
           dict(pairs=131072, old_wrong=60464, new_wrong=0, old_remote_over=30720,

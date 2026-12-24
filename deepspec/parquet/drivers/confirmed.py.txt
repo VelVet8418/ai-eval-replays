@@ -1,0 +1,165 @@
+"""Compare three pinned converter bodies. Only local Parquet reads and temporary JSONL output."""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import argparse, datetime, gc, hashlib, itertools, json, os, platform, statistics
+import subprocess, sys, tempfile, time, types
+import pyarrow as pa
+import pyarrow.parquet as pq
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE/'limits' if (HERE/'limits/limits.py').is_file() else HERE))
+from limits import SOURCE_SHA, FILE, OLD, BATCH, SLICE, sha, module, line
+VARIANTS=('whole','batch','slice')
+PROFILES=[('lbpp',k)for k in (1,16,None)]+[('stress',k)for k in (1,1025,None)]
+THREADS={'OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1'}
+pa.set_cpu_count(1)
+pa.set_io_thread_count(1)
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds')
+def peak():
+    if os.name=='nt':
+        import ctypes as C
+        from ctypes import wintypes as W
+        class PSC(C.Structure):
+            _fields_=[('cb',W.DWORD),('faults',W.DWORD)]+[(k,C.c_size_t)for k in
+                ('peak','active','peakPaged','paged','peakNonPaged','nonPaged','page','peakPage')]
+        current=C.WinDLL('kernel32',use_last_error=True).GetCurrentProcess
+        current.restype=W.HANDLE
+        fn=C.WinDLL('psapi',use_last_error=True).GetProcessMemoryInfo
+        fn.argtypes=[W.HANDLE,C.POINTER(PSC),W.DWORD]
+        fn.restype=W.BOOL
+        d=PSC()
+        if not fn(current(),C.byref(d),C.sizeof(d)):raise C.WinError(C.get_last_error())
+        return d.peak
+    assert sys.platform.startswith('linux')
+    fields=[l.split() for l in Path('/proc/self/status').read_text('ascii').splitlines() if l.startswith('VmHWM:')]
+    [key,n,unit],=fields
+    assert (key,unit)==('VmHWM:','kB')
+    return int(n)*1024
+def source_for(p,kind):
+    b=p.read_bytes()
+    assert sha(b)==SOURCE_SHA and b.count(OLD)==1
+    return b.replace(OLD,dict(whole=OLD,batch=BATCH,slice=SLICE)[kind])
+def one(source,fixture,job):
+    # Each measurement process is used for one variant of one case only.
+    code=source_for(source,job['variant'])
+    with tempfile.TemporaryDirectory(prefix='bench-worker-')as root:
+        loc=Path(root)
+        mod=module(job['variant'],code,loc)
+        hub=types.ModuleType('huggingface_hub')
+        calls=[]
+        def get(repo,filename,repo_type):
+            assert (repo,filename,repo_type)==('CohereLabs/lbpp','python/test.parquet','dataset')
+            calls.append(True)
+            return str(path)
+        hub.hf_hub_download=get
+        sys.modules['huggingface_hub']=hub
+        spec=mod.require_dataset_spec('CohereLabs/lbpp')
+        path=loc/'warm.parquet'
+        pq.write_table(pa.table({'instruction':['warm']}),path)
+        # Both readers and the output path are primed before the measured run.
+        assert pq.read_table(path).to_pylist()==[{'instruction':'warm'}]
+        with pq.ParquetFile(path) as f:assert sum(b.num_rows for b in f.iter_batches())==1
+        dest=loc/'test.jsonl'
+        args=argparse.Namespace(config_name=None,split=None,max_rows=job['cap'],output_path=dest)
+        assert mod.convert_dataset(spec,args)==(dest,1)
+        dest.unlink()
+        calls.clear()
+        gc.collect()
+        before=peak()
+        path=fixture
+        timed=[]
+        cpus=[]
+        biggest=before
+        for _ in range(job['inner']):
+            assert not dest.exists()
+            c=time.process_time_ns()
+            t=time.perf_counter_ns()
+            output,n=mod.convert_dataset(spec,args)
+            timed.append(time.perf_counter_ns()-t)
+            cpus.append(time.process_time_ns()-c)
+            biggest=max(biggest,peak())
+            assert output==dest and n==job['rows'] and len(calls)==1
+            calls.clear()
+            data=dest.read_bytes()
+            assert len(data)==job['bytes']+n*(len(os.linesep)-1)
+            # JSON strings escape embedded CR/LF, so only native delimiters are folded.
+            assert sha(data.replace(b'\r\n',b'\n'))==job['out']
+            del data
+            dest.unlink()
+        assert before>0 and min(timed)>0
+        return dict(**job,peak_bytes=biggest,warm_peak_bytes=before,wall_ns=timed,cpu_ns=cpus,
+                    source_sha256=sha(code),arrow_allocated=pa.total_allocated_bytes())
+def label(i):return 'case %06d '%i+'g'*245
+def synthetic(path):
+    # Synthetic scale control. No copies or enlargement of the real input.
+    n=65536
+    t=pa.table({'instruction':[label(i)for i in range(n)],'id':list(range(n)),
+                'completion':['x'*512]*n,'test_list':[['a'*32,'b'*32,'c'*32]]*n})
+    pq.write_table(t,path,compression='NONE',use_dictionary=False,row_group_size=4096)
+    with pq.ParquetFile(path)as s:assert s.metadata.num_rows==n and s.num_row_groups==16
+    return n
+def driver(source,real,width):
+    assert width in (1,2,3,4,6) and platform.python_version()=='3.12.4' and pa.__version__=='19.0.1'
+    assert sha(real.read_bytes())==FILE
+    with pq.ParquetFile(real)as rd:
+        assert rd.num_row_groups==1 and rd.metadata.num_rows==162
+        truth=rd.read(columns=['instruction']).column(0).to_pylist()
+    sizes={}
+    hashes={}
+    with tempfile.TemporaryDirectory(prefix='arrow-cases-')as temp:
+        stress=Path(temp)/'stress.parquet'
+        n=synthetic(stress)
+        data={'lbpp':real,'stress':stress}
+        for key,p in data.items():
+            sizes[key]=p.stat().st_size
+            hashes[key]=sha(p.read_bytes())
+        profiles=[]
+        for key,cap in PROFILES:
+            length=162 if key=='lbpp' else n
+            count=min(cap,length) if cap is not None else length
+            h=hashlib.sha256()
+            size=0
+            for j in range(count):
+                value=line(truth[j]if key=='lbpp'else label(j))
+                h.update(value)
+                size+=len(value)
+            profiles.append(dict(input=key,cap=cap,rows=count,out=h.hexdigest(),bytes=size,inner=11 if key=='lbpp' else 1))
+        orders=list(itertools.permutations(VARIANTS))
+        groups=[(i,k,profiles[(k+i)%len(profiles)])for i in range(6)for k in range(len(profiles))]
+        def block(task):
+            i,k,profile=task
+            rows=[]
+            for order,v in enumerate(orders[i]):
+                job=dict(**profile,block=i,position=order,variant=v)
+                cmd=[sys.executable,'-I','-B','-X','utf8',str(Path(__file__).resolve()),'one',str(source),
+                     str(data[profile['input']]),json.dumps(job,separators=(',',':'))]
+                if sys.platform.startswith('linux'):
+                    # Keep the parent at fork time independent of the large-table constructor.
+                    cmd=[sys.executable,'-I','-B','-S','-c',
+                         'import sys,subprocess;sys.exit(subprocess.call(sys.argv[1:]))',*cmd]
+                p=subprocess.run(cmd,env={**os.environ,**THREADS},capture_output=True,timeout=240)
+                if p.returncode:raise RuntimeError((i,k,v,p.returncode,p.stderr.decode('utf8','replace')[-400:]))
+                rows.append(json.loads(p.stdout))
+            return rows
+        start=now()
+        tick=time.monotonic()
+        with ThreadPoolExecutor(width)as pool:
+            runs=[r for part in pool.map(block,groups)for r in part]
+        wall=time.monotonic()-tick
+        end=now()
+        assert all(sha(data[key].read_bytes())==hashes[key] for key in data)
+        assert len(runs)==108
+        return dict(system=platform.system(),python=platform.python_version(),pyarrow=pa.__version__,
+                    started=start,ended=end,workers=width,wall=round(wall,4),io_threads=pa.io_thread_count(),
+                    arrow_threads=pa.cpu_count(),sizes=sizes,hashes=hashes,profiles=profiles,
+                    script=sha(Path(__file__).read_bytes()),modules={k:sha(source_for(source,k))for k in VARIANTS},runs=runs)
+if __name__=='__main__':
+    assert __debug__
+    if sys.argv[1]=='one':
+        print(json.dumps(one(Path(sys.argv[2]),Path(sys.argv[3]),json.loads(sys.argv[4]))))
+    else:
+        assert sys.argv[1]=='run'
+        target=Path(sys.argv[4])
+        assert not target.exists()
+        obj=driver(Path(sys.argv[2]).resolve(),Path(sys.argv[3]).resolve(),int(sys.argv[5]))
+        with target.open('x',encoding='utf8',newline='\n')as f:json.dump(obj,f,indent=2);f.write('\n')
+        print(obj['system'],obj['wall'],len(obj['runs']),sum(x['inner'] for x in obj['runs']))

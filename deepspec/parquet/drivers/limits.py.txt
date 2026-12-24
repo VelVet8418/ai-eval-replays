@@ -1,0 +1,142 @@
+"""Pinned LBPP conversion. No download, source data, or plaintext results in this directory."""
+from pathlib import Path
+import argparse, dataclasses, hashlib, json, os, platform, sys, tempfile, types
+from unittest.mock import patch
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+D=Path(__file__).resolve().parent
+SOURCE=D/'../../windows/m100first/eval_datasets/convert_eval_datasets_to_jsonl.py'
+PARQUET=D/'../cache/lbpp.parquet'
+PIN='054f32b5c7a168003d230e34288f689955fd9866'
+FILE='0627ff529d8467154fe38478ae009655f5fea1b097bc25914f586fe894a80b9d'
+SOURCE_SHA='8945db7396864eabad1d4fee738a9f50c052d0e5c83b5d94c1c5bcc3b5351872'
+OLD=b'        yield from pq.read_table(path).to_pylist()'
+BATCH=b'''        with pq.ParquetFile(path) as parquet:
+            for batch in parquet.iter_batches(batch_size=1024):
+                yield from batch.to_pylist()'''
+SLICE=b'''        table = pq.read_table(path)
+        if args.max_rows is not None and 0 < args.max_rows < table.num_rows:
+            table = table.slice(0, args.max_rows)
+        yield from table.to_pylist()'''
+CAPS=[*range(-1,164),None,2**80]
+
+def sha(data):return hashlib.sha256(data).hexdigest()
+
+def module(name,code,wd):
+    target=wd/(name+'.py')
+    target.write_bytes(code)
+    mod=types.ModuleType('lbpp_'+name)
+    mod.__file__=str(target)
+    sys.modules[mod.__name__]=mod
+    exec(compile(code,str(target),'exec'),mod.__dict__)
+    return mod
+
+def convert(mod,path,cap,wd):
+    hub=types.ModuleType('huggingface_hub')
+    calls=[]
+    def local(repo,filename,repo_type):
+        assert (repo,filename,repo_type)==('CohereLabs/lbpp','python/test.parquet','dataset')
+        calls.append(1)
+        return str(path)
+    hub.hf_hub_download=local
+    dest=wd/'converted.jsonl'
+    assert not dest.exists()
+    args=argparse.Namespace(split=None,config_name=None,output_path=dest,max_rows=cap)
+    try:
+        with patch.dict(sys.modules,{'huggingface_hub':hub}):
+            p,n=mod.convert_dataset(mod.require_dataset_spec('CohereLabs/lbpp'),args)
+        assert p==dest and calls==[1]
+        return n,p.read_bytes()
+    except Exception:
+        assert calls==[1] and not dest.exists()
+        raise
+    finally:
+        dest.unlink(missing_ok=True)
+
+def line(s):
+    assert isinstance(s,str) and s
+    return (json.dumps({'turns':[s]},ensure_ascii=False)+'\n').encode('utf8')
+
+def native(b):return b.replace(b'\n',os.linesep.encode())
+
+def controls(mods,wd):
+    rows=[]
+    for kind in ['hive','date1024','date1025']:
+        path=(wd/'instruction=virtual' if kind=='hive' else wd)/'test.parquet'
+        path.parent.mkdir(exist_ok=True)
+        if kind=='hive':
+            table=pa.table({'aux':[1]})
+        else:
+            data=[0]*1025
+            data[int(kind[4:])-1]=2932897
+            table=pa.table({'instruction':['virtual']*1025,'calendar':pa.array(data,pa.date32())})
+        pq.write_table(table,path,compression='NONE',row_group_size=1024)
+        for cap in ([1] if kind=='hive' else [-1,0,1,1023,1024,1025,None]):
+            row={'kind':kind,'cap':cap}
+            for name,mod in mods.items():
+                if kind=='hive':
+                    error='KeyError' if name=='batch' else None
+                else:
+                    hit=int(kind[4:])
+                    materialized={'whole':1025,'batch':1024 if cap is not None and cap<=1024 else 1025,
+                                  'slice':cap if cap is not None and 0<cap<1025 else 1025}[name]
+                    error='OverflowError' if materialized>=hit else None
+                try:n,raw=convert(mod,path,cap,wd)
+                except (KeyError,OverflowError) as e:
+                    assert type(e).__name__==error
+                    if error=='KeyError':assert e.args==('instruction',)
+                    row[name]=error
+                else:
+                    assert error is None and n==max(0,cap) and raw==native(line('virtual')*n)
+                    row[name]=n
+            rows.append(row)
+    return rows
+
+def run(source,parquet,wd):
+    code=source.read_bytes()
+    assert sha(code)==SOURCE_SHA and code.count(OLD)==1
+    assert parquet.stat().st_size==286619 and sha(parquet.read_bytes())==FILE
+    codes={'whole':code,'batch':code.replace(OLD,BATCH),'slice':code.replace(OLD,SLICE)}
+    mods={k:module(k,b,wd) for k,b in codes.items()}
+    with pq.ParquetFile(parquet) as reader:
+        assert reader.num_row_groups==1 and reader.metadata.num_rows==162
+        # Independent oracle reads only the physical instruction column.
+        values=reader.read(columns=['instruction']).column('instruction').to_pylist()
+        sizes=[b.num_rows for b in reader.iter_batches(batch_size=1024)]
+        assert sizes==[162] and len(values)==162
+    lines=[line(s) for s in values]
+    records=[]
+    for cap in CAPS:
+        expected=lines if cap is None else lines[:max(0,cap)]
+        lf=b''.join(expected)
+        hashes={}
+        for name,m in mods.items():
+            n,raw=convert(m,parquet,cap,wd)
+            assert n==len(expected) and raw==native(lf),(name,cap,n)
+            normalized=raw.replace(b'\r\n',b'\n')
+            assert normalized==lf
+            hashes[name]=sha(normalized)
+        records.append(dict(cap=cap,count=len(expected),lf_bytes=len(lf),reference=sha(lf),**hashes))
+    print(len(records)*len(mods),'matched conversions',flush=True)
+    checks=controls(mods,wd)
+    return dict(system=platform.system(),python=platform.python_version(),pyarrow=pa.__version__,
+            revision=PIN,input_sha256=FILE,source_sha256={n:sha(b) for n,b in codes.items()},
+            rows=162,row_groups=1,batch_rows=sizes,limits=len(records),matched=len(records)*len(mods),
+            runs=records,controls=checks)
+
+if __name__=='__main__':
+    if not __debug__:sys.exit('Run without -O')
+    p=argparse.ArgumentParser()
+    p.add_argument('--source',type=Path,default=SOURCE)
+    p.add_argument('--parquet',type=Path,default=PARQUET)
+    p.add_argument('--out',type=Path,default=D/(platform.system().lower()+'.json'))
+    p.add_argument('--check',action='store_true')
+    a=p.parse_args()
+    with tempfile.TemporaryDirectory(prefix='lbpp-limits-') as tmp:
+        folder=Path(tmp).resolve()
+        assert D not in (folder,*folder.parents)
+        result=run(a.source.resolve(),a.parquet.resolve(),folder)
+    if a.check:assert result==json.loads(a.out.read_bytes())
+    else:a.out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+    print('controls',len(result['controls']),'full LF SHA256',result['runs'][-1]['reference'])
