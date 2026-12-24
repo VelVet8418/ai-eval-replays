@@ -1,0 +1,45 @@
+def process_chunk(self, chunk: chat_pb2.GetChatCompletionChunk):
+        # Consolidate the response.
+        self._proto.usage.CopyFrom(chunk.usage)
+        self._proto.created.CopyFrom(chunk.created)
+        self._proto.id = chunk.id
+        self._proto.model = chunk.model
+        self._proto.system_fingerprint = chunk.system_fingerprint
+        if chunk.service_tier:
+            self._proto.service_tier = chunk.service_tier
+        self._proto.citations.extend(chunk.citations)
+
+        # Make sure all chunk outputs has corresponding response outputs.
+        if chunk.outputs:
+            max_index = max(c.index for c in chunk.outputs)
+            if max_index >= len(self._proto.outputs):
+                self._proto.outputs.extend(
+                    [chat_pb2.CompletionOutput() for _ in range(max_index + 1 - len(self._proto.outputs))]
+                )
+
+        for c in chunk.outputs:
+            choice = self._proto.outputs[c.index]
+            choice.index = c.index
+            choice.message.role = c.delta.role
+            choice.message.tool_calls.extend(c.delta.tool_calls)
+            # c.delta.citations represents the inline citations on this chunk
+            choice.message.citations.extend(c.delta.citations)
+            choice.finish_reason = c.finish_reason
+
+            # Accumulate content in buffers instead of concatenating strings
+            if c.delta.content:
+                self._content_buffers[c.index].append(c.delta.content)
+                self._proto_in_sync = False
+
+            if c.delta.reasoning_content:
+                self._reasoning_content_buffers[c.index].append(c.delta.reasoning_content)
+                self._proto_in_sync = False
+
+            if c.delta.encrypted_content:
+                self._encrypted_content_buffers[c.index].append(c.delta.encrypted_content)
+                self._proto_in_sync = False
+
+            # Stream chunks carry per-token logprobs; append them so the accumulated
+            # response keeps the same scores as sample() and the raw chunk.
+            if c.HasField("logprobs"):
+                choice.logprobs.content.extend(c.logprobs.content)

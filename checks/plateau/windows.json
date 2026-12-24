@@ -1,0 +1,15811 @@
+{
+ "env": {
+  "python": "3.12.4",
+  "os": "Windows",
+  "jax": "0.12.2",
+  "optax": "0.2.9",
+  "numpy": "2.5.5",
+  "backend": "cpu",
+  "x64": true
+ },
+ "summary": {
+  "all": {
+   "n": 448,
+   "base": 292,
+   "head": 430,
+   "control": 446,
+   "promoted": 448
+  },
+  "by_stream": {
+   "(1, 0)": {
+    "n": 56,
+    "base": 46,
+    "head": 44,
+    "control": 54,
+    "promoted": 56
+   },
+   "(1, 1)": {
+    "n": 56,
+    "base": 46,
+    "head": 56,
+    "control": 56,
+    "promoted": 56
+   },
+   "(1, -1)": {
+    "n": 56,
+    "base": 46,
+    "head": 56,
+    "control": 56,
+    "promoted": 56
+   },
+   "(-1, -1)": {
+    "n": 56,
+    "base": 0,
+    "head": 56,
+    "control": 56,
+    "promoted": 56
+   },
+   "(-1, -0.5)": {
+    "n": 56,
+    "base": 16,
+    "head": 56,
+    "control": 56,
+    "promoted": 56
+   },
+   "(-1, -3)": {
+    "n": 56,
+    "base": 46,
+    "head": 56,
+    "control": 56,
+    "promoted": 56
+   },
+   "(3, 0.3)": {
+    "n": 56,
+    "base": 46,
+    "head": 50,
+    "control": 56,
+    "promoted": 56
+   },
+   "(1, 0.5)": {
+    "n": 56,
+    "base": 46,
+    "head": 56,
+    "control": 56,
+    "promoted": 56
+   }
+  },
+  "by_tol": {
+   "0.1": {
+    "n": 64,
+    "base": 56,
+    "head": 64,
+    "control": 64,
+    "promoted": 64
+   },
+   "0.5": {
+    "n": 64,
+    "base": 56,
+    "head": 64,
+    "control": 64,
+    "promoted": 64
+   },
+   "0.9": {
+    "n": 64,
+    "base": 48,
+    "head": 58,
+    "control": 64,
+    "promoted": 64
+   },
+   "0.999": {
+    "n": 64,
+    "base": 48,
+    "head": 62,
+    "control": 64,
+    "promoted": 64
+   },
+   "0.9999": {
+    "n": 64,
+    "base": 48,
+    "head": 60,
+    "control": 64,
+    "promoted": 64
+   },
+   "0.99999999": {
+    "n": 64,
+    "base": 36,
+    "head": 58,
+    "control": 62,
+    "promoted": 64
+   },
+   "1.0": {
+    "n": 64,
+    "base": 0,
+    "head": 64,
+    "control": 64,
+    "promoted": 64
+   }
+  }
+ },
+ "rows": [
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30078125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30078125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30078125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30078125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    0.30078125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30078125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "bfloat16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.300048828125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.300048828125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.300048828125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.300048828125,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    0.300048828125,
+    1.0,
+    1.0
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.300048828125,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float16",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    0.30000001192092896,
+    1.0,
+    1.0
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.30000001192092896,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float32",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.1",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.5,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.5",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.9999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    -0.5,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "0.99999999",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "direct",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0
+   ],
+   "actual_second": 0.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    1
+   ],
+   "actual_second": 1.0,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -1
+   ],
+   "actual_second": -1.0,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -0.5
+   ],
+   "actual_second": -0.5,
+   "expected": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    -1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    -1.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    -1,
+    -3
+   ],
+   "actual_second": -3.0,
+   "expected": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "control": [
+    -3.0,
+    1.0,
+    1.0
+   ],
+   "promoted": [
+    -3.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    3,
+    0.3
+   ],
+   "actual_second": 0.3,
+   "expected": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    3.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    3.0,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "dtype": "float64",
+   "rtol": "1.0",
+   "mode": "jit",
+   "metrics": [
+    1,
+    0.5
+   ],
+   "actual_second": 0.5,
+   "expected": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "base": [
+    "inf",
+    0.25,
+    0.25
+   ],
+   "head": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "control": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "promoted": [
+    1.0,
+    0.5,
+    0.5
+   ]
+  }
+ ]
+}

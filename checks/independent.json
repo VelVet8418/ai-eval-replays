@@ -1,0 +1,15 @@
+{
+  "abcd_results": "531085a92d614f780bc7d4f3d7399123d08c1b595828d4e68ac56f2298c4c55a",
+  "plateau_linux": {
+    "backend": "cpu",
+    "jax": "0.12.2",
+    "numpy": "2.5.5",
+    "optax": "0.2.9",
+    "os": "Linux",
+    "python": "3.12.4",
+    "x64": true
+  },
+  "plateau_rows": "bc3c0fa92bbaab13de7e23116e8e6d0da415bf96cbc27cef059f43720db85321",
+  "stream_rows": "b21bea3234be14d89e871e862f7ea4bd9b759d63a51eac039165d6120adf36c3",
+  "timestamp_precision": "d3e8e801a5ce1d30f69b70fc8c1a79c8b3efd8349e18acd5eb85a004d4883fac"
+}

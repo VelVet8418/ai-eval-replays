@@ -1,0 +1,142 @@
+{
+  "base": {
+    "example": "D",
+    "matrix": {
+      "wrapped_reason_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_reason_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "wrapped_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      }
+    },
+    "upstream_assertions_matching": 9,
+    "upstream_test_cases_matching": 8
+  },
+  "pr319": {
+    "example": "A",
+    "matrix": {
+      "wrapped_reason_first": {
+        "no_mark": 144,
+        "terminal": 0,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_reason_first": {
+        "no_mark": 144,
+        "terminal": 0,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "wrapped_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_answer_first": {
+        "no_mark": 144,
+        "terminal": 0,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      }
+    },
+    "upstream_assertions_matching": 26,
+    "upstream_test_cases_matching": 25
+  },
+  "pr329": {
+    "example": "D",
+    "matrix": {
+      "wrapped_reason_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_reason_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "wrapped_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      }
+    },
+    "upstream_assertions_matching": 19,
+    "upstream_test_cases_matching": 18
+  },
+  "local_control": {
+    "example": "D",
+    "matrix": {
+      "wrapped_reason_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_reason_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "wrapped_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      },
+      "parentheses_answer_first": {
+        "no_mark": 144,
+        "terminal": 144,
+        "plain": 144,
+        "alone": 144,
+        "pairs": 144
+      }
+    },
+    "upstream_assertions_matching": 26,
+    "upstream_test_cases_matching": 25
+  }
+}

@@ -17,6 +17,52 @@ def require(ok, label):
         raise ValueError(label)
 
 
+def additional():
+    from datetime import datetime, timezone
+    proof = read("independent.json")
+    plate = read("plateau/windows.json")
+    stream = read("stream/windows.json")
+    answers = read("abcd/results.json")
+    windows, linux = (read("timestamps/" + system + ".json") for system in ("windows", "linux"))
+    for key, item in (("plateau_rows", plate["rows"]), ("stream_rows", stream["rows"]),
+                      ("abcd_results", answers), ("timestamp_precision", windows["precision"])):
+        require(hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
+                == proof[key], key)
+    for folder in ("plateau", "stream"):
+        subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8", "verify.py"],
+                       cwd=HERE / folder, check=True, stdout=subprocess.PIPE, timeout=45)
+    require(proof["plateau_linux"] == dict(plate["env"], os="Linux"), "plateau versions")
+    require(plate["summary"]["all"] == dict(n=448, base=292, head=430, control=446,
+                                            promoted=448), "plateau matrix")
+    require(sum(r["expected"] == r["base"] != r["head"] for r in plate["rows"]) == 16,
+            "positive metric regressions")
+    require(windows["precision"] == linux["precision"] and
+            sum(v["off_by_one_ms"] for v in linux["precision"].values()) == 504,
+            "precision controls")
+    for system, host, errors in (("Windows", windows, 8), ("Linux", linux, 0)):
+        rows = host["native"]["rows"]
+        require(host["native"]["system"] == system and len(rows) == 26, "native clock")
+        changed = 0
+        for stamp, case in rows.items():
+            if stamp.endswith("Z"):
+                days = (datetime.fromisoformat(stamp[:-1] + "+00:00") -
+                        datetime(1970, 1, 1, tzinfo=timezone.utc)).days
+                require(case["base"] == case["pr"] == [days * 86400000] * 2, "UTC control")
+            elif case["base"] != case["pr"]:
+                require(case["base"] == ["OSError"] * 2 and
+                        case["pr"] == [None, 123000], "local fallback")
+                changed += 1
+        require(changed == errors, "native fallback count")
+    for name, total, passed in (("base", 576, 9), ("pr319", 144, 26),
+                                ("pr329", 576, 19), ("local_control", 576, 26)):
+        stats = answers[name]
+        require(stats["upstream_assertions_matching"] == passed, "literal assertions")
+        for key in ("terminal", "no_mark", "plain", "alone", "pairs"):
+            require(sum(r[key] for r in stats["matrix"].values()) ==
+                    (total if key == "terminal" else 576), "letter controls")
+    return dict(plateau=448, abcd=576, streams=256, clock_controls_per_system=26)
+
+
 def verify():
     meta = read("platforms.json")
     require(meta["platforms"] == ["Windows", "Linux"], "missing platform")
@@ -55,7 +101,7 @@ def verify():
             for side in ("prediction", "reference"):
                 require(items[position + "_" + side] == {score: 90}, "chart strings")
     print(json.dumps(dict(onnx=600, deepinfer_grid=49152, punctuation_pairs=14400,
-                          chart=550, systems=meta["platforms"]), sort_keys=True))
+                          chart=550, systems=meta["platforms"], **additional()), sort_keys=True))
 
 
 if __name__ == "__main__":
