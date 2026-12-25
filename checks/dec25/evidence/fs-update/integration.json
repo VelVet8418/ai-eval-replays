@@ -1,0 +1,30 @@
+{
+ "repo": "deepseek-ai/3FS",
+ "number": 539,
+ "base": "721c286b1c0ae99b7d2540bf40e2f954514ea707",
+ "head": "484f321937d1bb0f50d278e30967e8fb473f1c4f",
+ "target": "20e7166e210ee281e4a9994f148545c1e6a21006",
+ "combined_tree": "bba11a3833a8526ce4c1cdefe164d132aa773c91",
+ "placement_trees": {
+  "base": "0e20ad811558908f07c62867901b14aaf7359780",
+  "target": "0e20ad811558908f07c62867901b14aaf7359780",
+  "pr": "3a29b099016bf7540fc2198520ca5b97eb349abc",
+  "merge": "3a29b099016bf7540fc2198520ca5b97eb349abc"
+ },
+ "behind": 2,
+ "new_on_target": [
+  "20e7166e210ee281e4a9994f148545c1e6a21006",
+  "4239bc6a7c9cfec6200cbc28371e8a62ff1c3be2"
+ ],
+ "changed_on_target": [
+  "src/fdb/FDBTransaction.cc",
+  "src/fdb/error_definitions.h",
+  "src/storage/chunk_engine/src/core/engine.rs"
+ ],
+ "changed_on_pr": [
+  "deploy/data_placement/src/model/data_placement.py",
+  "deploy/data_placement/tests/test_placement.py"
+ ],
+ "git_diff_sha256": "474184af4966dfe043fcf2306bee33d0a7423d7b28937d0271a30ebc6469e084",
+ "files_per_tree": 55
+}

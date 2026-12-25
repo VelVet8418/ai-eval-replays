@@ -1,0 +1,35 @@
+{
+ "check": "2026-12-25T06:16:14Z",
+ "base": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+ "algorithm": "Exact errors with source line numbers mapped back through unchanged blocks, including the line cited by no-redef.",
+ "mypy": "2.3.0",
+ "scope": "gbench/",
+ "configs": {
+  "before": {
+   "exit": 1,
+   "total": 2411,
+   "merge_errors": 9,
+   "sha256": "0842da2766f988b1fbef0566c3d188728f2e0087062c85b5ada2f05e07acca33"
+  },
+  "after": {
+   "exit": 1,
+   "total": 2411,
+   "merge_errors": 9,
+   "sha256": "0842da2766f988b1fbef0566c3d188728f2e0087062c85b5ada2f05e07acca33"
+  },
+  "tests_only": {
+   "exit": 1,
+   "total": 2411,
+   "merge_errors": 9,
+   "sha256": "0842da2766f988b1fbef0566c3d188728f2e0087062c85b5ada2f05e07acca33"
+  }
+ },
+ "added": 0,
+ "removed": 0,
+ "unchanged_source_lines": 991,
+ "reference": [
+  "_shard_label",
+  357,
+  370
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ "tests/test_run_directories_merge_and_license_headers.py",
+ "tests/test_suite_pool.py",
+ "tests/test_eval_limit_plan_merge.py",
+ "tests/test_shard_merge_dry_run_and_shared_docs.py",
+ "tests/test_score_interval.py",
+ "tests/test_livebench_records_and_merge_overlap.py",
+ "tests/test_run_guards_records_and_merge_rules.py",
+ "tests/test_pt_shard_merge.py",
+ "tests/test_math_suite_records_and_merges.py",
+ "tests/test_gemini_thinking_allowance_merge.py",
+ "tests/test_code_suite_trace_storage_and_merge.py"
+]

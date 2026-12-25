@@ -1,0 +1,33 @@
+{
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "python": "3.12.4"
+  },
+  "selection": [
+    "tests/test_perf_stubs.py",
+    "-k",
+    "not test_stress_point_end_to_end_against_the_stub"
+  ],
+  "exit": 0,
+  "cases": {
+    "tests/test_perf_stubs.py::test_poisson_sends_have_the_target_rate_and_no_send_at_t0": "passed",
+    "tests/test_perf_stubs.py::test_unlimited_server_latency_does_not_grow_with_send_time": "passed",
+    "tests/test_perf_stubs.py::test_capacity_server_converges_to_slots_over_service_time": "passed",
+    "tests/test_perf_stubs.py::test_capacity_server_queue_grows_above_capacity": "passed",
+    "tests/test_perf_stubs.py::test_batching_server_latency_rises_with_load_below_capacity": "passed",
+    "tests/test_perf_stubs.py::test_batching_server_saturates_at_its_capacity[1]": "passed",
+    "tests/test_perf_stubs.py::test_batching_server_saturates_at_its_capacity[4]": "passed",
+    "tests/test_perf_stubs.py::test_batching_server_saturates_at_its_capacity[64]": "passed",
+    "tests/test_perf_stubs.py::test_ttft_is_prefill_plus_wait_not_a_share_of_decode": "passed",
+    "tests/test_perf_stubs.py::test_failure_modes": "passed",
+    "tests/test_perf_stubs.py::test_http_stub_streams_multi_token_chunks_with_usage_and_metrics": "passed",
+    "tests/test_perf_stubs.py::test_http_stub_non_vllm_mode_has_no_metrics_or_usage": "passed",
+    "tests/test_perf_stubs.py::test_http_stub_foreign_requests_show_up_in_the_counter": "passed",
+    "tests/test_perf_stubs.py::test_remote_text_serving_reaches_batch_64": "passed",
+    "tests/test_perf_stubs.py::test_stress_worker_keeps_chunks_whose_text_contains_done": "passed",
+    "tests/test_perf_stubs.py::test_stress_worker_reads_a_stream_without_the_space_after_the_colon": "passed",
+    "tests/test_perf_stubs.py::test_serving_concurrency_reads_a_stream_without_the_space_after_the_colon": "passed"
+  },
+  "skips": {}
+}

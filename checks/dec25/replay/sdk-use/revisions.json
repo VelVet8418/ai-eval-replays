@@ -1,0 +1,18 @@
+{
+ "pr": "https://github.com/openai/openai-agents-js/pull/3154",
+ "author": "seratch",
+ "merged_at": "2026-12-25T07:24:59Z",
+ "read_at": "2026-12-25T07:25:45Z",
+ "revisions": {
+  "base": "c555e6abf493b4ef5867e9ef8bdb273ed3b37fbf",
+  "pr": "d8fdb89d423183fee9a4d076cc1ebfa3ca447317",
+  "main": "9dfa15cc63523059c411445ddc9ce334be7cfc6f",
+  "merged": "c446137fe4a5a2a6996633c31e66da627eb197f2",
+  "next": "d069ae28080181125a7a3f8d45a0b50a7410e9be"
+ },
+ "parents": {
+  "pr": "base",
+  "merged": "main",
+  "next": "merged"
+ }
+}

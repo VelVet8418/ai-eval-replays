@@ -447,7 +447,7 @@ def main():
     if not __debug__:
         raise SystemExit("Enable assertions. Remove -O or -OO.")
     manifest = data("patches.json")
-    check(len(manifest) == 21, "patch count")
+    check(len(manifest) == 23, "patch count")
     for rel, row in manifest.items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
     placement()
@@ -558,6 +558,10 @@ def main():
           and sum(fresh["consumed"].values()) == 278143, "Confirmation")
     command(folder, "build.py", "--check")
     print("Reading   648 new responses, two scorers, 25/69/76 fully correct pairs and the interactive view.")
+    december = command("checks/dec25", "verify.py")
+    check(all(line in december for line in (b"gbench OK", b"3FS OK", b"Agents JS OK", b"GLM paired labels OK")), "25 December records")
+    check(b"altered records rejected" in command("checks/dec25", "test_offline.py"), "25 December controls")
+    print("Dec 25    Two gbench PRs, 3FS integration, Agents JS and paired label checks passed.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":

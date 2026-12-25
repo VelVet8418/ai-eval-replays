@@ -1,0 +1,2282 @@
+[
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "arc_agi",
+   "arc_agi_2"
+  ],
+  "models": [
+   "2_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_live"
+  ],
+  "models": [
+   "live_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "bfcl",
+   "bfcl_v4_agentic"
+  ],
+  "models": [
+   "v4_agentic_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gpqa",
+   "gpqa_diamond"
+  ],
+  "models": [
+   "diamond_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "gsm8k",
+   "gsm8k_base"
+  ],
+  "models": [
+   "base_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mmlu",
+   "mmlu_redux"
+  ],
+  "models": [
+   "redux_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "mobilegym",
+   "mobilegym_pp"
+  ],
+  "models": [
+   "pp_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "putnam",
+   "putnam_formal"
+  ],
+  "models": [
+   "formal_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pointing"
+  ],
+  "models": [
+   "pointing_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "screenspot",
+   "screenspot_pro"
+  ],
+  "models": [
+   "pro_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "simpleqa",
+   "simpleqa_verified"
+  ],
+  "models": [
+   "verified_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_4"
+  ],
+  "models": [
+   "4_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "terminal_bench",
+   "terminal_bench_science"
+  ],
+  "models": [
+   "science_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m"
+  ],
+  "fmt": "hf",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m_ok"
+  ],
+  "fmt": "hf",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "dry",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "write",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "link",
+  "refused": true,
+  "listed": 0,
+  "unique": 0,
+  "files": 0,
+  "summary": null,
+  "made": false,
+  "byte_equal": false
+ },
+ {
+  "pair": [
+   "truthfulqa",
+   "truthfulqa_mc"
+  ],
+  "models": [
+   "mc_m",
+   "m_ok"
+  ],
+  "fmt": "remote-endpoint",
+  "variant": "distinct",
+  "refused": false,
+  "listed": 2,
+  "unique": 2,
+  "files": 2,
+  "summary": 2,
+  "made": true,
+  "byte_equal": true
+ }
+]

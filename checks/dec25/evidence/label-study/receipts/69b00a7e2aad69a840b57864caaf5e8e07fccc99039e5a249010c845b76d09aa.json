@@ -1,0 +1,11 @@
+{
+ "id": "69b00a7e2aad69a840b57864caaf5e8e07fccc99039e5a249010c845b76d09aa",
+ "status": 200,
+ "labels": null,
+ "at": "2026-12-25T07:05:15.577414+00:00",
+ "finish": "stop",
+ "model": "glm-5.3-flash",
+ "tokens": 437,
+ "characters": 5,
+ "seconds": 1.375
+}

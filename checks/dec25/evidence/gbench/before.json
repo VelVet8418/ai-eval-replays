@@ -1,0 +1,412 @@
+[
+  {
+    "kind": "collision",
+    "shards": 1,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_m_hf.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "collision",
+    "shards": 1,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_m_hf.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_base_m_hf.json"
+    ],
+    "contents": [
+      [
+        "gsm8k_base",
+        "m",
+        "hf",
+        0.0
+      ]
+    ],
+    "summary_total": [
+      2
+    ],
+    "metadata_sources": 2
+  },
+  {
+    "kind": "control",
+    "shards": 1,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "control",
+    "shards": 1,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+    ],
+    "contents": [
+      [
+        "gsm8k",
+        "base_m",
+        "hf",
+        100.0
+      ],
+      [
+        "gsm8k_base",
+        "z",
+        "hf",
+        0.0
+      ]
+    ],
+    "summary_total": [
+      2
+    ],
+    "metadata_sources": 2
+  },
+  {
+    "kind": "models",
+    "shards": 1,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "models",
+    "shards": 1,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+    ],
+    "contents": [
+      [
+        "gsm8k",
+        "a",
+        "hf",
+        100.0
+      ],
+      [
+        "gsm8k",
+        "b",
+        "hf",
+        100.0
+      ]
+    ],
+    "summary_total": [
+      2
+    ],
+    "metadata_sources": 1
+  },
+  {
+    "kind": "formats",
+    "shards": 1,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "formats",
+    "shards": 1,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+    ],
+    "contents": [
+      [
+        "gsm8k",
+        "a",
+        "hf",
+        100.0
+      ],
+      [
+        "gsm8k",
+        "a",
+        "remote-endpoint",
+        100.0
+      ]
+    ],
+    "summary_total": [
+      2
+    ],
+    "metadata_sources": 1
+  },
+  {
+    "kind": "collision",
+    "shards": 2,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "collision",
+    "shards": 2,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_base_m_hf.json"
+    ],
+    "contents": [
+      [
+        "gsm8k_base",
+        "m",
+        "hf",
+        0.0
+      ]
+    ],
+    "summary_total": [],
+    "metadata_sources": 4
+  },
+  {
+    "kind": "control",
+    "shards": 2,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_z_hf.shard-1of2.json",
+      "eval_gsm8k_base_z_hf.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "control",
+    "shards": 2,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_z_hf.shard-1of2.json",
+      "eval_gsm8k_base_z_hf.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+    ],
+    "contents": [
+      [
+        "gsm8k",
+        "base_m",
+        "hf",
+        100.0
+      ],
+      [
+        "gsm8k_base",
+        "z",
+        "hf",
+        0.0
+      ]
+    ],
+    "summary_total": [],
+    "metadata_sources": 4
+  },
+  {
+    "kind": "models",
+    "shards": 2,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_b_hf.shard-1of2.json",
+      "eval_gsm8k_b_hf.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "models",
+    "shards": 2,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_b_hf.shard-1of2.json",
+      "eval_gsm8k_b_hf.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+    ],
+    "contents": [
+      [
+        "gsm8k",
+        "a",
+        "hf",
+        100.0
+      ],
+      [
+        "gsm8k",
+        "b",
+        "hf",
+        100.0
+      ]
+    ],
+    "summary_total": [],
+    "metadata_sources": 2
+  },
+  {
+    "kind": "formats",
+    "shards": 2,
+    "dry_run": true,
+    "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-1of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": false,
+    "cli_listed": 2,
+    "result_files": [],
+    "contents": [],
+    "summary_total": [],
+    "metadata_sources": 0
+  },
+  {
+    "kind": "formats",
+    "shards": 2,
+    "dry_run": false,
+    "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-1of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-2of2.json"
+    ],
+    "expected_results": 2,
+    "cli_exit": 0,
+    "dir_created": true,
+    "cli_listed": 2,
+    "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+    ],
+    "contents": [
+      [
+        "gsm8k",
+        "a",
+        "hf",
+        100.0
+      ],
+      [
+        "gsm8k",
+        "a",
+        "remote-endpoint",
+        100.0
+      ]
+    ],
+    "summary_total": [],
+    "metadata_sources": 2
+  }
+]

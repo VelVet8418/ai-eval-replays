@@ -1,0 +1,11 @@
+{
+ "source": "target",
+ "os": "Windows",
+ "case": "tests/test_model.py::test_minimize_peer_traffic_gap[11-3-1]",
+ "exit": 1,
+ "passed": 89,
+ "failed": 1,
+ "pytest_elapsed_s": 469.68,
+ "aborted_in_output": true,
+ "record": "Transcribed from the extra temporary-checkout run on 2026-12-25. The target summary was retained in the command output. No per-case file was retained for this run. No paired result is inferred."
+}

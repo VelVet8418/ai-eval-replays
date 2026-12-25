@@ -338,5 +338,53 @@
   "paths": [
    "tests/testing/test_benchmark_warning.py"
   ]
+ },
+ "checks/dec25/patches/merge-output-names.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+  "sha256": "727a8dc1cfbcd532d580ff127131a4d705d7bdd24ae2687c378266201093a0e6",
+  "before": [
+   {
+    "path": "gbench/merge.py",
+    "blob": "3bc9104474fdefbe4159009593ee6639f3e2d115",
+    "length": 52004
+   },
+   {
+    "path": "tests/test_run_directories_merge_and_license_headers.py",
+    "blob": "0f5ae29132b4cc2d047572a657eb12ece4d6570c",
+    "length": 28270
+   }
+  ],
+  "paths": [
+   "gbench/merge.py",
+   "tests/test_run_directories_merge_and_license_headers.py"
+  ]
+ },
+ "checks/dec25/patches/windows-fixture-paths.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+  "sha256": "b5e39e4a00ca2b2a6bb4b43b4b1bcde72dc44f9243d1e45c0a378b46ca3f2836",
+  "before": [
+   {
+    "path": "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py",
+    "blob": "7de3d668113d9b206d670a16ae99d8098b3af6c0",
+    "length": 64102
+   },
+   {
+    "path": "tests/test_gemini_thinking_allowance_merge.py",
+    "blob": "3b4b24738b8d25be131f2fadee102bc5b1021a2f",
+    "length": 20960
+   },
+   {
+    "path": "tests/test_mcp_bench_toolbench_credentials_and_judge.py",
+    "blob": "86e51e0a787c3d1d90292e0534058aeb1b5e8b2d",
+    "length": 42872
+   }
+  ],
+  "paths": [
+   "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py",
+   "tests/test_gemini_thinking_allowance_merge.py",
+   "tests/test_mcp_bench_toolbench_credentials_and_judge.py"
+  ]
  }
 }

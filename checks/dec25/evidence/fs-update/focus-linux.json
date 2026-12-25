@@ -1,0 +1,43 @@
+{
+ "os": "Linux",
+ "case": "tests/test_model.py::test_minimize_peer_traffic_gap[11-3-1]",
+ "max_timelimit": 30,
+ "hosts_order": [
+  "target",
+  "merge",
+  "merge",
+  "target"
+ ],
+ "trials": [
+  {
+   "index": 1,
+   "source": "target",
+   "exit": 0,
+   "elapsed_s": 33.709,
+   "aborted_in_output": false
+  },
+  {
+   "index": 2,
+   "source": "merge",
+   "exit": 0,
+   "elapsed_s": 33.634,
+   "aborted_in_output": false
+  },
+  {
+   "index": 3,
+   "source": "merge",
+   "exit": 0,
+   "elapsed_s": 33.637,
+   "aborted_in_output": false
+  },
+  {
+   "index": 4,
+   "source": "target",
+   "exit": 0,
+   "elapsed_s": 33.61,
+   "aborted_in_output": false
+  }
+ ],
+ "test_sha256": "1553986233562d4993a2a79fdcd3d7a410ab45395d896482f1b0d321699e042e",
+ "verified": "2026-12-25T08:04:41Z"
+}

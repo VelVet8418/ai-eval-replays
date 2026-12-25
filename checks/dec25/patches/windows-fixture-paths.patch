@@ -1,0 +1,36 @@
+diff --git a/tests/test_gemini_thinking_allowance_merge.py b/tests/test_gemini_thinking_allowance_merge.py
+--- a/tests/test_gemini_thinking_allowance_merge.py
++++ b/tests/test_gemini_thinking_allowance_merge.py
+@@ -270,7 +270,7 @@
+     main = tmp_path / "main.py"
+     main.write_text(_UPSTREAM_MAIN)
+     patch = (REPO / "docker" / "toolbench_patch_simulator.py").read_text().replace(
+-        "/stb/server/main.py", str(main))
++        "/stb/server/main.py", main.as_posix())
+     exec(compile(patch, "toolbench_patch_simulator.py", "exec"), {"__name__": "patch"})
+     return main.read_text()
+ 
+diff --git a/tests/test_gaia2_toolbench_judge_protocol_and_credentials.py b/tests/test_gaia2_toolbench_judge_protocol_and_credentials.py
+--- a/tests/test_gaia2_toolbench_judge_protocol_and_credentials.py
++++ b/tests/test_gaia2_toolbench_judge_protocol_and_credentials.py
+@@ -779,7 +779,7 @@
+     main = tmp_path / "main.py"
+     main.write_text(_UPSTREAM_MAIN)
+     patch = _read("docker", "toolbench_patch_simulator.py").replace("/stb/server/main.py",
+-                                                                    str(main))
++                                                                    main.as_posix())
+     exec(compile(patch, "toolbench_patch_simulator.py", "exec"), {"__name__": "patch"})
+     patched = main.read_text()
+     routes = {}
+diff --git a/tests/test_mcp_bench_toolbench_credentials_and_judge.py b/tests/test_mcp_bench_toolbench_credentials_and_judge.py
+--- a/tests/test_mcp_bench_toolbench_credentials_and_judge.py
++++ b/tests/test_mcp_bench_toolbench_credentials_and_judge.py
+@@ -785,7 +785,7 @@
+     main = tmp_path / "main.py"
+     main.write_text(_UPSTREAM_SIM_BLOCK)
+     patch = _read("docker", "toolbench_patch_simulator.py").replace("/stb/server/main.py",
+-                                                                    str(main))
++                                                                    main.as_posix())
+     exec(compile(patch, "toolbench_patch_simulator.py", "exec"), {"__name__": "patch"})
+     patched = main.read_text()
+     assert "model = CONFIG['model']" not in patched and "_gbench_simulate(" in patched

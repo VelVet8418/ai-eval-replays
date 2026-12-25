@@ -1,0 +1,24 @@
+{
+ "verified": "2026-12-25T07:18:38Z",
+ "number": 217,
+ "author": "VelVet8418",
+ "title": "Reject colliding result filenames before merging evaluation runs",
+ "url": "https://github.com/google-deepmind/gbench/pull/217",
+ "head": "df2ef4a9e1fbabbd10094f53a240d5e7ef0d4bc6",
+ "base": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+ "branch": "fix-merge-output-collisions",
+ "created": "2026-12-25T07:18:35Z",
+ "files": {
+  "gbench/merge.py": "55824256e70e51eee6eb53977be11be352ce86526c3d1875712638ea947d9564",
+  "tests/test_run_directories_merge_and_license_headers.py": "e5e872e08f98311065d5dbf4ee668d616f107b0c9979a5943bf2e8e3b794f70d"
+ },
+ "additions": 46,
+ "deletions": 1,
+ "original_body_sha256": "b2722c24ba5eedbdfac70c350c50acca8c11ffbcc6eed0664b7ba7323ce17e75",
+ "checked_open": {
+  "29": "9e4e90031b82e9366d380f9f2fe53004bfd903d5",
+  "213": "2ec963ba2c288cae1460da5c3c37c9bfa11dd174",
+  "214": "709f8abd1b9a014967b895f264e07a25ee9c24c4",
+  "216": "781ebfcad4dbaae6ed484f3c3010ffea9d177f48"
+ }
+}

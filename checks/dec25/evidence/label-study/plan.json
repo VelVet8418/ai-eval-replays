@@ -1,0 +1,1131 @@
+{
+ "model": "glm-5.3-flash",
+ "temperature": 0.1,
+ "thinking": "disabled",
+ "max_tokens": 768,
+ "system": "For each row, compare two [suite,model,format] arrays. K = identical arrays. F = different arrays produce the same filename. D = different filenames. Filename = 'eval_'+suite+'_'+model+'_'+format+'.json' exactly, case-sensitive. Optional file fields show the calculated filenames. Reply with exactly six letters, one K/F/D per row, no other text.",
+ "rows": [
+  {
+   "id": "8-same",
+   "group": "same",
+   "left": [
+    "putnam",
+    "formal_m",
+    "hf"
+   ],
+   "right": [
+    "putnam",
+    "formal_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "6-suffix",
+   "group": "suffix",
+   "left": [
+    "mmlu",
+    "redux_m",
+    "hf"
+   ],
+   "right": [
+    "mmlu_redux",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "12-suffix",
+   "group": "suffix",
+   "left": [
+    "terminal_bench",
+    "4_m",
+    "hf"
+   ],
+   "right": [
+    "terminal_bench_4",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "14-suffix",
+   "group": "suffix",
+   "left": [
+    "truthfulqa",
+    "mc_m",
+    "hf"
+   ],
+   "right": [
+    "truthfulqa_mc",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "9-collision",
+   "group": "collision",
+   "left": [
+    "screenspot",
+    "pointing_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "screenspot_pointing",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "0-suffix",
+   "group": "suffix",
+   "left": [
+    "arc_agi",
+    "2_m",
+    "hf"
+   ],
+   "right": [
+    "arc_agi_2",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "11-collision",
+   "group": "collision",
+   "left": [
+    "simpleqa",
+    "verified_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "simpleqa_verified",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "14-format",
+   "group": "format",
+   "left": [
+    "truthfulqa",
+    "mc_m",
+    "hf"
+   ],
+   "right": [
+    "truthfulqa_mc",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "2-format",
+   "group": "format",
+   "left": [
+    "bfcl",
+    "v4_agentic_m",
+    "hf"
+   ],
+   "right": [
+    "bfcl_v4_agentic",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "14-same",
+   "group": "same",
+   "left": [
+    "truthfulqa",
+    "mc_m",
+    "hf"
+   ],
+   "right": [
+    "truthfulqa",
+    "mc_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "10-suffix",
+   "group": "suffix",
+   "left": [
+    "screenspot",
+    "pro_m",
+    "hf"
+   ],
+   "right": [
+    "screenspot_pro",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "4-collision",
+   "group": "collision",
+   "left": [
+    "gsm8k",
+    "base_m",
+    "hf"
+   ],
+   "right": [
+    "gsm8k_base",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "11-same",
+   "group": "same",
+   "left": [
+    "simpleqa",
+    "verified_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "simpleqa",
+    "verified_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "6-format",
+   "group": "format",
+   "left": [
+    "mmlu",
+    "redux_m",
+    "hf"
+   ],
+   "right": [
+    "mmlu_redux",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "2-collision",
+   "group": "collision",
+   "left": [
+    "bfcl",
+    "v4_agentic_m",
+    "hf"
+   ],
+   "right": [
+    "bfcl_v4_agentic",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "5-format",
+   "group": "format",
+   "left": [
+    "mmlu",
+    "pro_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mmlu_pro",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "8-suffix",
+   "group": "suffix",
+   "left": [
+    "putnam",
+    "formal_m",
+    "hf"
+   ],
+   "right": [
+    "putnam_formal",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "9-same",
+   "group": "same",
+   "left": [
+    "screenspot",
+    "pointing_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "screenspot",
+    "pointing_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "12-same",
+   "group": "same",
+   "left": [
+    "terminal_bench",
+    "4_m",
+    "hf"
+   ],
+   "right": [
+    "terminal_bench",
+    "4_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "0-same",
+   "group": "same",
+   "left": [
+    "arc_agi",
+    "2_m",
+    "hf"
+   ],
+   "right": [
+    "arc_agi",
+    "2_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "14-collision",
+   "group": "collision",
+   "left": [
+    "truthfulqa",
+    "mc_m",
+    "hf"
+   ],
+   "right": [
+    "truthfulqa_mc",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "11-suffix",
+   "group": "suffix",
+   "left": [
+    "simpleqa",
+    "verified_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "simpleqa_verified",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "8-format",
+   "group": "format",
+   "left": [
+    "putnam",
+    "formal_m",
+    "hf"
+   ],
+   "right": [
+    "putnam_formal",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "3-collision",
+   "group": "collision",
+   "left": [
+    "gpqa",
+    "diamond_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "gpqa_diamond",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "4-format",
+   "group": "format",
+   "left": [
+    "gsm8k",
+    "base_m",
+    "hf"
+   ],
+   "right": [
+    "gsm8k_base",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "1-format",
+   "group": "format",
+   "left": [
+    "bfcl",
+    "live_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "bfcl_live",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "5-collision",
+   "group": "collision",
+   "left": [
+    "mmlu",
+    "pro_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mmlu_pro",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "2-same",
+   "group": "same",
+   "left": [
+    "bfcl",
+    "v4_agentic_m",
+    "hf"
+   ],
+   "right": [
+    "bfcl",
+    "v4_agentic_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "10-collision",
+   "group": "collision",
+   "left": [
+    "screenspot",
+    "pro_m",
+    "hf"
+   ],
+   "right": [
+    "screenspot_pro",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "5-suffix",
+   "group": "suffix",
+   "left": [
+    "mmlu",
+    "pro_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mmlu_pro",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "10-same",
+   "group": "same",
+   "left": [
+    "screenspot",
+    "pro_m",
+    "hf"
+   ],
+   "right": [
+    "screenspot",
+    "pro_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "13-same",
+   "group": "same",
+   "left": [
+    "terminal_bench",
+    "science_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "terminal_bench",
+    "science_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "1-same",
+   "group": "same",
+   "left": [
+    "bfcl",
+    "live_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "bfcl",
+    "live_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "4-suffix",
+   "group": "suffix",
+   "left": [
+    "gsm8k",
+    "base_m",
+    "hf"
+   ],
+   "right": [
+    "gsm8k_base",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "5-same",
+   "group": "same",
+   "left": [
+    "mmlu",
+    "pro_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mmlu",
+    "pro_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "7-same",
+   "group": "same",
+   "left": [
+    "mobilegym",
+    "pp_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mobilegym",
+    "pp_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "7-format",
+   "group": "format",
+   "left": [
+    "mobilegym",
+    "pp_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mobilegym_pp",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "9-suffix",
+   "group": "suffix",
+   "left": [
+    "screenspot",
+    "pointing_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "screenspot_pointing",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "7-suffix",
+   "group": "suffix",
+   "left": [
+    "mobilegym",
+    "pp_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mobilegym_pp",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "9-format",
+   "group": "format",
+   "left": [
+    "screenspot",
+    "pointing_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "screenspot_pointing",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "13-format",
+   "group": "format",
+   "left": [
+    "terminal_bench",
+    "science_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "terminal_bench_science",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "12-collision",
+   "group": "collision",
+   "left": [
+    "terminal_bench",
+    "4_m",
+    "hf"
+   ],
+   "right": [
+    "terminal_bench_4",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "12-format",
+   "group": "format",
+   "left": [
+    "terminal_bench",
+    "4_m",
+    "hf"
+   ],
+   "right": [
+    "terminal_bench_4",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "1-suffix",
+   "group": "suffix",
+   "left": [
+    "bfcl",
+    "live_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "bfcl_live",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "3-same",
+   "group": "same",
+   "left": [
+    "gpqa",
+    "diamond_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "gpqa",
+    "diamond_m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "11-format",
+   "group": "format",
+   "left": [
+    "simpleqa",
+    "verified_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "simpleqa_verified",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "0-format",
+   "group": "format",
+   "left": [
+    "arc_agi",
+    "2_m",
+    "hf"
+   ],
+   "right": [
+    "arc_agi_2",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "13-suffix",
+   "group": "suffix",
+   "left": [
+    "terminal_bench",
+    "science_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "terminal_bench_science",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "10-format",
+   "group": "format",
+   "left": [
+    "screenspot",
+    "pro_m",
+    "hf"
+   ],
+   "right": [
+    "screenspot_pro",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "13-collision",
+   "group": "collision",
+   "left": [
+    "terminal_bench",
+    "science_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "terminal_bench_science",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "7-collision",
+   "group": "collision",
+   "left": [
+    "mobilegym",
+    "pp_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "mobilegym_pp",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "2-suffix",
+   "group": "suffix",
+   "left": [
+    "bfcl",
+    "v4_agentic_m",
+    "hf"
+   ],
+   "right": [
+    "bfcl_v4_agentic",
+    "m_ok",
+    "hf"
+   ]
+  },
+  {
+   "id": "3-suffix",
+   "group": "suffix",
+   "left": [
+    "gpqa",
+    "diamond_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "gpqa_diamond",
+    "m_ok",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "3-format",
+   "group": "format",
+   "left": [
+    "gpqa",
+    "diamond_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "gpqa_diamond",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "1-collision",
+   "group": "collision",
+   "left": [
+    "bfcl",
+    "live_m",
+    "remote-endpoint"
+   ],
+   "right": [
+    "bfcl_live",
+    "m",
+    "remote-endpoint"
+   ]
+  },
+  {
+   "id": "4-same",
+   "group": "same",
+   "left": [
+    "gsm8k",
+    "base_m",
+    "hf"
+   ],
+   "right": [
+    "gsm8k",
+    "base_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "6-collision",
+   "group": "collision",
+   "left": [
+    "mmlu",
+    "redux_m",
+    "hf"
+   ],
+   "right": [
+    "mmlu_redux",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "6-same",
+   "group": "same",
+   "left": [
+    "mmlu",
+    "redux_m",
+    "hf"
+   ],
+   "right": [
+    "mmlu",
+    "redux_m",
+    "hf"
+   ]
+  },
+  {
+   "id": "8-collision",
+   "group": "collision",
+   "left": [
+    "putnam",
+    "formal_m",
+    "hf"
+   ],
+   "right": [
+    "putnam_formal",
+    "m",
+    "hf"
+   ]
+  },
+  {
+   "id": "0-collision",
+   "group": "collision",
+   "left": [
+    "arc_agi",
+    "2_m",
+    "hf"
+   ],
+   "right": [
+    "arc_agi_2",
+    "m",
+    "hf"
+   ]
+  }
+ ],
+ "batches": [
+  {
+   "start": 6,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa_verified\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa_mc\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl_v4_agentic\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"]}\n{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot_pro\",\"m_ok\",\"hf\"]}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k_base\",\"m\",\"hf\"]}",
+   "id": "81a2a29fe9557d9a6d33e1fe1c06274e398a85b351239509c4583f399a98eaae"
+  },
+  {
+   "start": 42,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench_4\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_4_m_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl_live\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_ok_remote-endpoint.json\"}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_remote-endpoint.json\"}\n{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa_verified\",\"m\",\"hf\"],\"fileA\":\"eval_simpleqa_verified_m_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_hf.json\"}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi_2\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_arc_agi_2_m_hf.json\",\"fileB\":\"eval_arc_agi_2_m_remote-endpoint.json\"}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench_science\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_ok_remote-endpoint.json\"}",
+   "id": "08d57de5dea0e3741f2eed1229a3d4e19ac878c39cc0f506fdff474088f365e8"
+  },
+  {
+   "start": 36,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"mobilegym_pp\",\"m\",\"hf\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_hf.json\",\"fileB\":\"eval_mobilegym_pp_m_remote-endpoint.json\"}\n{\"a\":[\"screenspot_pointing\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_ok_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_remote-endpoint.json\"}\n{\"a\":[\"mobilegym_pp\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_ok_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_remote-endpoint.json\"}\n{\"a\":[\"screenspot_pointing\",\"m\",\"hf\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_hf.json\",\"fileB\":\"eval_screenspot_pointing_m_remote-endpoint.json\"}\n{\"a\":[\"terminal_bench_science\",\"m\",\"hf\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_hf.json\",\"fileB\":\"eval_terminal_bench_science_m_remote-endpoint.json\"}\n{\"a\":[\"terminal_bench_4\",\"m\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_hf.json\"}",
+   "id": "aaf6c9bd0ef1dd91d9fb30f62f9b3c31d844d1eb6c5d1362dd9a73bd3213cd23"
+  },
+  {
+   "start": 30,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"]}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"]}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k_base\",\"m_ok\",\"hf\"]}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"]}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"]}",
+   "id": "1c90d627ee1201e8335a75cedff0eaeb2b4c57003d32a2d526b2ea3fadc967c3"
+  },
+  {
+   "start": 12,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_remote-endpoint.json\"}\n{\"a\":[\"mmlu_redux\",\"m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_redux_m_hf.json\"}\n{\"a\":[\"bfcl_v4_agentic\",\"m\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_hf.json\"}\n{\"a\":[\"mmlu_pro\",\"m\",\"hf\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_hf.json\",\"fileB\":\"eval_mmlu_pro_m_remote-endpoint.json\"}\n{\"a\":[\"putnam_formal\",\"m_ok\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_ok_hf.json\",\"fileB\":\"eval_putnam_formal_m_hf.json\"}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_remote-endpoint.json\"}",
+   "id": "c4aef2c0ce7602053a1430e9641917e7a5c0dd3a2caadb8fe7d0642a91a358bd"
+  },
+  {
+   "start": 24,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"gsm8k_base\",\"m\",\"remote-endpoint\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_remote-endpoint.json\",\"fileB\":\"eval_gsm8k_base_m_hf.json\"}\n{\"a\":[\"bfcl_live\",\"m\",\"hf\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_hf.json\",\"fileB\":\"eval_bfcl_live_m_remote-endpoint.json\"}\n{\"a\":[\"mmlu_pro\",\"m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_hf.json\"}\n{\"a\":[\"screenspot_pro\",\"m\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_hf.json\",\"fileB\":\"eval_screenspot_pro_m_hf.json\"}\n{\"a\":[\"mmlu_pro\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_ok_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_remote-endpoint.json\"}",
+   "id": "e4db2adc8e5fca57606b70d755c1d5d8ef92a9a756f486abeeb1e51247e84adb"
+  },
+  {
+   "start": 6,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa_verified\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_remote-endpoint.json\"}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa_mc\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_truthfulqa_mc_m_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl_v4_agentic\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_v4_agentic_m_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_remote-endpoint.json\"}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_hf.json\"}\n{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot_pro\",\"m_ok\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_hf.json\",\"fileB\":\"eval_screenspot_pro_m_ok_hf.json\"}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k_base\",\"m\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_hf.json\",\"fileB\":\"eval_gsm8k_base_m_hf.json\"}",
+   "id": "e399297043ea377928f227c5cf80fcacaf10f006eda963abf881d59877896a79"
+  },
+  {
+   "start": 0,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_hf.json\",\"fileB\":\"eval_putnam_formal_m_hf.json\"}\n{\"a\":[\"mmlu_redux\",\"m_ok\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_ok_hf.json\",\"fileB\":\"eval_mmlu_redux_m_hf.json\"}\n{\"a\":[\"terminal_bench_4\",\"m_ok\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_ok_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_hf.json\"}\n{\"a\":[\"truthfulqa_mc\",\"m_ok\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_ok_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_hf.json\"}\n{\"a\":[\"screenspot_pointing\",\"m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_remote-endpoint.json\"}\n{\"a\":[\"arc_agi_2\",\"m_ok\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_ok_hf.json\",\"fileB\":\"eval_arc_agi_2_m_hf.json\"}",
+   "id": "251ea03658e19d7e8deb0416babeea3338ea73cec01b4963b0c7d4fa7490e1b4"
+  },
+  {
+   "start": 6,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"simpleqa_verified\",\"m\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_remote-endpoint.json\"}\n{\"a\":[\"truthfulqa_mc\",\"m\",\"remote-endpoint\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_remote-endpoint.json\",\"fileB\":\"eval_truthfulqa_mc_m_hf.json\"}\n{\"a\":[\"bfcl_v4_agentic\",\"m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_hf.json\"}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_hf.json\"}\n{\"a\":[\"screenspot_pro\",\"m_ok\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_ok_hf.json\",\"fileB\":\"eval_screenspot_pro_m_hf.json\"}\n{\"a\":[\"gsm8k_base\",\"m\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_hf.json\",\"fileB\":\"eval_gsm8k_base_m_hf.json\"}",
+   "id": "841dbef7131b5ccc49ec9b8818f2d2c9901a98bc764c0c9b50146393995f789b"
+  },
+  {
+   "start": 48,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot_pro\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench_science\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym_pp\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl_v4_agentic\",\"m_ok\",\"hf\"]}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa_diamond\",\"m_ok\",\"remote-endpoint\"]}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa_diamond\",\"m\",\"hf\"]}",
+   "id": "71fc48de616fa288363923e4421c9fb699e9205d43aeb82daf99d2d4ff1472ab"
+  },
+  {
+   "start": 30,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_hf.json\",\"fileB\":\"eval_screenspot_pro_m_hf.json\"}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_remote-endpoint.json\"}\n{\"a\":[\"gsm8k_base\",\"m_ok\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_ok_hf.json\",\"fileB\":\"eval_gsm8k_base_m_hf.json\"}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_remote-endpoint.json\"}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_remote-endpoint.json\"}",
+   "id": "1b502b341e6169b10a077222a318a556573b9b4d43f86e770101ea66d86a540b"
+  },
+  {
+   "start": 18,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"]}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"]}\n{\"a\":[\"truthfulqa_mc\",\"m\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"]}\n{\"a\":[\"simpleqa_verified\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"]}\n{\"a\":[\"putnam_formal\",\"m\",\"remote-endpoint\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"]}\n{\"a\":[\"gpqa_diamond\",\"m\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"]}",
+   "id": "7df00d1db7d1581b3c983bd1d6771372c58fdbd290d22c6dc877e3ee1c31f8be"
+  },
+  {
+   "start": 30,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"]}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"]}\n{\"a\":[\"gsm8k_base\",\"m_ok\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"]}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"]}",
+   "id": "ae1e55167552e373762aaf4cb81055c043619f024dcd357c185e445e8547458f"
+  },
+  {
+   "start": 48,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"screenspot_pro\",\"m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pro_m_hf.json\"}\n{\"a\":[\"terminal_bench_science\",\"m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_remote-endpoint.json\"}\n{\"a\":[\"mobilegym_pp\",\"m\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl_v4_agentic\",\"m_ok\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_ok_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_hf.json\"}\n{\"a\":[\"gpqa_diamond\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_ok_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_remote-endpoint.json\"}\n{\"a\":[\"gpqa_diamond\",\"m\",\"hf\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_hf.json\",\"fileB\":\"eval_gpqa_diamond_m_remote-endpoint.json\"}",
+   "id": "7bca564c54b7e0c8d77a6a5b7f342376e3419b2aaac6a93ce7b4bdac0c9ec36a"
+  },
+  {
+   "start": 36,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"mobilegym_pp\",\"m\",\"hf\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"]}\n{\"a\":[\"screenspot_pointing\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"]}\n{\"a\":[\"mobilegym_pp\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"]}\n{\"a\":[\"screenspot_pointing\",\"m\",\"hf\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"]}\n{\"a\":[\"terminal_bench_science\",\"m\",\"hf\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"]}\n{\"a\":[\"terminal_bench_4\",\"m\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"]}",
+   "id": "a8ec063553ea50cb7de85aa6442114155d7e369e6746549576924be3388028a3"
+  },
+  {
+   "start": 0,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_hf.json\",\"fileB\":\"eval_putnam_formal_m_hf.json\"}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu_redux\",\"m_ok\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_hf.json\",\"fileB\":\"eval_mmlu_redux_m_ok_hf.json\"}\n{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench_4\",\"m_ok\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_ok_hf.json\"}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa_mc\",\"m_ok\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_ok_hf.json\"}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot_pointing\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_remote-endpoint.json\"}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi_2\",\"m_ok\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_hf.json\",\"fileB\":\"eval_arc_agi_2_m_ok_hf.json\"}",
+   "id": "a2f80038de2ce0678533c95d2a1b660c6992f669247c0331cb2906f7e6ae39fa"
+  },
+  {
+   "start": 42,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"terminal_bench_4\",\"m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_4_m_hf.json\"}\n{\"a\":[\"bfcl_live\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_ok_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_remote-endpoint.json\"}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_remote-endpoint.json\"}\n{\"a\":[\"simpleqa_verified\",\"m\",\"hf\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_hf.json\",\"fileB\":\"eval_simpleqa_verified_m_remote-endpoint.json\"}\n{\"a\":[\"arc_agi_2\",\"m\",\"remote-endpoint\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_remote-endpoint.json\",\"fileB\":\"eval_arc_agi_2_m_hf.json\"}\n{\"a\":[\"terminal_bench_science\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_ok_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_remote-endpoint.json\"}",
+   "id": "30eacdeea430aa576a4f3ea53ceb49e5513afe2b76e7891e443a5bb11d062359"
+  },
+  {
+   "start": 42,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench_4\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl_live\",\"m_ok\",\"remote-endpoint\"]}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"]}\n{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa_verified\",\"m\",\"hf\"]}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi_2\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench_science\",\"m_ok\",\"remote-endpoint\"]}",
+   "id": "ee2c9a3e6e474b115143aaa5886753ec2766e3db3d1705b3005858bae4f8b233"
+  },
+  {
+   "start": 12,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"]}\n{\"a\":[\"mmlu_redux\",\"m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"]}\n{\"a\":[\"bfcl_v4_agentic\",\"m\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"]}\n{\"a\":[\"mmlu_pro\",\"m\",\"hf\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"]}\n{\"a\":[\"putnam_formal\",\"m_ok\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"]}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"]}",
+   "id": "2b1dcdbd474bb945daa0f475332cb86d7f9d27b363c3b8f37f0b772da1f15b47"
+  },
+  {
+   "start": 18,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_hf.json\"}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_hf.json\",\"fileB\":\"eval_arc_agi_2_m_hf.json\"}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa_mc\",\"m\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_hf.json\"}\n{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa_verified\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_ok_remote-endpoint.json\"}\n{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam_formal\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_putnam_formal_m_hf.json\",\"fileB\":\"eval_putnam_formal_m_remote-endpoint.json\"}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa_diamond\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_remote-endpoint.json\"}",
+   "id": "9bab94354a358e55dcd702eb678ec795c7207b1749dfe6378443a9a5b91eef69"
+  },
+  {
+   "start": 36,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym_pp\",\"m\",\"hf\"]}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot_pointing\",\"m_ok\",\"remote-endpoint\"]}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym_pp\",\"m_ok\",\"remote-endpoint\"]}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot_pointing\",\"m\",\"hf\"]}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench_science\",\"m\",\"hf\"]}\n{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench_4\",\"m\",\"hf\"]}",
+   "id": "4a4cb475cc930a5d15a597ff9aec78f23d5a946fa2b9560c549f27b51884701b"
+  },
+  {
+   "start": 12,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"]}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu_redux\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl_v4_agentic\",\"m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu_pro\",\"m\",\"hf\"]}\n{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam_formal\",\"m_ok\",\"hf\"]}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"]}",
+   "id": "0258fd4d6b12a1ea9531ff39e3a346a2c9991c2076b0f4a14eb090c7f4913d89"
+  },
+  {
+   "start": 24,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"gsm8k_base\",\"m\",\"remote-endpoint\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"]}\n{\"a\":[\"bfcl_live\",\"m\",\"hf\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"]}\n{\"a\":[\"mmlu_pro\",\"m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"]}\n{\"a\":[\"screenspot_pro\",\"m\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"]}\n{\"a\":[\"mmlu_pro\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"]}",
+   "id": "1cf008edcf21e061e508377b25a2945e82ad5fa50a46e42d058b1ab9fcddcd56"
+  },
+  {
+   "start": 42,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"terminal_bench_4\",\"m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"]}\n{\"a\":[\"bfcl_live\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"]}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"]}\n{\"a\":[\"simpleqa_verified\",\"m\",\"hf\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"]}\n{\"a\":[\"arc_agi_2\",\"m\",\"remote-endpoint\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"]}\n{\"a\":[\"terminal_bench_science\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"]}",
+   "id": "22e429a2c94fe1d4563acc6dc7735b4cc94fcce6970a14e76c4efd6bb9b09c07"
+  },
+  {
+   "start": 54,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"bfcl_live\",\"m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"]}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"]}\n{\"a\":[\"mmlu_redux\",\"m\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"]}\n{\"a\":[\"putnam_formal\",\"m\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"]}\n{\"a\":[\"arc_agi_2\",\"m\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"]}",
+   "id": "95b1ca00c571f55d0215438fc96e0e6f504499b2fe75ea99ff7f90fab7dc56e5"
+  },
+  {
+   "start": 24,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k_base\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl_live\",\"m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu_pro\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"]}\n{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot_pro\",\"m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu_pro\",\"m_ok\",\"remote-endpoint\"]}",
+   "id": "5ba5720ac1c0c6402071f5ae82f83ce07ef2f6b5d0960c6690699d9074d0d42b"
+  },
+  {
+   "start": 12,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_remote-endpoint.json\"}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu_redux\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_redux_m_hf.json\",\"fileB\":\"eval_mmlu_redux_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl_v4_agentic\",\"m\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_hf.json\"}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu_pro\",\"m\",\"hf\"],\"fileA\":\"eval_mmlu_pro_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_hf.json\"}\n{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam_formal\",\"m_ok\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_hf.json\",\"fileB\":\"eval_putnam_formal_m_ok_hf.json\"}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_remote-endpoint.json\"}",
+   "id": "515797071a0415db17e7cca0bc80423aae4204799d9e54cc76c0a78d0474faee"
+  },
+  {
+   "start": 54,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"bfcl_live\",\"m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_remote-endpoint.json\"}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_hf.json\",\"fileB\":\"eval_gsm8k_base_m_hf.json\"}\n{\"a\":[\"mmlu_redux\",\"m\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_hf.json\",\"fileB\":\"eval_mmlu_redux_m_hf.json\"}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_hf.json\",\"fileB\":\"eval_mmlu_redux_m_hf.json\"}\n{\"a\":[\"putnam_formal\",\"m\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_hf.json\",\"fileB\":\"eval_putnam_formal_m_hf.json\"}\n{\"a\":[\"arc_agi_2\",\"m\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_hf.json\",\"fileB\":\"eval_arc_agi_2_m_hf.json\"}",
+   "id": "e82c2acccc8be0afb3584a49ea3a9beae6e62f4591b111278b5a01b6dca361af"
+  },
+  {
+   "start": 48,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"screenspot_pro\",\"m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"]}\n{\"a\":[\"terminal_bench_science\",\"m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"]}\n{\"a\":[\"mobilegym_pp\",\"m\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"]}\n{\"a\":[\"bfcl_v4_agentic\",\"m_ok\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"]}\n{\"a\":[\"gpqa_diamond\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"]}\n{\"a\":[\"gpqa_diamond\",\"m\",\"hf\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"]}",
+   "id": "14ed8004e6b928077c79d9c41428e5bf0ca82810a29a9aba5f058749e7d10c02"
+  },
+  {
+   "start": 0,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"]}\n{\"a\":[\"mmlu_redux\",\"m_ok\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"]}\n{\"a\":[\"terminal_bench_4\",\"m_ok\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"]}\n{\"a\":[\"truthfulqa_mc\",\"m_ok\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"]}\n{\"a\":[\"screenspot_pointing\",\"m\",\"remote-endpoint\"],\"b\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"]}\n{\"a\":[\"arc_agi_2\",\"m_ok\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"]}",
+   "id": "e8593b6a877223499e4d7147017ba32c47b4783981f3594f6c29d34eece365cd"
+  },
+  {
+   "start": 18,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"]}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"]}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa_mc\",\"m\",\"hf\"]}\n{\"a\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"b\":[\"simpleqa_verified\",\"m_ok\",\"remote-endpoint\"]}\n{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam_formal\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa_diamond\",\"m\",\"remote-endpoint\"]}",
+   "id": "cc7613dc0754172bf53d5198d31cbfd2a0a2b3ed06dd4f747ab161f51cdbf60a"
+  },
+  {
+   "start": 0,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu_redux\",\"m_ok\",\"hf\"]}\n{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench_4\",\"m_ok\",\"hf\"]}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa_mc\",\"m_ok\",\"hf\"]}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot_pointing\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi_2\",\"m_ok\",\"hf\"]}",
+   "id": "cc5b210fb69cafacbd9bf264ec249868b272da1d4e7dafa92d0a23502d8ff149"
+  },
+  {
+   "start": 54,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl_live\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_remote-endpoint.json\"}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_hf.json\",\"fileB\":\"eval_gsm8k_base_m_hf.json\"}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu_redux\",\"m\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_hf.json\",\"fileB\":\"eval_mmlu_redux_m_hf.json\"}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"],\"fileA\":\"eval_mmlu_redux_m_hf.json\",\"fileB\":\"eval_mmlu_redux_m_hf.json\"}\n{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam_formal\",\"m\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_hf.json\",\"fileB\":\"eval_putnam_formal_m_hf.json\"}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi_2\",\"m\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_hf.json\",\"fileB\":\"eval_arc_agi_2_m_hf.json\"}",
+   "id": "69b00a7e2aad69a840b57864caaf5e8e07fccc99039e5a249010c845b76d09aa"
+  },
+  {
+   "start": 36,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym_pp\",\"m\",\"hf\"],\"fileA\":\"eval_mobilegym_pp_m_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_hf.json\"}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot_pointing\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pointing_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_ok_remote-endpoint.json\"}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym_pp\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_ok_remote-endpoint.json\"}\n{\"a\":[\"screenspot\",\"pointing_m\",\"remote-endpoint\"],\"b\":[\"screenspot_pointing\",\"m\",\"hf\"],\"fileA\":\"eval_screenspot_pointing_m_remote-endpoint.json\",\"fileB\":\"eval_screenspot_pointing_m_hf.json\"}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench_science\",\"m\",\"hf\"],\"fileA\":\"eval_terminal_bench_science_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_hf.json\"}\n{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench_4\",\"m\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_hf.json\"}",
+   "id": "4b52bd64df8419ca5a21624502683a7e22ff51c0ca9e1cd45310bdd2aff40eed"
+  },
+  {
+   "start": 48,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot_pro\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_screenspot_pro_m_hf.json\",\"fileB\":\"eval_screenspot_pro_m_remote-endpoint.json\"}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench_science\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_remote-endpoint.json\"}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym_pp\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl_v4_agentic\",\"m_ok\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_ok_hf.json\"}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa_diamond\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_ok_remote-endpoint.json\"}\n{\"a\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"b\":[\"gpqa_diamond\",\"m\",\"hf\"],\"fileA\":\"eval_gpqa_diamond_m_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_hf.json\"}",
+   "id": "72cb8bd33b48ea96043c481fb1e5d5e792a9a97ad70b60bbd8597af67e59c64e"
+  },
+  {
+   "start": 6,
+   "reversed": true,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"simpleqa_verified\",\"m\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"]}\n{\"a\":[\"truthfulqa_mc\",\"m\",\"remote-endpoint\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"]}\n{\"a\":[\"bfcl_v4_agentic\",\"m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"]}\n{\"a\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"]}\n{\"a\":[\"screenspot_pro\",\"m_ok\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"]}\n{\"a\":[\"gsm8k_base\",\"m\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"]}",
+   "id": "8b53cd6dabe6b74cfa3946e4b2c87299f16f4c7f51b33aca24627c182a877f26"
+  },
+  {
+   "start": 30,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot\",\"pro_m\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_hf.json\",\"fileB\":\"eval_screenspot_pro_m_hf.json\"}\n{\"a\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"b\":[\"terminal_bench\",\"science_m\",\"remote-endpoint\"],\"fileA\":\"eval_terminal_bench_science_m_remote-endpoint.json\",\"fileB\":\"eval_terminal_bench_science_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"fileA\":\"eval_bfcl_live_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_remote-endpoint.json\"}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k_base\",\"m_ok\",\"hf\"],\"fileA\":\"eval_gsm8k_base_m_hf.json\",\"fileB\":\"eval_gsm8k_base_m_ok_hf.json\"}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_remote-endpoint.json\"}\n{\"a\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"b\":[\"mobilegym\",\"pp_m\",\"remote-endpoint\"],\"fileA\":\"eval_mobilegym_pp_m_remote-endpoint.json\",\"fileB\":\"eval_mobilegym_pp_m_remote-endpoint.json\"}",
+   "id": "27038ee52413443cc04a4329804a2c674aeaac520a4a0b35bf4d691566b6107b"
+  },
+  {
+   "start": 18,
+   "reversed": true,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"terminal_bench\",\"4_m\",\"hf\"],\"b\":[\"terminal_bench\",\"4_m\",\"hf\"],\"fileA\":\"eval_terminal_bench_4_m_hf.json\",\"fileB\":\"eval_terminal_bench_4_m_hf.json\"}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi\",\"2_m\",\"hf\"],\"fileA\":\"eval_arc_agi_2_m_hf.json\",\"fileB\":\"eval_arc_agi_2_m_hf.json\"}\n{\"a\":[\"truthfulqa_mc\",\"m\",\"hf\"],\"b\":[\"truthfulqa\",\"mc_m\",\"hf\"],\"fileA\":\"eval_truthfulqa_mc_m_hf.json\",\"fileB\":\"eval_truthfulqa_mc_m_hf.json\"}\n{\"a\":[\"simpleqa_verified\",\"m_ok\",\"remote-endpoint\"],\"b\":[\"simpleqa\",\"verified_m\",\"remote-endpoint\"],\"fileA\":\"eval_simpleqa_verified_m_ok_remote-endpoint.json\",\"fileB\":\"eval_simpleqa_verified_m_remote-endpoint.json\"}\n{\"a\":[\"putnam_formal\",\"m\",\"remote-endpoint\"],\"b\":[\"putnam\",\"formal_m\",\"hf\"],\"fileA\":\"eval_putnam_formal_m_remote-endpoint.json\",\"fileB\":\"eval_putnam_formal_m_hf.json\"}\n{\"a\":[\"gpqa_diamond\",\"m\",\"remote-endpoint\"],\"b\":[\"gpqa\",\"diamond_m\",\"remote-endpoint\"],\"fileA\":\"eval_gpqa_diamond_m_remote-endpoint.json\",\"fileB\":\"eval_gpqa_diamond_m_remote-endpoint.json\"}",
+   "id": "6df278c51f724824569b604d56bdfbb1dcf735236f7837010116b45aaed035f6"
+  },
+  {
+   "start": 24,
+   "reversed": false,
+   "arm": "rendered",
+   "prompt": "{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k_base\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_gsm8k_base_m_hf.json\",\"fileB\":\"eval_gsm8k_base_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl_live\",\"m\",\"hf\"],\"fileA\":\"eval_bfcl_live_m_remote-endpoint.json\",\"fileB\":\"eval_bfcl_live_m_hf.json\"}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu_pro\",\"m\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_remote-endpoint.json\"}\n{\"a\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"b\":[\"bfcl\",\"v4_agentic_m\",\"hf\"],\"fileA\":\"eval_bfcl_v4_agentic_m_hf.json\",\"fileB\":\"eval_bfcl_v4_agentic_m_hf.json\"}\n{\"a\":[\"screenspot\",\"pro_m\",\"hf\"],\"b\":[\"screenspot_pro\",\"m\",\"hf\"],\"fileA\":\"eval_screenspot_pro_m_hf.json\",\"fileB\":\"eval_screenspot_pro_m_hf.json\"}\n{\"a\":[\"mmlu\",\"pro_m\",\"remote-endpoint\"],\"b\":[\"mmlu_pro\",\"m_ok\",\"remote-endpoint\"],\"fileA\":\"eval_mmlu_pro_m_remote-endpoint.json\",\"fileB\":\"eval_mmlu_pro_m_ok_remote-endpoint.json\"}",
+   "id": "44644140707d86b23013105e279960f782051288713c20dd19cb74cfe989a020"
+  },
+  {
+   "start": 54,
+   "reversed": false,
+   "arm": "raw",
+   "prompt": "{\"a\":[\"bfcl\",\"live_m\",\"remote-endpoint\"],\"b\":[\"bfcl_live\",\"m\",\"remote-endpoint\"]}\n{\"a\":[\"gsm8k\",\"base_m\",\"hf\"],\"b\":[\"gsm8k\",\"base_m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu_redux\",\"m\",\"hf\"]}\n{\"a\":[\"mmlu\",\"redux_m\",\"hf\"],\"b\":[\"mmlu\",\"redux_m\",\"hf\"]}\n{\"a\":[\"putnam\",\"formal_m\",\"hf\"],\"b\":[\"putnam_formal\",\"m\",\"hf\"]}\n{\"a\":[\"arc_agi\",\"2_m\",\"hf\"],\"b\":[\"arc_agi_2\",\"m\",\"hf\"]}",
+   "id": "ac0ebe349771e48652721edb08bc1bb5472fbb85ed737bac773778d7ced663ed"
+  }
+ ]
+}

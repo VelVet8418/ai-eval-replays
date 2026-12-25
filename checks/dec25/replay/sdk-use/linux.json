@@ -1,0 +1,18 @@
+{
+ "os": "Linux",
+ "arch": "x86_64",
+ "node": "v22.14.0",
+ "packages": 24,
+ "lock_sha256": "d80129be67e17ee7070fbee2be7fbf88c33d0c4b8644a6c2ef1b0fa5fc5c37df",
+ "digests": {
+  "records.json": "68e1d3eff53362e84fa5fd89f6dcd8396c2f443ef6d1bb729f57032631952379",
+  "base-records.json": "52aa0cce0f7adcb468e72c66d198b9e2b41a377bb558fb6adb515ea59093f48c",
+  "pr-records.json": "8229a38cde56abd6969408701327961ff8e997f6e350a4f1b5c852674f81fadd",
+  "main-records.json": "228e2e377f70c6d27a06e091a0ac091d3dc99bc9cbc6fd9b613f91cd4f300e79",
+  "merged-records.json": "85cf504041aa2101b7725f645e8d6a4ce187120d2bfde6384fe707ecabfcf886",
+  "next-records.json": "21a23a45878f5e4fb79aa2e9981e39f45a30316575020eb853404cdc8b254b56"
+ },
+ "node_integrity": "sha512-R9k0h0zCZkX4/rlJbwS2c/CaOlmbAz3FkcQnQTJneQgJFaMntb8GVT64oArZEvrnzSyck8tGpcss6u3nT7hqxg==",
+ "matches_windows": true,
+ "verified": "2026-12-25T07:41:49Z"
+}

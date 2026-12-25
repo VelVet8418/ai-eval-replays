@@ -1,0 +1,20 @@
+{
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "python": "3.12.4"
+  },
+  "selection": [
+    "tests/test_run_directories_merge_and_license_headers.py",
+    "-k",
+    "colliding_output_names"
+  ],
+  "exit": 1,
+  "cases": {
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-1]": "failed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-2]": "failed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-1]": "failed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-2]": "failed"
+  },
+  "skips": {}
+}

@@ -1,0 +1,31 @@
+{
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "python": "3.12.4"
+  },
+  "selection": [
+    "tests/test_gemini_thinking_allowance_merge.py",
+    "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in",
+    "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request"
+  ],
+  "exit": 0,
+  "cases": {
+    "tests/test_gemini_thinking_allowance_merge.py::test_wildbench_and_the_toolbench_simulator_patch_use_the_shared_allowance": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_merge_sums_the_grader_cut_off_counts": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_simpleqa_merge_counts_every_shards_cut_grader_replies": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_cut_off_reason_is_dropped_when_the_union_has_none": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_browsecomp_merge_counts_every_shards_cut_grader_replies": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_healthbench_counts_a_cut_grader_reply_that_a_retry_replaced": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_acebench_user_simulator_reason_is_one_entry_and_recounted_over_the_union": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_wildclawbench_merge_sums_the_proxy_tallies_and_states_the_reason_once": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_wildclawbench_merge_drops_an_older_reason_split_on_semicolons": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_host_counts_the_simulators_cut_replies_and_names_them": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_toolbench_image_check_requires_harness_version_5": "passed",
+    "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in": "passed",
+    "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request": "passed"
+  },
+  "skips": {}
+}

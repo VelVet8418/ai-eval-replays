@@ -1,0 +1,88 @@
+{
+ "pin": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+ "patch": "b5e39e4a00ca2b2a6bb4b43b4b1bcde72dc44f9243d1e45c0a378b46ca3f2836",
+ "files": {
+  "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py": "64a9d11c5e84bc461e2c277998f7d89f09ce3a77d1ec6e8f36f9763ebc9033bc",
+  "tests/test_gemini_thinking_allowance_merge.py": "33b90474ca7b0d5667738a676a1d92cc4f13c7f2e9d53b7380ef11ce45ecf629",
+  "tests/test_mcp_bench_toolbench_credentials_and_judge.py": "5bce4fa4854dd2a0a9d8342d088fa13e642693c89744674277706583201cd267"
+ },
+ "checks": {
+  "ruff-undefined": {
+   "code": 0,
+   "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "ruff-scope": {
+   "code": 0,
+   "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "ruff-test": {
+   "code": 0,
+   "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "identifiers": {
+   "code": 0,
+   "sha256": "ca8b49b01292fab37a1109030be81bc39ccd342e8fd50aaf8da7178c6584c1cf"
+  },
+  "golden": {
+   "code": 0,
+   "sha256": "9a51b4b684c61852303e949fdb1cde718cc52edf5f222bfc91cf13ace3f17ab1"
+  },
+  "targeted": {
+   "code": 0,
+   "sha256": "52279d402233d6bd0e3e6b1e4c3bd78c0f5633818c1380ae9aa0e82c3f102172",
+   "cases": {
+    "tests/test_gemini_thinking_allowance_merge.py::test_wildbench_and_the_toolbench_simulator_patch_use_the_shared_allowance": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_merge_sums_the_grader_cut_off_counts": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_simpleqa_merge_counts_every_shards_cut_grader_replies": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_cut_off_reason_is_dropped_when_the_union_has_none": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_browsecomp_merge_counts_every_shards_cut_grader_replies": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_healthbench_counts_a_cut_grader_reply_that_a_retry_replaced": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_acebench_user_simulator_reason_is_one_entry_and_recounted_over_the_union": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_wildclawbench_merge_sums_the_proxy_tallies_and_states_the_reason_once": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_wildclawbench_merge_drops_an_older_reason_split_on_semicolons": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_host_counts_the_simulators_cut_replies_and_names_them": "passed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_toolbench_image_check_requires_harness_version_5": "passed",
+    "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in": "passed",
+    "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request": "passed"
+   }
+  },
+  "policy": {
+   "code": 0,
+   "sha256": "8353d3b775f1a6e4ca0ef1f5ac08f698e2d75549237692319174ee535a0ce57f",
+   "cases": {
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Notes / caveats-notes--caveats]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Container mode (Docker): client-only CLI image-container-mode-docker-client-only-cli-image]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[`facts_grounding`: FACTS Grounding-facts_grounding-facts-grounding]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[7. Packaging / operational (parked)-7-packaging--operational-parked]": "passed",
+    "tests/test_markdown_links.py::test_strip_fences_and_link_regex_edges": "passed",
+    "tests/test_markdown_links.py::test_markdown_internal_links_and_anchors_resolve": "passed",
+    "tests/test_markdown_links.py::test_every_documented_eval_command_passes_max_output_tokens": "passed",
+    "tests/test_dependency_policy.py::test_local_extra_does_not_install_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_eval_extras_do_not_pull_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_require_vllm_message_points_to_provisioning_not_the_local_extra": "passed",
+    "tests/test_dependency_policy.py::test_every_host_side_import_is_declared_or_explained": "passed",
+    "tests/test_dependency_policy.py::test_the_explained_list_has_no_stale_entry": "passed",
+    "tests/test_dependency_policy.py::test_the_harnesses_that_run_in_images_are_not_declared_for_the_host": "passed",
+    "tests/test_dependency_policy.py::test_host_code_pulls_no_registry_image_of_its_own_tooling": "passed",
+    "tests/test_dependency_policy.py::test_host_code_creates_no_virtualenv_and_never_uv_runs": "passed",
+    "tests/test_dependency_policy.py::test_no_doc_asks_for_a_separate_virtualenv": "passed",
+    "tests/test_dependency_policy.py::test_uv_lock_records_exactly_what_pyproject_declares": "passed",
+    "tests/test_dependency_policy.py::test_one_resolve_holds_every_extra_the_unit_tests_install": "passed",
+    "tests/test_dependency_policy.py::test_the_workflow_installs_the_extras_it_gates_on_in_one_step": "passed",
+    "tests/test_dependency_policy.py::test_the_python_legs_match_requires_python_and_the_classifiers": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_action_is_pinned_to_a_commit": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_scopes_its_token_to_reading_the_repository": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_hardens_checkouts_timeouts_and_concurrency": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[tests/README.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[CONTRIBUTING.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[2025.12.17.1-True]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[None-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[pinned-False]": "passed",
+    "tests/test_dependency_policy.py::test_dependabot_config_sets_cooldowns_and_covers_repo_ecosystems": "passed"
+   }
+  }
+ },
+ "verified": "2026-12-25T07:15:17Z"
+}

@@ -1,0 +1,959 @@
+{
+  "versions": {
+    "agents-core": "0.25.0",
+    "agents-openai": "0.25.0"
+  },
+  "connections": 0,
+  "rows": [
+    {
+      "path": "responses",
+      "kind": "omitted",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "responses",
+      "kind": "zero",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        0
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "responses",
+      "kind": "sum",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "responses",
+      "kind": "custom",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        197
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            197
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        197
+      ],
+      "referenceTotal": 197
+    },
+    {
+      "path": "responses",
+      "kind": "absent",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        0,
+        0,
+        0
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        0,
+        0,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "responses-stream",
+      "kind": "omitted",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "responses-stream",
+      "kind": "zero",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        0
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "responses-stream",
+      "kind": "sum",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "responses-stream",
+      "kind": "custom",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        197
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            105,
+            53,
+            197
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        197
+      ],
+      "referenceTotal": 197
+    },
+    {
+      "path": "responses-stream",
+      "kind": "absent",
+      "calls": [
+        "responses.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        0,
+        0,
+        0
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        0,
+        0,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "chat",
+      "kind": "omitted",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "chat",
+      "kind": "zero",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        0
+      ],
+      "requests": 1,
+      "entries": [],
+      "comparison": [
+        105,
+        53,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "chat",
+      "kind": "sum",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "chat",
+      "kind": "custom",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        197
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "counts": [
+            105,
+            53,
+            197
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        197
+      ],
+      "referenceTotal": 197
+    },
+    {
+      "path": "chat",
+      "kind": "absent",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        0,
+        0,
+        0
+      ],
+      "requests": 1,
+      "entries": [],
+      "comparison": [
+        0,
+        0,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "chat-stream",
+      "kind": "omitted",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "chat-stream",
+      "kind": "zero",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        0
+      ],
+      "requests": 1,
+      "entries": [],
+      "comparison": [
+        105,
+        53,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "chat-stream",
+      "kind": "sum",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        158
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 158
+    },
+    {
+      "path": "chat-stream",
+      "kind": "custom",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        105,
+        53,
+        197
+      ],
+      "requests": 1,
+      "entries": [
+        {
+          "counts": [
+            105,
+            53,
+            197
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        197
+      ],
+      "referenceTotal": 197
+    },
+    {
+      "path": "chat-stream",
+      "kind": "absent",
+      "calls": [
+        "chat.completions.create"
+      ],
+      "failure": false,
+      "aggregate": [
+        0,
+        0,
+        0
+      ],
+      "requests": 1,
+      "entries": [],
+      "comparison": [
+        0,
+        0,
+        0
+      ],
+      "referenceTotal": 0
+    },
+    {
+      "path": "compact",
+      "kind": "omitted",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": false,
+      "aggregate": [
+        112,
+        56,
+        168
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 168
+    },
+    {
+      "path": "compact",
+      "kind": "zero",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": false,
+      "aggregate": [
+        112,
+        56,
+        10
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        0
+      ],
+      "referenceTotal": 10
+    },
+    {
+      "path": "compact",
+      "kind": "sum",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": false,
+      "aggregate": [
+        112,
+        56,
+        168
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 168
+    },
+    {
+      "path": "compact",
+      "kind": "custom",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": false,
+      "aggregate": [
+        112,
+        56,
+        207
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            197
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        197
+      ],
+      "referenceTotal": 207
+    },
+    {
+      "path": "compact",
+      "kind": "absent",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": false,
+      "aggregate": [
+        7,
+        3,
+        10
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        0,
+        0,
+        0
+      ],
+      "referenceTotal": 10
+    },
+    {
+      "path": "compact-failure",
+      "kind": "omitted",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": true,
+      "aggregate": [
+        112,
+        56,
+        168
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 168
+    },
+    {
+      "path": "compact-failure",
+      "kind": "zero",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": true,
+      "aggregate": [
+        112,
+        56,
+        10
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        0
+      ],
+      "referenceTotal": 10
+    },
+    {
+      "path": "compact-failure",
+      "kind": "sum",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": true,
+      "aggregate": [
+        112,
+        56,
+        168
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            158
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        158
+      ],
+      "referenceTotal": 168
+    },
+    {
+      "path": "compact-failure",
+      "kind": "custom",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": true,
+      "aggregate": [
+        112,
+        56,
+        207
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            105,
+            53,
+            197
+          ]
+        }
+      ],
+      "comparison": [
+        105,
+        53,
+        197
+      ],
+      "referenceTotal": 207
+    },
+    {
+      "path": "compact-failure",
+      "kind": "absent",
+      "calls": [
+        "responses.create",
+        "responses.compact"
+      ],
+      "failure": true,
+      "aggregate": [
+        7,
+        3,
+        10
+      ],
+      "requests": 2,
+      "entries": [
+        {
+          "endpoint": "responses.create",
+          "counts": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "endpoint": "responses.compact",
+          "counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparison": [
+        0,
+        0,
+        0
+      ],
+      "referenceTotal": 10
+    }
+  ],
+  "source": "d8fdb89d423183fee9a4d076cc1ebfa3ca447317",
+  "files": 266
+}

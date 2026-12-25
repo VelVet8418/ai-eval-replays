@@ -1,0 +1,27 @@
+[
+ {
+  "number": 217,
+  "url": "https://github.com/google-deepmind/gbench/pull/217",
+  "head": "df2ef4a9e1fbabbd10094f53a240d5e7ef0d4bc6",
+  "body": "b2722c24ba5eedbdfac70c350c50acca8c11ffbcc6eed0664b7ba7323ce17e75",
+  "state": "open",
+  "verified": "2026-12-25T08:03:13Z",
+  "blobs": {
+   "gbench/merge.py": "30245041cd40ff1c8b259165dca93a53ded83c38",
+   "tests/test_run_directories_merge_and_license_headers.py": "21e0200f00db98dfb7d930e7b2d14e968bbb206b"
+  }
+ },
+ {
+  "number": 218,
+  "url": "https://github.com/google-deepmind/gbench/pull/218",
+  "head": "47a6dcac6776a68e34670c3fd2c73c8d36aa2403",
+  "body": "3df9d1b26516872f5219830d7f18f772150943c50e39c1a90350edffd3a0131c",
+  "state": "open",
+  "verified": "2026-12-25T08:03:20Z",
+  "blobs": {
+   "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py": "a618fce603cc42478141eedc4ad564483f5da5bf",
+   "tests/test_gemini_thinking_allowance_merge.py": "9a41f63085f1874befe7640a179cddea54890153",
+   "tests/test_mcp_bench_toolbench_credentials_and_judge.py": "803603f4063e7259d328538be34ae1dcf5771399"
+  }
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "verified": "2026-12-25T07:19:32Z",
+ "number": 218,
+ "author": "VelVet8418",
+ "title": "Use forward slashes in generated ToolBench test scripts on Windows",
+ "url": "https://github.com/google-deepmind/gbench/pull/218",
+ "head": "47a6dcac6776a68e34670c3fd2c73c8d36aa2403",
+ "base": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+ "branch": "test-windows-toolbench-paths",
+ "created": "2026-12-25T07:19:27Z",
+ "files": {
+  "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py": "64a9d11c5e84bc461e2c277998f7d89f09ce3a77d1ec6e8f36f9763ebc9033bc",
+  "tests/test_gemini_thinking_allowance_merge.py": "33b90474ca7b0d5667738a676a1d92cc4f13c7f2e9d53b7380ef11ce45ecf629",
+  "tests/test_mcp_bench_toolbench_credentials_and_judge.py": "5bce4fa4854dd2a0a9d8342d088fa13e642693c89744674277706583201cd267"
+ },
+ "additions": 3,
+ "deletions": 3,
+ "original_body_sha256": "3df9d1b26516872f5219830d7f18f772150943c50e39c1a90350edffd3a0131c",
+ "checked_open": {
+  "29": "9e4e90031b82e9366d380f9f2fe53004bfd903d5",
+  "213": "2ec963ba2c288cae1460da5c3c37c9bfa11dd174",
+  "214": "709f8abd1b9a014967b895f264e07a25ee9c24c4",
+  "216": "781ebfcad4dbaae6ed484f3c3010ffea9d177f48",
+  "217": "df2ef4a9e1fbabbd10094f53a240d5e7ef0d4bc6"
+ }
+}

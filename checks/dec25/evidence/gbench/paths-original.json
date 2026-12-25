@@ -1,0 +1,21 @@
+{
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "python": "3.12.4"
+  },
+  "selection": [
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply",
+    "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked",
+    "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in",
+    "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request"
+  ],
+  "exit": 1,
+  "cases": {
+    "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "failed",
+    "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "failed",
+    "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in": "failed",
+    "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request": "failed"
+  },
+  "skips": {}
+}

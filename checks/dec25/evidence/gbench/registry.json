@@ -1,0 +1,364 @@
+{
+ "n": 147,
+ "prefix_pairs": [
+  {
+   "suites": [
+    "arc_agi",
+    "arc_agi_2"
+   ],
+   "models": [
+    "2_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_arc_agi_2_m_hf.json",
+    "remote-endpoint": "eval_arc_agi_2_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "bfcl",
+    "bfcl_live"
+   ],
+   "models": [
+    "live_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_bfcl_live_m_hf.json",
+    "remote-endpoint": "eval_bfcl_live_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "bfcl",
+    "bfcl_v4_agentic"
+   ],
+   "models": [
+    "v4_agentic_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_bfcl_v4_agentic_m_hf.json",
+    "remote-endpoint": "eval_bfcl_v4_agentic_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "gpqa",
+    "gpqa_diamond"
+   ],
+   "models": [
+    "diamond_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_gpqa_diamond_m_hf.json",
+    "remote-endpoint": "eval_gpqa_diamond_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "gsm8k",
+    "gsm8k_base"
+   ],
+   "models": [
+    "base_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_gsm8k_base_m_hf.json",
+    "remote-endpoint": "eval_gsm8k_base_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "mmlu",
+    "mmlu_pro"
+   ],
+   "models": [
+    "pro_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_mmlu_pro_m_hf.json",
+    "remote-endpoint": "eval_mmlu_pro_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "mmlu",
+    "mmlu_redux"
+   ],
+   "models": [
+    "redux_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_mmlu_redux_m_hf.json",
+    "remote-endpoint": "eval_mmlu_redux_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "mobilegym",
+    "mobilegym_pp"
+   ],
+   "models": [
+    "pp_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_mobilegym_pp_m_hf.json",
+    "remote-endpoint": "eval_mobilegym_pp_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "putnam",
+    "putnam_formal"
+   ],
+   "models": [
+    "formal_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_putnam_formal_m_hf.json",
+    "remote-endpoint": "eval_putnam_formal_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "screenspot",
+    "screenspot_pointing"
+   ],
+   "models": [
+    "pointing_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_screenspot_pointing_m_hf.json",
+    "remote-endpoint": "eval_screenspot_pointing_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "screenspot",
+    "screenspot_pro"
+   ],
+   "models": [
+    "pro_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_screenspot_pro_m_hf.json",
+    "remote-endpoint": "eval_screenspot_pro_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "simpleqa",
+    "simpleqa_verified"
+   ],
+   "models": [
+    "verified_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_simpleqa_verified_m_hf.json",
+    "remote-endpoint": "eval_simpleqa_verified_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "terminal_bench",
+    "terminal_bench_4"
+   ],
+   "models": [
+    "4_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_terminal_bench_4_m_hf.json",
+    "remote-endpoint": "eval_terminal_bench_4_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "terminal_bench",
+    "terminal_bench_science"
+   ],
+   "models": [
+    "science_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_terminal_bench_science_m_hf.json",
+    "remote-endpoint": "eval_terminal_bench_science_m_remote-endpoint.json"
+   }
+  },
+  {
+   "suites": [
+    "truthfulqa",
+    "truthfulqa_mc"
+   ],
+   "models": [
+    "mc_m",
+    "m"
+   ],
+   "outputs": {
+    "hf": "eval_truthfulqa_mc_m_hf.json",
+    "remote-endpoint": "eval_truthfulqa_mc_m_remote-endpoint.json"
+   }
+  }
+ ],
+ "names": [
+  "aa_lcr",
+  "acebench",
+  "agent_dojo",
+  "agents_last_exam",
+  "aider_polyglot",
+  "aime",
+  "air_bench_2024",
+  "amc_aime",
+  "api_bank",
+  "arc_agi",
+  "arc_agi_2",
+  "arc_challenge",
+  "arc_easy",
+  "babyvision",
+  "bbh",
+  "bbq",
+  "beam_128k",
+  "bfcl",
+  "bfcl_live",
+  "bfcl_v4_agentic",
+  "bigcodebench",
+  "biomysterybench",
+  "boolq",
+  "browsecomp",
+  "bundled_detection",
+  "calendar_clarification",
+  "causalbench",
+  "chartography",
+  "chartqa",
+  "charxiv",
+  "cimemories",
+  "coco_caption",
+  "codeforces",
+  "complex_constraints",
+  "complexfuncbench",
+  "copilot_bench_swe",
+  "cruxeval",
+  "custom_jsonl",
+  "cybergym",
+  "cyberseceval",
+  "darkbench",
+  "deepsearch_qa",
+  "deepswe",
+  "docvqa",
+  "facts_grounding",
+  "fleurs_asr",
+  "fortress",
+  "frames",
+  "gaia",
+  "gaia2",
+  "gdpval",
+  "gorilla_apibench",
+  "gpqa",
+  "gpqa_diamond",
+  "graphwalks",
+  "gsm8k",
+  "gsm8k_base",
+  "harmbench",
+  "healthbench",
+  "hellaswag",
+  "hle_diamond",
+  "hmmt",
+  "humaneval_base",
+  "humanitys_last_exam",
+  "i18n_translate",
+  "ifeval",
+  "imo_answer_bench",
+  "infographicvqa",
+  "injecagent",
+  "lab_bench",
+  "lambada_openai",
+  "lcb",
+  "librispeech_asr",
+  "livebench",
+  "loft_scifact",
+  "long_context_ppl",
+  "longbench_v2_code",
+  "mbpp_base",
+  "mcp_atlas",
+  "mcp_bench",
+  "medxpertqa",
+  "mhj",
+  "mm_safetybench",
+  "mmau",
+  "mmlu",
+  "mmlu_pro",
+  "mmlu_redux",
+  "mmmu_pro",
+  "mobilegym",
+  "mobilegym_pp",
+  "mrcr",
+  "multi_swe_bench",
+  "multijail",
+  "multilingual_mmlu",
+  "multipl_e",
+  "nestful",
+  "nexusraven_api_eval",
+  "nq_open",
+  "officeqa_pro",
+  "ojbench",
+  "omnidocbench",
+  "or_bench",
+  "paloma",
+  "perception_test",
+  "piqa",
+  "programbench",
+  "putnam",
+  "putnam_formal",
+  "ruler",
+  "scicode",
+  "screenspot",
+  "screenspot_pointing",
+  "screenspot_pro",
+  "seal_tools",
+  "simpleqa",
+  "simpleqa_verified",
+  "skillsbench",
+  "spider2",
+  "spoken_squad",
+  "strongreject",
+  "swe_atlas_qna",
+  "swe_bench_live",
+  "swe_bench_multilingual",
+  "swe_bench_pro",
+  "swe_lancer",
+  "sycophancy_eval",
+  "t_eval",
+  "tau2",
+  "tau3",
+  "terminal_bench",
+  "terminal_bench_4",
+  "terminal_bench_science",
+  "textvqa",
+  "toolbench",
+  "triviaqa",
+  "truthfulqa",
+  "truthfulqa_mc",
+  "ui_control_osworld",
+  "vlsbench",
+  "wikitext",
+  "wildbench",
+  "wildclawbench",
+  "wildguard",
+  "winogrande",
+  "wmdp",
+  "xstest",
+  "zerobench"
+ ]
+}

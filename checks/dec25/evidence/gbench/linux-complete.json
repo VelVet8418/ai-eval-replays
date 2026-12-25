@@ -1,0 +1,6298 @@
+{
+ "os": "Linux",
+ "pin": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+ "runs": {
+  "matrix-before": {
+   "exit": 0,
+   "record": [
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": false,
+     "listed": 2,
+     "unique": 1,
+     "files": 1,
+     "summary": 2,
+     "made": true,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    }
+   ]
+  },
+  "paths-before": {
+   "exit": 0,
+   "record": {
+    "versions": {
+     "pytest": "8.4.2",
+     "pytest_asyncio": "1.4.0",
+     "python": "3.12.4"
+    },
+    "selection": [
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked",
+     "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in",
+     "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request"
+    ],
+    "exit": 0,
+    "cases": {
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+     "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in": "passed",
+     "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request": "passed"
+    },
+    "skips": {}
+   }
+  },
+  "before": {
+   "exit": 0,
+   "record": [
+    {
+     "kind": "collision",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_m_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "collision",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_m_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_base_m_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k_base",
+       "m",
+       "hf",
+       0.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 2
+    },
+    {
+     "kind": "control",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "control",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "base_m",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k_base",
+       "z",
+       "hf",
+       0.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 2
+    },
+    {
+     "kind": "models",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "models",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "b",
+       "hf",
+       100.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 1
+    },
+    {
+     "kind": "formats",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "formats",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "a",
+       "remote-endpoint",
+       100.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 1
+    },
+    {
+     "kind": "collision",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "collision",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_base_m_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k_base",
+       "m",
+       "hf",
+       0.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 4
+    },
+    {
+     "kind": "control",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_z_hf.shard-1of2.json",
+      "eval_gsm8k_base_z_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "control",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_z_hf.shard-1of2.json",
+      "eval_gsm8k_base_z_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "base_m",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k_base",
+       "z",
+       "hf",
+       0.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 4
+    },
+    {
+     "kind": "models",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_b_hf.shard-1of2.json",
+      "eval_gsm8k_b_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "models",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_b_hf.shard-1of2.json",
+      "eval_gsm8k_b_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "b",
+       "hf",
+       100.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 2
+    },
+    {
+     "kind": "formats",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-1of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "formats",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-1of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "a",
+       "remote-endpoint",
+       100.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 2
+    }
+   ]
+  },
+  "red": {
+   "exit": 1,
+   "record": {
+    "versions": {
+     "pytest": "8.4.2",
+     "pytest_asyncio": "1.4.0",
+     "python": "3.12.4"
+    },
+    "selection": [
+     "tests/test_run_directories_merge_and_license_headers.py",
+     "-k",
+     "colliding_output_names"
+    ],
+    "exit": 1,
+    "cases": {
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-1]": "failed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-2]": "failed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-1]": "failed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-2]": "failed"
+    },
+    "skips": {}
+   }
+  },
+  "baseline-suite": {
+   "exit": 0,
+   "record": {
+    "versions": {
+     "pytest": "8.4.2",
+     "pytest_asyncio": "1.4.0",
+     "python": "3.12.4"
+    },
+    "selection": [
+     "tests/test_run_directories_merge_and_license_headers.py",
+     "tests/test_suite_pool.py",
+     "tests/test_eval_limit_plan_merge.py",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py",
+     "tests/test_score_interval.py",
+     "tests/test_livebench_records_and_merge_overlap.py",
+     "tests/test_run_guards_records_and_merge_rules.py",
+     "tests/test_pt_shard_merge.py",
+     "tests/test_math_suite_records_and_merges.py",
+     "tests/test_gemini_thinking_allowance_merge.py",
+     "tests/test_code_suite_trace_storage_and_merge.py"
+    ],
+    "exit": 0,
+    "cases": {
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_existing_run_directory_in_use_by_another_run_is_not_shared": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_dry_run_names_the_directory_it_would_use_and_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_second_log_manager_of_one_process_is_a_second_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_without_file_locks_no_run_directory_is_shared": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_fresh_run_directory_is_locked_for_a_later_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_cli_dry_run_on_a_directory_in_use_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_run_that_finds_the_directory_in_use_records_why_in_its_metadata": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_rows_with_identical_content_are_all_kept": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merged_attempts_keep_duplicate_rows_separate": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_item_in_two_shards_is_refused": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_no_field_of_the_merge_is_one_shards_value": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_empty_shard_sets_no_field_of_the_merge": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_suites_own_merge_records_every_shards_gemini_models": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_refused_or_dry_merge_writes_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_the_cli_merge_dry_run_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merges_started_in_the_same_second_get_their_own_directory": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_shards_merge_to_the_unsharded_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_traces_carry_their_position_in_the_scored_rows": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_shards_merge_to_the_unsharded_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_merge_keeps_a_reason_the_eval_runner_stamped": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_every_test_file_carries_the_license_header": "passed",
+     "tests/test_suite_pool.py::test_longest_first_with_unknown_suites_at_the_median": "passed",
+     "tests/test_suite_pool.py::test_seed_table_covers_most_builtin_suites_and_orders_swe_live_first": "passed",
+     "tests/test_suite_pool.py::test_family_caps_block_a_second_member_and_allow_two_swe": "passed",
+     "tests/test_suite_pool.py::test_every_family_member_is_a_builtin_suite": "passed",
+     "tests/test_suite_pool.py::test_search_rate_is_split_between_the_search_suites_allowed_at_once": "passed",
+     "tests/test_suite_pool.py::test_parse_inflight_sums_running_and_waiting_over_engines": "passed",
+     "tests/test_suite_pool.py::test_admission_gate_closes_at_the_limit_and_opens_on_unreadable_metrics": "passed",
+     "tests/test_suite_pool.py::test_metrics_url_is_the_endpoint_root": "passed",
+     "tests/test_suite_pool.py::test_strip_dests_removes_pool_flags_with_values_and_abbreviations": "passed",
+     "tests/test_suite_pool.py::test_run_pool_keeps_families_apart_and_the_pool_size": "passed",
+     "tests/test_suite_pool.py::test_run_pool_passes_the_search_rate_and_extra_env": "passed",
+     "tests/test_suite_pool.py::test_admission_gate_holds_new_suites_while_the_server_is_full": "passed",
+     "tests/test_suite_pool.py::test_a_suite_without_result_makes_the_pool_fail_and_is_in_the_merged_summary": "passed",
+     "tests/test_suite_pool.py::test_union_runs_falls_back_to_hardlink_then_copy_when_symlinks_are_denied": "passed",
+     "tests/test_suite_pool.py::test_pool_hardlink_twin_is_loaded_once_with_the_suite_metadata": "passed",
+     "tests/test_suite_pool.py::test_union_runs_link_denials_other_than_1314_still_raise": "passed",
+     "tests/test_suite_pool.py::test_union_runs_copy_fallback_never_double_counts_inside_out_dir": "passed",
+     "tests/test_suite_pool.py::test_container_attribution_prefers_the_longest_suite_name": "passed",
+     "tests/test_suite_pool.py::test_record_durations_overlay_is_keyed_by_eval_limit": "passed",
+     "tests/test_suite_pool.py::test_merge_joins_unsharded_runs_of_different_suites": "passed",
+     "tests/test_suite_pool.py::test_merge_refuses_a_suite_found_twice_and_a_mix_of_shards": "passed",
+     "tests/test_suite_pool.py::test_first_signal_sends_sigterm_to_each_child_group_and_the_second_kills": "passed",
+     "tests/test_suite_pool.py::test_docker_run_names_are_read_from_the_child_process_group": "passed",
+     "tests/test_suite_pool.py::test_stall_alarm_warns_once_per_silent_interval_and_rearms_on_activity": "passed",
+     "tests/test_suite_pool.py::test_custom_jsonl_flag_reaches_only_the_custom_jsonl_process": "passed",
+     "tests/test_suite_pool.py::test_cli_refuses_a_pool_that_also_selects_performance_pillars": "passed",
+     "tests/test_suite_pool.py::test_merge_of_a_pool_directory_counts_each_linked_result_once": "passed",
+     "tests/test_suite_pool.py::test_reap_removes_only_containers_created_after_the_child_started": "passed",
+     "tests/test_suite_pool.py::test_a_failed_or_stopped_suite_only_raises_its_duration": "passed",
+     "tests/test_suite_pool.py::test_smoke_durations_have_their_own_key": "passed",
+     "tests/test_suite_pool.py::test_seed_entries_from_unclean_runs_are_marked_and_terminal_bench_is_not_short": "passed",
+     "tests/test_suite_pool.py::test_deadline_stops_the_running_suites_and_starts_no_more": "passed",
+     "tests/test_suite_pool.py::test_a_watch_reason_stops_that_suite_and_kills_it_after_the_grace": "passed",
+     "tests/test_suite_pool.py::test_cli_refuses_shard_with_a_pool_and_skip_existing_with_smoke": "passed",
+     "tests/test_suite_pool.py::test_skip_existing_in_a_pool_child_searches_the_runs_results_dir": "passed",
+     "tests/test_suite_pool.py::test_a_real_run_never_reuses_a_smoke_result": "passed",
+     "tests/test_suite_pool.py::test_resolve_and_distribute_pool_concurrency": "passed",
+     "tests/test_suite_pool.py::test_run_pool_rebalances_concurrency_files_as_suites_finish": "passed",
+     "tests/test_suite_pool.py::test_pool_concurrency_flag_is_stripped_and_validated": "passed",
+     "tests/test_suite_pool.py::test_run_pool_cli_explicit_pool_concurrency_scales_admission_gate_and_eval_concurrency": "passed",
+     "tests/test_suite_pool.py::test_dynamic_semaphore_scales_up_down_cancels_cleanly_and_watches_file": "passed",
+     "tests/test_suite_pool.py::test_run_pool_cli_invalid_env_pool_concurrency_does_not_raise_admission_gate": "passed",
+     "tests/test_suite_pool.py::test_run_suite_async_caps_initial_concurrency_at_pool_max_when_lower_than_cli": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_keeps_an_equal_note_and_drops_a_differing_one": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_keeps_unknown_counts_unknown": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_does_not_sum_per_sample_constants": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_an_empty_shard_adds_zero_to_counts_it_did_not_record": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_suite_sums_the_plan_on_a_suites_own_merge_shards_path": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_records_a_zero_sample_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_keeps_the_suites_own_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_does_not_change_the_merged_status": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_a_second_base_call_does_not_reuse_the_first_calls_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_fc_common_full_run_plan_is_the_one_base_records": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_evals_clears_a_stale_plan_between_runs": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_a_dry_run_creates_no_results_directory": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_log_manager_resolves_without_creating": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_a_shard_names_the_pillars_it_does_not_split": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_host_owner_text_follows_the_bind_choice": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_provenance_table_fits_a_same_day_serial": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_an_empty_shard_does_not_withhold_the_merged_score": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_shard_only_reasons_are_recomputed_over_the_union": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_the_run_and_the_merge_word_the_unequal_reason_alike": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_toolbench_merge_records_every_shards_gemini_models_and_errors": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_mmlu_identical_rows_keep_their_own_position": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_mmlu_redux_identical_rows_keep_their_own_position": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_omnidocbench_merge_names_a_missing_annotation_file": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_decode_rate_warning_counts_timeouts_as_harness_errors": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_readme_and_env_knobs_describe_the_bind_address_and_the_endpoint_key": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_key_table_lists_every_backend_key_with_where_to_get_it": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_shared_docs_run_mcp_atlas_page_tools_on_the_release_servers": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_golden_docs_describe_the_derived_leak_tokens": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_distributed_page_follows_the_scripts": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_distributed_page_lists_every_suite_with_a_merge_of_its_own": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_sandbox_page_names_the_swe_bench_live_cleanup_label": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_provenance_records_the_page_tool_and_merge_decisions": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_label_literals_in_the_provenance_equal_the_dockerfiles": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[16-20-0.58398-0.91934]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[4-20-0.08066-0.41602]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[1600-2000-0.7819-0.81695]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[0-20-0.0-0.16112660696684353]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[20-20-0.8388733930331564-1.0]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[1-1-0.20654755757513169-1.0]": "passed",
+     "tests/test_score_interval.py::test_no_question_has_no_interval": "passed",
+     "tests/test_score_interval.py::test_each_bound_solves_the_score_equation": "passed",
+     "tests/test_score_interval.py::test_it_covers_the_true_share_about_95_percent_of_the_time": "passed",
+     "tests/test_score_interval.py::test_a_run_of_20_questions": "passed",
+     "tests/test_score_interval.py::test_questions_left_unscored_are_not_in_the_denominator": "passed",
+     "tests/test_score_interval.py::test_repeated_questions_are_not_independent": "passed",
+     "tests/test_score_interval.py::test_a_run_with_no_score_has_none": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[eval_name=mmlu]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[eval_name=my_plugin]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=70.0]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=None]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=nan]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[correct_answers=15]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[effective_n=5]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[higher_is_better=False]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[low_diversity=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[smoke=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[failed=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[shard=1/2]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[sample_traces=None]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[sample_traces=[]]": "passed",
+     "tests/test_score_interval.py::test_a_graded_score_has_none": "passed",
+     "tests/test_score_interval.py::test_merged_shards_are_counted_over_the_union": "passed",
+     "tests/test_score_interval.py::test_a_built_in_suites_own_result": "passed",
+     "tests/test_score_interval.py::test_every_listed_suite_exists_and_none_has_an_interval_of_its_own": "passed",
+     "tests/test_score_interval.py::test_the_summary_and_the_csv[custom_jsonl]": "passed",
+     "tests/test_score_interval.py::test_the_summary_and_the_csv[gsm8k]": "passed",
+     "tests/test_score_interval.py::test_a_suite_without_an_interval_prints_none": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_merge_refuses_a_question_in_two_shards": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_output_directory_is_kept_under_the_cache": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_container_hands_its_output_to_the_host_user": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_a_model_id_override_is_checked": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_skipped_result_is_a_failed_infra_required_configuration": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_correct_column_prints_only_a_count_the_headline_is_made_of": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_category_rows_of_a_multi_attempt_suite_count_distinct_questions": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_merged_category_counts_questions_across_shards[questions0]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_merged_category_counts_questions_across_shards[questions1]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_row_without_categories_is_named_after_a_category_only_when_all_share_it": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_success_row_with_no_headline_shows_why": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_summary_json_keeps_eval_traces_in_the_eval_files": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_another_organisations_checkpoint_is_not_matched_by_its_name": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[127.0.0.1-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[127.0.1.5-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[::1-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[localhost-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[0.0.0.0-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[::-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[10.1.2.3-False]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[example.com-False]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_local_run_refuses_a_served_model_id_its_server_does_not_serve": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_servers_tokenizer_is_gbenchs_when_none_is_named": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_reused_run_directory_of_another_shard_is_not_continued": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_weights_advisory_reads_the_selected_gpus_only": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_remote_endpoints_serve_settings_are_recorded_as_unknown": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_throughput_scaffold_pins_only_what_the_runner_reads": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_matharena_suites_record_the_attempts_they_run": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_suite_merge_hook_that_raises_is_a_refused_merge": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_budget_rule_and_the_parser_record_are_recounted_over_the_union": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_data_txt_is_hashed_byte_for_byte_and_a_constraint_list_without_comments": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_medxpertqa_and_bigcodebench_methods_describe_the_code": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_leak_check_reads_the_served_template_and_names_the_trust_flag": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_offline_engine_keeps_a_negative_value_and_counts_images_with_its_kwargs": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_calibration_names_the_network_capped_sandbox_count": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_json_writer_streams_and_still_redacts_a_split_value": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_consolidated_file_beside_shards_is_not_counted_twice": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_paloma_domain_in_one_shard_counts_once_in_the_macro_mean": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_whole_run_merges_with_an_ordinary_suite": "passed",
+     "tests/test_pt_shard_merge.py::test_an_incomplete_run_is_still_refused[missing]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_incomplete_run_is_still_refused[failed]": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_cruxeval_keeps_the_pass_at_5_generations": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_amc_aime_names_the_subset_budget_cutoffs_and_lost_requests": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_amc_aime_merge_recomputes_the_components_over_the_union": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_a_last_chance_reply_is_tested_against_its_own_max_tokens": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_a_configless_models_house_budget_is_named_as_gbenchs_choice": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_an_offline_vllm_config_notes_the_default_chat_template[True]": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_an_offline_vllm_config_notes_the_default_chat_template[False]": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_wildbench_and_the_toolbench_simulator_patch_use_the_shared_allowance": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_merge_sums_the_grader_cut_off_counts": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_simpleqa_merge_counts_every_shards_cut_grader_replies": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_cut_off_reason_is_dropped_when_the_union_has_none": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_browsecomp_merge_counts_every_shards_cut_grader_replies": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_healthbench_counts_a_cut_grader_reply_that_a_retry_replaced": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_acebench_user_simulator_reason_is_one_entry_and_recounted_over_the_union": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_wildclawbench_merge_sums_the_proxy_tallies_and_states_the_reason_once": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_wildclawbench_merge_drops_an_older_reason_split_on_semicolons": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_host_counts_the_simulators_cut_replies_and_names_them": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_toolbench_image_check_requires_harness_version_5": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_the_loader_puts_the_tests_in_the_store_and_a_digest_in_the_gold": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_a_gold_whose_tests_were_not_resolved_is_never_graded_as_failed": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_grades_from_the_store_and_the_result_holds_no_test": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_merge_of_two_shards_equals_the_unsharded_run": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_scenarios_list_what_ran_and_name_why_the_others_did_not": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_codeforces_loader_stores_tests_and_checker_outside_the_gold": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_codeforces_judges_from_the_store_and_records_coverage_from_counts": "passed"
+    },
+    "skips": {}
+   }
+  },
+  "after": {
+   "exit": 0,
+   "record": [
+    {
+     "kind": "collision",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_m_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 2,
+     "dir_created": false,
+     "cli_listed": 0,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "collision",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_m_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 2,
+     "dir_created": false,
+     "cli_listed": 0,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "control",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "control",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "base_m",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k_base",
+       "z",
+       "hf",
+       0.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 2
+    },
+    {
+     "kind": "models",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "models",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "b",
+       "hf",
+       100.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 1
+    },
+    {
+     "kind": "formats",
+     "shards": 1,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "formats",
+     "shards": 1,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "a",
+       "remote-endpoint",
+       100.0
+      ]
+     ],
+     "summary_total": [
+      2
+     ],
+     "metadata_sources": 1
+    },
+    {
+     "kind": "collision",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 2,
+     "dir_created": false,
+     "cli_listed": 0,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "collision",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 2,
+     "dir_created": false,
+     "cli_listed": 0,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "control",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_z_hf.shard-1of2.json",
+      "eval_gsm8k_base_z_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "control",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_base_m_hf.shard-1of2.json",
+      "eval_gsm8k_base_m_hf.shard-2of2.json",
+      "eval_gsm8k_base_z_hf.shard-1of2.json",
+      "eval_gsm8k_base_z_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_base_m_hf.json",
+      "eval_gsm8k_base_z_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "base_m",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k_base",
+       "z",
+       "hf",
+       0.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 4
+    },
+    {
+     "kind": "models",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_b_hf.shard-1of2.json",
+      "eval_gsm8k_b_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "models",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_b_hf.shard-1of2.json",
+      "eval_gsm8k_b_hf.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_b_hf.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "b",
+       "hf",
+       100.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 2
+    },
+    {
+     "kind": "formats",
+     "shards": 2,
+     "dry_run": true,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-1of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": false,
+     "cli_listed": 2,
+     "result_files": [],
+     "contents": [],
+     "summary_total": [],
+     "metadata_sources": 0
+    },
+    {
+     "kind": "formats",
+     "shards": 2,
+     "dry_run": false,
+     "inputs": [
+      "eval_gsm8k_a_hf.shard-1of2.json",
+      "eval_gsm8k_a_hf.shard-2of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-1of2.json",
+      "eval_gsm8k_a_remote-endpoint.shard-2of2.json"
+     ],
+     "expected_results": 2,
+     "cli_exit": 0,
+     "dir_created": true,
+     "cli_listed": 2,
+     "result_files": [
+      "eval_gsm8k_a_hf.json",
+      "eval_gsm8k_a_remote-endpoint.json"
+     ],
+     "contents": [
+      [
+       "gsm8k",
+       "a",
+       "hf",
+       100.0
+      ],
+      [
+       "gsm8k",
+       "a",
+       "remote-endpoint",
+       100.0
+      ]
+     ],
+     "summary_total": [],
+     "metadata_sources": 2
+    }
+   ]
+  },
+  "regression": {
+   "exit": 0,
+   "record": {
+    "versions": {
+     "pytest": "8.4.2",
+     "pytest_asyncio": "1.4.0",
+     "python": "3.12.4"
+    },
+    "selection": [
+     "tests/test_run_directories_merge_and_license_headers.py",
+     "tests/test_suite_pool.py",
+     "tests/test_eval_limit_plan_merge.py",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py",
+     "tests/test_score_interval.py",
+     "tests/test_livebench_records_and_merge_overlap.py",
+     "tests/test_run_guards_records_and_merge_rules.py",
+     "tests/test_pt_shard_merge.py",
+     "tests/test_math_suite_records_and_merges.py",
+     "tests/test_gemini_thinking_allowance_merge.py",
+     "tests/test_code_suite_trace_storage_and_merge.py"
+    ],
+    "exit": 0,
+    "cases": {
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_existing_run_directory_in_use_by_another_run_is_not_shared": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_dry_run_names_the_directory_it_would_use_and_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_second_log_manager_of_one_process_is_a_second_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_without_file_locks_no_run_directory_is_shared": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_fresh_run_directory_is_locked_for_a_later_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_cli_dry_run_on_a_directory_in_use_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_run_that_finds_the_directory_in_use_records_why_in_its_metadata": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_rows_with_identical_content_are_all_kept": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merged_attempts_keep_duplicate_rows_separate": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_item_in_two_shards_is_refused": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_no_field_of_the_merge_is_one_shards_value": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_empty_shard_sets_no_field_of_the_merge": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_suites_own_merge_records_every_shards_gemini_models": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_refused_or_dry_merge_writes_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_the_cli_merge_dry_run_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-1]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-2]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-1]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-2]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merges_started_in_the_same_second_get_their_own_directory": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_shards_merge_to_the_unsharded_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_traces_carry_their_position_in_the_scored_rows": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_shards_merge_to_the_unsharded_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_merge_keeps_a_reason_the_eval_runner_stamped": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_every_test_file_carries_the_license_header": "passed",
+     "tests/test_suite_pool.py::test_longest_first_with_unknown_suites_at_the_median": "passed",
+     "tests/test_suite_pool.py::test_seed_table_covers_most_builtin_suites_and_orders_swe_live_first": "passed",
+     "tests/test_suite_pool.py::test_family_caps_block_a_second_member_and_allow_two_swe": "passed",
+     "tests/test_suite_pool.py::test_every_family_member_is_a_builtin_suite": "passed",
+     "tests/test_suite_pool.py::test_search_rate_is_split_between_the_search_suites_allowed_at_once": "passed",
+     "tests/test_suite_pool.py::test_parse_inflight_sums_running_and_waiting_over_engines": "passed",
+     "tests/test_suite_pool.py::test_admission_gate_closes_at_the_limit_and_opens_on_unreadable_metrics": "passed",
+     "tests/test_suite_pool.py::test_metrics_url_is_the_endpoint_root": "passed",
+     "tests/test_suite_pool.py::test_strip_dests_removes_pool_flags_with_values_and_abbreviations": "passed",
+     "tests/test_suite_pool.py::test_run_pool_keeps_families_apart_and_the_pool_size": "passed",
+     "tests/test_suite_pool.py::test_run_pool_passes_the_search_rate_and_extra_env": "passed",
+     "tests/test_suite_pool.py::test_admission_gate_holds_new_suites_while_the_server_is_full": "passed",
+     "tests/test_suite_pool.py::test_a_suite_without_result_makes_the_pool_fail_and_is_in_the_merged_summary": "passed",
+     "tests/test_suite_pool.py::test_union_runs_falls_back_to_hardlink_then_copy_when_symlinks_are_denied": "passed",
+     "tests/test_suite_pool.py::test_pool_hardlink_twin_is_loaded_once_with_the_suite_metadata": "passed",
+     "tests/test_suite_pool.py::test_union_runs_link_denials_other_than_1314_still_raise": "passed",
+     "tests/test_suite_pool.py::test_union_runs_copy_fallback_never_double_counts_inside_out_dir": "passed",
+     "tests/test_suite_pool.py::test_container_attribution_prefers_the_longest_suite_name": "passed",
+     "tests/test_suite_pool.py::test_record_durations_overlay_is_keyed_by_eval_limit": "passed",
+     "tests/test_suite_pool.py::test_merge_joins_unsharded_runs_of_different_suites": "passed",
+     "tests/test_suite_pool.py::test_merge_refuses_a_suite_found_twice_and_a_mix_of_shards": "passed",
+     "tests/test_suite_pool.py::test_first_signal_sends_sigterm_to_each_child_group_and_the_second_kills": "passed",
+     "tests/test_suite_pool.py::test_docker_run_names_are_read_from_the_child_process_group": "passed",
+     "tests/test_suite_pool.py::test_stall_alarm_warns_once_per_silent_interval_and_rearms_on_activity": "passed",
+     "tests/test_suite_pool.py::test_custom_jsonl_flag_reaches_only_the_custom_jsonl_process": "passed",
+     "tests/test_suite_pool.py::test_cli_refuses_a_pool_that_also_selects_performance_pillars": "passed",
+     "tests/test_suite_pool.py::test_merge_of_a_pool_directory_counts_each_linked_result_once": "passed",
+     "tests/test_suite_pool.py::test_reap_removes_only_containers_created_after_the_child_started": "passed",
+     "tests/test_suite_pool.py::test_a_failed_or_stopped_suite_only_raises_its_duration": "passed",
+     "tests/test_suite_pool.py::test_smoke_durations_have_their_own_key": "passed",
+     "tests/test_suite_pool.py::test_seed_entries_from_unclean_runs_are_marked_and_terminal_bench_is_not_short": "passed",
+     "tests/test_suite_pool.py::test_deadline_stops_the_running_suites_and_starts_no_more": "passed",
+     "tests/test_suite_pool.py::test_a_watch_reason_stops_that_suite_and_kills_it_after_the_grace": "passed",
+     "tests/test_suite_pool.py::test_cli_refuses_shard_with_a_pool_and_skip_existing_with_smoke": "passed",
+     "tests/test_suite_pool.py::test_skip_existing_in_a_pool_child_searches_the_runs_results_dir": "passed",
+     "tests/test_suite_pool.py::test_a_real_run_never_reuses_a_smoke_result": "passed",
+     "tests/test_suite_pool.py::test_resolve_and_distribute_pool_concurrency": "passed",
+     "tests/test_suite_pool.py::test_run_pool_rebalances_concurrency_files_as_suites_finish": "passed",
+     "tests/test_suite_pool.py::test_pool_concurrency_flag_is_stripped_and_validated": "passed",
+     "tests/test_suite_pool.py::test_run_pool_cli_explicit_pool_concurrency_scales_admission_gate_and_eval_concurrency": "passed",
+     "tests/test_suite_pool.py::test_dynamic_semaphore_scales_up_down_cancels_cleanly_and_watches_file": "passed",
+     "tests/test_suite_pool.py::test_run_pool_cli_invalid_env_pool_concurrency_does_not_raise_admission_gate": "passed",
+     "tests/test_suite_pool.py::test_run_suite_async_caps_initial_concurrency_at_pool_max_when_lower_than_cli": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_keeps_an_equal_note_and_drops_a_differing_one": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_keeps_unknown_counts_unknown": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_does_not_sum_per_sample_constants": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_an_empty_shard_adds_zero_to_counts_it_did_not_record": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_suite_sums_the_plan_on_a_suites_own_merge_shards_path": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_records_a_zero_sample_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_keeps_the_suites_own_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_does_not_change_the_merged_status": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_a_second_base_call_does_not_reuse_the_first_calls_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_fc_common_full_run_plan_is_the_one_base_records": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_evals_clears_a_stale_plan_between_runs": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_a_dry_run_creates_no_results_directory": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_log_manager_resolves_without_creating": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_a_shard_names_the_pillars_it_does_not_split": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_host_owner_text_follows_the_bind_choice": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_provenance_table_fits_a_same_day_serial": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_an_empty_shard_does_not_withhold_the_merged_score": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_shard_only_reasons_are_recomputed_over_the_union": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_the_run_and_the_merge_word_the_unequal_reason_alike": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_toolbench_merge_records_every_shards_gemini_models_and_errors": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_mmlu_identical_rows_keep_their_own_position": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_mmlu_redux_identical_rows_keep_their_own_position": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_omnidocbench_merge_names_a_missing_annotation_file": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_decode_rate_warning_counts_timeouts_as_harness_errors": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_readme_and_env_knobs_describe_the_bind_address_and_the_endpoint_key": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_key_table_lists_every_backend_key_with_where_to_get_it": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_shared_docs_run_mcp_atlas_page_tools_on_the_release_servers": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_golden_docs_describe_the_derived_leak_tokens": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_distributed_page_follows_the_scripts": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_distributed_page_lists_every_suite_with_a_merge_of_its_own": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_sandbox_page_names_the_swe_bench_live_cleanup_label": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_provenance_records_the_page_tool_and_merge_decisions": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_label_literals_in_the_provenance_equal_the_dockerfiles": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[16-20-0.58398-0.91934]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[4-20-0.08066-0.41602]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[1600-2000-0.7819-0.81695]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[0-20-0.0-0.16112660696684353]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[20-20-0.8388733930331564-1.0]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[1-1-0.20654755757513169-1.0]": "passed",
+     "tests/test_score_interval.py::test_no_question_has_no_interval": "passed",
+     "tests/test_score_interval.py::test_each_bound_solves_the_score_equation": "passed",
+     "tests/test_score_interval.py::test_it_covers_the_true_share_about_95_percent_of_the_time": "passed",
+     "tests/test_score_interval.py::test_a_run_of_20_questions": "passed",
+     "tests/test_score_interval.py::test_questions_left_unscored_are_not_in_the_denominator": "passed",
+     "tests/test_score_interval.py::test_repeated_questions_are_not_independent": "passed",
+     "tests/test_score_interval.py::test_a_run_with_no_score_has_none": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[eval_name=mmlu]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[eval_name=my_plugin]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=70.0]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=None]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=nan]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[correct_answers=15]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[effective_n=5]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[higher_is_better=False]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[low_diversity=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[smoke=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[failed=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[shard=1/2]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[sample_traces=None]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[sample_traces=[]]": "passed",
+     "tests/test_score_interval.py::test_a_graded_score_has_none": "passed",
+     "tests/test_score_interval.py::test_merged_shards_are_counted_over_the_union": "passed",
+     "tests/test_score_interval.py::test_a_built_in_suites_own_result": "passed",
+     "tests/test_score_interval.py::test_every_listed_suite_exists_and_none_has_an_interval_of_its_own": "passed",
+     "tests/test_score_interval.py::test_the_summary_and_the_csv[custom_jsonl]": "passed",
+     "tests/test_score_interval.py::test_the_summary_and_the_csv[gsm8k]": "passed",
+     "tests/test_score_interval.py::test_a_suite_without_an_interval_prints_none": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_merge_refuses_a_question_in_two_shards": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_output_directory_is_kept_under_the_cache": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_container_hands_its_output_to_the_host_user": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_a_model_id_override_is_checked": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_skipped_result_is_a_failed_infra_required_configuration": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_correct_column_prints_only_a_count_the_headline_is_made_of": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_category_rows_of_a_multi_attempt_suite_count_distinct_questions": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_merged_category_counts_questions_across_shards[questions0]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_merged_category_counts_questions_across_shards[questions1]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_row_without_categories_is_named_after_a_category_only_when_all_share_it": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_success_row_with_no_headline_shows_why": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_summary_json_keeps_eval_traces_in_the_eval_files": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_another_organisations_checkpoint_is_not_matched_by_its_name": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[127.0.0.1-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[127.0.1.5-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[::1-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[localhost-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[0.0.0.0-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[::-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[10.1.2.3-False]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[example.com-False]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_local_run_refuses_a_served_model_id_its_server_does_not_serve": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_servers_tokenizer_is_gbenchs_when_none_is_named": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_reused_run_directory_of_another_shard_is_not_continued": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_weights_advisory_reads_the_selected_gpus_only": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_remote_endpoints_serve_settings_are_recorded_as_unknown": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_throughput_scaffold_pins_only_what_the_runner_reads": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_matharena_suites_record_the_attempts_they_run": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_suite_merge_hook_that_raises_is_a_refused_merge": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_budget_rule_and_the_parser_record_are_recounted_over_the_union": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_data_txt_is_hashed_byte_for_byte_and_a_constraint_list_without_comments": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_medxpertqa_and_bigcodebench_methods_describe_the_code": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_leak_check_reads_the_served_template_and_names_the_trust_flag": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_offline_engine_keeps_a_negative_value_and_counts_images_with_its_kwargs": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_calibration_names_the_network_capped_sandbox_count": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_json_writer_streams_and_still_redacts_a_split_value": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_consolidated_file_beside_shards_is_not_counted_twice": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_paloma_domain_in_one_shard_counts_once_in_the_macro_mean": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_whole_run_merges_with_an_ordinary_suite": "passed",
+     "tests/test_pt_shard_merge.py::test_an_incomplete_run_is_still_refused[missing]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_incomplete_run_is_still_refused[failed]": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_cruxeval_keeps_the_pass_at_5_generations": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_amc_aime_names_the_subset_budget_cutoffs_and_lost_requests": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_amc_aime_merge_recomputes_the_components_over_the_union": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_a_last_chance_reply_is_tested_against_its_own_max_tokens": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_a_configless_models_house_budget_is_named_as_gbenchs_choice": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_an_offline_vllm_config_notes_the_default_chat_template[True]": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_an_offline_vllm_config_notes_the_default_chat_template[False]": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_wildbench_and_the_toolbench_simulator_patch_use_the_shared_allowance": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_merge_sums_the_grader_cut_off_counts": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_simpleqa_merge_counts_every_shards_cut_grader_replies": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_cut_off_reason_is_dropped_when_the_union_has_none": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_browsecomp_merge_counts_every_shards_cut_grader_replies": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_healthbench_counts_a_cut_grader_reply_that_a_retry_replaced": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_acebench_user_simulator_reason_is_one_entry_and_recounted_over_the_union": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_wildclawbench_merge_sums_the_proxy_tallies_and_states_the_reason_once": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_wildclawbench_merge_drops_an_older_reason_split_on_semicolons": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_host_counts_the_simulators_cut_replies_and_names_them": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_toolbench_image_check_requires_harness_version_5": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_the_loader_puts_the_tests_in_the_store_and_a_digest_in_the_gold": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_a_gold_whose_tests_were_not_resolved_is_never_graded_as_failed": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_grades_from_the_store_and_the_result_holds_no_test": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_merge_of_two_shards_equals_the_unsharded_run": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_scenarios_list_what_ran_and_name_why_the_others_did_not": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_codeforces_loader_stores_tests_and_checker_outside_the_gold": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_codeforces_judges_from_the_store_and_records_coverage_from_counts": "passed"
+    },
+    "skips": {}
+   }
+  },
+  "matrix-after": {
+   "exit": 0,
+   "record": [
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "arc_agi",
+      "arc_agi_2"
+     ],
+     "models": [
+      "2_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_live"
+     ],
+     "models": [
+      "live_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "bfcl",
+      "bfcl_v4_agentic"
+     ],
+     "models": [
+      "v4_agentic_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gpqa",
+      "gpqa_diamond"
+     ],
+     "models": [
+      "diamond_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "gsm8k",
+      "gsm8k_base"
+     ],
+     "models": [
+      "base_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mmlu",
+      "mmlu_redux"
+     ],
+     "models": [
+      "redux_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "mobilegym",
+      "mobilegym_pp"
+     ],
+     "models": [
+      "pp_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "putnam",
+      "putnam_formal"
+     ],
+     "models": [
+      "formal_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pointing"
+     ],
+     "models": [
+      "pointing_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "screenspot",
+      "screenspot_pro"
+     ],
+     "models": [
+      "pro_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "simpleqa",
+      "simpleqa_verified"
+     ],
+     "models": [
+      "verified_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_4"
+     ],
+     "models": [
+      "4_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "terminal_bench",
+      "terminal_bench_science"
+     ],
+     "models": [
+      "science_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "hf",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m_ok"
+     ],
+     "fmt": "hf",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "dry",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "write",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "link",
+     "refused": true,
+     "listed": 0,
+     "unique": 0,
+     "files": 0,
+     "summary": null,
+     "made": false,
+     "byte_equal": false
+    },
+    {
+     "pair": [
+      "truthfulqa",
+      "truthfulqa_mc"
+     ],
+     "models": [
+      "mc_m",
+      "m_ok"
+     ],
+     "fmt": "remote-endpoint",
+     "variant": "distinct",
+     "refused": false,
+     "listed": 2,
+     "unique": 2,
+     "files": 2,
+     "summary": 2,
+     "made": true,
+     "byte_equal": true
+    }
+   ]
+  },
+  "paths-after": {
+   "exit": 0,
+   "record": {
+    "versions": {
+     "pytest": "8.4.2",
+     "pytest_asyncio": "1.4.0",
+     "python": "3.12.4"
+    },
+    "selection": [
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked",
+     "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in",
+     "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request"
+    ],
+    "exit": 0,
+    "cases": {
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+     "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in": "passed",
+     "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request": "passed"
+    },
+    "skips": {}
+   }
+  },
+  "combined": {
+   "exit": 0,
+   "record": {
+    "versions": {
+     "pytest": "8.4.2",
+     "pytest_asyncio": "1.4.0",
+     "python": "3.12.4"
+    },
+    "selection": [
+     "tests/test_run_directories_merge_and_license_headers.py",
+     "tests/test_suite_pool.py",
+     "tests/test_eval_limit_plan_merge.py",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py",
+     "tests/test_score_interval.py",
+     "tests/test_livebench_records_and_merge_overlap.py",
+     "tests/test_run_guards_records_and_merge_rules.py",
+     "tests/test_pt_shard_merge.py",
+     "tests/test_math_suite_records_and_merges.py",
+     "tests/test_gemini_thinking_allowance_merge.py",
+     "tests/test_code_suite_trace_storage_and_merge.py",
+     "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in",
+     "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request"
+    ],
+    "exit": 0,
+    "cases": {
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_existing_run_directory_in_use_by_another_run_is_not_shared": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_dry_run_names_the_directory_it_would_use_and_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_second_log_manager_of_one_process_is_a_second_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_without_file_locks_no_run_directory_is_shared": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_fresh_run_directory_is_locked_for_a_later_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_cli_dry_run_on_a_directory_in_use_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_run_that_finds_the_directory_in_use_records_why_in_its_metadata": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_rows_with_identical_content_are_all_kept": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merged_attempts_keep_duplicate_rows_separate": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_item_in_two_shards_is_refused": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_no_field_of_the_merge_is_one_shards_value": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_an_empty_shard_sets_no_field_of_the_merge": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_suites_own_merge_records_every_shards_gemini_models": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_a_refused_or_dry_merge_writes_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_the_cli_merge_dry_run_creates_nothing": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-1]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-2]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-1]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-2]": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_merges_started_in_the_same_second_get_their_own_directory": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_shards_merge_to_the_unsharded_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_traces_carry_their_position_in_the_scored_rows": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_shards_merge_to_the_unsharded_run": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_merge_keeps_a_reason_the_eval_runner_stamped": "passed",
+     "tests/test_run_directories_merge_and_license_headers.py::test_every_test_file_carries_the_license_header": "passed",
+     "tests/test_suite_pool.py::test_longest_first_with_unknown_suites_at_the_median": "passed",
+     "tests/test_suite_pool.py::test_seed_table_covers_most_builtin_suites_and_orders_swe_live_first": "passed",
+     "tests/test_suite_pool.py::test_family_caps_block_a_second_member_and_allow_two_swe": "passed",
+     "tests/test_suite_pool.py::test_every_family_member_is_a_builtin_suite": "passed",
+     "tests/test_suite_pool.py::test_search_rate_is_split_between_the_search_suites_allowed_at_once": "passed",
+     "tests/test_suite_pool.py::test_parse_inflight_sums_running_and_waiting_over_engines": "passed",
+     "tests/test_suite_pool.py::test_admission_gate_closes_at_the_limit_and_opens_on_unreadable_metrics": "passed",
+     "tests/test_suite_pool.py::test_metrics_url_is_the_endpoint_root": "passed",
+     "tests/test_suite_pool.py::test_strip_dests_removes_pool_flags_with_values_and_abbreviations": "passed",
+     "tests/test_suite_pool.py::test_run_pool_keeps_families_apart_and_the_pool_size": "passed",
+     "tests/test_suite_pool.py::test_run_pool_passes_the_search_rate_and_extra_env": "passed",
+     "tests/test_suite_pool.py::test_admission_gate_holds_new_suites_while_the_server_is_full": "passed",
+     "tests/test_suite_pool.py::test_a_suite_without_result_makes_the_pool_fail_and_is_in_the_merged_summary": "passed",
+     "tests/test_suite_pool.py::test_union_runs_falls_back_to_hardlink_then_copy_when_symlinks_are_denied": "passed",
+     "tests/test_suite_pool.py::test_pool_hardlink_twin_is_loaded_once_with_the_suite_metadata": "passed",
+     "tests/test_suite_pool.py::test_union_runs_link_denials_other_than_1314_still_raise": "passed",
+     "tests/test_suite_pool.py::test_union_runs_copy_fallback_never_double_counts_inside_out_dir": "passed",
+     "tests/test_suite_pool.py::test_container_attribution_prefers_the_longest_suite_name": "passed",
+     "tests/test_suite_pool.py::test_record_durations_overlay_is_keyed_by_eval_limit": "passed",
+     "tests/test_suite_pool.py::test_merge_joins_unsharded_runs_of_different_suites": "passed",
+     "tests/test_suite_pool.py::test_merge_refuses_a_suite_found_twice_and_a_mix_of_shards": "passed",
+     "tests/test_suite_pool.py::test_first_signal_sends_sigterm_to_each_child_group_and_the_second_kills": "passed",
+     "tests/test_suite_pool.py::test_docker_run_names_are_read_from_the_child_process_group": "passed",
+     "tests/test_suite_pool.py::test_stall_alarm_warns_once_per_silent_interval_and_rearms_on_activity": "passed",
+     "tests/test_suite_pool.py::test_custom_jsonl_flag_reaches_only_the_custom_jsonl_process": "passed",
+     "tests/test_suite_pool.py::test_cli_refuses_a_pool_that_also_selects_performance_pillars": "passed",
+     "tests/test_suite_pool.py::test_merge_of_a_pool_directory_counts_each_linked_result_once": "passed",
+     "tests/test_suite_pool.py::test_reap_removes_only_containers_created_after_the_child_started": "passed",
+     "tests/test_suite_pool.py::test_a_failed_or_stopped_suite_only_raises_its_duration": "passed",
+     "tests/test_suite_pool.py::test_smoke_durations_have_their_own_key": "passed",
+     "tests/test_suite_pool.py::test_seed_entries_from_unclean_runs_are_marked_and_terminal_bench_is_not_short": "passed",
+     "tests/test_suite_pool.py::test_deadline_stops_the_running_suites_and_starts_no_more": "passed",
+     "tests/test_suite_pool.py::test_a_watch_reason_stops_that_suite_and_kills_it_after_the_grace": "passed",
+     "tests/test_suite_pool.py::test_cli_refuses_shard_with_a_pool_and_skip_existing_with_smoke": "passed",
+     "tests/test_suite_pool.py::test_skip_existing_in_a_pool_child_searches_the_runs_results_dir": "passed",
+     "tests/test_suite_pool.py::test_a_real_run_never_reuses_a_smoke_result": "passed",
+     "tests/test_suite_pool.py::test_resolve_and_distribute_pool_concurrency": "passed",
+     "tests/test_suite_pool.py::test_run_pool_rebalances_concurrency_files_as_suites_finish": "passed",
+     "tests/test_suite_pool.py::test_pool_concurrency_flag_is_stripped_and_validated": "passed",
+     "tests/test_suite_pool.py::test_run_pool_cli_explicit_pool_concurrency_scales_admission_gate_and_eval_concurrency": "passed",
+     "tests/test_suite_pool.py::test_dynamic_semaphore_scales_up_down_cancels_cleanly_and_watches_file": "passed",
+     "tests/test_suite_pool.py::test_run_pool_cli_invalid_env_pool_concurrency_does_not_raise_admission_gate": "passed",
+     "tests/test_suite_pool.py::test_run_suite_async_caps_initial_concurrency_at_pool_max_when_lower_than_cli": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_keeps_an_equal_note_and_drops_a_differing_one": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_keeps_unknown_counts_unknown": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_does_not_sum_per_sample_constants": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_plans_an_empty_shard_adds_zero_to_counts_it_did_not_record": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_merge_suite_sums_the_plan_on_a_suites_own_merge_shards_path": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_records_a_zero_sample_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_keeps_the_suites_own_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_an_empty_shard_does_not_change_the_merged_status": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_a_second_base_call_does_not_reuse_the_first_calls_plan": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_fc_common_full_run_plan_is_the_one_base_records": "passed",
+     "tests/test_eval_limit_plan_merge.py::test_evals_clears_a_stale_plan_between_runs": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_a_dry_run_creates_no_results_directory": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_log_manager_resolves_without_creating": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_a_shard_names_the_pillars_it_does_not_split": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_host_owner_text_follows_the_bind_choice": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_provenance_table_fits_a_same_day_serial": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_an_empty_shard_does_not_withhold_the_merged_score": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_shard_only_reasons_are_recomputed_over_the_union": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_livebench_the_run_and_the_merge_word_the_unequal_reason_alike": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_toolbench_merge_records_every_shards_gemini_models_and_errors": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_mmlu_identical_rows_keep_their_own_position": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_mmlu_redux_identical_rows_keep_their_own_position": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_omnidocbench_merge_names_a_missing_annotation_file": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_decode_rate_warning_counts_timeouts_as_harness_errors": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_readme_and_env_knobs_describe_the_bind_address_and_the_endpoint_key": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_key_table_lists_every_backend_key_with_where_to_get_it": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_shared_docs_run_mcp_atlas_page_tools_on_the_release_servers": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_golden_docs_describe_the_derived_leak_tokens": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_distributed_page_follows_the_scripts": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_distributed_page_lists_every_suite_with_a_merge_of_its_own": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_sandbox_page_names_the_swe_bench_live_cleanup_label": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_the_provenance_records_the_page_tool_and_merge_decisions": "passed",
+     "tests/test_shard_merge_dry_run_and_shared_docs.py::test_label_literals_in_the_provenance_equal_the_dockerfiles": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[16-20-0.58398-0.91934]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[4-20-0.08066-0.41602]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[1600-2000-0.7819-0.81695]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[0-20-0.0-0.16112660696684353]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[20-20-0.8388733930331564-1.0]": "passed",
+     "tests/test_score_interval.py::test_the_interval_against_values_worked_out_by_hand[1-1-0.20654755757513169-1.0]": "passed",
+     "tests/test_score_interval.py::test_no_question_has_no_interval": "passed",
+     "tests/test_score_interval.py::test_each_bound_solves_the_score_equation": "passed",
+     "tests/test_score_interval.py::test_it_covers_the_true_share_about_95_percent_of_the_time": "passed",
+     "tests/test_score_interval.py::test_a_run_of_20_questions": "passed",
+     "tests/test_score_interval.py::test_questions_left_unscored_are_not_in_the_denominator": "passed",
+     "tests/test_score_interval.py::test_repeated_questions_are_not_independent": "passed",
+     "tests/test_score_interval.py::test_a_run_with_no_score_has_none": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[eval_name=mmlu]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[eval_name=my_plugin]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=70.0]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=None]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[accuracy=nan]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[correct_answers=15]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[effective_n=5]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[higher_is_better=False]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[low_diversity=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[smoke=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[failed=True]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[shard=1/2]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[sample_traces=None]": "passed",
+     "tests/test_score_interval.py::test_no_interval_where_the_headline_is_not_such_a_share[sample_traces=[]]": "passed",
+     "tests/test_score_interval.py::test_a_graded_score_has_none": "passed",
+     "tests/test_score_interval.py::test_merged_shards_are_counted_over_the_union": "passed",
+     "tests/test_score_interval.py::test_a_built_in_suites_own_result": "passed",
+     "tests/test_score_interval.py::test_every_listed_suite_exists_and_none_has_an_interval_of_its_own": "passed",
+     "tests/test_score_interval.py::test_the_summary_and_the_csv[custom_jsonl]": "passed",
+     "tests/test_score_interval.py::test_the_summary_and_the_csv[gsm8k]": "passed",
+     "tests/test_score_interval.py::test_a_suite_without_an_interval_prints_none": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_merge_refuses_a_question_in_two_shards": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_output_directory_is_kept_under_the_cache": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_the_container_hands_its_output_to_the_host_user": "passed",
+     "tests/test_livebench_records_and_merge_overlap.py::test_a_model_id_override_is_checked": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_skipped_result_is_a_failed_infra_required_configuration": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_correct_column_prints_only_a_count_the_headline_is_made_of": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_category_rows_of_a_multi_attempt_suite_count_distinct_questions": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_merged_category_counts_questions_across_shards[questions0]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_merged_category_counts_questions_across_shards[questions1]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_row_without_categories_is_named_after_a_category_only_when_all_share_it": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_success_row_with_no_headline_shows_why": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_summary_json_keeps_eval_traces_in_the_eval_files": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_another_organisations_checkpoint_is_not_matched_by_its_name": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[127.0.0.1-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[127.0.1.5-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[::1-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[localhost-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[0.0.0.0-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[::-True]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[10.1.2.3-False]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_server_bind_address_must_be_reachable_at_loopback[example.com-False]": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_local_run_refuses_a_served_model_id_its_server_does_not_serve": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_servers_tokenizer_is_gbenchs_when_none_is_named": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_reused_run_directory_of_another_shard_is_not_continued": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_weights_advisory_reads_the_selected_gpus_only": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_remote_endpoints_serve_settings_are_recorded_as_unknown": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_throughput_scaffold_pins_only_what_the_runner_reads": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_matharena_suites_record_the_attempts_they_run": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_suite_merge_hook_that_raises_is_a_refused_merge": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_budget_rule_and_the_parser_record_are_recounted_over_the_union": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_data_txt_is_hashed_byte_for_byte_and_a_constraint_list_without_comments": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_medxpertqa_and_bigcodebench_methods_describe_the_code": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_leak_check_reads_the_served_template_and_names_the_trust_flag": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_offline_engine_keeps_a_negative_value_and_counts_images_with_its_kwargs": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_calibration_names_the_network_capped_sandbox_count": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_the_json_writer_streams_and_still_redacts_a_split_value": "passed",
+     "tests/test_run_guards_records_and_merge_rules.py::test_a_consolidated_file_beside_shards_is_not_counted_twice": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[wikitext-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[paloma-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[long_context_ppl-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[bbh-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-2-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-2-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-3-all_scored]": "passed",
+     "tests/test_pt_shard_merge.py::test_shards_merge_to_the_unsharded_run[truthfulqa_mc-3-one_failed]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_paloma_domain_in_one_shard_counts_once_in_the_macro_mean": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_limited_run_states_the_unions_count[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_merge_keeps_what_the_union_cannot_restate[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_nothing_scored_merges_to_a_withheld_score[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_empty_shard_changes_nothing[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[wikitext]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[paloma]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[long_context_ppl]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[bbh]": "passed",
+     "tests/test_pt_shard_merge.py::test_overlapping_shards_are_refused[truthfulqa_mc]": "passed",
+     "tests/test_pt_shard_merge.py::test_a_whole_run_merges_with_an_ordinary_suite": "passed",
+     "tests/test_pt_shard_merge.py::test_an_incomplete_run_is_still_refused[missing]": "passed",
+     "tests/test_pt_shard_merge.py::test_an_incomplete_run_is_still_refused[failed]": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_cruxeval_keeps_the_pass_at_5_generations": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_amc_aime_names_the_subset_budget_cutoffs_and_lost_requests": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_amc_aime_merge_recomputes_the_components_over_the_union": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_a_last_chance_reply_is_tested_against_its_own_max_tokens": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_a_configless_models_house_budget_is_named_as_gbenchs_choice": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_an_offline_vllm_config_notes_the_default_chat_template[True]": "passed",
+     "tests/test_math_suite_records_and_merges.py::test_an_offline_vllm_config_notes_the_default_chat_template[False]": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_wildbench_and_the_toolbench_simulator_patch_use_the_shared_allowance": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_merge_sums_the_grader_cut_off_counts": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_simpleqa_merge_counts_every_shards_cut_grader_replies": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_cut_off_reason_is_dropped_when_the_union_has_none": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_browsecomp_merge_counts_every_shards_cut_grader_replies": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_healthbench_counts_a_cut_grader_reply_that_a_retry_replaced": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_acebench_user_simulator_reason_is_one_entry_and_recounted_over_the_union": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_a_sharded_wildclawbench_merge_sums_the_proxy_tallies_and_states_the_reason_once": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_wildclawbench_merge_drops_an_older_reason_split_on_semicolons": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_simulator_is_sent_1024_plus_the_allowance_and_counts_a_cut_reply": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_an_empty_reply_at_the_limit_asks_the_next_model_and_an_outage_is_marked": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_host_counts_the_simulators_cut_replies_and_names_them": "passed",
+     "tests/test_gemini_thinking_allowance_merge.py::test_the_toolbench_image_check_requires_harness_version_5": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_the_loader_puts_the_tests_in_the_store_and_a_digest_in_the_gold": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_a_gold_whose_tests_were_not_resolved_is_never_graded_as_failed": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_grades_from_the_store_and_the_result_holds_no_test": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_merge_of_two_shards_equals_the_unsharded_run": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_lcb_scenarios_list_what_ran_and_name_why_the_others_did_not": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_codeforces_loader_stores_tests_and_checker_outside_the_gold": "passed",
+     "tests/test_code_suite_trace_storage_and_merge.py::test_codeforces_judges_from_the_store_and_records_coverage_from_counts": "passed",
+     "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py::test_the_server_patch_records_every_call_and_the_stage_a_failure_happened_in": "passed",
+     "tests/test_mcp_bench_toolbench_credentials_and_judge.py::test_toolbench_simulator_patch_cascades_with_upstreams_request": "passed"
+    },
+    "skips": {}
+   }
+  }
+ },
+ "mode": "deps-and-fixtures",
+ "files": 1327,
+ "changes": [
+  "gbench/merge.py",
+  "tests/test_run_directories_merge_and_license_headers.py"
+ ],
+ "combined_files": [
+  "gbench/merge.py",
+  "tests/test_gaia2_toolbench_judge_protocol_and_credentials.py",
+  "tests/test_gemini_thinking_allowance_merge.py",
+  "tests/test_mcp_bench_toolbench_credentials_and_judge.py",
+  "tests/test_run_directories_merge_and_license_headers.py"
+ ]
+}

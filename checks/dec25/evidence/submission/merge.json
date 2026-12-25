@@ -1,0 +1,97 @@
+{
+ "pin": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+ "patch": "727a8dc1cfbcd532d580ff127131a4d705d7bdd24ae2687c378266201093a0e6",
+ "files": {
+  "gbench/merge.py": "55824256e70e51eee6eb53977be11be352ce86526c3d1875712638ea947d9564",
+  "tests/test_run_directories_merge_and_license_headers.py": "e5e872e08f98311065d5dbf4ee668d616f107b0c9979a5943bf2e8e3b794f70d"
+ },
+ "checks": {
+  "ruff-undefined": {
+   "code": 0,
+   "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "ruff-scope": {
+   "code": 0,
+   "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "ruff-test": {
+   "code": 0,
+   "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "identifiers": {
+   "code": 0,
+   "sha256": "ca8b49b01292fab37a1109030be81bc39ccd342e8fd50aaf8da7178c6584c1cf"
+  },
+  "golden": {
+   "code": 0,
+   "sha256": "9a51b4b684c61852303e949fdb1cde718cc52edf5f222bfc91cf13ace3f17ab1"
+  },
+  "targeted": {
+   "code": 0,
+   "sha256": "c03aacaa1393340e5ef87291a1488f4f7331415c212428cb9de99f66150ba9da",
+   "cases": {
+    "tests/test_run_directories_merge_and_license_headers.py::test_an_existing_run_directory_in_use_by_another_run_is_not_shared": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_dry_run_names_the_directory_it_would_use_and_creates_nothing": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_second_log_manager_of_one_process_is_a_second_run": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_without_file_locks_no_run_directory_is_shared": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_fresh_run_directory_is_locked_for_a_later_run": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_cli_dry_run_on_a_directory_in_use_creates_nothing": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_run_that_finds_the_directory_in_use_records_why_in_its_metadata": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_rows_with_identical_content_are_all_kept": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merged_attempts_keep_duplicate_rows_separate": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_an_item_in_two_shards_is_refused": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_no_field_of_the_merge_is_one_shards_value": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_an_empty_shard_sets_no_field_of_the_merge": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_suites_own_merge_records_every_shards_gemini_models": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_a_refused_or_dry_merge_writes_nothing": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_the_cli_merge_dry_run_creates_nothing": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-1]": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[False-2]": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-1]": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merge_refuses_colliding_output_names[True-2]": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_merges_started_in_the_same_second_get_their_own_directory": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_shards_merge_to_the_unsharded_run": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_redux_traces_carry_their_position_in_the_scored_rows": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_shards_merge_to_the_unsharded_run": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_mmlu_merge_keeps_a_reason_the_eval_runner_stamped": "passed",
+    "tests/test_run_directories_merge_and_license_headers.py::test_every_test_file_carries_the_license_header": "passed"
+   }
+  },
+  "policy": {
+   "code": 0,
+   "sha256": "8f64057beb8203f2ed158f3f45b23ed01d6f23163c0963db53908b2395bf4935",
+   "cases": {
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Notes / caveats-notes--caveats]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Container mode (Docker): client-only CLI image-container-mode-docker-client-only-cli-image]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[`facts_grounding`: FACTS Grounding-facts_grounding-facts-grounding]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[7. Packaging / operational (parked)-7-packaging--operational-parked]": "passed",
+    "tests/test_markdown_links.py::test_strip_fences_and_link_regex_edges": "passed",
+    "tests/test_markdown_links.py::test_markdown_internal_links_and_anchors_resolve": "passed",
+    "tests/test_markdown_links.py::test_every_documented_eval_command_passes_max_output_tokens": "passed",
+    "tests/test_dependency_policy.py::test_local_extra_does_not_install_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_eval_extras_do_not_pull_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_require_vllm_message_points_to_provisioning_not_the_local_extra": "passed",
+    "tests/test_dependency_policy.py::test_every_host_side_import_is_declared_or_explained": "passed",
+    "tests/test_dependency_policy.py::test_the_explained_list_has_no_stale_entry": "passed",
+    "tests/test_dependency_policy.py::test_the_harnesses_that_run_in_images_are_not_declared_for_the_host": "passed",
+    "tests/test_dependency_policy.py::test_host_code_pulls_no_registry_image_of_its_own_tooling": "passed",
+    "tests/test_dependency_policy.py::test_host_code_creates_no_virtualenv_and_never_uv_runs": "passed",
+    "tests/test_dependency_policy.py::test_no_doc_asks_for_a_separate_virtualenv": "passed",
+    "tests/test_dependency_policy.py::test_uv_lock_records_exactly_what_pyproject_declares": "passed",
+    "tests/test_dependency_policy.py::test_one_resolve_holds_every_extra_the_unit_tests_install": "passed",
+    "tests/test_dependency_policy.py::test_the_workflow_installs_the_extras_it_gates_on_in_one_step": "passed",
+    "tests/test_dependency_policy.py::test_the_python_legs_match_requires_python_and_the_classifiers": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_action_is_pinned_to_a_commit": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_scopes_its_token_to_reading_the_repository": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_hardens_checkouts_timeouts_and_concurrency": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[tests/README.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[CONTRIBUTING.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[2025.12.17.1-True]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[None-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[pinned-False]": "passed",
+    "tests/test_dependency_policy.py::test_dependabot_config_sets_cooldowns_and_covers_repo_ecosystems": "passed"
+   }
+  }
+ },
+ "verified": "2026-12-25T07:16:28Z"
+}

@@ -1,0 +1,1 @@
+{"name":"usage-replay","version":"1.0.0","private":true,"description":"Offline scripted usage cases for published Agents SDK artifacts","type":"module","dependencies":{"@openai/agents-core":"0.25.0","@openai/agents-openai":"0.25.0"},"devDependencies":{"@types/node":"22.15.30","typescript":"6.0.3"}}

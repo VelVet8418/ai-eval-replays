@@ -1,0 +1,44 @@
+{
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "python": "3.12.4"
+  },
+  "selection": [
+    "tests/test_dependency_policy.py",
+    "tests/test_markdown_links.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "tests/test_dependency_policy.py::test_local_extra_does_not_install_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_eval_extras_do_not_pull_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_require_vllm_message_points_to_provisioning_not_the_local_extra": "passed",
+    "tests/test_dependency_policy.py::test_every_host_side_import_is_declared_or_explained": "passed",
+    "tests/test_dependency_policy.py::test_the_explained_list_has_no_stale_entry": "passed",
+    "tests/test_dependency_policy.py::test_the_harnesses_that_run_in_images_are_not_declared_for_the_host": "passed",
+    "tests/test_dependency_policy.py::test_host_code_pulls_no_registry_image_of_its_own_tooling": "passed",
+    "tests/test_dependency_policy.py::test_host_code_creates_no_virtualenv_and_never_uv_runs": "passed",
+    "tests/test_dependency_policy.py::test_no_doc_asks_for_a_separate_virtualenv": "passed",
+    "tests/test_dependency_policy.py::test_uv_lock_records_exactly_what_pyproject_declares": "passed",
+    "tests/test_dependency_policy.py::test_one_resolve_holds_every_extra_the_unit_tests_install": "passed",
+    "tests/test_dependency_policy.py::test_the_workflow_installs_the_extras_it_gates_on_in_one_step": "passed",
+    "tests/test_dependency_policy.py::test_the_python_legs_match_requires_python_and_the_classifiers": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_action_is_pinned_to_a_commit": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_scopes_its_token_to_reading_the_repository": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_hardens_checkouts_timeouts_and_concurrency": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[tests/README.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[CONTRIBUTING.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[2025.12.17.1-True]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[None-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[pinned-False]": "passed",
+    "tests/test_dependency_policy.py::test_dependabot_config_sets_cooldowns_and_covers_repo_ecosystems": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Notes / caveats-notes--caveats]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Container mode (Docker): client-only CLI image-container-mode-docker-client-only-cli-image]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[`facts_grounding`: FACTS Grounding-facts_grounding-facts-grounding]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[7. Packaging / operational (parked)-7-packaging--operational-parked]": "passed",
+    "tests/test_markdown_links.py::test_strip_fences_and_link_regex_edges": "passed",
+    "tests/test_markdown_links.py::test_markdown_internal_links_and_anchors_resolve": "passed",
+    "tests/test_markdown_links.py::test_every_documented_eval_command_passes_max_output_tokens": "passed"
+  },
+  "skips": {}
+}

@@ -1,0 +1,37 @@
+{
+  "revision": "9dd8118be0a91d43f6bff29437fd33d1ae1e8242",
+  "checks": {
+    "ruff-undefined": {
+      "exit": 0,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "output": "All checks passed!"
+    },
+    "ruff-scope": {
+      "exit": 0,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "output": "All checks passed!"
+    },
+    "ruff-test": {
+      "exit": 0,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "output": "All checks passed!"
+    },
+    "identifiers": {
+      "exit": 0,
+      "output_sha256": "ca8b49b01292fab37a1109030be81bc39ccd342e8fd50aaf8da7178c6584c1cf"
+    },
+    "golden": {
+      "exit": 0,
+      "output_sha256": "9a51b4b684c61852303e949fdb1cde718cc52edf5f222bfc91cf13ace3f17ab1",
+      "output": "Golden changelog gate passed. 0 changed case(s) checked, 0 reformat-only."
+    },
+    "policy": {
+      "exit": 0
+    }
+  },
+  "base": "verified public commit",
+  "changed": [
+    "gbench/merge.py",
+    "tests/test_run_directories_merge_and_license_headers.py"
+  ]
+}

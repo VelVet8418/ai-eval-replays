@@ -4,6 +4,8 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
+**25 December** · [Two gbench submissions and two independent checks](checks/dec25/). Two configurations could silently write one result. The proposed guard rejected 90 conflicting plans and preserved 30 controls. A separate Windows fixture fix passed 15 selected tests. The same report covers 3FS integration and a two-host replay of the OpenAI Agents JS fix by seratch.
+
 For offline access to the seed matrix, ranking and routing pages, [download the complete ZIP](https://github.com/VelVet8418/ai-eval-replays/archive/refs/heads/main.zip) and extract it. The single HTML file contains the ten-study explorer only.
 
 [Download the v0.4.0 release](https://github.com/VelVet8418/ai-eval-replays/releases/tag/v0.4.0) for the fixed snapshot, SHA-256 checksums, the Linux 3FS retry experiment and the two-host xAI SDK supplement.
@@ -111,6 +113,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+**12 月 25 日**　[两份 gbench 投稿与复验记录](checks/dec25/#中文摘要)。#217 在落盘前拦截 90 个冲突计划，30 个正常对照均保留。#218 处理 Windows 测试路径。另外核对了 3FS 目标分支更新和 seratch 已合入的 OpenAI Agents JS 修复。
 
 **已合入 4 份 PR**　Google DeepMind gbench 的 [#142、#165、#173](gbench/merged/) 分别覆盖 Windows 换行、异常直方图计数和计时测试。Google Gemini Cookbook [#1700](https://github.com/google-gemini/cookbook/pull/1700) 修复音频命令的错误退出。另由 Jass-pvt 提交的 [gbench #145 已合入](checks/doctor/metadata/merged/)。我们提供了安装复现，合入后双端 20 次诊断均通过。项目成员已在评审中[确认安装包的复现案例](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8037207740)。
 
