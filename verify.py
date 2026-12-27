@@ -570,11 +570,14 @@ def main():
         ("checks/trace-reading", b"cap 256 out of 36 each (36, 36, 36)", b"33 altered reading"),
         ("checks/parser-replays/inspect", b"58 lost credit, 86 unchanged", b"710 altered Inspect"),
         ("mle/assembly/multiseed", b"19 complete positions", b"407 altered multi-seed"),
+        ("checks/duplex-arguments", b"36 of 128 constructed rows", b"2162 altered voice"),
     ]:
         check(marker in command(directory, "verify.py"), directory + " results")
         check(edits in command(directory, "test_offline.py"), directory + " negative controls")
     command("gbench/v080", "build.py", "--check")
     command("mle/assembly/multiseed", "build.py", "--check")
+    command("checks/duplex-arguments", "build.py", "--check")
+    print("Voice     16,310 Unicode pairs and 128 single-turn tasks per version, including 36 changed outcomes.")
     print("Extra     Five MLE-Bench files, 19 complete rounds and 144 saved Inspect grades per version.")
     check(b"219 follow-up controls rejected" in command("gbench/v080", "test_followup.py"), "follow-up controls")
     print("Dec 27    Five accepted changes in gbench v0.8.0, merges, source indexes, CSV counts, reading and parsers.")

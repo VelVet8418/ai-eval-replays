@@ -1,0 +1,22 @@
+{
+  "observations": {
+    "main": {
+      "windows": "b6ad3c118a2b6955af7a20371e89032e79377f845730d75766d6c5d9e08505b7",
+      "linux": "b6ad3c118a2b6955af7a20371e89032e79377f845730d75766d6c5d9e08505b7"
+    },
+    "proposal": {
+      "windows": "d19cf2a54d14452b3c8599658dcd2ca0ac60a8a626f96038715db1ff7daa86ca",
+      "linux": "d19cf2a54d14452b3c8599658dcd2ca0ac60a8a626f96038715db1ff7daa86ca"
+    },
+    "control": {
+      "windows": "410b37767febc4db6bf5bfd00a3f9f119e767cccb61e178a6e90b1ba187dfcef",
+      "linux": "410b37767febc4db6bf5bfd00a3f9f119e767cccb61e178a6e90b1ba187dfcef"
+    }
+  },
+  "files": {
+    "inputs.json": "b788d9f2affa49b104fbeb4301b77d096d3d778a8cace1bd9381ba78369fed2c",
+    "requirements.txt": "7112e9e06f3764c53c7a45c7c1fe1834f19274135f95bb41495204a0645b9c04",
+    "probe.py": "768a81cb55dabb8a284225b52c9b9178e2cc7c0a3dbae1079233b908a7df3e45",
+    "examples.json": "5172179d003ba55519dcb443c815730e7b820e4a8e223e208d0592ccebc7a5d5"
+  }
+}

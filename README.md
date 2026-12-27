@@ -12,6 +12,8 @@ Two right out of four scores 50%. Lose a record while combining runs and the sam
 
 [Five reports provide nineteen complete rounds](mle/assembly/multiseed/). Try [removing one small report](https://velvet8418.github.io/ai-eval-replays/mle/assembly/multiseed/?lang=en) to see why file boundaries can change the interpretation of missing data. A separate [Inspect AI replay](checks/parser-replays/inspect/) reads back 144 saved grades per revision of the Kimi OCRBench scorer.
 
+[When the same pass count hides 36 changes](checks/duplex-arguments/) follows a proposed Unicode correction through a tool grader. [Try moving an accent](https://velvet8418.github.io/ai-eval-replays/checks/duplex-arguments/?lang=en) between a generated argument, an execution record and a final state.
+
 **25 December** · [Two gbench submissions and two independent checks](checks/dec25/). Two configurations could silently write one result. The proposed guard rejected 90 conflicting plans and preserved 30 controls. A separate Windows fixture fix passed 15 selected tests. The same report covers 3FS integration and a two-host replay of the OpenAI Agents JS fix by seratch.
 
 For offline access to the seed matrix, ranking and routing pages, [download the complete ZIP](https://github.com/VelVet8418/ai-eval-replays/archive/refs/heads/main.zip) and extract it. The single HTML file contains the ten-study explorer only.
@@ -121,6 +123,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+[同一个名字，为什么评分不同？](https://velvet8418.github.io/ai-eval-replays/checks/duplex-arguments/?lang=zh)　原版和作者补丁各通过 68 次，逐项检查却有 36 次改变。[核对 Unicode 和评分记录](checks/duplex-arguments/#中文摘要)
 
 [五份报告能拼出几轮评测？](https://velvet8418.github.io/ai-eval-replays/mle/assembly/multiseed/?lang=zh)　[复算 1,554 条公开结果](mle/assembly/multiseed/#中文摘要)　[用 Inspect AI 回读 144 项评分](checks/parser-replays/inspect/#中文摘要)
 

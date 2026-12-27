@@ -1,5 +1,7 @@
 # Reproducing changes across Windows and Linux
 
+**27 December, voice grading** · [Cookbook #3888, from spelling to task verdicts](duplex-arguments/) · [Compare 16 pairs in eight placements](https://velvet8418.github.io/ai-eval-replays/checks/duplex-arguments/?lang=en)
+
 **27 December follow-up** · [Five multi-seed reports](../mle/assembly/multiseed/) · [Inspect AI verification](parser-replays/inspect/) · [DeepInfer question](https://github.com/deepseek-ai/DeepInfer/pull/436#issuecomment-8114505270) · [AIME score comparison](https://github.com/openai/gpt-oss/pull/369#issuecomment-8114507822)
 
 **27 December** · [Three separate gbench PRs and a bilingual explorer](../gbench/v080/) · [Cookbook #3849 CSV counts](realtime-counts/) · [A controlled reading exercise](trace-reading/) · [DeepInfer, GPT-OSS and Kimi scoring checks](parser-replays/)

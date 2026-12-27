@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An independent offline replay of tool arguments and outcomes in OpenAI Cookbook issue 3888.">
+<title>一处重音，能改变评分吗？ · Eval Replays</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#231e35;--violet:#6840a4;--plum:#38224e;--muted:#575265;--line:#d9d4da;--paper:#fffefa;--fern:#135e51;--mint:#c5edd6;--rust:#9e421a;--peach:#ffd5ad;--pale:#eee7f8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1140px,90%);margin-inline:auto}
+header,footer,.bar,.flex,.logo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:78px;border-bottom:1px solid var(--line);font-size:13px}
+.logo{font-weight:760;font-size:18px;gap:10px;letter-spacing:-.025em}
+.logo svg{width:32px;height:32px}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button,select{border-radius:8px;border:1px solid #bcb4c8;background:var(--paper);font-weight:620;font-size:14px;padding:8px 13px}
+button:hover,select:hover{border-color:var(--violet)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a26ce2;outline-offset:3px}
+#lang{border-radius:22px;padding:6px 14px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,4.7vw,64px);line-height:1.16;letter-spacing:-.055em;font-weight:780}
+h1 span{display:block;color:var(--violet)}
+h2{font-size:clamp(23px,2.55vw,32px);line-height:1.3;letter-spacing:-.03em}
+.mono,.label,.points,.evidence strong,.path strong,td,.counter{font-family:Consolas,"SFMono-Regular",ui-monospace,monospace}
+.label{font-size:12px;letter-spacing:.065em;color:var(--violet);font-weight:700;line-height:1.55}
+.label:before{display:inline-block;vertical-align:middle;content:"";width:30px;height:2px;background:currentColor;margin-right:10px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:end;padding:44px 0 32px}
+.hero .label{margin:0 0 19px}
+.hero p,.explain,section p,details p{color:var(--muted)}
+.hero p{font-size:17px;line-height:1.85;padding-bottom:3px}
+.panel{border:1px solid var(--line);border-radius:21px;overflow:hidden;display:grid;grid-template-columns:48fr 52fr;background:var(--paper)}
+.picker,.matrix{min-width:0;padding:clamp(20px,2.4vw,34px)}
+.bar{font-weight:680;font-size:15px;margin-bottom:20px}
+#sample{max-width:100%;min-height:41px}
+.strings{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:9px;align-items:start;margin-bottom:21px}
+.strings small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.word{display:block;min-height:1.54em;font:700 clamp(24px,3.1vw,41px)/1.42 "Segoe UI","Nirmala UI","Arial Unicode MS",sans-serif;letter-spacing:-.02em;color:var(--violet);overflow-wrap:anywhere;white-space:pre-wrap}
+.word.long{font-size:clamp(18px,1.6vw,22px);min-height:2.6em;padding-block:8px}
+.points{display:flex;gap:3px 6px;flex-wrap:wrap;line-height:1.4;margin-top:6px;font-size:12px;color:#665e72;overflow-wrap:anywhere}
+.points mark{background:var(--pale);color:#563384;border-radius:3px;font-weight:700}
+.arrow{margin-top:33px;color:#756189;font-size:21px}
+.summary{font-size:14px;color:var(--muted);min-height:3.3em}
+fieldset{margin:22px 0 0;border:0;border-top:1px solid var(--line);padding:0}
+legend{float:left;padding:18px 0 12px;font-size:14px;font-weight:670}
+.switches{display:grid;clear:both;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.switches button{text-align:left;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;line-height:1.45;padding:10px 11px}
+.switches button[aria-pressed="true"]{background:var(--pale);color:#522a89;border-color:#9571c4}
+.switches button:after{content:"";display:inline-grid;place-content:center;border:1px solid #918b99;width:16px;height:16px;border-radius:5px;font:bold 12px/1 "Segoe UI",sans-serif}
+.switches button[aria-pressed="true"]:after{content:"✓";background:var(--violet);border-color:var(--violet);color:white}
+#preset{margin-top:14px;font-size:13px;gap:8px;justify-content:flex-start}
+.link,a{color:#563187;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.link{background:transparent;padding:5px 0;border:none;font-size:13px}
+#preset .link+.link{margin-left:12px}
+.matrix{background:var(--plum);color:#fffafa;display:flex;flex-direction:column}
+.matrix h2{font-size:21px;letter-spacing:-.015em}
+.matrix .bar{align-items:center;gap:8px}
+.counter{font-weight:500;letter-spacing:.02em;font-size:12px;color:#ddcfef}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{font-weight:600;text-align:center;padding:17px 5px;border-bottom:1px solid #624c76;font-size:14px}
+th:first-child{text-align:left;padding-left:0}
+thead th{padding:4px 5px 11px;font-weight:500;font-size:12px;color:#ded1ec}
+td{font-size:19px;font-weight:650}
+.yes{color:var(--mint)}.no{color:var(--peach)}
+.verdict{border-radius:6px;display:inline-block;font:700 14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;padding:4px 10px}
+.yes .verdict{background:var(--mint);color:#123c34}
+.no .verdict{background:var(--peach);color:#772c12}
+.matrix p{color:#f0e9f7;font-size:15px;margin-top:22px;line-height:1.7}
+.matrix .footnote{font-size:12px;margin-top:auto;color:#dacde9;padding-top:14px}
+.explain{display:grid;grid-template-columns:48fr 52fr;gap:3%;margin:22px 0 37px;font-size:14px}
+section{border-top:1px solid var(--line);padding:36px 0}
+section h2{margin:13px 0}
+section p{font-size:15px;line-height:1.8}
+.evidence{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.evidence article{padding:24px 27px;border-radius:17px;background:var(--paper);border:1px solid var(--line)}
+h3{font-size:18px;line-height:1.4}
+.rail{height:10px;display:flex;border-radius:4px;background:#ece8ed;margin:9px 0 0;overflow:hidden}
+.rail span{background:var(--violet)}
+.rail span.base{background:#797280}
+.rail span.fixed{background:#197666}
+.measure{margin-top:16px}
+.measure .flex{font-size:14px;font-weight:600;gap:4px}
+.evidence strong{font-size:18px}
+.evidence p{margin-top:18px;font-size:14px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.path div{padding:13px 16px;border-radius:10px;line-height:1.4;background:#f1eee9;color:#413a4e;font-size:14px}
+.path strong{display:block;font-size:26px}
+.path .e{background:#e0f2ea;color:var(--fern)}.path .w{background:#fff0df;color:var(--rust)}
+details{border-top:1px solid var(--line);padding:20px 0 27px}
+summary{font-weight:680;color:var(--violet);cursor:pointer}
+details p{font-size:14px;max-width:920px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:13px}
+footer .flex{gap:22px}
+[lang=en] h1{font-size:clamp(39px,4.2vw,55px)}
+[lang=en] .switches button{font-size:13px}
+@media(max-width:980px){
+main,header,footer{width:92%}.panel{grid-template-columns:1fr 1.12fr}.picker,.matrix{padding:21px}th,td{padding-inline:3px}thead th{font-size:11px}.hero{gap:4%}.switches button{padding:9px 8px}.hero p{font-size:16px}
+}
+@media(max-width:835px){
+main,header,footer{width:min(90%,625px)}.panel,.evidence,.explain,.hero{grid-template-columns:minmax(0,1fr);gap:0}
+header{height:67px}.hero{padding:31px 0 24px}.hero p{margin-top:17px;font-size:15px}.summary{min-height:0}.word{font-size:34px}.bar{margin-bottom:16px}
+.explain{gap:12px;margin-bottom:28px}.evidence{gap:15px}.evidence article{padding:20px}.points{font-size:12px}
+}
+@media(max-width:515px){
+header .mono{display:none}.picker,.matrix{padding:17px}.logo{font-size:16px}
+h1,[lang=en] h1{font-size:clamp(32px,8.7vw,42px)}.hero{padding:27px 0 21px}.hero .label{margin-bottom:12px;font-size:11px}
+.strings{gap:5px;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}.word{font-size:30px}.word.long{font-size:17px}
+th,td{font-size:12px;padding:14px 2px}td{font-size:16px}thead th{font-size:11px}.verdict{font-size:12px;padding:4px 7px}
+.matrix h2{font-size:18px}.matrix p{font-size:14px}.bar{gap:8px}.switches button{flex-direction:column-reverse;justify-content:center;padding:9px 3px;font-size:13px}
+[lang=en] .switches button{font-size:12px}#preset .link+.link{margin-left:4px}.explain{font-size:13px}
+}
+@media(max-width:400px){
+[lang=en] .matrix th{font-size:11px;line-height:1.3}
+[lang=en] .matrix thead th{font-size:10px;overflow-wrap:anywhere}
+[lang=en] .verdict{font-size:11px;padding:3px 5px}
+[lang=en] .switches button{font-size:11px}
+[lang=en] .path div{padding:12px 8px;font-size:13px}
+}
+@media print{
+body{background:white}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main,header,footer{width:99%}.panel,.evidence,.explain{break-inside:avoid}#lang,#preset{display:none}.hero,section{padding:20px 0}.hero h1{font-size:38px}header{height:48px}.panel{grid-template-columns:1fr 1.1fr}.picker,.matrix{padding:17px}.word{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#583080"/><path d="M7 9h9M7 16h19M7 23h9" fill="none" stroke="white" stroke-width="3.4"/><path d="M22 21h5v4h-5z" fill="#a9e5cc"/></svg>Eval Replays</div><div class="flex"><span class="mono">2026.12.27</span><button id="lang" lang="en">English</button></div></header>
+<main>
+<div class="hero">
+<div><div class="label">OPENAI COOKBOOK　/　#3888</div><h1><b data-t="head"></b><span data-t="head2"></span></h1></div>
+<p data-t="intro"></p>
+</div>
+<div class="panel">
+<div class="picker">
+<div class="bar"><label for="sample" data-t="example"></label><select id="sample"></select></div>
+<div class="strings">
+<div><small data-t="wanted"></small><bdi class="word" id="left"></bdi><div class="points" id="leftCodes"></div></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div><small data-t="alt"></small><bdi class="word" id="right"></bdi><div class="points" id="rightCodes"></div></div>
+</div>
+<div id="hint" class="summary"></div>
+<fieldset><legend data-t="where"></legend><div class="switches">
+<button data-bit="4" data-t="generation" aria-pressed="true"></button>
+<button data-bit="2" data-t="execution" aria-pressed="true"></button>
+<button data-bit="1" data-t="state" aria-pressed="true"></button></div>
+<div id="preset" class="flex"><button class="link" data-set="4" data-t="only"></button><button class="link" data-set="7" data-t="all"></button><button class="link" data-set="0" data-t="none"></button></div>
+</fieldset>
+</div>
+<div class="matrix" aria-live="polite" aria-atomic="true">
+<div class="bar"><h2 data-t="matrix"></h2><span class="counter" id="count"></span></div>
+<table><thead><tr><th scope="col" data-t="variant"></th><th scope="col" data-t="arg"></th><th scope="col" data-t="exec"></th><th scope="col" data-t="state"></th><th scope="col" data-t="task"></th></tr></thead><tbody id="grades"></tbody></table>
+<p id="outcome"></p><p class="footnote" data-t="how"></p>
+</div></div>
+<div class="explain"><p data-t="limits"></p><p data-t="method"></p></div>
+<section>
+<div class="label" data-t="scope"></div>
+<h2 data-t="equal"></h2>
+<p data-t="pair"></p>
+<div class="evidence"><article>
+<h3 data-t="unicode"></h3>
+<div id="meter"></div>
+<p data-t="marks"></p>
+</article>
+<article><h3 data-t="changes"></h3><div class="path" id="cross"></div>
+<p data-t="meaning"></p></article>
+</div>
+</section>
+<details id="detail"><summary data-t="details"></summary>
+<p data-t="explain"></p><p data-t="run"></p><p data-t="credit"></p>
+</details>
+</main>
+<footer><span data-t="bye"></span><div class="flex"><a href="https://github.com/openai/openai-cookbook/issues/3888" data-t="issue"></a><a href="https://github.com/gopichandchalla16/openai-cookbook/commit/829cee1ba7edbd71893ded11305e6148c49a451b" data-t="fix"></a><a href="https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/duplex-arguments" data-t="code"></a></div></footer>
+<script id="records" type="application/json">{"cases":{"boolean":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":[true,1]},"decimal":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"proposal":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"values":[1.5,"1.5"]},"devanagari":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["\u0926\u093f\u0928","\u0926\u0940\u0928"]},"digits":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["\uff11\uff12","12"]},"fold":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"proposal":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"values":["Stra\u00dfe","STRASSE!"]},"greek-composed":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["\u03b1\u0345\u0301","\u1fb4"]},"greek-order":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["\u03b1\u0345\u0301","\u03b1\u0301\u0345"]},"hangul":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"values":["\ud55c","\u1112\u1161\u11ab"]},"hebrew":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["\u05e9\u05c1","\u05e9\u05c2"]},"kana":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"values":["\u304c","\u304b\u3099"]},"latin":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"values":["Caf\u00e9","CAFE\u0301!"]},"null":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":[null,"None"]},"separators":{"control":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"main":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"proposal":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"values":["window-seat","  Window   SEAT "]},"signed":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":[-2,"2"]},"telugu":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["\u0c15\u0c3e\u0c30\u0c41","\u0c15\u0c42\u0c30"]},"underscore":{"control":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"main":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"proposal":[[1,1,1,1],[1,1,0,0],[1,0,1,0],[1,0,0,0],[0,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,0]],"values":["window_seat","window seat"]}},"changes":[50,42,18,18],"equivalent":[2004,16298,16310]}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const db=JSON.parse(el("records").textContent);
+const words={
+head:["同一个名字，","The same name."],head2:["为什么评分不同？","A different grade?"],
+intro:["有人把 Café 写成大写，再用单独的符号给 E 加重音。两种拼法应该匹配。试试把后一种写法放进不同记录，看参数分和任务分会不会一起变化。","Write Café in capitals with a separate acute accent on the E. The spellings should match. Change where the second form appears and watch the argument grade and the task outcome."],
+example:["选一组写法","Choose a pair"],wanted:["预期值","Expected"],alt:["替换值","Alternative"],where:["把替换值用在哪些位置？","Where should the alternative appear?"],generation:["生成参数","Generated"],execution:["实际执行","Executed"],state:["最终状态","State"],only:["只改生成参数","Generated only"],all:["全部替换","Use in all"],none:["恢复原值","Use original"],
+matrix:["三次实测对照","Three recorded runs"],variant:["评分版本","Version"],arg:["参数","Args"],exec:["执行","Exec."],task:["任务","Task"],main:["原版","Base"],proposal:["作者补丁","Proposal"],control:["加做 NFD","Pre-NFD"],pass:["通过","Pass"],fail:["未过","Fail"],
+how:["✓ 符合预期　× 不符合预期。任务列取自实际评分报告。","✓ Matches the expected value. × Differs. Task comes from the recorded assessment."],
+limits:["这是离线构造的单轮任务。勾选的位置使用替换值，其他位置保留预期值。修改生成参数不会自动改写执行记录。","This is a scripted single-turn task. Checked fields take the alternative. The other fields keep the original, even if the generated argument changes."],
+method:["原版使用 69070df。作者补丁来自 gopichandchalla16。第三行只在大小写折叠前增加 NFD 规范化，是独立的本地对照。","Base uses 69070df. The proposal is gopichandchalla16’s patch. The local control adds NFD normalization before case folding."],
+scope:["扩展验证　/　两个不同的分母","EVIDENCE　/　TWO DIFFERENT DENOMINATORS"],
+equal:["通过总数相同，具体结果却有 36 次变化","The same pass count hides 36 changes"],
+pair:["第一组检验表达同一个值的不同编码。第二组固定 16 对输入，分别测试 8 种替换位置。两组实验各自计数。","One check compares canonically equivalent spellings. A separate check follows 16 pairs through eight placements each. The experiments have different denominators."],
+unicode:["等价写法匹配数 · 共 16,310 对","Equivalent spellings matched out of 16,310"],
+marks:["另选六组文字，每组只改变附加符号。原版把 60 对都判成相同，后两版把 60 对全部区分开。","Separate contrasts varied the mark on a base letter in six scripts. The base treated all 60 pairs as equal. Both later variants distinguished every pair."],
+changes:["原版与作者补丁 · 共 128 次","Base versus proposal in 128 trials"],remain:["两版都通过","Both pass"],reject:["两版都未过","Both fail"],gain:["改判为通过","Fail → pass"],lose:["改判为未过","Pass → fail"],
+meaning:["原版和作者补丁各有 68 次通过。有 18 次从未过变为通过，另有 18 次从通过变为未过。这些样例只能说明判分机制，不能估计线上误判率。","Both versions pass 68 times. Eighteen changes in each direction cancel in the total. This grid illustrates how scoring works, without estimating real-world error rates."],
+details:["数据来源、复验方法与边界","Sources, method and limitations"],
+explain:["从 Unicode 15.0 的 NormalizationTest.txt 取每行前三列。移除完全相同的写法，交换顺序只保留一对。原补丁剩余 12 个不匹配项都涉及 U+0345。先按 NFD 分解并排列符号后再折叠大小写，可使它们匹配。","Use the first three columns of each row in Unicode 15.0 NormalizationTest.txt. Omit identical strings and deduplicate unordered pairs. All 12 remaining misses contain U+0345. Canonical decomposition and ordering before case folding reconciled them."],
+run:["表中采用 CRAWL 与 WALK 共用的单轮评分函数，固定对话和完成状态。另测 RUN 的多轮判分时，指定工具只影响这组样例的计数，禁止工具则影响最终结果。没有录音、模型请求或语义裁判。","The table uses the single-turn function shared by CRAWL and WALK with scripted dialogue and completed executions. In separate RUN fixtures, preferred tools affected counts while prohibited tools affected the final outcome. There was no audio, model request or semantic judge."],
+credit:["两端使用 Python 3.12.4。Windows 和 Linux 对相同输入的判定逐条一致。按钮读取已保存的评分结果，浏览器不会重新调用 Python。","Both hosts used Python 3.12.4. Windows and Linux agreed on every observation. The controls read saved grades without running Python in the browser."],
+bye:["独立复验 · VelVet8418　/　OpenAI Codex 辅助","Independent replay by VelVet8418 with OpenAI Codex"],issue:["原议题 ↗","Issue ↗"],fix:["作者补丁 ↗","Original patch ↗"],code:["数据与代码 ↗","Data and code ↗"],
+zero:["三个位置都保留原值，三版任务全部通过。试试只替换一处，再比较同一行的参数和任务。","Every field keeps the original and all three tasks pass. Replace one field and compare the argument and task columns."],
+textOnly:["只有生成参数变了。即使参数分下降，执行记录和最终状态仍符合要求，这里的任务分保持通过。","Only the generated argument changed. Even when its grade drops, the execution and saved state still match, so the task passes."],
+stable:["三种评分方式在这组输入上的任务结果一致。可以换到「希腊文」对照大小写折叠的先后顺序。","All three variants give the same outcome here. Try Greek to see why the order of normalization and case folding matters."],
+repair:["作者补丁保留了原先被删除或拆开的符号，并统一等价写法。任务判定也随之改变。","The proposal keeps combining marks and reconciles equivalent spellings. That changes this task outcome."],
+distinguish:["原版丢掉了能区分两种写法的附加符号，任务因此通过。后两版保留差异，判为未过。","The base discarded marks that distinguish the two forms and passed the task. Both later versions preserve the difference and fail it."],
+order:["两个值规范化后相同。大小写折叠会把 U+0345 变成普通字母，阻止后续重排。先做 NFD 的本地对照正确匹配。","Both forms normalize to the same value. Case folding turns U+0345 into a letter, which prevents later reordering. The local pre-NFD control matches them."],
+tally:["处已替换","fields changed"]
+};
+const names={
+latin:["拉丁文 · 重音","Latin · accent"],telugu:["泰卢固文 · 元音","Telugu · vowels"],devanagari:["天城文 · 元音","Devanagari · vowels"],
+"greek-order":["希腊文 · 符号次序","Greek · mark order"],"greek-composed":["希腊文 · 预组合","Greek · composed"],
+hangul:["韩文 · 音节","Korean · syllable"],hebrew:["希伯来文 · 附点","Hebrew · dots"],kana:["日文 · 浊点","Japanese · voicing"],
+fold:["德文 · 大小写","German · case"],separators:["空格与连字符","Space and hyphen"],underscore:["下划线","Underscore"],digits:["数字宽度","Digit width"],
+signed:["数字与符号","Number sign"],decimal:["小数与文本","Numeric text"],boolean:["布尔值与数字","Boolean and number"],null:["空值与文本","Null and text"]};
+const hints={
+latin:["左边的 é 是一个字符。右边的 E 和重音符号分开编码，末尾还有感叹号。","The é on the left is one character. On the right the E and the accent are separate, followed by an exclamation mark."],
+telugu:["两种写法的辅音相同，元音符号不同。原版把它们都简化为「క ర」。","The consonants agree but the vowel signs differ. Both strings reduce to “క ర” in the base."],
+devanagari:["短元音和长元音分别用 U+093F、U+0940 表示。原版会把它们都删掉。","The short and long vowel signs are U+093F and U+0940. The base drops both."],
+greek:["这两种编码指向同一写法。留意 U+0345 和 U+0301 的顺序，或它们组成的单个字符。","These encodings are equivalent. Look for U+0345 and U+0301 in different orders, or a single composed character."],
+hangul:["一个完整音节与它的三个组成字母。","One syllable and its three component letters."],
+hebrew:["两个读音用附点位置区分。字符编号可以显示这一处差异。","The position of a dot distinguishes the forms. The code points make the difference visible."],
+kana:["一个浊音字符与基础假名加组合浊点。","A voiced character and its base kana plus a combining voicing mark."],
+other:["这是一组对照。字符下方标出编码，混合类型的值会同时标明类型。","This control shows code points for strings and type labels for mixed values."]};
+const params=new URLSearchParams(location.search);
+const asked=params.get("lang");
+let en=asked==="en"||(!asked&&location.protocol!=="file:"&&!navigator.language.toLowerCase().startsWith("zh"));
+let key="latin",mask=7;
+const tx=k=>words[k][+en];
+const label=(node,content)=>node.textContent=content;
+const make=(tag,content,cls="")=>{const n=document.createElement(tag);n.textContent=content;n.className=cls;return n};
+const active=["main","proposal","control"];
+function field(id,v,other){
+ const n=el(id),points=el(id+"Codes"),s=String(v);
+ n.textContent=s;n.classList.toggle("long",s.length>8);points.replaceChildren();
+ if(typeof v!=="string"||typeof other!=="string"){points.append(make("span",v===null?"null":typeof v));return}
+ const second=[...other];
+ [...s].forEach((c,i)=>points.append(make(second[i]===c?"span":"mark","U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0"))))
+}
+function draw(){
+ const v=db.cases[key];field("left",v.values[0],v.values[1]);field("right",v.values[1],v.values[0]);
+ label(el("hint"),(hints[key]||hints[key.split("-")[0]]||hints.other)[+en]);
+ document.querySelectorAll("button[data-bit]").forEach(b=>b.setAttribute("aria-pressed",String(!!(mask&Number(b.dataset.bit)))));
+ const h=mask.toString(2).split("1").length-1;
+ label(el("count"),h+" / 3 "+(en&&h===1?"field changed":tx("tally")));
+ const grades=el("grades");grades.replaceChildren();
+ const result=active.map(arm=>v[arm][mask]);
+ result.forEach((scores,index)=>{
+  const tr=make("tr",""),heading=make("th",tx(active[index]));heading.scope="row";tr.append(heading);
+  scores.forEach((a,j)=>{
+   const td=make("td","",a?"yes":"no");td.dataset.grade=String(a);
+   if(j<3){td.textContent=a?"✓":"×";td.setAttribute("aria-label",tx(a?"pass":"fail"))}
+   else td.append(make("span",tx(a?"pass":"fail"),"verdict"));
+   tr.append(td)
+  });grades.append(tr)
+ });
+ const [base,fix,control]=result.map(x=>x[3]);
+ let msg=!mask?"zero":mask===4&&result.some(x=>!x[0])?"textOnly":control!==fix?"order":base!==fix?(fix?"repair":"distinguish"):"stable";
+ label(el("outcome"),tx(msg));
+}
+function render(){
+ document.documentElement.lang=en?"en":"zh-CN";document.title=tx("head")+(en?" ":"")+tx("head2")+" · Eval Replays";
+ el("lang").textContent=en?"中文":"English";el("lang").lang=en?"zh-CN":"en";
+ document.querySelectorAll("[data-t]").forEach(x=>label(x,tx(x.dataset.t)));
+ const sel=el("sample");sel.replaceChildren();
+ Object.entries(names).forEach(([id,pair])=>sel.add(new Option(pair[+en],id)));
+ sel.value=key;
+ const meter=el("meter");meter.replaceChildren();
+ active.forEach((arm,i)=>{
+  const total=db.equivalent[i],block=make("div","","measure"),row=make("div","","flex");
+  row.append(make("span",tx(arm)),make("strong",total.toLocaleString("en-US")));
+  const rail=make("div","","rail"),bar=make("span","",["base","","fixed"][i]);bar.style.width=total/16310*100+"%";
+  rail.append(bar);block.append(row,rail);meter.append(block)
+ });
+ const cross=el("cross");cross.replaceChildren();
+ ["remain","reject","gain","lose"].forEach((name,i)=>{
+  const item=make("div","",["","","e","w"][i]);item.append(make("strong",db.changes[i]),make("span",tx(name)));cross.append(item)
+ });draw()
+}
+el("lang").onclick=()=>{en=!en;render()};
+el("sample").onchange=e=>{key=e.target.value;draw()};
+document.querySelectorAll("[data-bit]").forEach(b=>b.onclick=()=>{mask^=Number(b.dataset.bit);draw()});
+document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{mask=Number(b.dataset.set);draw()});
+render();
+</script></body></html>

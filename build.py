@@ -511,7 +511,8 @@ const publicLinks=[
  ["Merge", "gbench/v080/index.html"],
  ["CSV counts", "@URL@/tree/main/checks/realtime-counts"],
  ["Five reports", "mle/assembly/multiseed/index.html"],
- ["Inspect AI", "@URL@/tree/main/checks/parser-replays/inspect"]
+ ["Inspect AI", "@URL@/tree/main/checks/parser-replays/inspect"],
+ ["Tool grading", "checks/duplex-arguments/index.html"]
 ];
 function publicWork(){
  const label=$('signals');
@@ -537,6 +538,10 @@ function publicWork(){
    a.href=url+tr('?lang=en','?lang=zh');
   }
   if(i===15)a.textContent=tr('Inspect AI log replay ↗','复核 Inspect AI 日志 ↗');
+  if(i===16){
+   a.textContent=tr('Same total, 36 grades changed ↗','总数相同，36 次改判 ↗');
+   a.href=url+tr('?lang=en','?lang=zh');
+  }
   return a
  }));
  document.getElementById('companions')?.remove();
