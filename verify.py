@@ -568,10 +568,14 @@ def main():
         ("checks/parser-replays", b"168 distinct changed response", b"620 altered parser"),
         ("checks/realtime-counts", b"768 mismatches", b"96 altered CSV/summary"),
         ("checks/trace-reading", b"cap 256 out of 36 each (36, 36, 36)", b"33 altered reading"),
+        ("checks/parser-replays/inspect", b"58 lost credit, 86 unchanged", b"710 altered Inspect"),
+        ("mle/assembly/multiseed", b"19 complete positions", b"407 altered multi-seed"),
     ]:
         check(marker in command(directory, "verify.py"), directory + " results")
         check(edits in command(directory, "test_offline.py"), directory + " negative controls")
     command("gbench/v080", "build.py", "--check")
+    command("mle/assembly/multiseed", "build.py", "--check")
+    print("Extra     Five MLE-Bench files, 19 complete rounds and 144 saved Inspect grades per version.")
     check(b"219 follow-up controls rejected" in command("gbench/v080", "test_followup.py"), "follow-up controls")
     print("Dec 27    Five accepted changes in gbench v0.8.0, merges, source indexes, CSV counts, reading and parsers.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")

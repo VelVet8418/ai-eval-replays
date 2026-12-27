@@ -1,0 +1,10 @@
+{
+  "common": {
+    "utils.py": "1118951ba460d606fa405383985acd4b87b13df4",
+    "pyproject.toml": "14803e40a37e013fac5a23bc80a702ec7fad2aaf"
+  },
+  "test": {
+    "kvv_selftest/test_ocr_answers.py": "a8116680a61601295e2277e62c2fcd1693251d50"
+  },
+  "lock": "1a887af4e860ce5cdb44a4e459895037945f0c3c"
+}

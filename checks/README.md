@@ -1,5 +1,7 @@
 # Reproducing changes across Windows and Linux
 
+**27 December follow-up** · [Five multi-seed reports](../mle/assembly/multiseed/) · [Inspect AI verification](parser-replays/inspect/) · [DeepInfer question](https://github.com/deepseek-ai/DeepInfer/pull/436#issuecomment-8114505270) · [AIME score comparison](https://github.com/openai/gpt-oss/pull/369#issuecomment-8114507822)
+
 **27 December** · [Three separate gbench PRs and a bilingual explorer](../gbench/v080/) · [Cookbook #3849 CSV counts](realtime-counts/) · [A controlled reading exercise](trace-reading/) · [DeepInfer, GPT-OSS and Kimi scoring checks](parser-replays/)
 
 **24 December archive** · Four submitted changes and eleven independent review notes have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.

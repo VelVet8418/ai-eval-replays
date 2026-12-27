@@ -509,7 +509,9 @@ const publicLinks=[
  ["Wording", "checks/abcd/revision/wording/index.html"],
  ["Reading", "mle/assembly/ranking/reading/confirmation/index.html"],
  ["Merge", "gbench/v080/index.html"],
- ["CSV counts", "@URL@/tree/main/checks/realtime-counts"]
+ ["CSV counts", "@URL@/tree/main/checks/realtime-counts"],
+ ["Five reports", "mle/assembly/multiseed/index.html"],
+ ["Inspect AI", "@URL@/tree/main/checks/parser-replays/inspect"]
 ];
 function publicWork(){
  const label=$('signals');
@@ -530,6 +532,11 @@ function publicWork(){
    a.href=url+tr('?lang=en','?lang=zh');
   }
   if(i===13)a.textContent=tr('Cookbook CSV check ↗','Cookbook 汇总复验 ↗');
+  if(i===14){
+   a.textContent=tr('Five reports, 19 rounds ↗','五份报告，十九轮 ↗');
+   a.href=url+tr('?lang=en','?lang=zh');
+  }
+  if(i===15)a.textContent=tr('Inspect AI log replay ↗','复核 Inspect AI 日志 ↗');
   return a
  }));
  document.getElementById('companions')?.remove();

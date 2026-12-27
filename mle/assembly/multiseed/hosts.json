@@ -1,0 +1,13 @@
+{
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "inputs": "0c9bb1c3f8f29a25629b03b36f2ee187593c527107a31858b43347a97ec8b8af",
+  "probe": "7dd72d6266be31f1bb65e4920f463b7b6512733bc782ea53ce15164d39340a6f",
+  "observations": {
+    "Windows": "34cd97f5ddcd2ecfefd8f2f26e3ebf1f9a33371503245fcf2f6f00a6681142e8",
+    "Linux": "34cd97f5ddcd2ecfefd8f2f26e3ebf1f9a33371503245fcf2f6f00a6681142e8"
+  }
+}

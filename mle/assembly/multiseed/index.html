@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>五份报告，能拼出几轮评测？</title>
+<style>
+:root{--paper:#f6f5ee;--ink:#19273a;--muted:#4b5c70;--edge:#cfd5d4;--blue:#254fac;--jade:#007562;--pale:#c8ebdc;--card:#fffefa;--peach:#ffb479;--dark:#132a41}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI",-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:#204da9;text-decoration-thickness:1px;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer}
+button{border:0}
+button:hover,select:hover{filter:brightness(.96)}
+:focus-visible{outline:3px solid #cc5713;outline-offset:4px}
+.wrap{width:min(1144px,91%);margin:auto}
+nav,.inline,.brand,.secondary,footer,.charthead,.titleline{display:flex;align-items:center}
+nav,footer,.charthead,.titleline{justify-content:space-between;gap:16px}
+nav{border-bottom:1px solid var(--edge);padding:20px 0}
+.brand{gap:10px;font-weight:755;letter-spacing:-.035em;font-size:19px}
+#language{padding:7px 15px;background:#fffefa;border:1px solid #b8c3c8;border-radius:30px;font-size:14px;color:var(--blue);font-weight:620}
+.secondary{gap:20px}
+.mono,.tag,.index,.origin,.tick{font:600 12px/1.5 Consolas,"SFMono-Regular",monospace;letter-spacing:.05em}
+.tag,.index,.origin{color:var(--blue)}
+.tag{display:flex;align-items:center;gap:10px}
+.tag:before{content:"";height:2px;width:31px;background:currentColor}
+main{padding-bottom:46px}
+header{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:end;padding:43px 0 32px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(36px,4.08vw,58px);line-height:1.17;letter-spacing:-.056em;margin-top:15px;text-wrap:balance}
+h1 span{color:var(--blue)}
+:lang(en) h1{font-size:clamp(33px,3.7vw,54px)}
+.lead{color:var(--muted);line-height:1.82;font-size:17px}
+#short{display:none}.panel{display:grid;grid-template-columns:1.16fr 1fr;background:var(--card);border:1px solid var(--edge);border-radius:21px;overflow:hidden}
+.left,.right,.barbox,.stat{padding:28px 31px}
+.left{display:flex;flex-direction:column;justify-content:center}
+.right{background:var(--dark);color:white;display:flex;flex-direction:column;justify-content:space-between}
+h2{font-size:clamp(21px,2.12vw,30px);font-weight:720;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+h3{font-size:17px;font-weight:690;letter-spacing:-.02em}
+.small,.caption{color:var(--muted);font-size:14px}
+.titleline{flex-wrap:wrap;gap:9px}
+.linkbutton{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:2px}
+#switches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0 12px}
+.file{font:inherit;background:#f3f5f4;border:1px solid #c4cdce;border-radius:9px;padding:9px 8px;min-width:0;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:3px}
+.file[aria-pressed=true]{border-color:#6485c5;background:#edf2ff;color:#173f94}
+.file strong{font-size:18px}
+.file .check{display:grid;place-items:center;width:17px;height:17px;border:1px solid #8a9baf;background:var(--card);border-radius:5px;color:transparent;font:700 14px/1 Arial}
+.file[aria-pressed=true] .check{background:var(--blue);color:white;border-color:var(--blue)}
+.file small{font-size:13px;grid-column:1/-1;white-space:nowrap;color:var(--muted)}
+table{border-collapse:separate;border-spacing:4px;font-size:14px;margin:7px -4px 0;width:calc(100% + 8px);table-layout:fixed}
+td,th{text-align:center;font-weight:650;padding:5px 2px;line-height:1.45}
+th{font-size:13px;color:var(--muted)}
+tr th:first-child{text-align:left;width:20%}
+tr th:last-child{width:15%}
+tbody th{font-size:15px;font-weight:600;color:var(--ink)}
+td{border-radius:5px;background:#eff1ed}
+td[data-b="1"]{background:#d7e3fc;color:#163f8e}
+td[data-b="2"]{background:#9fbbf0;color:#132e67}
+td[data-b="3"]{background:#325db9;color:#fff}
+td.off{background:transparent;border:1px dashed #d4d9dc;color:#8793a2;padding:4px 1px}
+td.total{background:#deeee7;color:#0a5a49}
+td.total.zero{background:#ffe6d1;color:#8f3400}
+.caption{margin-top:12px;line-height:1.67}
+.right .mono{color:#b5d4ff}
+.right .small,.right .caption{color:#d2deeb}
+.big{font-size:clamp(60px,6.6vw,88px);line-height:1;letter-spacing:-.055em;font-weight:710;color:#abefd2}
+.large{display:flex;align-items:baseline;gap:13px;margin:14px 0 11px}
+.large b{font-weight:600;font-size:22px;line-height:1.2}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #3e566e;margin:20px 0;padding:16px 0;gap:10px}
+.num span{display:block;color:#c3d6e5;font-size:13px}
+.num b{font-size:22px}
+.num:last-child b{color:var(--peach)}
+.key{font-size:12px;display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;color:#d4e3ed}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:10px;height:10px;display:block;border-radius:2px;background:#a7ead0}
+.key span+span i{background:repeating-linear-gradient(135deg,#ffb479 0 2px,#493b37 2px 4px)}
+.columns{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:4px;height:100px;margin-top:14px;align-items:end}
+.col{height:100%;border-radius:4px 4px 0 0;background:#263f58;position:relative;overflow:hidden}
+.col>i,.col>b{display:block;position:absolute;width:100%;bottom:0;background:#a7ead0}
+.col>b{top:0;bottom:auto;background:repeating-linear-gradient(135deg,#ffb479 0 2px,#493b37 2px 4px)}
+.ticks{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:4px;margin-top:5px}
+.tick{font-weight:500;text-align:center;font-size:11px}
+.right .tick{color:#bcd0e1}
+#consequence{min-height:3.5em;margin-top:15px}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:24px 2px 33px}
+.band b{color:var(--ink)}
+section{padding:35px 0 0;border-top:1px solid var(--edge)}
+section .lead{max-width:900px;margin:12px 0 18px;font-size:16px}
+section h2{margin-top:9px}
+.settings,.choices{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.settings{margin-bottom:15px}
+.settings label{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--muted)}
+select{min-height:38px;border:1px solid #b5c4cf;padding:6px 24px 6px 10px;border-radius:8px;color:var(--ink);background:var(--card);font-weight:600;max-width:100%}
+select:disabled{opacity:.55}
+.choices{padding:5px;background:#e4e8e7;border-radius:11px;gap:3px;flex-wrap:nowrap}
+.choices button{padding:7px 14px;min-height:38px;font-size:14px;border-radius:7px;font-weight:600;color:#425568}
+.choices button[aria-pressed=true]{background:var(--dark);color:white}
+.lower{grid-template-columns:.75fr 1.55fr}
+.stat{border-right:1px solid var(--edge);background:#eef2ff;display:flex;flex-direction:column;justify-content:center}
+#rate{font-size:clamp(44px,4.7vw,65px);line-height:1.05;letter-spacing:-.065em;color:#1e4ea7;font-weight:710;margin:8px 0}
+#fraction{font-size:18px;font-weight:600}
+#delta{margin-top:12px;font-size:14px;color:#354e73}
+#measure{font-weight:620}
+#scores .col{background:#e8edf3}
+#scores .col i{background:#426bbd;border-radius:3px 3px 0 0}
+#scores .col.muted{background:#f4f4f1}
+#scores .col.best i{background:var(--jade)}
+#scores{height:129px}
+#scores .col em{color:#1a3653;font-style:normal;font-size:11px;position:absolute;text-align:center;left:0;right:0;line-height:15px;top:0;font-weight:600;z-index:1}
+.gridnotes{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin-top:25px}
+.gridnotes article{padding:3px 0}
+.gridnotes h3{margin:6px 0 9px}
+.gridnotes p{font-size:15px;color:var(--muted);line-height:1.75}
+details{margin-top:24px;border-top:1px solid var(--edge);padding-top:16px}
+summary{font-size:15px;cursor:pointer;color:var(--blue);font-weight:620}
+details p{max-width:930px}
+footer{padding:20px 0 28px;border-top:1px solid var(--edge);font-size:13px;color:var(--muted);flex-wrap:wrap}
+footer .inline{gap:20px;flex-wrap:wrap;row-gap:8px}
+@media(max-width:1010px){.left,.right,.barbox,.stat{padding:22px}.wrap{width:94%}.panel{grid-template-columns:1.1fr 1fr}.lower{grid-template-columns:.7fr 1.3fr}.file{padding:8px 6px}header{gap:4%}#scores .col em{font-size:10px}}
+@media(max-width:830px){#short{display:block;font-size:14px;color:#134d43;background:#dff1e9;padding:9px 10px;border-radius:7px;margin-bottom:10px;font-weight:650;line-height:1.48}.wrap{width:min(91%,670px)}header,.panel,.band,.gridnotes{grid-template-columns:1fr}header{gap:14px;padding:32px 0 20px}.band{gap:10px;padding:16px 0 27px}.gridnotes{gap:20px}.stat{border:none;border-bottom:1px solid var(--edge)}.lead{font-size:16px}.file{padding:9px}.brand{font-size:17px}.gridnotes p{font-size:14px}.right{gap:0}.right .large b{font-size:20px}#consequence{min-height:0}.secondary .mono{display:none}nav{padding:14px 0}.stat #rate{font-size:48px}.settings{gap:10px}}
+@media(max-width:540px){.left,.right,.barbox,.stat{padding:18px}.wrap{width:92%}.file{padding:7px 4px}.file small{font-size:11px}.file .check{width:14px;height:14px;font-size:11px}.file strong{font-size:15px}#switches{gap:4px;margin-top:14px}.charthead{gap:8px}.charthead h3{font-size:15px}.tick{font-size:10px}.columns,.ticks{gap:2px}.choices{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.choices button{padding:7px 3px;font-size:13px}.settings label{justify-content:space-between;width:100%}.gridnotes{margin-top:19px}.caption,.small{font-size:13px}h1{font-size:35px}.num span{font-size:12px}.numbers{gap:5px}.num b{font-size:20px}.barbox{padding-inline:13px}.file small{letter-spacing:-.035em}#scores .col:nth-child(even) em{display:none}.panel{border-radius:15px}th{font-size:12px}td{font-size:13px}.large{gap:10px}.right .large b{font-size:18px}.titleline h3{font-size:16px}#scores{height:112px}.origin{letter-spacing:0}footer{padding-bottom:22px}}
+@media(max-width:355px){.left,.right{padding:14px}.file{padding-inline:3px}.file small{font-size:10px}table{border-spacing:3px;width:calc(100% + 6px);margin-inline:-3px}.file .check{width:12px;height:12px}.num b{font-size:19px}.barbox{padding-inline:9px}h1{font-size:31px}.right .large b{font-size:17px}#scores .col em{font-size:9px}.tick{font-size:9px}.lead{font-size:15px}.choices button{font-size:12px}}
+@media print{body{background:white}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{width:99%}header{padding:22px 0}.panel,.band,.gridnotes{break-inside:avoid}.panel{grid-template-columns:1.1fr 1fr}.lower{grid-template-columns:.75fr 1.55fr}.left,.right,.stat,.barbox{padding:15px}section{break-before:page}.gridnotes{grid-template-columns:repeat(3,1fr)}nav button,summary{display:none}#scores .col em{font-size:9px}.tag{font-size:11px}}
+</style></head>
+<body><div class="wrap">
+<nav><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#254fac"/><path fill="#f9faf4" d="M7 9h10v4H7zM7 15h18v4H7zM7 21h7v4H7z"/><path fill="#a1ebce" d="M16 21h9v4h-9z"/></svg>Eval Replays</div><div class="secondary"><span class="mono">2026.12.27</span><button id="language">English</button></div></nav>
+<main>
+<header><div><p class="tag">MLE-BENCH　 /　 01</p><h1 id="headline"></h1></div><p class="lead" id="lede"></p></header>
+<div class="panel">
+<div class="left">
+<div class="titleline"><h3 id="choose"></h3><button id="reset" class="linkbutton"></button></div>
+<div id="switches" role="group"></div><div id="short" aria-hidden="true"></div>
+<p class="small" id="tablehint"></p>
+<table><thead id="headrow"></thead><tbody id="cells"></tbody></table>
+<p class="caption" id="guide"></p>
+</div>
+<aside class="right">
+<div class="mono" id="targetname"></div>
+<div class="large" aria-live="polite"><span class="big" id="complete"></span><b id="units"></b></div>
+<div id="explain" class="small"></div>
+<div class="numbers"><div class="num"><span id="labelRows"></span><b id="rows"></b></div><div class="num"><span id="labelPad"></span><b id="pad"></b></div><div class="num"><span id="labelFill"></span><b id="fill"></b></div></div>
+<figure><div class="charthead"><h3 id="chartTitle"></h3><span class="mono">1–21</span></div>
+<div class="key"><span><i></i><b id="real"></b></span><span><i></i><b id="holes"></b></span></div>
+<div id="bars" class="columns" role="img"></div><div class="ticks" aria-hidden="true"></div>
+<figcaption id="consequence" class="caption"></figcaption></figure>
+</aside></div>
+<div class="band"><p id="definition" class="small"></p><p id="tip" class="small"></p></div>
+<section id="windows"><p class="tag">MLE-BENCH　 /　 02</p><h2 id="second"></h2><p class="lead" id="lead2"></p>
+<div class="settings">
+<div id="choices" class="choices" role="group"><button data-mode="first"></button><button data-mode="last"></button><button data-mode="pad"></button></div>
+<label><span id="metricLabel"></span><select id="metric"></select></label><label><span id="orderLabel"></span><select id="order"></select></label>
+</div>
+<div class="panel lower">
+<div class="stat" aria-live="polite"><span id="measure"></span><span id="rate"></span><span id="fraction"></span><p id="delta"></p></div>
+<figure class="barbox"><div class="charthead"><h3 id="chart2"></h3><span class="origin" id="seq"></span></div>
+<div id="scores" class="columns" role="img"></div><div class="ticks" aria-hidden="true"></div>
+<figcaption id="scoreNote" class="caption"></figcaption></figure></div>
+<div class="gridnotes"><article><div class="index">01</div><h3 id="p1"></h3><p id="n1"></p></article><article><div class="index">02</div><h3 id="p2"></h3><p id="n2"></p></article><article><div class="index">03</div><h3 id="p3"></h3><p id="n3"></p></article></div>
+<details><summary id="method"></summary><p class="caption" id="limitation"></p><p class="caption" id="repro"></p></details>
+</section>
+</main>
+<footer><span id="credit"></span><div class="inline"><a id="repo" href="https://github.com/VelVet8418/ai-eval-replays/tree/main/mle/assembly/multiseed"></a><a id="up" href="https://github.com/openai/mle-bench/pull/104"></a><a id="thread" href="https://github.com/openai/mle-bench/pull/169#issuecomment-8069838305"></a></div></footer>
+</div>
+<script id="record" type="application/json">{"coverage":[[0,0,0,0,20,4],[2,6,6,6,0,7],[3,4,6,6,0,1],[3,5,6,6,0,6],[3,6,6,5,0,2],[3,6,6,6,0,55]],"files":[[206,71],[418,71],[426,71],[424,71],[80,4]],"last19":[[75,65,24,8,3,4,15],[73,64,19,7,3,0,10],[75,64,28,8,3,1,12],[73,61,20,8,5,2,15],[74,59,19,6,2,4,12],[75,63,23,5,4,3,12],[73,64,25,8,5,2,15],[74,64,25,10,2,3,15],[73,61,20,6,1,4,11],[75,66,23,6,1,4,11],[75,64,26,9,3,3,15],[74,65,20,8,6,0,14],[72,60,21,7,4,2,13],[74,58,22,8,1,4,13],[74,57,19,2,4,3,9],[74,68,26,7,4,2,13],[72,61,19,7,2,2,11],[74,58,22,7,3,1,11],[75,64,23,9,2,2,13]],"orders":{"ABCD":[[72,62,20,5,6,2,13],[74,63,25,5,5,4,14],[75,63,20,8,2,4,14],[73,66,23,8,5,0,13],[75,65,25,7,2,1,10],[73,58,18,7,5,2,14],[74,61,22,7,2,4,13],[75,64,23,6,4,3,13],[73,62,26,8,4,2,14],[74,65,25,10,2,4,16],[73,62,22,6,1,3,10],[75,65,21,6,2,4,12],[75,65,26,9,3,3,15],[74,65,21,8,6,0,14],[71,58,20,9,3,3,15],[75,57,21,3,1,5,9],[74,60,20,5,3,2,10],[74,66,26,7,5,2,14],[72,59,19,7,3,1,11],[73,60,22,8,3,1,12],[55,45,16,5,0,2,7]],"ABDC":[[72,62,20,5,6,2,13],[74,63,25,5,5,4,14],[75,63,20,8,2,4,14],[73,66,23,8,5,0,13],[75,65,25,7,2,1,10],[73,58,18,7,5,2,14],[74,61,22,7,2,4,13],[75,64,23,6,4,3,13],[73,63,27,10,4,3,17],[75,57,21,4,1,5,10],[74,60,20,5,3,2,10],[74,66,27,7,5,2,14],[72,60,19,7,3,1,11],[74,61,21,7,3,1,11],[74,62,22,8,1,2,11],[74,65,25,9,2,4,15],[73,62,22,6,1,3,10],[75,65,20,6,2,4,12],[75,64,26,9,3,3,15],[73,64,22,9,6,0,15],[52,40,13,4,2,2,8]],"ACBD":[[72,62,20,5,6,2,13],[74,63,25,5,5,4,14],[75,64,21,8,2,4,14],[74,65,24,10,2,3,15],[73,61,20,5,1,4,10],[75,66,21,5,2,4,11],[75,65,26,10,2,3,15],[74,65,21,8,6,0,14],[72,58,21,8,4,2,14],[73,66,23,8,5,0,13],[75,65,26,8,2,1,11],[73,57,19,7,5,2,14],[74,61,21,6,2,4,12],[75,64,23,6,4,3,13],[72,62,26,10,4,3,17],[75,57,21,3,1,5,9],[74,60,20,5,3,2,10],[74,66,26,7,5,2,14],[72,59,19,7,3,1,11],[73,60,22,8,3,1,12],[55,45,16,5,0,2,7]],"ACDB":[[72,62,20,5,6,2,13],[74,63,25,5,5,4,14],[75,64,21,8,2,4,14],[74,65,24,10,2,3,15],[73,61,20,5,1,4,10],[75,66,21,5,2,4,11],[75,65,26,10,2,3,15],[74,65,21,8,6,0,14],[72,59,22,8,4,3,15],[75,58,21,7,1,4,12],[74,59,20,3,4,2,9],[74,66,27,7,4,2,13],[72,60,19,7,2,2,11],[74,61,21,7,3,1,11],[74,62,23,9,2,2,13],[73,66,22,7,5,0,12],[75,64,25,7,2,1,10],[73,58,19,7,5,2,14],[74,60,21,7,2,4,13],[74,63,24,7,4,3,14],[53,44,19,5,3,2,10]],"ADBC":[[72,62,20,5,6,2,13],[74,63,25,5,5,4,14],[75,64,21,8,2,5,15],[75,58,21,7,1,4,12],[74,59,19,2,4,2,8],[74,67,26,7,4,2,13],[72,60,20,8,2,2,12],[74,61,21,7,3,1,11],[75,63,24,9,2,2,13],[73,66,22,8,5,0,13],[75,64,25,7,2,1,10],[73,58,20,7,5,2,14],[74,61,21,7,2,4,13],[75,64,23,6,4,3,13],[72,61,25,8,4,2,14],[74,65,25,9,2,4,15],[73,62,22,6,1,3,10],[75,65,20,6,2,4,12],[75,64,26,9,3,3,15],[73,64,22,9,6,0,15],[52,40,13,4,2,2,8]],"ADCB":[[72,62,20,5,6,2,13],[74,63,25,5,5,4,14],[75,64,21,8,2,5,15],[75,58,21,7,1,4,12],[74,59,19,2,4,2,8],[74,67,26,7,4,2,13],[72,60,20,8,2,2,12],[74,61,21,7,3,1,11],[75,64,24,9,2,2,13],[74,65,24,10,2,3,15],[73,61,21,6,1,4,11],[75,65,22,5,2,4,11],[75,65,25,9,2,3,14],[74,65,21,8,6,0,14],[71,57,21,8,4,2,14],[73,66,22,7,5,0,12],[75,64,25,7,2,1,10],[73,58,19,7,5,2,14],[74,60,21,7,2,4,13],[74,63,24,7,4,3,14],[53,44,19,5,3,2,10]],"BACD":[[73,65,21,7,5,0,12],[75,64,25,7,2,1,10],[73,58,17,7,4,2,13],[74,61,22,7,3,4,14],[75,63,23,6,3,3,12],[73,64,26,7,6,2,15],[72,62,22,6,6,2,14],[74,63,23,6,4,4,14],[75,64,23,8,2,4,14],[74,65,25,10,2,4,16],[73,62,22,6,1,3,10],[75,65,21,6,2,4,12],[75,65,26,9,3,3,15],[74,65,21,8,6,0,14],[71,58,20,9,3,3,15],[75,57,21,3,1,5,9],[74,60,20,5,3,2,10],[74,66,26,7,5,2,14],[72,59,19,7,3,1,11],[73,60,22,8,3,1,12],[55,45,16,5,0,2,7]],"BADC":[[73,65,21,7,5,0,12],[75,64,25,7,2,1,10],[73,58,17,7,4,2,13],[74,61,22,7,3,4,14],[75,63,23,6,3,3,12],[73,64,26,7,6,2,15],[72,62,22,6,6,2,14],[74,63,23,6,4,4,14],[75,65,24,10,2,5,17],[75,57,21,4,1,5,10],[74,60,20,5,3,2,10],[74,66,27,7,5,2,14],[72,60,19,7,3,1,11],[74,61,21,7,3,1,11],[74,62,22,8,1,2,11],[74,65,25,9,2,4,15],[73,62,22,6,1,3,10],[75,65,20,6,2,4,12],[75,64,26,9,3,3,15],[73,64,22,9,6,0,15],[52,40,13,4,2,2,8]],"BCAD":[[73,65,21,7,5,0,12],[75,64,25,7,2,1,10],[73,58,17,7,4,2,13],[74,61,22,7,3,4,14],[75,63,23,6,3,3,12],[73,63,25,7,5,2,14],[74,64,25,10,2,4,16],[73,62,20,5,1,3,9],[75,66,22,7,1,4,12],[75,65,27,10,4,3,17],[74,65,22,9,6,0,15],[72,59,21,6,4,2,12],[72,62,21,5,6,2,13],[74,63,23,6,4,4,14],[74,64,23,10,2,5,17],[75,57,21,3,1,5,9],[74,60,20,5,3,2,10],[74,66,26,7,5,2,14],[72,59,19,7,3,1,11],[73,60,22,8,3,1,12],[55,45,16,5,0,2,7]],"BCDA":[[73,65,21,7,5,0,12],[75,64,25,7,2,1,10],[73,58,17,7,4,2,13],[74,61,22,7,3,4,14],[75,63,23,6,3,3,12],[73,63,25,7,5,2,14],[74,64,25,10,2,4,16],[73,62,20,5,1,3,9],[75,66,22,7,1,4,12],[75,65,27,10,4,3,17],[74,65,22,9,6,0,15],[72,59,21,8,3,2,13],[75,57,20,3,1,5,9],[74,59,18,4,3,3,10],[73,67,26,8,5,2,15],[72,62,21,7,3,1,11],[74,59,23,8,3,1,12],[75,62,21,6,2,2,10],[72,62,23,6,6,2,14],[73,62,22,6,4,4,14],[55,46,17,6,1,4,11]],"BDAC":[[73,65,21,7,5,0,12],[75,64,25,7,2,1,10],[73,58,17,7,4,2,13],[74,61,22,7,3,4,14],[75,63,23,6,3,3,12],[73,64,26,9,5,2,16],[75,57,21,4,1,5,10],[74,59,18,4,3,3,10],[74,68,27,8,5,2,15],[72,62,21,8,3,1,12],[74,59,23,8,3,1,12],[75,62,22,6,2,2,10],[72,63,23,6,6,2,14],[74,63,21,5,4,4,13],[74,63,23,9,2,4,15],[74,65,25,9,2,4,15],[73,62,22,6,1,3,10],[75,65,20,6,2,4,12],[75,64,26,9,3,3,15],[73,64,22,9,6,0,15],[52,40,13,4,2,2,8]],"BDCA":[[73,65,21,7,5,0,12],[75,64,25,7,2,1,10],[73,58,17,7,4,2,13],[74,61,22,7,3,4,14],[75,63,23,6,3,3,12],[73,64,26,9,5,2,16],[75,57,21,4,1,5,10],[74,59,18,4,3,3,10],[74,68,27,8,5,2,15],[72,62,21,8,3,1,12],[74,59,23,8,3,1,12],[75,62,22,7,1,2,10],[74,64,24,9,2,4,15],[73,62,20,5,1,3,9],[74,65,21,7,1,4,12],[75,65,27,9,4,3,16],[74,65,22,9,6,0,15],[72,58,19,5,4,2,11],[72,62,23,6,6,2,14],[73,62,22,6,4,4,14],[55,46,17,6,1,4,11]],"CABD":[[74,64,23,9,2,3,14],[73,61,19,5,1,4,10],[75,65,21,5,1,4,10],[75,65,26,10,3,3,16],[74,65,21,8,6,0,14],[72,60,21,7,4,2,13],[72,62,21,6,6,2,14],[74,63,25,5,5,4,14],[75,64,22,9,2,4,15],[73,66,23,8,5,0,13],[75,65,26,8,2,1,11],[73,57,19,7,5,2,14],[74,61,21,6,2,4,12],[75,64,23,6,4,3,13],[72,62,26,10,4,3,17],[75,57,21,3,1,5,9],[74,60,20,5,3,2,10],[74,66,26,7,5,2,14],[72,59,19,7,3,1,11],[73,60,22,8,3,1,12],[55,45,16,5,0,2,7]],"CADB":[[74,64,23,9,2,3,14],[73,61,19,5,1,4,10],[75,65,21,5,1,4,10],[75,65,26,10,3,3,16],[74,65,21,8,6,0,14],[72,60,21,7,4,2,13],[72,62,21,6,6,2,14],[74,63,25,5,5,4,14],[75,65,23,9,2,5,16],[75,58,21,7,1,4,12],[74,59,20,3,4,2,9],[74,66,27,7,4,2,13],[72,60,19,7,2,2,11],[74,61,21,7,3,1,11],[74,62,23,9,2,2,13],[73,66,22,7,5,0,12],[75,64,25,7,2,1,10],[73,58,19,7,5,2,14],[74,60,21,7,2,4,13],[74,63,24,7,4,3,14],[53,44,19,5,3,2,10]],"CBAD":[[74,64,23,9,2,3,14],[73,61,19,5,1,4,10],[75,65,21,5,1,4,10],[75,65,26,10,3,3,16],[74,65,21,8,6,0,14],[72,60,21,7,4,2,13],[73,65,22,8,5,0,13],[75,64,25,7,2,1,10],[73,59,19,8,4,2,14],[74,61,22,7,3,4,14],[75,63,24,7,3,3,13],[73,63,27,7,6,2,15],[72,62,21,5,6,2,13],[74,63,23,6,4,4,14],[74,64,23,10,2,5,17],[75,57,21,3,1,5,9],[74,60,20,5,3,2,10],[74,66,26,7,5,2,14],[72,59,19,7,3,1,11],[73,60,22,8,3,1,12],[55,45,16,5,0,2,7]],"CBDA":[[74,64,23,9,2,3,14],[73,61,19,5,1,4,10],[75,65,21,5,1,4,10],[75,65,26,10,3,3,16],[74,65,21,8,6,0,14],[72,60,21,7,4,2,13],[73,65,22,8,5,0,13],[75,64,25,7,2,1,10],[73,59,19,8,4,2,14],[74,61,22,7,3,4,14],[75,63,24,7,3,3,13],[73,63,27,9,5,2,16],[75,57,20,3,1,5,9],[74,59,18,4,3,3,10],[73,67,26,8,5,2,15],[72,62,21,7,3,1,11],[74,59,23,8,3,1,12],[75,62,21,6,2,2,10],[72,62,23,6,6,2,14],[73,62,22,6,4,4,14],[55,46,17,6,1,4,11]],"CDAB":[[74,64,23,9,2,3,14],[73,61,19,5,1,4,10],[75,65,21,5,1,4,10],[75,65,26,10,3,3,16],[74,65,21,8,6,0,14],[72,60,21,7,4,2,13],[75,58,21,7,1,4,12],[74,58,18,2,4,3,9],[74,68,27,8,4,2,14],[72,62,21,8,2,2,12],[74,59,23,8,3,1,12],[75,62,22,7,2,2,11],[72,63,22,6,6,2,14],[74,63,23,4,5,4,13],[74,63,23,10,2,4,16],[73,66,22,7,5,0,12],[75,64,25,7,2,1,10],[73,58,19,7,5,2,14],[74,60,21,7,2,4,13],[74,63,24,7,4,3,14],[53,44,19,5,3,2,10]],"CDBA":[[74,64,23,9,2,3,14],[73,61,19,5,1,4,10],[75,65,21,5,1,4,10],[75,65,26,10,3,3,16],[74,65,21,8,6,0,14],[72,60,21,7,4,2,13],[75,58,21,7,1,4,12],[74,58,18,2,4,3,9],[74,68,27,8,4,2,14],[72,62,21,8,2,2,12],[74,59,23,8,3,1,12],[75,63,24,8,2,2,12],[73,65,20,7,5,0,12],[75,63,24,6,2,1,9],[72,59,19,8,4,2,14],[74,61,22,7,3,4,14],[75,63,24,7,3,3,13],[73,62,25,6,6,2,14],[72,62,23,6,6,2,14],[73,62,22,6,4,4,14],[55,46,17,6,1,4,11]],"DABC":[[75,58,20,6,1,4,11],[74,58,18,2,4,3,9],[74,67,25,7,4,2,13],[72,62,21,8,2,2,12],[74,59,22,7,3,1,11],[75,63,21,7,2,2,11],[72,63,23,7,6,2,15],[74,63,23,4,5,4,13],[75,64,24,10,2,4,16],[73,66,22,8,5,0,13],[75,64,25,7,2,1,10],[73,58,20,7,5,2,14],[74,61,21,7,2,4,13],[75,64,23,6,4,3,13],[72,61,25,8,4,2,14],[74,65,25,9,2,4,15],[73,62,22,6,1,3,10],[75,65,20,6,2,4,12],[75,64,26,9,3,3,15],[73,64,22,9,6,0,15],[52,40,13,4,2,2,8]],"DACB":[[75,58,20,6,1,4,11],[74,58,18,2,4,3,9],[74,67,25,7,4,2,13],[72,62,21,8,2,2,12],[74,59,22,7,3,1,11],[75,63,21,7,2,2,11],[72,63,23,7,6,2,15],[74,63,23,4,5,4,13],[75,65,24,10,2,4,16],[74,65,24,10,2,3,15],[73,61,21,6,1,4,11],[75,65,22,5,2,4,11],[75,65,25,9,2,3,14],[74,65,21,8,6,0,14],[71,57,21,8,4,2,14],[73,66,22,7,5,0,12],[75,64,25,7,2,1,10],[73,58,19,7,5,2,14],[74,60,21,7,2,4,13],[74,63,24,7,4,3,14],[53,44,19,5,3,2,10]],"DBAC":[[75,58,20,6,1,4,11],[74,58,18,2,4,3,9],[74,67,25,7,4,2,13],[72,62,21,8,2,2,12],[74,59,22,7,3,1,11],[75,64,23,8,2,2,12],[73,65,21,8,5,0,13],[75,63,24,6,2,1,9],[73,60,20,8,4,2,14],[74,61,22,8,3,4,15],[75,63,24,7,3,3,13],[73,62,26,6,6,2,14],[72,63,23,6,6,2,14],[74,63,21,5,4,4,13],[74,63,23,9,2,4,15],[74,65,25,9,2,4,15],[73,62,22,6,1,3,10],[75,65,20,6,2,4,12],[75,64,26,9,3,3,15],[73,64,22,9,6,0,15],[52,40,13,4,2,2,8]],"DBCA":[[75,58,20,6,1,4,11],[74,58,18,2,4,3,9],[74,67,25,7,4,2,13],[72,62,21,8,2,2,12],[74,59,22,7,3,1,11],[75,64,23,8,2,2,12],[73,65,21,8,5,0,13],[75,63,24,6,2,1,9],[73,60,20,8,4,2,14],[74,61,22,8,3,4,15],[75,63,24,7,3,3,13],[73,62,26,7,5,2,14],[74,64,24,9,2,4,15],[73,62,20,5,1,3,9],[74,65,21,7,1,4,12],[75,65,27,9,4,3,16],[74,65,22,9,6,0,15],[72,58,19,5,4,2,11],[72,62,23,6,6,2,14],[73,62,22,6,4,4,14],[55,46,17,6,1,4,11]],"DCAB":[[75,58,20,6,1,4,11],[74,58,18,2,4,3,9],[74,67,25,7,4,2,13],[72,62,21,8,2,2,12],[74,59,22,7,3,1,11],[75,64,22,8,2,2,12],[74,64,24,10,2,3,15],[73,61,19,5,1,4,10],[75,66,23,6,1,4,11],[75,65,26,10,3,3,16],[74,65,22,9,6,0,15],[72,58,21,6,4,2,12],[72,63,22,6,6,2,14],[74,63,23,4,5,4,13],[74,63,23,10,2,4,16],[73,66,22,7,5,0,12],[75,64,25,7,2,1,10],[73,58,19,7,5,2,14],[74,60,21,7,2,4,13],[74,63,24,7,4,3,14],[53,44,19,5,3,2,10]],"DCBA":[[75,58,20,6,1,4,11],[74,58,18,2,4,3,9],[74,67,25,7,4,2,13],[72,62,21,8,2,2,12],[74,59,22,7,3,1,11],[75,64,22,8,2,2,12],[74,64,24,10,2,3,15],[73,61,19,5,1,4,10],[75,66,23,6,1,4,11],[75,65,26,10,3,3,16],[74,65,22,9,6,0,15],[72,59,23,7,4,2,13],[73,65,20,7,5,0,12],[75,63,24,6,2,1,9],[72,59,19,8,4,2,14],[74,61,22,7,3,4,14],[75,63,24,7,3,3,13],[73,62,25,6,6,2,14],[72,62,23,6,6,2,14],[73,62,22,6,4,4,14],[55,46,17,6,1,4,11]]}}</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id),doc=JSON.parse(by("record").textContent),labels="ABCDE",files=[true,true,true,true,true],allOrders=Object.keys(doc.orders).sort();
+let lang=new URLSearchParams(location.search).get("lang");
+let en=lang==="en" || (lang!=="zh" && location.protocol!=="file:" && !/^zh/i.test(navigator.language));
+let metric=6,order="ABCD",mode="first";
+const t=(zh,eng)=>en?eng:zh,fmt=v=>v.toLocaleString("en-US"),sum=a=>a.reduce((x,y)=>x+y,0);
+function set(id,zh,eng){by(id).textContent=t(zh,eng)}
+function make(tag,text){const element=document.createElement(tag);element.textContent=text;return element}
+function updateCoverage(){
+  const data=doc.coverage.map(r=>[r[5],sum(r.slice(0,5).map((x,i)=>files[i]?x:0)),...r.slice(0,5)]).sort((a,b)=>b[0]-a[0]);
+  const totals=data.map(r=>r[1]),total=sum(data.map(r=>r[0]*r[1])),least=Math.min(...totals),most=Math.max(...totals),covered=sum(data.filter(r=>r[1]).map(r=>r[0]));
+  by("cells").replaceChildren();
+  for(const [count,n,...cells] of data){
+    const tr=document.createElement("tr"),title=make("th",count);title.scope="row";tr.append(title);
+    cells.forEach((k,i)=>{const cell=make("td",files[i]?(k||"·"):"–");cell.dataset.b=k===0?0:k<4?1:k<10?2:3;
+      if(!files[i]){cell.className="off";cell.dataset.b=0}tr.append(cell)});
+    const last=make("td",n);last.className="total"+(n===0?" zero":"");tr.append(last);by("cells").append(tr);
+  }
+  [...by("switches").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(files[i])));
+  by("complete").textContent=least;
+  set("short","覆盖 "+covered+" / 75 场　·　完整 "+least+" 轮","Covers "+covered+" / 75　·　"+least+(least===1?" complete round":" complete rounds"));
+  set("units","个完整轮次",least===1?"complete round":"complete rounds");
+  by("rows").textContent=fmt(total);by("pad").textContent=most;by("fill").textContent=fmt(75*most-total);
+  if(covered===0)set("explain","请至少选一份报告。","Select at least one report.");
+  else if(covered<75)set("explain","只覆盖了 "+covered+" 场比赛，其余 "+(75-covered)+" 场没有记录。","Only "+covered+" competitions have records. The remaining "+(75-covered)+" are absent.");
+  else set("explain","75 场全部覆盖，每场最少 "+least+" 条，最多 "+most+" 条。","All 75 competitions are covered, with "+least+" to "+most+" records each.");
+  const heights=Array.from({length:21},(_,i)=>sum(data.filter(x=>x[1]>i).map(x=>x[0])));
+  const bars=by("bars");bars.replaceChildren();
+  heights.forEach((n,i)=>{
+    const c=make("div","");c.className="col";const solid=make("i",""),gap=make("b","");
+    solid.style.height=(100*n/75)+"%";gap.style.height=(i<most?100*(75-n)/75:0)+"%";
+    c.title=t("第 "+(i+1)+" 轮 · ","Position "+(i+1)+" · ")+n+" / 75";
+    c.append(solid,gap);bars.append(c)
+  });
+  bars.setAttribute("aria-label",t("每轮的实有记录数为 ","Records per position, ")+heights.join(", "));
+  const n=most>0?heights[most-1]:0;
+  if(!covered)set("consequence","上游程序不会从零条记录生成轮次。","The aggregator cannot build a round from zero records.");
+  else if(files.every(Boolean))set("consequence","第 20 轮有 74 条，第 21 轮有 55 条。补齐这两轮共需 21 个零。","Position 20 has 74 observations and position 21 has 55. Filling those two positions requires 21 zeros.");
+  else if(!files[4])set("consequence","没有 E，就缺少固定的 4 场比赛。补零可以填满表格，但不会增加观测。","Only E covers the other four competitions. Padding can fill the table without adding observations.");
+  else set("consequence","第 "+most+" 轮有 "+n+" 条实测记录，还需补 "+(75-n)+" 个零。","Position "+most+" has "+n+" observations and would need "+(75-n)+" zeros.");
+}
+const metricNames=[["提交率","Submitted"],["有效提交率","Valid submission"],["高于中位数","Above median"],["金牌率","Gold"],["银牌率","Silver"],["铜牌率","Bronze"],["获奖率","Any medal"]];
+const modes={first:["前 19 次","First 19"],last:["后 19 次","Last 19"],pad:["补齐 21 次","Pad to 21"]};
+function updateScores(){
+  document.querySelectorAll("[data-mode]").forEach(b=>{b.textContent=t(...modes[b.dataset.mode]);b.setAttribute("aria-pressed",String(mode===b.dataset.mode))});
+  const tail=mode==="last",pad=mode==="pad",k=pad?21:19;
+  by("order").disabled=tail;by("order").value=tail?"ABCD":order;
+  const matrix=tail?doc.last19:doc.orders[order].slice(0,k),col=matrix.map(row=>row[metric]),n=sum(col),den=75*k;
+  const prior=sum(doc.orders.ABCD.slice(0,19).map(row=>row[metric])),a=100*n/den,delta=a-100*prior/1425;
+  by("measure").textContent=t(...metricNames[metric]);
+  by("rate").textContent=a.toFixed(2)+"%";by("fraction").textContent=fmt(n)+" / "+fmt(den);
+  const eq=prior*den===n*1425;
+  set("delta",eq?"与原序前 19 次的比例相同。":"比原序前 19 次"+(delta>0?"高 ":"低 ")+Math.abs(delta).toFixed(2)+" 个百分点。",eq?"Same rate as the first 19 in the original order.":Math.abs(delta).toFixed(2)+" percentage points "+(delta>0?"above":"below")+" the first 19 in the original order.");
+  by("seq").textContent=(tail?"ABCD":order).split("").join(" · ")+" + E";
+  const chart=by("scores");chart.replaceChildren();
+  const max=Math.max(...col);
+  for(let i=0;i<21;i++){
+    const node=make("div","");node.className="col"+(i>=k?" muted":(col[i]===max?" best":""));
+    if(i<k){
+      const h=make("i","");h.style.height=(col[i]/75*82)+"%";
+      const number=make("em",col[i]);
+      node.title=t("第 "+(i+1)+" 个位置","Position "+(i+1))+" · "+col[i]+" / 75";node.append(h,number)
+    }
+    chart.append(node)
+  }
+  chart.setAttribute("aria-label",t("每一轮符合条件的场数为 ","Counts per position, ")+col.join(", "));
+  if(tail)set("scoreNote","对照组只用原文件顺序，分别取每场比赛末尾的 19 条。各场的起始位置可能不同。","This control takes each competition’s final 19 records in the original order. Start positions may differ.");
+  else if(pad)set("scoreNote","全部 1,554 条结果加 21 个零。交换文件内容会改变各轮分布，所有轮次合计不变。","All 1,554 observations plus 21 zeros. Changing the file assignment redistributes results across positions but preserves the total.");
+  else set("scoreNote","每场取前 19 条，合计 1,425 条。第 20、21 个位置的 129 条记录留在计算之外。","The first 19 records per competition supply 1,425 observations. The 129 observations in positions 20 and 21 are left out.");
+}
+function render(){
+  document.documentElement.lang=en?"en":"zh-CN";
+  by("language").textContent=t("English","中文");by("language").lang=t("en","zh-CN");
+  by("headline").innerHTML=t("五份报告，<br><span>能拼出几轮评测？</span>","Five reports.<br><span>How many rounds?</span>");
+  document.title=t("五份报告，能拼出几轮评测？","Five reports. How many rounds?");
+  set("lede","MLE-Bench 的这组公开报告记录了 75 场比赛。一次运行可以拆在不同文件里，一份文件也能装下多次作答。试着取消一份报告，看看哪些轮次还能凑齐。","These public MLE-Bench reports span 75 competitions. A round can cross files, and a file can contain several attempts per competition. Deselect a report to see which rounds remain complete.");
+  set("choose","选择参与合并的报告","Include reports");set("reset","恢复五份","Select all");
+  set("tablehint","同一行的比赛有相同的记录分布。数字表示每场有几条。","Each row groups competitions with the same record counts per file.");
+  set("guide","第一列是比赛场数。圆点表示没有记录，横线表示这份报告未选中。","The left column counts competitions. A dot means no record, a dash means the report is excluded.");
+  by("switches").setAttribute("aria-label",by("choose").textContent);
+  by("switches").replaceChildren();
+  doc.files.forEach(([r,num],i)=>{
+    const b=make("button","");b.className="file";b.append(make("strong",labels[i]));
+    const yes=make("span","✓");yes.className="check";yes.setAttribute("aria-hidden","true");b.append(yes,make("small",r+t(" 条"," rows")));
+    b.setAttribute("aria-label",labels[i]+t("，"+r+" 条，覆盖 "+num+" 场",", "+r+" entries in "+num+" competitions"));
+    b.addEventListener("click",()=>{files[i]=!files[i];updateCoverage()});by("switches").append(b)
+  });
+  const top=make("tr","");[t("场数","Count"),...labels,t("合计","Total")].forEach(k=>{const th=make("th",k);th.scope="col";top.append(th)});by("headrow").replaceChildren(top);
+  set("targetname","完整覆盖 75 场　 /　 不补零","ALL 75 COMPETITIONS　 /　 NO PADDING");
+  set("labelRows","选中记录","Records");set("labelPad","补零后轮数","With padding");set("labelFill","需要补零","Zeros needed");
+  set("chartTitle","每一轮覆盖的比赛","Coverage by position");set("real","实有记录","Observed");set("holes","补零位置","Padded");
+  set("definition","轮次怎样定义？对每场比赛，按文件路径和原有记录顺序，依次取出第 1 条、第 2 条……只有 75 场都能取到的才算完整轮次。","A round takes the next available record for each competition in sorted file order. It is complete only when all 75 have that entry.");
+  set("tip","试着关掉 E。它只有 80 条记录，却是四场比赛的唯一来源。剩下的 1,474 条也凑不出一轮。","Try turning off E. It holds only 80 records but is the sole source for four competitions. The other 1,474 records cannot fill even one complete round.");
+  set("second","保留哪 19 次，会改变结果吗？","Which 19 records count?");
+  set("lead2","这里始终使用五份报告。先比较每场的前 19 次和后 19 次，再把 A 到 D 的内容换到不同的文件名下。E 覆盖的比赛与它们互不重叠。","This comparison always uses all five reports. Compare the first 19 with the last 19 per competition or reassign the contents of A–D to sorted paths. E covers a separate set of competitions.");
+  set("metricLabel","指标","Metric");set("orderLabel","文件内容顺序","File assignment");
+  by("metric").replaceChildren(...metricNames.map((item,i)=>new Option(t(...item),String(i))));
+  by("metric").value=String(metric);
+  by("order").replaceChildren(...allOrders.map(k=>new Option(k.split("").join("  ") + (k==="ABCD"?t("　原序"," · Original"):""),k)));
+  by("choices").setAttribute("aria-label",by("second").textContent);
+  set("chart2","每轮符合条件的场数 / 75","Count per round / 75");
+  document.querySelectorAll(".ticks").forEach(row=>{row.replaceChildren();for(let i=1;i<=21;i++){const v=make("span",i%2||i===20?i:"");v.className="tick";row.append(v)}});
+  set("p1","文件顺序影响什么？","What does order change?");
+  set("n1","原序前 19 次共有 244 条获奖记录。调整文件内容的分配，结果在 238 到 244 条之间。仅调换命令行参数的顺序不会改变结果，程序会先按路径排序。","The first 19 positions contain 244 medals in the original order. Reassigning file contents yields 238 to 244. Reversing arguments alone makes no difference because paths are sorted.");
+  set("p2","为什么要测两个版本？","Why two versions?");
+  set("n2","主线和 #169 在这组输入上的原有统计量一致。提案增加了按比赛重采样的标准误。原序取前 19 次时，获奖率按轮次算的标准误为 0.61 个百分点，按比赛算约为 3.31。","The base and #169 agree on the existing metrics here. The proposal adds resampling across competitions. For the first 19 positions the medal rate’s standard error is 0.61 points across rounds and about 3.31 across competitions.");
+  set("p3","哪些结论不能推断？","What remains unknown?");
+  set("n3","位置相同不代表原始运行身份相同。只凭这七个字段无法还原真实的轮次编号。后 19 次是对照情形，不能据此重排榜单。","Matching positions need not share a historical run ID. Those IDs cannot be recovered from these seven fields. The trailing window is a sensitivity check and cannot establish a leaderboard correction.");
+  set("method","数据来源与复算范围","Sources and scope");
+  set("limitation","固定版本的运行索引含合并冲突标记。用 #104 的旧映射定位五份报告，核对两版 Git LFS 指针和比赛清单完全相同，再按指纹验证原始文件。复算只用比赛编号和六个布尔值。","The pinned experiment index contains unresolved conflict markers. The earlier #104 mapping identified the five reports. Their Git LFS pointers and the split match across both revisions. The replay verified each file and used a competition ID and six Boolean fields.");
+  set("repro","Windows 和 Linux 都覆盖了 31 个非空组合和 120 种内容顺序。把 E 放在任一位置结果都相同，图中保留其余四份的 24 种顺序。页面只包含匿名汇总，可离线打开。","Windows and Linux each covered 31 nonempty combinations and 120 assignments. Moving E produced identical totals, leaving 24 orders of the other four files. The page stores only anonymous aggregates and works offline.");
+  set("credit","独立复验 · VelVet8418　/　OpenAI Codex 辅助","Independent replay · VelVet8418　/　With OpenAI Codex");
+  set("repo","数据与脚本 ↗","Data and code ↗");set("up","上游设计 ↗","Original design ↗");set("thread","作者回复 ↗","Author’s reply ↗");
+  updateCoverage();updateScores()
+}
+by("language").addEventListener("click",()=>{en=!en;render()});
+by("reset").addEventListener("click",()=>{files.fill(true);updateCoverage()});
+by("metric").addEventListener("change",e=>{metric=Number(e.target.value);updateScores()});
+by("order").addEventListener("change",e=>{order=e.target.value;updateScores()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;updateScores()}));
+render();
+</script></body></html>

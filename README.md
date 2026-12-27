@@ -10,6 +10,8 @@ Two right out of four scores 50%. Lose a record while combining runs and the sam
 
 [An independent check of himanshu748’s OpenAI Cookbook fix](checks/realtime-counts/) compares 1,088 CSV and summary pairs. [A separate reading exercise](checks/trace-reading/) reports every invalid response as well as the valid ones. [Four parser proposals on two hosts](checks/parser-replays/) cover a DeepInfer interaction, 192 corrected GPT-OSS scores and OCRBench aliases.
 
+[Five reports provide nineteen complete rounds](mle/assembly/multiseed/). Try [removing one small report](https://velvet8418.github.io/ai-eval-replays/mle/assembly/multiseed/?lang=en) to see why file boundaries can change the interpretation of missing data. A separate [Inspect AI replay](checks/parser-replays/inspect/) reads back 144 saved grades per revision of the Kimi OCRBench scorer.
+
 **25 December** · [Two gbench submissions and two independent checks](checks/dec25/). Two configurations could silently write one result. The proposed guard rejected 90 conflicting plans and preserved 30 controls. A separate Windows fixture fix passed 15 selected tests. The same report covers 3FS integration and a two-host replay of the OpenAI Agents JS fix by seratch.
 
 For offline access to the seed matrix, ranking and routing pages, [download the complete ZIP](https://github.com/VelVet8418/ai-eval-replays/archive/refs/heads/main.zip) and extract it. The single HTML file contains the ten-study explorer only.
@@ -119,6 +121,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+[五份报告能拼出几轮评测？](https://velvet8418.github.io/ai-eval-replays/mle/assembly/multiseed/?lang=zh)　[复算 1,554 条公开结果](mle/assembly/multiseed/#中文摘要)　[用 Inspect AI 回读 144 项评分](checks/parser-replays/inspect/#中文摘要)
 
 **12 月 27 日**　[四道题答对两题，为什么会得到 66.67%？](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=zh)　[下载离线演示](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html)　[复验记录与限制](gbench/v080/#中文摘要)
 

@@ -1,6 +1,8 @@
 # Which answer reaches the scorer?
 
-Independent replays of four proposals from other contributors, 27 December 2026. Both hosts produced the same ordered records. Windows and Linux each ran the same inputs, so the comparison below counts each design row once. All prompts, replies and reference values are synthetic. No live model, external judge, benchmark dataset or image was used.
+**Follow-up** · [Real Inspect AI types and log read-back](inspect/) reproduce all 1,440 earlier OCR decisions per version. In a 144-row subset 58 grades lost credit. That separate run uses a generated image and a fixed mock response. Independent discussion notes were posted on [DeepInfer #436](https://github.com/deepseek-ai/DeepInfer/pull/436#issuecomment-8114505270) and [GPT-OSS #369](https://github.com/openai/gpt-oss/pull/369#issuecomment-8114507822).
+
+Independent replays of four proposals from other contributors, 27 December 2026. Both hosts produced the same ordered records. Windows and Linux each ran the same inputs, so the comparison below counts each design row once. All prompts, replies and reference values are synthetic. The original lightweight comparisons below used no live model, external judge, benchmark dataset or image.
 
 [DeepInfer](#deepinfer-hle) · [GPT-OSS](#gpt-oss-aime) · [Kimi Vendor Verifier](#kimi-vendor-verifier-ocrbench) · [Reproduce](#reproduce) · [中文摘要](#中文摘要)
 

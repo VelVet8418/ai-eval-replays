@@ -1,0 +1,51 @@
+{
+  "git": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "mapping_revision": "866390e759ef4eaa3ae19fc7d3d4f3c9cd0f5631",
+  "mapping_sha256": "19744451e9e00efa89acd3a52dfe63845e8c2c2b1bb4d5c1050a87ec0c9f02a5",
+  "mapping_pointer": "968781a4214c4b82c56ab1ec14810fa29248d583",
+  "reports": [
+    {
+      "bytes": 145470,
+      "sha256": "c61d34097c4a9061f7924cf5beda8f7f3bf07b1d41f1ae34d9c1ecbd70d6da5b",
+      "pointer": "d93a5b6bd22f235db86d009fa0646b6177f7a303",
+      "projection": "5887b04279e87c212305f303eb2bfc278df7b42b6773cb6dac8ea4ea1fb7fc1c",
+      "count": 206,
+      "unique": 71
+    },
+    {
+      "bytes": 295296,
+      "sha256": "abeea7a734c9ead70c97d6a1410d5262d23621d9738169a5ca0279fa1f3159a4",
+      "pointer": "32fdccc138a0126ac0fa655da567b99b89495a3d",
+      "projection": "13b6bee5f9a6c68684342595cc3ee92f16dfe999ac56ed6a490caa59b66f4714",
+      "count": 418,
+      "unique": 71
+    },
+    {
+      "bytes": 301010,
+      "sha256": "2b536aaceb9bb5759a157a826edc7faf4e39b3c1afc825ebb25d4f29d9ae8cd7",
+      "pointer": "7fb01f159634f9460b4ea3d8924fa32cef965602",
+      "projection": "dd680c11bdab925cc282f8bff15cf27d811eec4dd6480c3a93c361aa5d8aaac1",
+      "count": 426,
+      "unique": 71
+    },
+    {
+      "bytes": 299751,
+      "sha256": "7b7a9d30f0bcd0db5f7779c77b2b6903969bd97e3ddfb9c824a526b7f8692ced",
+      "pointer": "2e46e2c3b6186e0c0472d933ca03b4aab857c6fe",
+      "projection": "c0a44290a56d9614164d52b175ad5085d50c322ee30672aea66712b1c1e1f44d",
+      "count": 424,
+      "unique": 71
+    },
+    {
+      "bytes": 56182,
+      "sha256": "0d1ac5620b7dc08457c2400f3d90405ef53a18192e17e873aeccbf0c469a0180",
+      "pointer": "5d0a0babb6ed9997db01ab9e5b93b0d0cea4216d",
+      "projection": "644c098fac805eefe8411c8e716514c7befdcc7d12b82b76fc75e0d76f7e70f2",
+      "count": 80,
+      "unique": 4
+    }
+  ],
+  "split": "aa6a4dbfd19fee0536235be78361968603c84f0d4e06d4ed0ddc9bb212023057",
+  "conflict_sha256": "1d57c2d6e5794220a80c7e3d91c08764a3d96b60f3cd8e0046d6e45d8362f719",
+  "conflict_pointer": "db991132942dfded2cc5c5ddaddcc38272d3b8fc"
+}
