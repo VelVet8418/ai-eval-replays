@@ -1,0 +1,44 @@
+{
+  "files": {
+    "design.py": "01028fac1d63e7ed002c9d5f0f41756dacdb1bdd136ef6323f488aaaed1d1c57",
+    "probe.py": "41a14e9afdf751ccc04e23136786f2d515975061a9501a0f9ac96259262dd221",
+    "sources.json": "4e23add0d61f5fc31823732a22234f612653da311574b38a34fdd18807d4e6fd",
+    "prepare.py": "b4c2309648f0206c7d909204f3b9ab9e3800e41402d8df4e0fb3bcd98ff4f536",
+    "requirements.txt": "305d760c46ac083f31ab3e93a117951d8bcb1d87079bc74a405771e243aab7b5"
+  },
+  "digests": {
+    "hle-base": {
+      "Windows": "2b077460286b77909dc9150fda5690557668a87039197e3147d90e4112659d95",
+      "Linux": "2b077460286b77909dc9150fda5690557668a87039197e3147d90e4112659d95"
+    },
+    "hle-line": {
+      "Windows": "09a66195be589eac4c2425a3df52e5da2995226e54c11c0aea20b9699e982be3",
+      "Linux": "09a66195be589eac4c2425a3df52e5da2995226e54c11c0aea20b9699e982be3"
+    },
+    "hle-head": {
+      "Windows": "65d6efe4660d39bf6d42c5553c9939d0b868db8e1a29910960b7374e3d134683",
+      "Linux": "65d6efe4660d39bf6d42c5553c9939d0b868db8e1a29910960b7374e3d134683"
+    },
+    "hle-both": {
+      "Windows": "fdc9f53b5e0c0d641b043a8036a3a153e81e439ac6b24514f8f91f4d301a339a",
+      "Linux": "fdc9f53b5e0c0d641b043a8036a3a153e81e439ac6b24514f8f91f4d301a339a"
+    },
+    "aime-base": {
+      "Windows": "3d1e777c92fad6c701fa393cd931c1d0bb4f035c7b13f7b94dbca75e666442a2",
+      "Linux": "3d1e777c92fad6c701fa393cd931c1d0bb4f035c7b13f7b94dbca75e666442a2"
+    },
+    "aime-head": {
+      "Windows": "7cdf4beea2ccc0036ca00dcecc96cec7fd38ef03d3a50ecedaafac74b3cc31c6",
+      "Linux": "7cdf4beea2ccc0036ca00dcecc96cec7fd38ef03d3a50ecedaafac74b3cc31c6"
+    },
+    "ocr-base": {
+      "Windows": "5587ca04a3f83586c254da9fc21000c8f86e8760524ce873b4cedde037fcf5a8",
+      "Linux": "5587ca04a3f83586c254da9fc21000c8f86e8760524ce873b4cedde037fcf5a8"
+    },
+    "ocr-head": {
+      "Windows": "975b5e96ce6ed85c2267abe8669ca68544948b306216f4dd16f30e79f8150a2b",
+      "Linux": "975b5e96ce6ed85c2267abe8669ca68544948b306216f4dd16f30e79f8150a2b"
+    }
+  },
+  "python": "3.12.4"
+}

@@ -562,6 +562,18 @@ def main():
     check(all(line in december for line in (b"gbench OK", b"3FS OK", b"Agents JS OK", b"GLM paired labels OK")), "25 December records")
     check(b"altered records rejected" in command("checks/dec25", "test_offline.py"), "25 December controls")
     print("Dec 25    Two gbench PRs, 3FS integration, Agents JS and paired label checks passed.")
+    for directory, marker, edits in [
+        ("gbench/accepted", b"276 distinct passes per host", b"45 altered records"),
+        ("gbench/v080", b"1536 shifted scores", b"76 edited observations"),
+        ("checks/parser-replays", b"168 distinct changed response", b"620 altered parser"),
+        ("checks/realtime-counts", b"768 mismatches", b"96 altered CSV/summary"),
+        ("checks/trace-reading", b"cap 256 out of 36 each (36, 36, 36)", b"33 altered reading"),
+    ]:
+        check(marker in command(directory, "verify.py"), directory + " results")
+        check(edits in command(directory, "test_offline.py"), directory + " negative controls")
+    command("gbench/v080", "build.py", "--check")
+    check(b"219 follow-up controls rejected" in command("gbench/v080", "test_followup.py"), "follow-up controls")
+    print("Dec 27    Five accepted changes in gbench v0.8.0, merges, source indexes, CSV counts, reading and parsers.")
     print("Recorded results agree. The 3FS solver, FFmpeg and gbench have separate full reruns.")
 
 if __name__ == "__main__":

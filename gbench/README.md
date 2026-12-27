@@ -1,6 +1,8 @@
 # When should gbench trust a server histogram?
 
-**[New replay on 40cbfde8](itl/)**. Two HTTP examples show how a NaN overflow count can reverse the verdict in either direction. The smaller patch has four new regression cases and 216 passing tests on each system. The [merged JSONL fixture fix](windows.md) covers a separate test.
+**[v0.8.0 and three new submissions](v080/)** · [Try a missing trace](https://velvet8418.github.io/ai-eval-replays/gbench/v080/) · [Accepted changes #217 and #218](accepted/) · [Earlier accepted changes](merged/)
+
+**[Replay on 40cbfde8](itl/)**. Two HTTP examples show how a NaN overflow count can reverse the verdict in either direction. The smaller patch has four new regression cases and 216 passing tests on each system. The [merged JSONL fixture fix](windows.md) covers a separate test.
 
 [Integration with SpecDec and the timing tests](compat/) · [Candidate patch](gbench.patch) · [Compact input and output rows](decisions.jsonl.gz) · [Separate Windows test](windows.md)
 

@@ -507,7 +507,9 @@ const publicLinks=[
  ["DeepEP", "checks/deepep/orders/index.html"],
  ["Ranking", "mle/assembly/ranking/index.html"],
  ["Wording", "checks/abcd/revision/wording/index.html"],
- ["Reading", "mle/assembly/ranking/reading/confirmation/index.html"]
+ ["Reading", "mle/assembly/ranking/reading/confirmation/index.html"],
+ ["Merge", "gbench/v080/index.html"],
+ ["CSV counts", "@URL@/tree/main/checks/realtime-counts"]
 ];
 function publicWork(){
  const label=$('signals');
@@ -523,6 +525,11 @@ function publicWork(){
   if(i===9)a.textContent=tr('Explore eight rank reversals ↗','查看八次排名翻转 ↗');
   if(i===10)a.textContent=tr('Change one word in a rejection ↗','试换排除句的首词 ↗');
   if(i===11)a.textContent=tr('Compare three table formats ↗','比较三种读表格式 ↗');
+  if(i===12){
+   a.textContent=tr('Remove one answer ↗','试着删掉一条回答 ↗');
+   a.href=url+tr('?lang=en','?lang=zh');
+  }
+  if(i===13)a.textContent=tr('Cookbook CSV check ↗','Cookbook 汇总复验 ↗');
   return a
  }));
  document.getElementById('companions')?.remove();

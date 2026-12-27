@@ -1,6 +1,8 @@
 # Reproducing changes across Windows and Linux
 
-Four submitted changes and eleven independent review notes have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
+**27 December** · [Three separate gbench PRs and a bilingual explorer](../gbench/v080/) · [Cookbook #3849 CSV counts](realtime-counts/) · [A controlled reading exercise](trace-reading/) · [DeepInfer, GPT-OSS and Kimi scoring checks](parser-replays/)
+
+**24 December archive** · Four submitted changes and eleven independent review notes have a public record below. **The Kimi PR author [confirmed the example and updated the parser](https://github.com/MoonshotAI/Kimi-Vendor-Verifier/pull/40#issuecomment-8020482075).** On the author's new revision, [all 14,400 fullwidth answers](kimi-fix/) matched the intended letter, up from 1,440. A [second participant reproduced the GPT-OSS example](https://github.com/openai/gpt-oss/pull/319#issuecomment-8021525454) despite all 25 focused tests passing.
 
 The [checks verifier](verify.py) includes the updated GLM-V parser. The [repository verifier](../verify.py) also runs the DeepEP counter and permutation studies. Preserve the parent directories for those checks.
 
@@ -56,6 +58,8 @@ python -I -B -S -X utf8 checks/plateau/revision/verify.py
 Count a fixture once across hosts. The synthetic cases target specific branches. They do not estimate production frequencies or model quality. These independent checks used OpenAI Codex. [Sources and changes](../NOTICE.md).
 
 ## 中文摘要
+
+12 月 27 日另有 [gbench 三份独立投稿和交互演示](../gbench/v080/#中文摘要)、[OpenAI Cookbook 原作者补丁复验](realtime-counts/)、[模型读表实验](trace-reading/)和[四份解析改动的复验](parser-replays/#中文摘要)。
 
 [Optax 作者采纳了正数用例](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8035260274)，并在修订中补了回归测试。两端的[固定样例与阈值邻点](plateau/revision/)分开复核。原先的 16 个新增误判全部消除，另有一组负数输入揭示了中间舍入的问题。
 

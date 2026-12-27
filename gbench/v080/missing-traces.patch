@@ -1,0 +1,71 @@
+diff --git a/docs/distributed-gbench.md b/docs/distributed-gbench.md
+index 64ff959..8497b5d 100644
+--- a/docs/distributed-gbench.md
++++ b/docs/distributed-gbench.md
+@@ -233,7 +233,8 @@ gBench commit; otherwise it writes its own `<timestamp>` directory too (`results
+   else the traces re-counted (every shard's traces kept, an item being its `sample_key` at its
+   `global_idx`: rows with identical content stay apart, and an item found in two shards is
+   refused, since the shards then overlap; accuracy, categories and @k recomputed). A suite
+-  without `merge_shards` whose traces cannot be re-counted into its headline (no traces, no
++  without `merge_shards` that saved fewer traces than `total_questions` (even if its accuracy
++  still matches), or whose traces cannot be re-counted into its headline (no traces, no
+   `sample_key`, a headline that is not correct over scored, as for `mcp_bench`, or one withheld
+   although replies were scored) is refused, and so is a suite whose own merge fails. The merged
+   result drops the shard reason when the union is the full set and keeps every other
+diff --git a/gbench/merge.py b/gbench/merge.py
+index 308d1e7..40b5274 100644
+--- a/gbench/merge.py
++++ b/gbench/merge.py
+@@ -752,6 +752,13 @@ def merge_suite(suite: str, results: List[Dict[str, Any]]) -> Dict[str, Any]:
+     else:
+         merged = generic_merge(suite, results)
+         for r in results:
++            # A lost trace can leave a shard's accuracy unchanged but change its
++            # weight in the union. A suite's own merge may count other units.
++            total = r.get("total_questions")
++            saved = len(r["sample_traces"])
++            if isinstance(total, int) and total > saved:
++                raise MergeError(f"{suite}: shard {_shard_label(r)} reports total_questions="
++                                 f"{total} but saved only {saved} trace(s); re-run the shard")
+             if r.get("accuracy") is None and _scored_count(r["sample_traces"])[1]:
+                 raise MergeError(f"{suite}: a shard has scored replies and no score, so its "
+                                  "headline needs the suite's own merge_shards: "
+diff --git a/tests/test_run_directories_merge_and_license_headers.py b/tests/test_run_directories_merge_and_license_headers.py
+index 7ddc635..9a087fd 100644
+--- a/tests/test_run_directories_merge_and_license_headers.py
++++ b/tests/test_run_directories_merge_and_license_headers.py
+@@ -390,6 +390,34 @@ def test_a_refused_or_dry_merge_writes_nothing(tmp_path):
+     assert meta["gbench"] == {"commit": "abc"} and meta["suites"]["gsm8k"]["shards"] == 2
+ 
+ 
++@pytest.mark.parametrize("dry_run", [False, True])
++def test_merge_refuses_a_lost_trace_even_when_shard_accuracy_still_matches(tmp_path, dry_run):
++    from gbench.merge import MergeError, merge_runs
++
++    d1 = _write(tmp_path, 1, 2, [_t("a", 0, True), _t("c", 2, True)])
++    d2 = _write(tmp_path, 2, 2, [_t("b", 1, False), _t("d", 3, False)])
++    # Losing one miss leaves shard 2 at 0% but changes the union from 2/4 to 2/3.
++    [path] = d2.rglob("eval_*.json")
++    shard = json.loads(path.read_text())
++    shard["sample_traces"].pop()
++    path.write_text(json.dumps(shard))
++    out = tmp_path / "out"
++    with pytest.raises(MergeError, match=r"shard 2/2.*total_questions.*2.*1 trace"):
++        merge_runs([d1, d2], out, dry_run=dry_run)
++    assert not out.exists()
++
++
++def test_merge_counts_saved_traces_including_unscored_replies():
++    from gbench.merge import merge_suite
++
++    a = _shard(1, 2, [_t("a", 0, True), _t("c", 2, False, scoring_excluded=True)],
++               accuracy=100.0)
++    b = _shard(2, 2, [_t("b", 1, False)])
++    b.pop("total_questions")  # No declared count to check.
++    merged = merge_suite("gsm8k", [a, b])
++    assert merged["total_questions"] == 3 and merged["accuracy"] == 50.0
++
++
+ @pytest.mark.parametrize("index", [0, 3])
+ def test_a_merge_refuses_out_of_range_shards(tmp_path, index):
+     from gbench.merge import MergeError, merge_runs

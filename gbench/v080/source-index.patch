@@ -1,0 +1,141 @@
+diff --git a/docs/distributed-gbench.md b/docs/distributed-gbench.md
+index 64ff959..b5ca1b8 100644
+--- a/docs/distributed-gbench.md
++++ b/docs/distributed-gbench.md
+@@ -249,6 +249,11 @@ gBench commit; otherwise it writes its own `<timestamp>` directory too (`results
+   writes nothing, `--merge ... --dry-run` checks and merges and writes nothing, and each merge
+   writes a new `merged-<timestamp>` directory of its own.
+ 
++When the same suite runs with several models or formats, its entry under `suites` in
++`metadata.json` contains a `configurations` list. Each entry names `model_short`, `format`
++and the source `files` (in shard order, with `shards` for a sharded run). With one
++configuration the entry stays a source path for a join or `shards` and `files` for a merge.
++
+ ---
+ 
+ ### Step 5: One command (`eval_cluster.sh`)
+diff --git a/gbench/merge.py b/gbench/merge.py
+index 308d1e7..89f6129 100644
+--- a/gbench/merge.py
++++ b/gbench/merge.py
+@@ -166,6 +166,26 @@ def _group(found) -> Dict[Tuple[str, str, str], List[Tuple[Dict[str, Any], Dict[
+     return groups
+ 
+ 
++def _suite_sources(sources: Dict[Tuple[str, str, str], List[str]], *,
++                   sharded: bool) -> Dict[str, Any]:
++    """Index the source files by suite, keeping each model and format together."""
++    groups: Dict[str, list] = {}
++    for (suite, model, fmt), files in sources.items():
++        entry = {"model_short": model, "format": fmt, "files": files}
++        if sharded:
++            entry["shards"] = len(files)
++        groups.setdefault(suite, []).append(entry)
++    suites: Dict[str, Any] = {}
++    for suite, entries in groups.items():
++        if len(entries) > 1:
++            suites[suite] = {"configurations": entries}
++        else:
++            # Preserve the original metadata for a suite run just once.
++            files = entries[0]["files"]
++            suites[suite] = {"shards": len(files), "files": files} if sharded else files[0]
++    return suites
++
++
+ def _check_output_names(results: Iterable[Tuple[str, Dict[str, Any]]]) -> None:
+     """Distinct (suite, model, format) groups can map to the same output file."""
+     seen: Dict[Path, str] = {}
+@@ -791,7 +811,8 @@ def merge_runs(dirs: List[Path], out_dir: Path, *, dry_run: bool = False,
+     groups = _group(found)
+     out_dir = Path(out_dir)
+     planned: List[Tuple[str, Dict[str, Any]]] = []
+-    merged_meta: Dict[str, Any] = {"merged_from": [str(Path(d)) for d in dirs], "suites": {}}
++    merged_meta: Dict[str, Any] = {"merged_from": [str(Path(d)) for d in dirs]}
++    sources: Dict[Tuple[str, str, str], List[str]] = {}
+     commits = {json.dumps(m.get("gbench"), sort_keys=True) for _r, m, _p in found
+                if isinstance(m, dict) and m.get("gbench") is not None}
+     if len(commits) == 1:
+@@ -806,7 +827,7 @@ def merge_runs(dirs: List[Path], out_dir: Path, *, dry_run: bool = False,
+         merged["merged_from"] = [str(e[2]) for e in ordered]
+         suite, model, fmt = key
+         planned.append((f"eval_{suite}_{model}_{fmt}.json", merged))
+-        merged_meta["suites"][suite] = {"shards": n, "files": merged["merged_from"]}
++        sources[key] = merged["merged_from"]
+     _check_output_names(planned)
+     if dry_run:
+         for name, _m in planned:
+@@ -824,6 +845,7 @@ def merge_runs(dirs: List[Path], out_dir: Path, *, dry_run: bool = False,
+         written.append(path)
+         logger.info("merged %d shards of %s into %s", merged["merged_shards"],
+                     merged.get("eval_name") or name, path)
++    merged_meta["suites"] = _suite_sources(sources, sharded=True)
+     merged_meta.update(_collect_child_metadata(found, [m for _n, m in planned]))
+     write_redacted_json(out_dir / "metadata.json", merged_meta)
+     return written
+@@ -857,14 +879,14 @@ def union_runs(dirs: List[Path], out_dir: Path, *, dry_run: bool = False, unique
+                          + ", ".join(sharded[:5]))
+     out_dir = Path(out_dir)
+     planned: List[Tuple[str, Dict[str, Any], Path]] = []
+-    seen: Dict[Tuple[str, str, str], Path] = {}
++    sources: Dict[Tuple[str, str, str], List[str]] = {}
+     for key, entries in sorted(_group(found).items()):
+         if len(entries) > 1:
+             raise MergeError(f"{key[0]} ({key[1]}, {key[2]}) appears in more than one run: "
+                              + ", ".join(str(e[2]) for e in entries)
+                              + "; keep one result per suite before joining")
+         result, _meta, path = entries[0]
+-        seen[key] = path
++        sources[key] = [str(path)]
+         planned.append((path.name, result, path))
+     _check_output_names((name, result) for name, result, _ in planned)
+     if dry_run:
+@@ -909,7 +931,7 @@ def union_runs(dirs: List[Path], out_dir: Path, *, dry_run: bool = False, unique
+     commits = {json.dumps(m.get("gbench"), sort_keys=True) for _r, m, _p in found
+                if isinstance(m, dict) and m.get("gbench") is not None}
+     meta: Dict[str, Any] = {"joined_from": [str(Path(d)) for d in dirs],
+-                            "suites": {k[0]: str(p) for k, p in seen.items()}}
++                            "suites": _suite_sources(sources, sharded=False)}
+     meta.update(_collect_child_metadata(found, results))
+     if len(commits) == 1:
+         meta["gbench"] = json.loads(commits.pop())
+diff --git a/tests/test_run_directories_merge_and_license_headers.py b/tests/test_run_directories_merge_and_license_headers.py
+index 7ddc635..0a4de5c 100644
+--- a/tests/test_run_directories_merge_and_license_headers.py
++++ b/tests/test_run_directories_merge_and_license_headers.py
+@@ -445,6 +445,36 @@ def test_merge_refuses_colliding_output_names(tmp_path, shards, dry_run):
+     assert not out.exists()
+ 
+ 
++@pytest.mark.parametrize("sharded", [False, True])
++def test_metadata_keeps_every_source_of_a_repeated_suite(tmp_path, sharded):
++    from gbench.merge import merge_runs
++    from gbench.runners.evals import eval_result_filename
++
++    dirs, expected = [], []
++    for model, fmt, count in [("a", "hf", 2), ("a", "remote", 3), ("b", "hf", 2)]:
++        paths = []
++        for i in range(1, (count if sharded else 1) + 1):
++            d = tmp_path / model / fmt / str(i)
++            d.mkdir(parents=True)
++            dirs.append(d)
++            row = _shard(i, count, [_t(str(i), i - 1, True)], model_short=model, format=fmt)
++            if sharded:
++                row.update(shard_index=i, shard_count=count)
++            else:
++                row.pop("shard")
++            path = d / eval_result_filename("gsm8k", model, fmt, shard=row)
++            path.write_text(json.dumps(row))
++            paths.append(str(path))
++        expected.append({"model_short": model, "format": fmt, "files": paths})
++        if sharded:
++            expected[-1]["shards"] = count
++
++    out = tmp_path / "out"
++    assert len(merge_runs(dirs[::-1], out)) == 3
++    meta = json.loads((out / "metadata.json").read_text())
++    assert meta["suites"]["gsm8k"] == {"configurations": expected}
++
++
+ def test_merges_started_in_the_same_second_get_their_own_directory(tmp_path, monkeypatch):
+     from gbench import cli
+     d1 = _write(tmp_path / "a", 1, 2, [_t("id:a", 0, True)])

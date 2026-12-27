@@ -1,0 +1,87 @@
+{
+  "hle": {
+    "number": 436,
+    "author": "jackgogo360",
+    "base": {
+      "sha": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+      "source": "deepseek-ai/DeepInfer",
+      "files": {
+        "eval/common/__init__.py": "9d48db4f9f85e1752cf424c49ee18a6907c3f160",
+        "eval/common/io.py": "7318029bf62292330adc066d808304bfdf4d626d",
+        "eval/common/loader.py": "300c20dcfa641fe12d73e9d86116d0985f236dd1",
+        "eval/common/passk.py": "55d830a9ed77fd8fb7a04076c7a4c6e58cbd0595",
+        "eval/common/paths.py": "cf6d2a11b25382718513abc3fdc3785d707271ad",
+        "eval/hle/bench.py": "8d364f1d348fc14446184f9a5cc3a2f836e65f0b",
+        "eval/score.py": "ad4fa3caaa8d64e0da6896f423d12c04b2508ad6"
+      },
+      "folder": "DeepInfer/base"
+    },
+    "head": {
+      "sha": "9247ab072a87315cd5abc8d644d315673f99acd9",
+      "source": "jackgogo360/DeepInfer",
+      "files": {
+        "eval/hle/bench.py": "762db01eab6de2177ef34831e0a39f00f228d143",
+        "tests/unit/test_hle_extract.py": "cdbd799f9bc196d64b2f51d7646b9d95881beab4"
+      },
+      "folder": "DeepInfer/head"
+    },
+    "combined_sha256": "4c4bb91b57bb5522b5df9c3874baa08066c043d24b0f9db8721bf964ec87fada",
+    "line": {
+      "sha": "56bd9603564675184ea6d1a47d4698badace5838",
+      "source": "hao9638422/DeepInfer",
+      "files": {
+        "eval/hle/bench.py": "8c4f30961298bf9af0df890f8f306c5974b2d6be",
+        "tests/eval/test_hle_answer.py": "479aac5bdda9ebf8299c36c700928f3f3e3d2b56"
+      },
+      "folder": "DeepInfer/line",
+      "number": 314,
+      "author": "hao9638422",
+      "base": "a679bb86ce36e883a98a97733492b686e5b9a08e"
+    }
+  },
+  "aime": {
+    "number": 369,
+    "author": "officialhawk299-arch",
+    "base": {
+      "sha": "277020131d524f06bed5f66b694a92ed7f6e5224",
+      "source": "openai/gpt-oss",
+      "files": {
+        "gpt_oss/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "gpt_oss/evals/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "gpt_oss/evals/aime_eval.py": "c6e9d64b27bf016cd7d7045bd49338f0090695db",
+        "gpt_oss/evals/report.py": "787dd1fc47da319ad901e68c752d73a063a09c16",
+        "gpt_oss/evals/types.py": "8f2b42d75705d4717d3204254bb365ccb326013d"
+      },
+      "folder": "gpt-oss/base"
+    },
+    "head": {
+      "sha": "80e0bfb057d2e44c310a6b6d52b6e806bcae51ce",
+      "source": "officialhawk299-arch/gpt-oss",
+      "files": {
+        "gpt_oss/evals/aime_eval.py": "5fd01241383d2ae2598dbdabdf0fac0ce60ef37b",
+        "tests/test_aime_boxed.py": "7453ac8f96259f2869e7c6934c3e6a23e8a09248"
+      },
+      "folder": "gpt-oss/head"
+    }
+  },
+  "ocr": {
+    "number": 48,
+    "author": "cdzdd",
+    "base": {
+      "sha": "28399351e21dfb5ed94d509c7fb1874b1fea7d20",
+      "source": "MoonshotAI/Kimi-Vendor-Verifier",
+      "files": {
+        "ocr_bench.py": "aa61a078a90ef87d6d614b0dad99710fd728eeca"
+      },
+      "folder": "Kimi-Vendor-Verifier/base"
+    },
+    "head": {
+      "sha": "cd55f9f0a2dfaa9963c2e13b66f694e64ab9d20c",
+      "source": "cdzdd/Kimi-Vendor-Verifier",
+      "files": {
+        "ocr_bench.py": "bf2e73da543874dd23d69d0e468581d9c7815ef4"
+      },
+      "folder": "Kimi-Vendor-Verifier/head"
+    }
+  }
+}

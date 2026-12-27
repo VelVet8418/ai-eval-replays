@@ -4,13 +4,19 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
+**27 December** · [Try the four-answer example](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=en) · [Save a standalone copy](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html) · [Evidence and commands](gbench/v080/)
+
+Two right out of four scores 50%. Lose a record while combining runs and the same answers can produce **33.33% or 66.67%**. [gbench #245](https://github.com/google-deepmind/gbench/pull/245) checks for missing traces. [#246](https://github.com/google-deepmind/gbench/pull/246) keeps the sources for every model and format. [#247](https://github.com/google-deepmind/gbench/pull/247) preserves drive letters in two test doubles. All three were submitted separately against v0.8.0.
+
+[An independent check of himanshu748’s OpenAI Cookbook fix](checks/realtime-counts/) compares 1,088 CSV and summary pairs. [A separate reading exercise](checks/trace-reading/) reports every invalid response as well as the valid ones. [Four parser proposals on two hosts](checks/parser-replays/) cover a DeepInfer interaction, 192 corrected GPT-OSS scores and OCRBench aliases.
+
 **25 December** · [Two gbench submissions and two independent checks](checks/dec25/). Two configurations could silently write one result. The proposed guard rejected 90 conflicting plans and preserved 30 controls. A separate Windows fixture fix passed 15 selected tests. The same report covers 3FS integration and a two-host replay of the OpenAI Agents JS fix by seratch.
 
 For offline access to the seed matrix, ranking and routing pages, [download the complete ZIP](https://github.com/VelVet8418/ai-eval-replays/archive/refs/heads/main.zip) and extract it. The single HTML file contains the ten-study explorer only.
 
 [Download the v0.4.0 release](https://github.com/VelVet8418/ai-eval-replays/releases/tag/v0.4.0) for the fixed snapshot, SHA-256 checksums, the Linux 3FS retry experiment and the two-host xAI SDK supplement.
 
-**Four changes merged** · Google DeepMind merged [three gbench patches](gbench/merged/) covering Windows file bytes, invalid histogram counts and timing tests. Google Gemini merged the [Live Translate error handling change](https://github.com/google-gemini/cookbook/pull/1700). The [gbench merge check](gbench/merged/) compares each PR with the files accepted on main.
+**Six changes merged** · [gbench v0.8.0](gbench/v080/) includes [three earlier changes](gbench/merged/) to file bytes, histogram checks and timing tests, plus [two fixes](gbench/accepted/) for colliding output names and generated test paths. Google Gemini merged the [Live Translate error handling change](https://github.com/google-gemini/cookbook/pull/1700). The [gbench merge check](gbench/merged/) compares each PR with the files accepted on main.
 
 **After v0.4.0** · The [Optax author](https://github.com/google-deepmind/optax/pull/1950#issuecomment-8035260274) changed the scheduler and added a regression test. [Replaying 448 cases](checks/plateau/revision/) on Windows and Linux confirmed that all 16 regressions from the earlier PR disappeared. A separate set of threshold probes shows where rounding still changes a learning rate decision.
 
@@ -50,7 +56,7 @@ The two new patches are independent of the submitted exit-status fix. [Combined 
 
 ## Upstream work
 
-**Three gbench contributions on main** · [#142](https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0) covers both LF and CRLF fixtures. [#165](https://github.com/google-deepmind/gbench/commit/b34e567e0cec461a46f2139594c7089b3dd08f31) rejects non-finite histogram counts and advances the stress ITL method to version 4. [#173](https://github.com/google-deepmind/gbench/commit/dcfbbc329e24d92ca7099812cf21c8e2f7ffe36e) independently checks the client timer and server bucket. [Reviews, CI and tests after the merges](gbench/merged/).
+**Five gbench contributions in v0.8.0** · [#142](https://github.com/google-deepmind/gbench/commit/e235c2c480257d83eafb92facbb4db668044b9b0) covers both LF and CRLF fixtures. [#165](https://github.com/google-deepmind/gbench/commit/b34e567e0cec461a46f2139594c7089b3dd08f31) rejects non-finite histogram counts and advances the stress ITL method to version 4. [#173](https://github.com/google-deepmind/gbench/commit/dcfbbc329e24d92ca7099812cf21c8e2f7ffe36e) independently checks the client timer and server bucket. [Reviews and checks for these three](gbench/merged/). [#217 and #218](gbench/accepted/) prevent silent file replacement and fix paths in generated ToolBench scripts.
 
 | Contribution | What was tested |
 |---|---|
@@ -114,9 +120,13 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 
 ## 中文摘要
 
+**12 月 27 日**　[四道题答对两题，为什么会得到 66.67%？](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=zh)　[下载离线演示](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html)　[复验记录与限制](gbench/v080/#中文摘要)
+
+这次向 gbench 分别提交了三份修改。[#245](https://github.com/google-deepmind/gbench/pull/245) 拦截缺失的答题记录，[#246](https://github.com/google-deepmind/gbench/pull/246) 保留多模型、多格式结果的来源，[#247](https://github.com/google-deepmind/gbench/pull/247) 修正测试替身读取 Windows 盘符的方式。另有 [OpenAI Cookbook #3849 独立复核](checks/realtime-counts/)、[248 次模型读表实验](checks/trace-reading/)和 [DeepInfer、GPT-OSS、Kimi 的独立复验](checks/parser-replays/#中文摘要)。
+
 **12 月 25 日**　[两份 gbench 投稿与复验记录](checks/dec25/#中文摘要)。#217 在落盘前拦截 90 个冲突计划，30 个正常对照均保留。#218 处理 Windows 测试路径。另外核对了 3FS 目标分支更新和 seratch 已合入的 OpenAI Agents JS 修复。
 
-**已合入 4 份 PR**　Google DeepMind gbench 的 [#142、#165、#173](gbench/merged/) 分别覆盖 Windows 换行、异常直方图计数和计时测试。Google Gemini Cookbook [#1700](https://github.com/google-gemini/cookbook/pull/1700) 修复音频命令的错误退出。另由 Jass-pvt 提交的 [gbench #145 已合入](checks/doctor/metadata/merged/)。我们提供了安装复现，合入后双端 20 次诊断均通过。项目成员已在评审中[确认安装包的复现案例](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8037207740)。
+**已合入 6 份 PR**　Google DeepMind gbench 的 [#142、#165、#173](gbench/merged/) 分别覆盖 Windows 换行、异常直方图计数和计时测试。[#217 和 #218](gbench/accepted/#中文摘要) 修复输出重名和生成脚本中的路径问题。五份均已进入 v0.8.0。Google Gemini Cookbook [#1700](https://github.com/google-gemini/cookbook/pull/1700) 修复音频命令的错误退出。另由 Jass-pvt 提交的 [gbench #145 已合入](checks/doctor/metadata/merged/)。我们提供了安装复现，合入后双端 20 次诊断均通过。项目成员已在评审中[确认安装包的复现案例](https://github.com/google-deepmind/gbench/pull/145#issuecomment-8037207740)。
 
 [固定版 v0.4.0](https://github.com/VelVet8418/ai-eval-replays/releases/tag/v0.4.0) 包含主包、3FS 与 xAI 补充包和校验值。发布后新增的 [Optax 复验](checks/plateau/revision/)单独保存在主线。作者采纳建议，旧版新增的 16 个误判全部消除。另用 1,344 个阈值邻点检查了负数指标的舍入。
 

@@ -1,0 +1,16 @@
+{
+  "revision": "2a3519e50b87bd4672a82cb91a6061949520ea55",
+  "probe_sha256": "d1db4ce11459183acf5751c5eba282118d0b2be78fb4afc481342caeeea1b0a0",
+  "observations": {
+    "before-edge": {
+      "Windows": "49776bb88391d668fabfeab920c3568aa0bd5ec798043ab1b5ed832020b59c91",
+      "Linux": "49776bb88391d668fabfeab920c3568aa0bd5ec798043ab1b5ed832020b59c91",
+      "gzip_sha256": "8787bd4fbc16d018cbb366c9997aadac759353e47414f75cfd9c32d5e291c4b8"
+    },
+    "after-edge": {
+      "Windows": "32f662cf233ca408b86dc57c73922b92f898de44ad793e6397f24cbd8e9c8fc9",
+      "Linux": "32f662cf233ca408b86dc57c73922b92f898de44ad793e6397f24cbd8e9c8fc9",
+      "gzip_sha256": "f5fb8e6dfc728455c0a058e22d5bb0982e4b0ba0c1345ef4defa90f94812dbb6"
+    }
+  }
+}
