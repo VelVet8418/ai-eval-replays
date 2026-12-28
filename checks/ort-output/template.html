@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>ConvTranspose · 204 CPU cases</title><style>
+:root{--ink:#162f37;--muted:#4f6466;--cream:#f6f5ef;--dark:#174c4e;--teal:#046455;--line:#bccbc5;--orange:#a04926;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{background:var(--cream);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}main{width:min(1050px,92%);margin:auto}body,h1,h2,p,h3{margin:0}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}button,select{font:inherit;color:inherit;background:#fffefa;cursor:pointer;border:1px solid #a6bcb4;border-radius:8px;padding:8px 13px;min-height:40px}button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #2e69cb;outline-offset:3px}
+header,footer,.choices,.links,.columns,.explain,.group,.heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.brand{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.12em}#lang{font-size:14px;font-weight:600}
+.hero{margin:30px 0 20px}.kicker,.eyebrow{color:var(--teal);font:700 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+h1{font:500 clamp(38px,5vw,64px)/1.08 Georgia,serif;letter-spacing:-.038em;margin:11px 0 15px;text-wrap:balance}
+:lang(zh) h1{font:700 clamp(33px,4.6vw,54px)/1.22 SimSun,serif;letter-spacing:-.04em}#intro{font-size:18px;color:var(--muted);line-height:1.6;max-width:82ch;text-wrap:pretty}
+.choices,.links,.group{flex-wrap:wrap;justify-content:start;gap:9px}.choices{padding:0 0 19px}.choices button{font-size:14px;font-weight:600}.choices button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#filters{display:grid;grid-template-columns:1.1fr 1fr 1.1fr 1.5fr 1.35fr;align-items:end;gap:11px;padding:15px 0 19px;border-top:1px solid var(--line)}
+label{display:grid;gap:6px;font-weight:650;font-size:13px;min-width:0}select{width:100%;min-width:0;font-size:15px;padding:7px 6px;font-weight:500}
+.panel{background:#fffefa;border:1px solid #cfdbd5;border-radius:16px;overflow:hidden}
+.top{padding:23px 26px 24px}h2{font-size:21px;line-height:1.35;font-weight:680;letter-spacing:-.018em}h3{font-size:18px;line-height:1.4}#sequence{display:flex;flex-wrap:wrap;gap:6px;padding:19px 0 10px}
+.cell{min-width:49px;flex:1 0 51px;max-width:86px;padding:4px 6px 9px;background:#e5eee9;border:1.5px solid transparent;border-radius:8px;display:grid;justify-items:center;position:relative;font-family:var(--mono)}
+.cell sub{font-size:12px;font-weight:550;color:#4e6865}.cell b{font-size:25px;line-height:1.4;color:#104e47;font-weight:600}
+.cell.add{background:#f8e5d5;border:1.5px dashed #c47947}.cell.add b,.cell.add sub{color:#8c3f1d}
+.cell[aria-pressed=true]{box-shadow:0 0 0 2px var(--teal);border-style:solid;border-color:#fffefa}
+.cell[aria-pressed=true].add{box-shadow:0 0 0 2px var(--orange)}
+.cell:hover{outline:1px solid #487d70;outline-offset:1px}
+.legend,.summary,#hint{color:var(--muted);font-size:14px}
+#hint{margin:3px 0 14px}.legend{display:flex;align-items:center;gap:6px}.legend:before{content:"";display:block;background:#f8e5d5;border:1px dashed #a75a2e;border-radius:4px;width:14px;height:14px}
+#profileLine{font:14px/1.65 var(--mono);padding:11px 0 0;color:#455e60;overflow-wrap:anywhere}
+.explain{padding:18px 23px;background:#f2f4ef;border-radius:11px;align-items:stretch;gap:21px}
+#numberBox{display:grid;align-content:center;justify-items:center;min-width:104px;border-right:1px solid #c3d2ca;padding:0 20px 0 0;color:var(--teal);font-size:13px;font-weight:600}
+#number{font:normal 48px/1.18 Georgia,serif}.detail{flex:1;min-width:0}
+#math{font:600 18px/1.5 var(--mono);color:var(--teal);margin-top:4px}
+#why{font-size:15px;color:var(--muted);margin-top:3px}
+.columns{align-items:flex-start;justify-content:start;background:var(--dark);color:#f7fcf9;padding:19px 26px;gap:30px}
+#ort{white-space:nowrap;font-size:21px;line-height:1.25;color:#e3ffeb}#ort.rejected{color:#ffd5b9}
+.columns .eyebrow{color:#bae3d5;margin-bottom:6px}.columns p{font-size:14px;color:#edf9f5;padding:1px 0;max-width:64ch}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:650;cursor:pointer}details p{margin-top:10px;color:var(--muted);max-width:87ch;line-height:1.63}pre{font:13px/1.6 var(--mono);padding:11px 15px;white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0ed;border-radius:8px}
+footer{flex-wrap:wrap;margin:20px 0 36px;font-size:14px;color:var(--muted)}.links{gap:14px}
+@media(max-width:830px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}.columns{flex-direction:column;gap:10px}.hero{margin-top:24px}.heading{align-items:start;flex-direction:column;gap:5px}.top{padding:20px}.explain{padding:14px 17px}.cell{flex-basis:48px;min-width:40px}.intro{font-size:16px}}
+@media(max-width:520px){.choices{gap:7px}.choices button{font-size:13px;padding:7px 10px}#filters{grid-template-columns:1fr 1fr;gap:10px}#filters label:last-child{grid-column:span 2}header{padding:10px 0}#intro{font-size:16px}.hero{margin:20px 0 14px}.top{padding:16px 14px}.columns{padding:15px}.cell{flex:1 0 38px;min-width:34px;max-width:70px;padding:5px 3px}.cell b{font-size:19px}.explain{flex-direction:column;gap:7px;padding:13px}#numberBox{display:flex;gap:10px;padding:0;border:none;align-items:center;justify-content:space-between}#number{font:600 26px var(--mono)}#math{font-size:16px}h2{font-size:19px}#why{font-size:14px}h3{font-size:16px}#profileLine{font-size:13px}#sequence{padding-top:14px}#ort{font-size:19px}}
+@media(max-width:360px){#filters label{font-size:12px}select{font-size:14px}h1{font-size:35px}:lang(zh) h1{font-size:30px}.cell{flex-basis:37px}.choices button{padding:5px 7px}#sequence{gap:5px}}
+@media(max-width:540px){:lang(zh) h1 span{display:block}.cell{flex-grow:0}#sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.cell{width:auto;max-width:none}#reference{font-size:17px}.heading{gap:9px}}
+</style></head><body><main>
+<header><div class="brand"><svg width="28" viewBox="0 0 35 29" fill="#065c52" aria-hidden="true"><path d="M1 8h9v18H1zM13 2h9v24h-9zM25 13h9v13h-9z"/><path d="M1 22h33" stroke="#f6f5ef" stroke-width="2.4"/></svg> AI EVAL REPLAYS</div><button id="lang">English</button></header>
+<noscript>启用 JavaScript 即可离线操作。 Enable JavaScript to use this file offline.</noscript>
+<div class="hero"><div class="kicker">ConvTranspose · ONNX Runtime 1.32.0 · #35042</div><h1 id="title"></h1><p id="intro"></p></div>
+<div class="choices"><button id="original"></button><button id="changed"></button><button id="accepted"></button></div>
+<div id="filters"><label><span id="sLabel"></span><select id="s"></select></label><label><span id="dLabel"></span><select id="d"></select></label><label><span id="pLabel"></span><select id="p"></select></label><label><span id="oLabel"></span><select id="o"></select></label><label><span id="vLabel"></span><select id="v"></select></label></div>
+<section class="panel">
+<div class="top"><div class="heading"><h2 id="reference"></h2><div class="legend" id="legend"></div></div>
+<div id="profileLine"></div><div id="sequence"></div><p id="hint"></p>
+<div class="explain" aria-live="polite" aria-atomic="true"><div id="numberBox"><span id="index"></span><strong id="number"></strong></div><div class="detail"><h3 id="sum"></h3><div id="math"></div><p id="why"></p></div></div>
+</div>
+<div class="columns"><div><div class="eyebrow">ORT CPU · WINDOWS + LINUX</div><h3 id="ort"></h3></div><p id="meaning"></p></div></section>
+<details id="method"><summary id="methodtitle"></summary><p id="scope"></p><p id="limits"></p></details>
+<details id="data"><summary id="datatitle"></summary><pre id="proof" tabindex="0"></pre></details>
+<footer><span id="credit"></span><div class="links"><a href="https://github.com/microsoft/onnxruntime/issues/35042" target="_blank" rel="noopener noreferrer" id="originalLink"></a><a href="https://onnx.ai/onnx/operators/onnx__ConvTranspose.html" target="_blank" rel="noopener noreferrer" id="definition"></a></div></footer>
+<script type="application/json" id="records">@SERIES@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),set=(id,v)=>{$(id).textContent=v};
+const series=JSON.parse($('records').textContent);
+const ids=['s','d','p','v','o'];
+const samples={original:[1,2,0,'ones',1],changed:[1,2,1,'ones',1],accepted:[1,2,1,'ones',0]};
+let zh=new URLSearchParams(location.search).get('lang')!=='en',key=samples.changed.slice(),selected=-1;
+const t=(en,cn)=>zh?cn:en;
+function words(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ set('lang',t('中文','English'));$('lang').lang=zh?'en':'zh-CN';
+ set('title',t('Is the extra value always zero?','多出来的那一格，一定是零吗？'));
+ if(zh){const aa=document.createElement('span'),bb=document.createElement('span');aa.textContent='多出来的那一格，';bb.textContent='一定是零吗？';$('title').replaceChildren(aa,bb)}
+ document.title=$('title').textContent+' · ConvTranspose';
+ set('intro',t('Start with five ones and a filter of three ones. Change ordinary padding from 0 to 1 while keeping output padding at 1. The last cell now receives an input value.','输入是五个 1，卷积核是三个 1。保持输出填充为 1，切换普通填充，看看最后一格的值从哪儿来。'));
+ set('original',t('Original · padding 0','原例 · 普通填充 0'));set('changed',t('Change padding to 1','普通填充改为 1'));set('accepted',t('No output padding','输出填充归零'));
+ set('sLabel',t('Stride','步幅'));set('dLabel',t('Dilation','膨胀率'));set('pLabel',t('Padding','普通填充'));set('oLabel',t('Output padding','输出填充'));set('vLabel',t('Input and weights','输入与权重'));
+ set('reference',t('Reference output · PyTorch and direct sum','参考输出 · PyTorch 与求和一致'));
+ set('legend',t('Extra positions','额外输出位置'));set('hint',t('Select a value to see its sources. The small numbers are zero-based output indices.','点任意一格查看来源。上方小数字是位置编号，从 0 开始。'));
+ set('methodtitle',t('How to read the experiment','实验方法与边界'));
+ set('scope',t('An input i and weight j contribute at output i × stride + j × dilation − padding. The view uses 204 small graphs made with ONNX 1.24.0. All have one channel, opset 18, float32 data and symmetric padding. The reference values agreed across PyTorch 2.6 CPU on Windows and two direct calculations. Windows and Linux independently ran the same graphs with ONNX Runtime 1.32.0 CPU.','输入 i 和权重 j 的乘积出现在 i × 步幅 + j × 膨胀率 − 普通填充 这个位置。页面包含 204 个图的记录。用 ONNX 1.24.0 构造单通道、对称填充、float32 的一维转置卷积，使用算子集 18。Windows 上的 PyTorch 2.6 CPU 与两种直接求和方法一致。Windows 和 Linux 分别使用 ONNX Runtime 1.32.0 CPU 运行相同的图。'));
+ set('limits',t('All 144 cases with output padding below stride matched the reference. The other 60 had output padding at least stride and below dilation. Both systems returned a shape error on these. In 40 of those 60, at least one added reference position carries a contribution beyond the bias. These are constructed cases. No older runtime or GPU was tested.','输出填充小于步幅的 144 个图在两端都与参考值一致。其余 60 个的输出填充达到或超过步幅、仍小于膨胀率，两端均报形状错误。其中 40 个图的参考输出至少有一个新增位置包含输入贡献。样例由人工构造，未测旧版运行时或 GPU。'));
+ set('datatitle',t('Inspect the selected record','查看所选记录'));set('credit',t('Independent check by VelVet8418 · 28 Dec 2026','独立复验 VelVet8418 · 2026 年 12 月 28 日'));
+ set('originalLink',t('pyrelontech’s report ↗','pyrelontech 的原报告 ↗'));set('definition',t('Operator definition ↗','算子定义 ↗'));
+}
+function render(){
+ const [s,d,p,v,o]=key;
+ const row=series.find(x=>x.key.every((val,i)=>val===key[i]));
+ if(!row)throw Error('unknown case');
+ const data=row.expect,n=data.length;
+ if(selected<0 || selected>=n)selected=n-1;
+ const ones=v==='ones';
+ const x=ones?[1,1,1,1,1]:[1,2,3,4,5],w=ones?[1,1,1]:[1,2,3],b=ones?0:7;
+ const values=[[1,2,3],[1,2,3,4],[0,1,2],['ones','distinct'],Array.from({length:Math.max(s,d)},(_,i)=>i)];
+ ids.forEach((id,i)=>{
+  const labels=values[i].map(k=>new Option(k==='ones'?t('All ones','全为 1'):k==='distinct'?t('Ramp + bias','递增值与偏置'):String(k),String(k)));
+  $(id).replaceChildren(...labels);$(id).value=String(key[i]);
+ });
+ for(const [id,vals]of Object.entries(samples))$(id).setAttribute('aria-pressed',String(vals.every((num,i)=>num===key[i])));
+ set('profileLine','x = ['+x.join(', ')+']    ·    w = ['+w.join(', ')+']    ·    '+t('bias','偏置')+' = '+b);
+ $('sequence').replaceChildren(...data.map((num,i)=>{
+  const bt=document.createElement('button'),lab=document.createElement('sub'),numEl=document.createElement('b');
+  bt.type='button';bt.className='cell'+(i>=n-o?' add':'');
+  lab.textContent=i;numEl.textContent=num;bt.append(lab,numEl);
+  bt.setAttribute('aria-label',t('Position ','位置 ')+i+t(', value ','，值 ')+num+(i>=n-o?t(', extra','，新增'):''));
+  bt.onclick=()=>{selected=i;explain()};return bt;
+ }));
+ function explain(){
+  const eq=[],sources=[];
+  x.forEach((a,i)=>w.forEach((c,j)=>{if(i*s+j*d-p===selected){eq.push(a+' × '+c);sources.push([i,j]);}}));
+  const computed=sources.reduce((a,[i,j])=>a+x[i]*w[j],b);
+  if(computed!==data[selected])throw Error('inconsistent sum');
+  for(const [i,bt] of Array.from($('sequence').children).entries())bt.setAttribute('aria-pressed',String(i===selected));
+  set('index',t('Index ','位置 ')+selected);
+  set('number',computed);set('sum',sources.length?t('Terms at this position','落在这里的乘积'):t('No products land here','没有乘积落在这里'));
+  set('math',eq.concat([String(b)]).join(' + ')+' = '+computed);
+  const names=sources.map(([i,j])=>'x['+i+'] × w['+j+']');
+  set('why',sources.length?t('Contributions from ','来自 ')+names.join(t(', ','、'))+t('. The final term is the bias.','。最后一项为偏置。'):t('Only the bias remains. No input and weight indices satisfy the position formula.','这里只有偏置。没有一组输入和权重的位置组合能落在这里。'));
+  set('proof',JSON.stringify({stride:s,dilation:d,padding:p,output_padding:o,input:x,weights:w,bias:b,reference:data,index:selected,pairs:sources,ort:row.verdict,graph_sha256:row.sha256},null,2));
+ }
+ explain();
+ const failed=row.verdict==='shape_error';
+ $('ort').classList.toggle('rejected',failed);
+ set('ort',failed?t('Shape error','形状错误'):t('Exact match','与参考值相同'));
+ set('meaning',failed?t('Both hosts rejected this graph. The cells above show the reference calculation. ONNX Runtime returned no output tensor.','两端都报错，没有返回输出张量。上方展示的是参考计算结果。'):t('The runtime matched the reference at every position on both hosts.','两个系统都成功运行了这个图，输出的每一项均与参考值一致。'));
+}
+ids.forEach((id,i)=>{$(id).onchange=()=>{
+ key[i]=id==='v'?$(id).value:Number($(id).value);
+ key[4]=Math.min(key[4],Math.max(key[0],key[1])-1);
+ selected=-1;render();
+}});
+for(const [id,vals]of Object.entries(samples))$(id).onclick=()=>{key=vals.slice();selected=-1;render()};
+$('lang').onclick=()=>{zh=!zh;words();render()};
+words();render();
+</script></main></body></html>

@@ -123,6 +123,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   <div class="kicker">DeepInfer &nbsp; / &nbsp; #437 &nbsp; / &nbsp; 28 DEC 2026</div>
   <h1 id="headline"></h1>
   <p id="dek"></p>
+  <p id="follow" style="font-size:14px;margin-top:12px"></p>
  </section>
  <section class="source sheet dark" aria-labelledby="output">
   <div>
@@ -257,11 +258,18 @@ function update(){
  set("explain",text[mode]);
  set("proof",JSON.stringify({example:sample+1,layout:mode,first_reply:item.text,first_predictions:item.first,tasks:chosen,metrics:d},null,2));
 }
+function renderFollow(){
+ const a=el("a",tr("Compare the revision ↗","查看修订前后 ↗"));
+ a.href="https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/revision/?lang="+(zh?"zh":"en");
+ a.target="_blank";a.rel="noopener noreferrer";
+ $("follow").replaceChildren(tr("This view uses 680401a. In 036c7d8 the author stopped the fallback to a draft. ","本页展示初稿 680401a。作者在 036c7d8 修订后，草稿不再得分。"),a);
+}
 function render(){
  common();
  document.title=tr("Who gets credit? · AIME rule replay","同样的通过率，谁拿到了分？ · AIME 规则复验");
  set("headline",tr("Same pass rate. Who got the points?","同样的通过率，谁拿到了分？"));
- set("dek",tr("One rule reads the last three digits. The proposed rule skips the grouped number and finds an earlier draft. Change the second reply to see why Pass@2 can move in either direction.","原版取了末尾三位，提案跳过带分隔符的数字后，读到了前面的草稿。换一种第二次回答，看看 Pass@2 为什么能往两个方向变。"));
+ set("dek",tr("One rule reads the last three digits. The first proposal skips the grouped number and finds an earlier draft. Change the second reply to see why Pass@2 can move in either direction.","原版取了末尾三位，提案初稿跳过带分隔符的数字后，读到了前面的草稿。换一种第二次回答，看看 Pass@2 为什么能往两个方向变。"));
+ renderFollow();
  set("output",tr("First reply · A and B","A、B 共同的第一次回答"));
  set("sampleLabel",tr("Pair","题组"));
  set("oldRule",tr("Base reads","原版提取"));set("newRule",tr("PR #437 reads","提案提取"));
@@ -278,7 +286,7 @@ function render(){
  ],[
  tr("The 48 pairs combine four number pairs, three separators, two signs and two reasoning prefixes. The left panel shows one pair. The aggregate uses all pairs. Changing the selector changes the example only.","4 组数字、3 种分隔符、2 种符号和 2 种思考前缀组成 48 组。选题只改变展示的例子，统计始终包含全部题组。"),
  tr("For each of three variants, the rule-only CLI graded four layouts of 192 replies plus 165 controls. It read reversed rank files. The saved grades, extraction sources and summary were checked by task and sample ID on Windows and Linux.","每个版本各用规则评分命令处理四种安排、每种 192 条回答，另有 165 条对照。分片倒序写入，按题号和样本号回读评分、提取来源和汇总。Windows 与 Linux 结果一致。"),
- tr("The proposal removes 63 grouped-number credits among the controls. With a bare 1,029 it returns no prediction. The draft case is a policy question. These synthetic replies measure scoring behavior only. No model, benchmark questions or LLM judge were used.","提案在对照中消除了 63 次分组数字误给分。单独一个 1,029 会得到空预测。有草稿时如何取值仍需明确。这里只测人工构造回答的评分行为，没有使用真实试题、模型或大模型裁判。"),
+ tr("The proposal removes 63 grouped-number credits among the controls. With a bare 1,029 it returns no prediction. The draft case prompted an update in 036c7d8. These synthetic replies measure scoring behavior only. No model, benchmark questions or LLM judge were used.","提案在对照中消除了 63 次分组数字误给分。单独一个 1,029 会得到空预测。作者在 036c7d8 调整了草稿回退规则。这里只测人工构造回答的评分行为，没有使用真实试题、模型或大模型裁判。"),
  tr("Base cdd32f0 and proposal 680401a by danishbhi29. The independent control is local. The author’s 12 tests passed on both hosts with the proposal and the control. The base passed 5.","原版 cdd32f0。提案 680401a 来自 danishbhi29。独立对照仅在本地实现。两端作者测试均为原版 5/12，提案和对照 12/12。")
  ],tr("Independent replay by VelVet8418 · Windows & Linux","VelVet8418 独立复验 · Windows 与 Linux"),[
  ["DeepInfer #437","https://github.com/deepseek-ai/DeepInfer/pull/437"],

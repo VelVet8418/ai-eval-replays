@@ -1,0 +1,460 @@
+{
+  "first": {
+    "boundary": {
+      "boxed": {
+        "answer_42": [
+          "42",
+          "boxed",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "0f6bbeed58d12d05a80e0d5269a6c6d9b99f2edc52dc3085ec00177d4cc2c865",
+        "sources": {
+          "boxed": 999
+        }
+      },
+      "cut-digit": {
+        "answer_42": [
+          null,
+          "none",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "ceec5a7552e045905e294ff51ec436f36c0b612bf9d1a848f6d8bbe38beb175a",
+        "sources": {
+          "none": 999
+        }
+      },
+      "cut-sign": {
+        "answer_42": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "937441d3ccf1f6489005cb148bd1f1b7234335adcf811f6cd1a9789a1b1c9a3c",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "later": {
+        "answer_42": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "937441d3ccf1f6489005cb148bd1f1b7234335adcf811f6cd1a9789a1b1c9a3c",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "outside": {
+        "answer_42": [
+          null,
+          "none",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "ceec5a7552e045905e294ff51ec436f36c0b612bf9d1a848f6d8bbe38beb175a",
+        "sources": {
+          "none": 999
+        }
+      },
+      "positive": {
+        "answer_42": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "937441d3ccf1f6489005cb148bd1f1b7234335adcf811f6cd1a9789a1b1c9a3c",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "think": {
+        "answer_42": [
+          "-42",
+          "tail_number",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "238c1990fc7211c60d32e71a13a7c9cf4910c476d3bb34f6df70a146cb7c90ae",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "visible": {
+        "answer_42": [
+          "-42",
+          "tail_number",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "238c1990fc7211c60d32e71a13a7c9cf4910c476d3bb34f6df70a146cb7c90ae",
+        "sources": {
+          "tail_number": 999
+        }
+      }
+    },
+    "cross": {
+      "boxed": {
+        "correct": 432,
+        "first": [
+          "42",
+          "boxed",
+          true
+        ],
+        "inputs": "cce262d2b910696cdbc53ea10754c343e11dc2675fa5a2dd1a79a138ccb362c7",
+        "metrics": {
+          "Pass@1": 1.0
+        },
+        "outcomes": "39cc720f310d1db883cc710ccfeccc676545231b38a0e730b4145c489df711b6",
+        "rows": 432
+      },
+      "correction": {
+        "correct": 432,
+        "first": [
+          "29",
+          "tail_number",
+          true
+        ],
+        "inputs": "2e38a1e1a360d0746fd6e96e3e198296c475dca2654f476db35a5f7aaab8bd08",
+        "metrics": {
+          "Pass@1": 1.0
+        },
+        "outcomes": "50f3779d3ca2ae2e2c6f0b31ce5df2e83ec52aa157082cf30d83e7c68f168b21",
+        "rows": 432
+      },
+      "final": {
+        "correct": 432,
+        "first": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "inputs": "1fcbf4a8de67914241cec53e9ed682b46859bb7d7e8fb887d53af5b5e4cfb5aa",
+        "metrics": {
+          "Pass@1": 1.0
+        },
+        "outcomes": "cc698c18a7554187c3e2984d2118eb5c2d5d4d05f92bcd0320014596bc227dc4",
+        "rows": 432
+      },
+      "hidden": {
+        "correct": 0,
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "1e3cf6ecbd5a3424bdfc58448e2f86ba41cab30ede86c0d70b62dba09c6c49e9",
+        "metrics": {
+          "Pass@1": 0.0
+        },
+        "outcomes": "4aa551077cf90e5c52f1e331a1489c8a2b3a8bd4575f9ca14783450aa5762223",
+        "rows": 432
+      }
+    },
+    "paired": {
+      "both": {
+        "first": [
+          "42",
+          "tail_number",
+          false
+        ],
+        "inputs": "08cd4a8b22091e3691ffe80fde9bc604f3f8598b0e5d384a376fad8e3829f1bb",
+        "metrics": {
+          "Pass@1": 0.75,
+          "Pass@2": 1.0
+        },
+        "outcomes": "de5b833549fa61b1ab4bebba9f349364b42911d4938c3f08c7f362d4ce92a14f",
+        "rows": 192
+      },
+      "controls": {
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "9f19582bd4367390090b98bfb0951756dce5a327958a677e9cbb2b8aeeed6f49",
+        "metrics": {
+          "Pass@1": 0.32727272727272727
+        },
+        "outcomes": "92e11614d74185915200b0da73e2f082baf024548cb41f880097a765943a269d",
+        "rows": 165
+      },
+      "draft": {
+        "first": [
+          "42",
+          "tail_number",
+          false
+        ],
+        "inputs": "754a5249156fdefbbc9db6901d596e06d1ef7216b6e92f3714a212a730bc4990",
+        "metrics": {
+          "Pass@1": 0.5,
+          "Pass@2": 0.5
+        },
+        "outcomes": "a5c984d8ab1a00505474c7961841985005ebc155d7dae17bf553842a3e84249b",
+        "rows": 192
+      },
+      "neither": {
+        "first": [
+          "42",
+          "tail_number",
+          false
+        ],
+        "inputs": "d3f363d21b68e1fe388213707b44a7fcf38293ca5d3f831e9cf338d46a6be739",
+        "metrics": {
+          "Pass@1": 0.25,
+          "Pass@2": 0.5
+        },
+        "outcomes": "b1e3a81d918d15ff5a571f3cfeb5a10964195f25e1a3c1635c5345249e545d9e",
+        "rows": 192
+      },
+      "suffix": {
+        "first": [
+          "42",
+          "tail_number",
+          false
+        ],
+        "inputs": "0fc287e7940b60ad3613a0c1e17b877b34670ba35ded27ccaad55c0d17278277",
+        "metrics": {
+          "Pass@1": 0.5,
+          "Pass@2": 1.0
+        },
+        "outcomes": "47a9a65388e38845b47ccb3ece772fbba6f674c66cc5e8fc69d244e7e0e22a38",
+        "rows": 192
+      }
+    }
+  },
+  "revised": {
+    "boundary": {
+      "boxed": {
+        "answer_42": [
+          "42",
+          "boxed",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "0f6bbeed58d12d05a80e0d5269a6c6d9b99f2edc52dc3085ec00177d4cc2c865",
+        "sources": {
+          "boxed": 999
+        }
+      },
+      "cut-digit": {
+        "answer_42": [
+          null,
+          "none",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "ceec5a7552e045905e294ff51ec436f36c0b612bf9d1a848f6d8bbe38beb175a",
+        "sources": {
+          "none": 999
+        }
+      },
+      "cut-sign": {
+        "answer_42": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "937441d3ccf1f6489005cb148bd1f1b7234335adcf811f6cd1a9789a1b1c9a3c",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "later": {
+        "answer_42": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "937441d3ccf1f6489005cb148bd1f1b7234335adcf811f6cd1a9789a1b1c9a3c",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "outside": {
+        "answer_42": [
+          null,
+          "none",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "ceec5a7552e045905e294ff51ec436f36c0b612bf9d1a848f6d8bbe38beb175a",
+        "sources": {
+          "none": 999
+        }
+      },
+      "positive": {
+        "answer_42": [
+          "42",
+          "tail_number",
+          true
+        ],
+        "correct": 999,
+        "ordered_grades": "937441d3ccf1f6489005cb148bd1f1b7234335adcf811f6cd1a9789a1b1c9a3c",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "think": {
+        "answer_42": [
+          "-42",
+          "tail_number",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "238c1990fc7211c60d32e71a13a7c9cf4910c476d3bb34f6df70a146cb7c90ae",
+        "sources": {
+          "tail_number": 999
+        }
+      },
+      "visible": {
+        "answer_42": [
+          "-42",
+          "tail_number",
+          false
+        ],
+        "correct": 0,
+        "ordered_grades": "238c1990fc7211c60d32e71a13a7c9cf4910c476d3bb34f6df70a146cb7c90ae",
+        "sources": {
+          "tail_number": 999
+        }
+      }
+    },
+    "cross": {
+      "boxed": {
+        "correct": 432,
+        "first": [
+          "42",
+          "boxed",
+          true
+        ],
+        "inputs": "cce262d2b910696cdbc53ea10754c343e11dc2675fa5a2dd1a79a138ccb362c7",
+        "metrics": {
+          "Pass@1": 1.0
+        },
+        "outcomes": "39cc720f310d1db883cc710ccfeccc676545231b38a0e730b4145c489df711b6",
+        "rows": 432
+      },
+      "correction": {
+        "correct": 432,
+        "first": [
+          "29",
+          "tail_number",
+          true
+        ],
+        "inputs": "2e38a1e1a360d0746fd6e96e3e198296c475dca2654f476db35a5f7aaab8bd08",
+        "metrics": {
+          "Pass@1": 1.0
+        },
+        "outcomes": "50f3779d3ca2ae2e2c6f0b31ce5df2e83ec52aa157082cf30d83e7c68f168b21",
+        "rows": 432
+      },
+      "final": {
+        "correct": 0,
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "1fcbf4a8de67914241cec53e9ed682b46859bb7d7e8fb887d53af5b5e4cfb5aa",
+        "metrics": {
+          "Pass@1": 0.0
+        },
+        "outcomes": "4aa551077cf90e5c52f1e331a1489c8a2b3a8bd4575f9ca14783450aa5762223",
+        "rows": 432
+      },
+      "hidden": {
+        "correct": 0,
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "1e3cf6ecbd5a3424bdfc58448e2f86ba41cab30ede86c0d70b62dba09c6c49e9",
+        "metrics": {
+          "Pass@1": 0.0
+        },
+        "outcomes": "4aa551077cf90e5c52f1e331a1489c8a2b3a8bd4575f9ca14783450aa5762223",
+        "rows": 432
+      }
+    },
+    "paired": {
+      "both": {
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "08cd4a8b22091e3691ffe80fde9bc604f3f8598b0e5d384a376fad8e3829f1bb",
+        "metrics": {
+          "Pass@1": 0.5,
+          "Pass@2": 1.0
+        },
+        "outcomes": "2a090f447eae6ffcd6f4d556a3f0ea57dcf0a88b5bc9c68883b49e37106ca307",
+        "rows": 192
+      },
+      "controls": {
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "9f19582bd4367390090b98bfb0951756dce5a327958a677e9cbb2b8aeeed6f49",
+        "metrics": {
+          "Pass@1": 0.32727272727272727
+        },
+        "outcomes": "92e11614d74185915200b0da73e2f082baf024548cb41f880097a765943a269d",
+        "rows": 165
+      },
+      "draft": {
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "754a5249156fdefbbc9db6901d596e06d1ef7216b6e92f3714a212a730bc4990",
+        "metrics": {
+          "Pass@1": 0.25,
+          "Pass@2": 0.5
+        },
+        "outcomes": "f58fe002a09bed888e88cc585b85269e96c076c968ef9bddf3f0c5a930e5c472",
+        "rows": 192
+      },
+      "neither": {
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "d3f363d21b68e1fe388213707b44a7fcf38293ca5d3f831e9cf338d46a6be739",
+        "metrics": {
+          "Pass@1": 0.0,
+          "Pass@2": 0.0
+        },
+        "outcomes": "94d3d0628b90ae92290d45adef49bc2d09f65df18fbce61b9622e85812c3c9e5",
+        "rows": 192
+      },
+      "suffix": {
+        "first": [
+          null,
+          "none",
+          false
+        ],
+        "inputs": "0fc287e7940b60ad3613a0c1e17b877b34670ba35ded27ccaad55c0d17278277",
+        "metrics": {
+          "Pass@1": 0.25,
+          "Pass@2": 0.5
+        },
+        "outcomes": "fdef14995374c545e403e21a7674f8556cb657557f0e4e023eb228af8d67f794",
+        "rows": 192
+      }
+    }
+  }
+}

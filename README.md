@@ -11,9 +11,13 @@ When can an automated run look successful while its result is missing or incompl
 | [One book or two?](https://velvet8418.github.io/ai-eval-replays/checks/drop-spans/?lang=en) | 559 of 9,536 reference-derived answers lose exact match. In a separate experiment, 24 different pairs of title lists produce identical comma-separated replies. | [DROP callbacks](checks/drop-spans/) · [144 synthetic prompts and responses](checks/drop-spans/titles/) |
 | [Move a row](https://velvet8418.github.io/ai-eval-replays/checks/uw-order/?lang=en) | A prediction with both slices mislabeled earns full credit in 24 of 576 row orders on the base. Matching by ID and class fixes its score at 0.6. | [MLE-Bench #182](checks/uw-order/) |
 | [Add a Hindi full stop](https://velvet8418.github.io/ai-eval-replays/checks/xquad-hi/?lang=en) | The base gives zero exact matches. The proposed Hindi scorer accepts all 1,190 transformed references. Empty and wrong controls stay at zero. | [XQuAD Hindi](checks/xquad-hi/) |
-| [Look past the average](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=en) | A scoring change swaps 48 gains for 48 losses. The share of problems solved in two tries can rise or fall. | [DeepInfer #437](checks/aime-tail/) |
+| [Look past the average](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=en) | The initial proposal swaps 48 gains for 48 losses. The share of problems solved in two tries can rise or fall. | [DeepInfer #437](checks/aime-tail/) |
 
 [gbench #276](https://github.com/google-deepmind/gbench/pull/276) changes four test files. Seven Windows tests previously ended pytest. They now pass in ten different orders on each system. The [record](gbench/signals/) includes pre-existing failures, skips and a separate integration run. The other projects above credit the authors of the proposals. These comparisons do not estimate accuracy on unseen model outputs.
+
+**Follow-up to DeepInfer #437** · [Does the draft still get credit?](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/revision/?lang=en) After the example above, danishbhi29 [revised the rule](https://github.com/deepseek-ai/DeepInfer/pull/437#issuecomment-8146834546). Draft credits fell from 432 to zero. The other 1,296 synthetic replies kept their predictions and grades. [Two versions on both hosts](checks/aime-tail/revision/)
+
+**ONNX Runtime** · [Which inputs reach the extra position?](https://velvet8418.github.io/ai-eval-replays/checks/ort-output/?lang=en) Change ordinary padding from zero to one and the last reference value changes from zero to one. Select any output position to trace its contributions. [204 single-channel models on two CPUs](checks/ort-output/)
 
 **DeepSeek 3FS** · [Can a second Python thread run during a wait?](https://velvet8418.github.io/ai-eval-replays/3fs/fsync/?lang=en) In a controlled binding test, a peer replied in 0 of 24 original calls and 24 of 24 calls with [nautaa’s #566](https://github.com/deepseek-ai/3FS/pull/566). A fresh build reproduced the result. [Two runs and instructions](3fs/fsync/) include hold and release controls. The wait is simulated, so these times cannot measure storage speed.
 
@@ -146,9 +150,13 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 - [一本书，还是两本书？](https://velvet8418.github.io/ai-eval-replays/checks/drop-spans/?lang=zh) 将验证集首个参考答案原样送回，切换评分器后有 559 条失分。另用 144 条合成书单问答比较不同格式能否保留书名边界。[记录与限制](checks/drop-spans/)
 - [换一换提交行序](https://velvet8418.github.io/ai-eval-replays/checks/uw-order/?lang=zh) 两张合成切片的类别全错时，原版仍有 24 种行序得满分。按标识与类别配对后，576 种顺序都得 0.6。[实测](checks/uw-order/)
 - [只加一个句号](https://velvet8418.github.io/ai-eval-replays/checks/xquad-hi/?lang=zh) 在印地语参考答案末尾追加句号后，原版 0 条精确匹配，提案 1,190 条匹配。[实测](checks/xquad-hi/)
-- [平均分没变，哪些题改判了？](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=zh) 每组 48 道得分、48 道失分，两次作答至少答对一次的比例可以向任一方向变动。[实测](checks/aime-tail/)
+- [平均分没变，哪些题改判了？](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=zh) 提案初稿每组 48 道得分、48 道失分，两次作答至少答对一次的比例可以向任一方向变动。[实测](checks/aime-tail/)
 
 本人提交的 [gbench #276](https://github.com/google-deepmind/gbench/pull/276) 仅修改四个测试文件。原来会直接终止 Windows pytest 的 7 个测试已在两端各换序运行 10 轮，每轮全过。[原有失败和限制](gbench/signals/)均保留。其他项目的提案与合并归原作者。
+
+**DeepInfer #437 后续**　[草稿还能得分吗？](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/revision/?lang=zh) danishbhi29 根据上面的例子调整了规则。432 次草稿误给分降到零，另 1,296 条对照逐条不变。[双端实测](checks/aime-tail/revision/)
+
+**ONNX Runtime**　[末尾的数从哪里来？](https://velvet8418.github.io/ai-eval-replays/checks/ort-output/?lang=zh) 把普通填充从 0 改成 1，参考结果末位从 0 变为 1。选择任意位置就能查看它收到的输入贡献。[204 个一维小模型的 CPU 实测](checks/ort-output/)
 
 **DeepSeek 3FS**　[一个线程在等，另一个能继续吗？](https://velvet8418.github.io/ai-eval-replays/3fs/fsync/?lang=zh) 在模拟等待结束前，原版的同伴线程有 0/24 次发出了确认，nautaa 的 #566 提案有 24/24 次。重新编译后结果一致。只测了绑定片段，没有测真实存储速度。[两轮记录与复跑方法](3fs/fsync/)
 

@@ -598,6 +598,16 @@ def main():
                   "DROP references and synthetic title lists")
             check(b"664 altered validation records" in controls and b"1104 altered title records" in controls,
                   "DROP validation and title controls")
+    folder = "checks/aime-tail/revision"
+    check(b"Draft credits 432 to 0" in command(folder, "check.py"), "draft recheck")
+    check(b"238 86 altered" in command(folder, "test_offline.py"), "revision controls")
+    check(b"1728 displayed texts" in command(folder, "build.py", "--check"), "revision view")
+    print("DeepInfer 432 draft credits removed in the revision. The 1296 other cases agree.")
+    folder = "checks/ort-output"
+    check(b"144 exact matches and 60 shape" in command(folder, "verify.py"), "ORT host outcomes")
+    check(b"1020 altered convolution" in command(folder, "test_records.py"), "ORT controls")
+    check(b"204 displayed cases" in command(folder, "build.py", "--check"), "ORT view")
+    print("ORT       Compared 204 outputs with direct sums on a fixed 1D grid.")
     folder = "3fs/fsync"
     check(b"0/24 then 24/24" in command(folder, "verify.py"), "3FS peer acknowledgement")
     check(b"1008 altered fsync" in command(folder, "test_offline.py"), "3FS first controls")

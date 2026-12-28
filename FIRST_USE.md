@@ -8,6 +8,8 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| Does a draft still score after the author’s edit? | `python -I -B -S -X utf8 checks/aime-tail/revision/check.py` | [432 draft credits removed](checks/aime-tail/revision/), with 1,296 controls unchanged. |
+| Can an extra output position receive input? | `python -I -B -S -X utf8 checks/ort-output/verify.py` | [204 one-dimensional models](checks/ort-output/) checked offline without a runtime installation. |
 | Can a Python peer run during the wait? | `python -I -B -S -X utf8 3fs/fsync/build.py --check` | [Two Linux builds of each configuration and 288 calls](3fs/fsync/). The offline check does not load native code. |
 | Can the scorer recognize a reference it was given? | `python -I -B -S -X utf8 checks/drop-spans/verify.py` | [9,536 fixed inputs and 144 separate generated replies](checks/drop-spans/). No API calls. |
 | Can row order change a perfect score? | `python -I -B -S -X utf8 checks/uw-order/verify.py` | [1,728 order pairs and 384 invalid submissions](checks/uw-order/). |

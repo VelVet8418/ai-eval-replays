@@ -1,5 +1,8 @@
 # Sources and changes
 
+- The [DeepInfer follow-up](checks/aime-tail/revision/) tests two versions of [danishbhi29’s #437](https://github.com/deepseek-ai/DeepInfer/pull/437). The scorer and author tests remain external inputs. The local study supplies synthetic replies, test identities, outcomes and a separate offline verifier.
+- The [1D transposed convolution study](checks/ort-output/) builds on [pyrelontech’s report](https://github.com/microsoft/onnxruntime/issues/35042). The supplied ONNX graphs were generated with ONNX helpers from small synthetic inputs. The local sum, CPU observations, scripts and view are independent work. PyTorch, ONNX, NumPy and ONNX Runtime are optional external packages for fresh runs.
+
 - The [3FS Python thread study](3fs/fsync/) compares [the 3FS binding](https://github.com/deepseek-ai/3FS/blob/20e7166e210ee281e4a9994f148545c1e6a21006/src/lib/py/fuse_io_binding.cc) with [nautaa’s #566](https://github.com/deepseek-ai/3FS/pull/566). The two binding files and [pybind11](https://github.com/pybind/pybind11) headers are external inputs to the optional native probe. The study supplies a simulated wait, scripts, input fingerprints and independent observations.
 
 - The [gbench signal tests](gbench/signals/) include a 2026 patch to four tests in [Google DeepMind gbench at 2bbf4a3](https://github.com/google-deepmind/gbench/tree/2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee). The patch changes how tests raise SIGTERM and synchronizes one handoff. The upstream [notice](gbench/v080/gbench-NOTICE.txt) matches this revision byte for byte. See [Apache 2.0](licenses/Apache-2.0.txt).
