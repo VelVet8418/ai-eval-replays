@@ -82,7 +82,7 @@ p{color:var(--sub)}#intro{font-size:17px;line-height:1.58}.panel{background:whit
 <script>
 'use strict';
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
-let zh=false,study=0,variant=3;
+let zh=new URLSearchParams(location.search).get('lang')==='zh',study=0,variant=3;
 const pos=[0,3,0,28,0,34,28,3,2,0], tr=(en,cn)=>zh?cn:en;
 const names=['3FS','DeepSpec','gbench','Gemini','MLE-Bench','DeepInfer','GPT-OSS','Kimi','GLM-V','Anthropic'];
 const paths=['3fs/results.csv','deepspec/cases.csv','gbench/decisions.jsonl.gz','gemini/cases.csv','mle/paired.csv','deepinfer/grid.csv','gpt-oss/rows.jsonl','kimi/runs.csv','glmv/cases.csv','anthropic/examples.csv'];
