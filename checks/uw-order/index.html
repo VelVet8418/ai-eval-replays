@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>AI Eval Replays · Row order</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#182f34;--sub:#506365;--line:#d6dcd5;--teal:#00695c;--mint:#d0f0dc;--rust:#98441e;--peach:#fde1ca;--dark:#102e34;--lilac:#eeebff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{color-scheme:light;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:var(--rust)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2964c9;outline-offset:4px}
+button{border:1px solid transparent;background:transparent;border-radius:8px;line-height:1.3;padding:.6em .85em;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{opacity:.46;cursor:default}
+main,header,footer{width:min(1120px,92%);margin:0 auto}
+header,.row,footer,.brand,.picker,.tabs,.actions{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{min-height:67px;border-bottom:1px solid #b9c6be;font-size:14px}
+.brand{gap:10px;font-size:12px;letter-spacing:.14em;font-weight:760}
+.logo{display:block;color:var(--teal);width:32px;flex-shrink:0}
+.tag{font:12px var(--mono);letter-spacing:.04em;color:var(--sub);border-left:1px solid #b9c6be;padding-left:14px}
+#lang{background:var(--paper);border:1px solid #bec9c0;padding:8px 15px;font-size:14px;min-height:38px}
+#lang:hover{border-color:var(--teal)}
+.intro{padding:36px 0 26px}
+.kicker{font:700 12px/1.45 var(--mono);letter-spacing:.09em;color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(34px,4.5vw,58px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;max-width:1000px;margin:10px 0 13px;text-wrap:balance}
+:lang(zh) h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:650;letter-spacing:-.035em;line-height:1.22}
+.intro p{color:var(--sub);max-width:880px;font-size:clamp(16px,1.6vw,18px);text-wrap:pretty}
+h2{font-weight:680;font-size:clamp(18px,2.25vw,23px);line-height:1.32;letter-spacing:-.025em}
+h3{font-size:16px;line-height:1.45}
+.small{font-size:14px;color:var(--sub);line-height:1.55}
+.mono,code{font-family:var(--mono);font-size:.93em;overflow-wrap:anywhere}
+.sheet{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;min-width:0}
+.dark{background:var(--dark);color:#f7faf4;border-color:var(--dark)}
+.dark .small{color:#c0d4d3}
+.dark .kicker{color:#a3e4c5}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button{font-size:14px;font-weight:630;background:#eff1ec;min-height:42px}
+.tabs button[aria-pressed=true]{color:#fff;background:var(--teal)}
+.dark .tabs button{background:#25454a;color:#d4e0dd}
+.dark .tabs button[aria-pressed=true]{background:#f4f6f0;color:#132f34}
+.dark button:hover{border-color:#c2f0db}
+.dark button:focus-visible,.dark select:focus-visible{outline-color:#fff8bd}
+.grid{display:grid;gap:18px;margin:18px 0 0}
+label,button{user-select:none}
+.facts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.fact{padding:17px 6px;border-top:2px solid #aec4ba}
+.fact p{font-size:15px;color:var(--sub);margin-top:6px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:0 20px;min-width:0}
+summary{cursor:pointer;padding:16px 0;font-weight:650;color:var(--teal)}
+details p{font-size:15px;max-width:940px;margin-bottom:14px}
+pre{padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0e9;font:13px/1.65 var(--mono);max-height:48vh;overflow:auto}
+footer{align-items:flex-start;gap:14px;border-top:1px solid #bbc9c2;margin:34px auto 0;padding:20px 0 32px;color:var(--sub);font-size:13px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+.nowrap{white-space:nowrap}
+@media(max-width:800px){.intro{padding:27px 0 22px}.sheet{padding:20px}.facts{grid-template-columns:1fr;gap:0}.fact{border-top-width:1px;padding:15px 0}.fact p{margin-top:3px}.grid{gap:14px;margin-top:14px}}
+@media(max-width:570px){header{min-height:57px}.brand{font-size:11px;letter-spacing:.1em;gap:8px}.brand .logo{width:27px}.tag{display:none}.sheet{padding:17px;border-radius:13px}h1{font-size:35px}header,.row{gap:9px}.intro p{font-size:15px}.intro{padding:23px 0 19px}.intro .kicker{font-size:11px}.tabs button{font-size:13px;padding:10px}.grid{gap:12px;margin-top:12px}footer{flex-wrap:wrap;margin-top:22px}details{padding:0 15px}.small{font-size:13px}}
+@media(max-width:360px){h1{font-size:30px}.sheet{padding:14px}.tabs button{padding:9px 7px}header .brand{letter-spacing:.04em}}
+@media print{body{background:white;color:#111}.sheet,.tabs button{break-inside:avoid}*{print-color-adjust:exact}#lang{display:none}main,header,footer{width:100%}.intro{padding:14px 0}.facts{gap:8px}}
+.setup{display:grid;grid-template-columns:1.45fr minmax(280px,1fr);gap:24px}
+.setup .tabs{margin-top:15px;gap:6px}
+.setup .tabs button{padding:12px 14px}
+.scores{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding-left:26px;border-left:1px solid #537172;text-align:center}
+.scores strong{display:block;font:bold clamp(38px,4vw,56px)/1.2 var(--mono);letter-spacing:-.04em}
+#baseScore{color:var(--peach)}#fixedScore{color:var(--mint)}
+.grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:13px 0}
+.controls button{border-radius:7px;padding:8px 11px;color:var(--teal);background:#ebf4ee;font-size:13px}
+.selects{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:14px}
+.selects label{font-size:14px;font-weight:620;flex:1;min-width:0}
+.selects select{margin-top:6px;width:100%;padding:10px 8px;background:var(--paper);border:1px solid #b2c4bb;border-radius:7px;font:14px var(--mono);height:44px}
+.selects select:hover{border-color:var(--teal)}
+.keys{border-block:1px solid var(--line);padding:7px 0}
+.match{display:grid;grid-template-columns:1fr 34px 1fr;gap:4px;align-items:center;padding:5px 0}
+.unit{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#f2f4ed;border-radius:7px;padding:6px 12px}
+.unit strong{font:700 18px var(--mono)}.unit small{font-size:12px;color:#556a6e}
+.unit svg{height:31px;width:31px;flex-shrink:0;background:#e0e7df}
+.tick{font-size:16px;line-height:26px;text-align:center;width:27px;height:27px;border-radius:50%;justify-self:center;color:#914017;background:#ffead6;font-weight:700}
+.tick.ok{background:#d3f2de;color:#075e50}
+.tail{display:flex;align-items:center;justify-content:space-between;color:var(--sub);margin:12px 0 2px;gap:6px;font-size:14px}
+.tail strong{color:var(--ink);font-family:var(--mono)}
+#outcome{padding:11px 13px;background:#e6f3eb;color:#174d44;font-size:14px;margin-top:12px;border-radius:8px}
+#mapTitle{margin-bottom:5px}.plot{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:center;max-width:354px;gap:6px;width:100%;margin:12px auto}
+.plot small{text-align:center;color:var(--sub);font:12px var(--mono)}
+.plot .v{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center}
+.plot .h{grid-column:2}
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;cursor:crosshair;touch-action:manipulation}
+#values{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;font:13px var(--mono)}
+#values button{text-align:center;line-height:1.2;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;background:#f1f3ed;padding:8px 4px}
+#values i{width:13px;height:13px;border-radius:2px;flex-shrink:0}
+#values small{font-weight:400;display:block;margin-top:3px;font-size:12px;color:var(--sub)}
+#values button[aria-pressed=true]{border:1px solid #58706d;background:#fff}
+#mapNote{font-size:13px;color:var(--sub);margin:10px 0 0}
+@media(max-width:940px){.setup{grid-template-columns:1fr 260px}.setup .tabs button{padding:10px}.scores{padding-left:13px}.grid{grid-template-columns:1.18fr 1fr}.unit{padding:6px}.unit small{font-size:11px}}
+@media(max-width:780px){.setup{grid-template-columns:auto;gap:16px}.grid{grid-template-columns:1fr}.scores{border-left:0;border-top:1px solid #537172;padding:10px 0 0;grid-template-columns:1fr 1fr}.scores>div{display:flex;justify-content:center;align-items:center;gap:12px}.scores strong{font-size:32px}.unit{padding:6px 12px}.unit small{font-size:13px}}
+@media(max-width:490px){.setup .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}.setup .tabs button{font-size:12px;padding:8px 3px;line-height:1.3}.scores>div{gap:8px}.scores strong{font-size:30px}.unit{padding:6px}.unit small{font-size:11px}.match{grid-template-columns:1fr 27px 1fr;gap:4px}.controls{gap:5px}.controls button{font-size:12px;padding:8px}.selects{gap:8px}.selects select{font-size:13px;padding-inline:5px}.tail{font-size:13px;flex-wrap:wrap}#values button{font-size:13px}.selects label{font-size:13px}}
+@media(max-width:365px){.unit small{display:none}.unit{padding:6px 12px}.scores>div{flex-wrap:wrap;gap:3px}.controls button{font-size:11px;padding:8px 5px}.selects select{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg class="logo" viewBox="0 0 35 29" fill="none" aria-hidden="true"><path d="M1 8h9v18H1zM13 2h9v24h-9zM25 13h9v13h-9z" fill="currentColor"/><path d="M1 22h33" stroke="#f6f5ef" stroke-width="2.4"/></svg>AI EVAL REPLAYS<span class="tag">UW / SEGMENTATION</span></div>
+ <button id="lang" type="button">English</button>
+</header>
+<noscript>请打开 JavaScript 以操作离线复验。 Enable JavaScript for the offline replay.</noscript>
+<main>
+ <section class="intro">
+  <div class="kicker">MLE-Bench &nbsp; / &nbsp; #182 &nbsp; / &nbsp; 28 DEC 2026</div>
+  <h1 id="headline"></h1>
+  <p id="dek"></p>
+ </section>
+ <section class="sheet dark setup" aria-labelledby="predict">
+  <div><h2 id="predict"></h2>
+   <div class="tabs" id="scenarios" role="group" aria-labelledby="predict">
+    <button value="exact"></button><button value="one"></button><button value="both"></button>
+   </div>
+  </div>
+  <div class="scores" aria-live="polite">
+   <div><span class="small" id="baseLabel"></span><strong id="baseScore"></strong></div>
+   <div><span class="small" id="fixedLabel"></span><strong id="fixedScore"></strong></div>
+  </div>
+ </section>
+ <div class="grid">
+  <section class="sheet" aria-labelledby="pairTitle">
+   <h2 id="pairTitle"></h2>
+   <div class="selects">
+    <label><span id="truthLabel"></span><select id="truth"></select></label>
+    <label><span id="replyLabel"></span><select id="reply"></select></label>
+   </div>
+   <div class="controls"><button id="align"></button><button id="reverse"></button><button id="perfect"></button></div>
+   <div class="keys" id="keys"></div>
+   <div class="tail"><span id="position"></span><span id="byKey"></span></div>
+   <p id="outcome"></p>
+  </section>
+  <section class="sheet" aria-labelledby="mapTitle">
+   <h2 id="mapTitle"></h2><p class="small" id="mapHelp"></p>
+   <div class="plot"><small class="v" id="yLabel"></small><canvas id="board" width="720" height="720" role="img"></canvas><small class="h" id="xLabel"></small></div>
+   <div id="values" role="group" aria-labelledby="mapTitle"></div><p id="mapNote" role="status"></p>
+  </section>
+ </div>
+ <section class="facts" id="facts"></section>
+ <details id="method"><summary id="methodTitle"></summary><div id="notes"></div></details>
+ <details id="data"><summary id="dataTitle"></summary><pre id="proof"></pre></details>
+</main>
+<footer><div id="credit"></div><div class="links" id="links"></div></footer>
+<script id="evidence" type="application/json">{"base":{"both":[0.6,0.8,0.6,0.7,0.7,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.8,0.6,0.7,0.6,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.7,0.6,0.6,0.6,0.7,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.8,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.8,0.6,0.7,0.6,0.6,0.7,0.8,0.7,0.7,0.8,0.8,1.0,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.7,0.8,0.6,0.6,0.6,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.6,0.6,0.6,0.8,0.7,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.7,0.6,0.6,0.7,0.6,0.8,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.6,0.6,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.7,0.6,0.6,0.6,0.7,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.7,0.6,0.6,0.7,0.6,0.8,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.7,0.7,0.6,0.8,0.6],"exact":[1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.7,0.8,0.6,0.6,0.6,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.8,0.6,0.7,0.6,0.6,0.7,0.8,0.7,0.7,0.8,0.8,1.0,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.8,0.6,0.7,0.7,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.7,0.6,0.6,0.6,0.7,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.6,0.6,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.7,0.6,0.6,0.6,0.7,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.7,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.7,0.6,0.6,0.7,0.6,0.8,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.6,0.6,0.6,0.8,0.7,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.8,0.8,0.7,0.7,0.8,0.8,1.0],"one":[0.8,0.6,0.7,0.6,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.8,0.6,0.7,0.7,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.6,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.7,0.6,0.6,0.6,0.7,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.8,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.7,0.6,0.8,0.7,0.6,0.6,0.8,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.7,0.8,0.6,0.6,0.6,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.8,0.6,0.7,0.6,0.6,0.7,0.8,0.7,0.7,0.8,0.8,1.0,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.6,0.8,0.6,0.7,0.7,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.6,0.8,0.7,0.7,0.6,0.6,0.6,1.0,0.8,0.8,0.7,0.7,0.8,0.8,0.7,0.6,0.6,0.6,0.7,0.6,0.7,0.6,0.8,0.6,0.7,0.7,0.8,0.6,0.7,0.6,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.7,0.6,0.6,0.7,0.6,0.8,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.7,0.8,0.8,0.7,1.0,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.6,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.6,0.6,0.6,0.8,0.7,0.7,0.6,0.8,0.7,1.0,0.8,0.8,0.7,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.8,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.8,0.8,1.0,0.7,0.8,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.6,0.6,0.7,0.6,0.8,0.7,0.6,0.6,0.6,0.7,1.0,0.8,0.8,0.7,0.7,0.8,0.7,0.6,0.6,0.7,0.6,0.8,0.8,0.7,0.6,0.6,0.6,0.7,0.7,0.8,0.6,0.6,0.7,0.6,0.8,1.0,0.7,0.8,0.8,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.6,0.7,0.8,0.6,0.7,0.7,0.6,0.6,0.7,0.6,0.8,0.8,0.7,0.7,0.8,0.8,1.0,0.6,0.6,0.7,0.8,0.6,0.7,0.6,0.6,0.8,0.7,0.7,0.6,0.6,0.7,0.7,0.6,0.8,0.6,0.7,0.8,0.8,0.7,1.0,0.8]},"orders":[[0,1,2,3],[0,1,3,2],[0,2,1,3],[0,2,3,1],[0,3,1,2],[0,3,2,1],[1,0,2,3],[1,0,3,2],[1,2,0,3],[1,2,3,0],[1,3,0,2],[1,3,2,0],[2,0,1,3],[2,0,3,1],[2,1,0,3],[2,1,3,0],[2,3,0,1],[2,3,1,0],[3,0,1,2],[3,0,2,1],[3,1,0,2],[3,1,2,0],[3,2,0,1],[3,2,1,0]],"pred":{"both":[1,0,3,2],"exact":[0,1,2,3],"one":[1,0,2,3]},"proposal":{"both":[0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6],"exact":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"one":[0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8]}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const controls=new URLSearchParams(location.search);
+let zh=controls.has("lang") ? controls.get("lang")==="zh" : /^zh/i.test(navigator.language);
+const tr=(en,cn)=>zh?cn:en;
+const records=JSON.parse($("evidence").textContent);
+function set(id,label){$(id).textContent=label;}
+function el(tag,label,cls){
+ const node=document.createElement(tag);
+ if(label!==undefined)node.textContent=label;
+ if(cls)node.className=cls;
+ return node;
+}
+function choose(container,key){
+ for(const b of $(container).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.value===key));
+}
+function common(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("lang").lang=zh?"en":"zh-CN";
+ set("lang",tr("中文","English"));
+ set("methodTitle",tr("Method, attribution and limits","实验方法、作者与适用范围"));
+ set("dataTitle",tr("Inspect these records","核对当前选项的实测记录"));
+}
+function detail(facts,notes,credit,links){
+ $("facts").replaceChildren(...facts.map(([label,body])=>{
+  const box=el("article",undefined,"fact");box.append(el("h3",label),el("p",body));return box;
+ }));
+ $("notes").replaceChildren(...notes.map(n=>el("p",n)));
+ set("credit",credit);
+ $("links").replaceChildren(...links.map(([label,url])=>{
+  const a=el("a",label+" ↗");a.href=url;a.rel="noopener noreferrer";a.target="_blank";return a;
+ }));
+}
+$("lang").onclick=()=>{zh=!zh;render();};
+let mode="exact",y=0,x=23;
+const labels="ABCD",orders=records.orders;
+const markers=[2,4,10,13],levels=[.6,.7,.8,1],palette=["#f1c09b","#e69255","#68b7a1","#005d54"];
+const asOrder=l=>l.map(i=>labels[i]).join(" ");
+const fixed=v=>v.toFixed(1);
+for(const name of ["truth","reply"]){
+ for(let i=0;i<24;i++){const o=el("option",String(i+1).padStart(2,"0")+"  "+asOrder(orders[i]));o.value=i;$(name).append(o)}
+}
+$("truth").onchange=e=>{y=+e.target.value;update()};
+$("reply").onchange=e=>{x=+e.target.value;update()};
+$("align").onclick=()=>{x=y;update()};
+$("reverse").onclick=()=>{x=orders.findIndex(a=>a.every((k,i)=>k===orders[y][3-i]));update()};
+$("perfect").onclick=()=>selectScore(1);
+for(const b of $("scenarios").querySelectorAll("button"))b.onclick=()=>{mode=b.value;update()};
+function selectScore(score){
+ const v=records.base[mode],start=y*24;
+ for(let offset=1;offset<=24;offset++){
+  const j=(x+offset)%24;
+  if(v[start+j]===score){x=j;break}
+ }
+ update();
+}
+$("board").onclick=e=>{
+ const b=$("board").getBoundingClientRect();
+ const index=n=>Math.max(0,Math.min(23,Math.floor(n*24)));
+ x=index((e.clientX-b.left)/b.width);y=index((e.clientY-b.top)/b.height);update();
+};
+function paint(arr){
+ const ctx=$("board").getContext("2d");ctx.clearRect(0,0,720,720);
+ for(let i=0;i<576;i++){
+  ctx.fillStyle=palette[levels.indexOf(arr[i])];
+  ctx.fillRect((i%24)*30+1,Math.floor(i/24)*30+1,28,28);
+ }
+ ctx.lineWidth=5;
+ ctx.strokeStyle="#172a32";ctx.strokeRect(x*30+2.5,y*30+2.5,25,25);
+ ctx.strokeStyle="white";ctx.strokeRect(x*30+7.5,y*30+7.5,15,15);
+ $("board").setAttribute("aria-label",tr("Base scores by order. Selected row ","原版分数图，当前行 ")+(y+1)+tr(", column ","，列 ")+(x+1)+tr(", score ","，分数 ")+fixed(arr[24*y+x]));
+ const v=$("values"),was=[...v.children].indexOf(document.activeElement);v.replaceChildren();
+ for(let j=0;j<4;j++){
+  const n=arr.filter(a=>a===levels[j]).length;
+  const button=el("button"),dot=el("i"),box=el("span",fixed(levels[j]));
+  dot.style.background=palette[j];
+  box.append(el("small","× "+n));button.append(dot,box);
+  button.setAttribute("aria-label",tr("Select another order scoring ","选择另一个得分为 ")+fixed(levels[j])+tr(", count "," 的顺序，合计 ")+n);
+  button.setAttribute("aria-pressed",String(arr[y*24+x]===levels[j]));
+  button.onclick=()=>selectScore(levels[j]);v.append(button);
+ }
+ if(was>=0)v.children[was].focus({preventScroll:true});
+}
+function unit(key,pixel){
+ const node=el("div",undefined,"unit");
+ node.append(el("strong",labels[key]),el("small",tr("Pixel ","像素 ")+markers[pixel]));
+ const ns="http://www.w3.org/2000/svg";
+ const mask=document.createElementNS(ns,"svg");
+ mask.setAttribute("viewBox","0 0 40 40");mask.setAttribute("aria-label",tr("Mask, pixel ","掩码，像素 ")+markers[pixel]);mask.setAttribute("role","img");
+ for(let i=0;i<16;i++){
+  const r=document.createElementNS(ns,"rect");
+  r.setAttribute("x",i%4*10+.6);r.setAttribute("y",Math.floor(i/4)*10+.6);
+  r.setAttribute("width","8.8");r.setAttribute("height","8.8");
+  r.setAttribute("fill",i===markers[pixel]-1?"#00695c":"#fffefa");mask.append(r);
+ }
+ node.append(mask);return node;
+}
+function update(){
+ const left=orders[y],right=orders[x],pred=records.pred[mode],k=24*y+x;
+ const before=records.base[mode][k],after=records.proposal[mode][k];
+ set("baseScore",fixed(before));set("fixedScore",fixed(after));
+ $("truth").value=y;$("reply").value=x;
+ choose("scenarios",mode);
+ let count=0,correct=0;
+ const rows=$("keys");rows.replaceChildren();
+ for(let i=0;i<4;i++){
+  const a=left[i],b=right[i],same=a===pred[b];
+  if(same)count++;if(pred[a]===a)correct++;
+  const row=el("div",undefined,"match"),tick=el("span",same?"✓":"×",same?"tick ok":"tick");
+  tick.setAttribute("aria-label",same?tr("Same pixel","同一像素"):tr("Different pixels","不同像素"));
+  row.append(unit(a,a),tick,unit(b,pred[b]));rows.append(row);
+ }
+ set("position",tr("By position  ","按行号  ")+count+"/4");
+ set("byKey",tr("By ID & class  ","按切片与类别  ")+correct+"/4");
+ const message=before===after?tr("Here the totals agree. Try a different column in the grid. The predictions stay fixed.","两种算法在这里同分。换一列试试，预测内容不变。"):
+   before>after?tr("Some misplaced pixels line up by accident. Matching by slice and class reveals the mistake.","错放的像素碰巧对上了。按切片和类别配对后，这个错误才显现。"):
+   tr("The scorer compares different keys in the same position. Matching by slice and class recovers credit.","原版逐行比较，把不同切片或类别配在了一起。按切片和类别匹配后，得分恢复。");
+ set("outcome",message);
+ paint(records.base[mode]);
+ set("mapNote",tr("Row ","第 ")+(y+1)+tr(", column "," 行，第 ")+(x+1)+tr(". Base score "," 列。原版得分 ")+fixed(before)+tr(". The proposal gives ","。提案的 576 个分数均为 ")+fixed(after)+tr(" for all 576 cells. Select a color to find an example.","。点选色块可以定位实例。"));
+ set("proof",JSON.stringify({scenario:mode,row_order:left.map(i=>labels[i]),column_order:right.map(i=>labels[i]),reference:left.map(i=>markers[i]),submitted:right.map(i=>markers[pred[i]]),index:k,base:before,proposal:after,position_hits:count,key_hits:correct},null,2));
+}
+function render(){
+ common();
+ document.title=tr("When row order changes the grade · MLE-Bench","只换行序，分数就变了 · MLE-Bench");
+ set("headline",tr("Same predictions, different scores.","只换行序，分数就变了。"));
+ set("dek",tr("Four rows describe two classes on two slices. Choose a prediction, then reorder the rows. A perfect submission can score 0.6. A wrong one can score 1.0.","两张切片，每张有两个类别。选一组预测，再调整表格行序。完全正确的提交可能只拿 0.6 分，预测有误的却可能拿到满分。"));
+ set("predict",tr("What did the four masks predict?","先选一组固定的预测"));
+ const names=[tr("All correct","全部正确"),tr("Swap on slice 1","互换第一片"),tr("Swap on both","两片都互换")];
+ [...$("scenarios").children].forEach((b,i)=>b.textContent=names[i]);
+ set("baseLabel",tr("Base","原版"));set("fixedLabel",tr("PR #182","提案"));
+ set("pairTitle",tr("Compare the pixels row by row","逐行查看像素配对"));
+ set("truthLabel",tr("Reference order","参考答案行序"));set("replyLabel",tr("Submission order","预测结果行序"));
+ set("align",tr("Same order","顺序一致"));set("reverse",tr("Reverse order","顺序相反"));set("perfect",tr("Find a 1.0","找到满分"));
+ set("mapTitle",tr("All 24 × 24 orders","全部 24 × 24 种行序组合"));
+ set("mapHelp",tr("Pick a square or use the two lists to change either order.","点选方格或使用两个下拉框，改变任一侧的行序。"));
+ set("yLabel",tr("Reference","参考答案"));set("xLabel",tr("Submission →","预测结果 →"));
+ detail([
+ [tr("What each row represents","每行代表什么"),tr("A and B are different classes on slice 1. C and D are the same two classes on slice 2. Each mask contains one marked pixel. Swaps exchange classes within a slice.","A、B 是第一张切片上的两类，C、D 是第二张切片上的同两类。每个掩码仅标记一个像素，互换只发生在同一切片内。")],
+ [tr("Why the minimum is 0.6","为什么最低是 0.6"),tr("For these masks, the union within each slice is invariant. The Hausdorff component contributes 0.6. Each matching pixel adds 0.1 through Dice. Other masks need the full formula.","这组掩码按切片取并集后不变，Hausdorff 部分固定贡献 0.6 分。Dice 部分每对上一个像素多得 0.1 分。此简式只适用于这组构造。")],
+ [tr("24 perfect scores out of 576","原版只有 24 种行序给满分"),tr("For each fixed prediction, the base awards 1.0 in exactly 24 orders. Even the prediction with all four class assignments reversed can get full credit.","三组固定预测在原版下都恰有 24 种行序得满分，连两片上的类别都互换的预测也一样。")]
+ ],[
+ tr("The actual UW-Madison grader ran 1,728 ordered pairs per version. The proposal scored 1.0, 0.8 and 0.6 for the three settings in every order. All scores and invalid-submission decisions matched on Windows and Linux.","每版通过 UW-Madison 的实际评分器处理 1,728 个顺序组合。提案在每种行序中都给出 1.0、0.8 或 0.6。两端所有分数及异常提交判定一致。"),
+ tr("The base gave 1.0 for all 384 malformed inputs. The proposal rejected all 384. The parent passed 1/11 author tests on Windows and 2/11 on Linux due to an input dtype difference. The proposal passed all 11 on both hosts.","原版给 384 份异常输入都打了 1.0，提案全部拒绝。原版因输入表类型变化，在 Windows 通过 1/11 项作者测试，Linux 通过 2/11 项。提案两端均通过 11/11。"),
+ tr("Anuja-Khatri reported the alignment issue in #160. The proposed fix is by prateekkumbar4546. TheOutlandsDev suggested the mixed-dimension check. This independent four-row test uses synthetic 4 × 4 grids. No patient data or images were used.","Anuja-Khatri 在 #160 中报告了对齐问题，prateekkumbar4546 提交修复，TheOutlandsDev 建议加入混合尺寸对照。独立实验只用人工构造的 4 × 4 网格，没有患者数据或真实影像。"),
+ tr("The grid is a lookup of recorded scores. For this example the pixel icons use flattened indices. The source commits were 3f3a50b and d0ab636.","图中的分数直接取自实测记录。像素图标按展平后的序号示意。代码版本为 3f3a50b 和 d0ab636。")
+ ],tr("Independent replay by VelVet8418 · Windows & Linux","VelVet8418 独立复验 · Windows 与 Linux"),[
+ ["MLE-Bench #182","https://github.com/openai/mle-bench/pull/182"],
+ ["#160","https://github.com/openai/mle-bench/issues/160"],
+ [tr("Code & evidence","代码与记录"),"https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/uw-order"]
+ ]);
+ update();
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>AI Eval Replays · Who gets credit?</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#182f34;--sub:#506365;--line:#d6dcd5;--teal:#00695c;--mint:#d0f0dc;--rust:#98441e;--peach:#fde1ca;--dark:#102e34;--lilac:#eeebff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{color-scheme:light;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:var(--rust)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2964c9;outline-offset:4px}
+button{border:1px solid transparent;background:transparent;border-radius:8px;line-height:1.3;padding:.6em .85em;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{opacity:.46;cursor:default}
+main,header,footer{width:min(1120px,92%);margin:0 auto}
+header,.row,footer,.brand,.picker,.tabs,.actions{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{min-height:67px;border-bottom:1px solid #b9c6be;font-size:14px}
+.brand{gap:10px;font-size:12px;letter-spacing:.14em;font-weight:760}
+.logo{display:block;color:var(--teal);width:32px;flex-shrink:0}
+.tag{font:12px var(--mono);letter-spacing:.04em;color:var(--sub);border-left:1px solid #b9c6be;padding-left:14px}
+#lang{background:var(--paper);border:1px solid #bec9c0;padding:8px 15px;font-size:14px;min-height:38px}
+#lang:hover{border-color:var(--teal)}
+.intro{padding:36px 0 26px}
+.kicker{font:700 12px/1.45 var(--mono);letter-spacing:.09em;color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(34px,4.5vw,58px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;max-width:1000px;margin:10px 0 13px;text-wrap:balance}
+:lang(zh) h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:650;letter-spacing:-.035em;line-height:1.22}
+.intro p{color:var(--sub);max-width:880px;font-size:clamp(16px,1.6vw,18px);text-wrap:pretty}
+h2{font-weight:680;font-size:clamp(18px,2.25vw,23px);line-height:1.32;letter-spacing:-.025em}
+h3{font-size:16px;line-height:1.45}
+.small{font-size:14px;color:var(--sub);line-height:1.55}
+.mono,code{font-family:var(--mono);font-size:.93em;overflow-wrap:anywhere}
+.sheet{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;min-width:0}
+.dark{background:var(--dark);color:#f7faf4;border-color:var(--dark)}
+.dark .small{color:#c0d4d3}
+.dark .kicker{color:#a3e4c5}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button{font-size:14px;font-weight:630;background:#eff1ec;min-height:42px}
+.tabs button[aria-pressed=true]{color:#fff;background:var(--teal)}
+.dark .tabs button{background:#25454a;color:#d4e0dd}
+.dark .tabs button[aria-pressed=true]{background:#f4f6f0;color:#132f34}
+.dark button:hover{border-color:#c2f0db}
+.dark button:focus-visible,.dark select:focus-visible{outline-color:#fff8bd}
+.grid{display:grid;gap:18px;margin:18px 0 0}
+label,button{user-select:none}
+.facts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.fact{padding:17px 6px;border-top:2px solid #aec4ba}
+.fact p{font-size:15px;color:var(--sub);margin-top:6px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:0 20px;min-width:0}
+summary{cursor:pointer;padding:16px 0;font-weight:650;color:var(--teal)}
+details p{font-size:15px;max-width:940px;margin-bottom:14px}
+pre{padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0e9;font:13px/1.65 var(--mono);max-height:48vh;overflow:auto}
+footer{align-items:flex-start;gap:14px;border-top:1px solid #bbc9c2;margin:34px auto 0;padding:20px 0 32px;color:var(--sub);font-size:13px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+.nowrap{white-space:nowrap}
+@media(max-width:800px){.intro{padding:27px 0 22px}.sheet{padding:20px}.facts{grid-template-columns:1fr;gap:0}.fact{border-top-width:1px;padding:15px 0}.fact p{margin-top:3px}.grid{gap:14px;margin-top:14px}}
+@media(max-width:570px){header{min-height:57px}.brand{font-size:11px;letter-spacing:.1em;gap:8px}.brand .logo{width:27px}.tag{display:none}.sheet{padding:17px;border-radius:13px}h1{font-size:35px}header,.row{gap:9px}.intro p{font-size:15px}.intro{padding:23px 0 19px}.intro .kicker{font-size:11px}.tabs button{font-size:13px;padding:10px}.grid{gap:12px;margin-top:12px}footer{flex-wrap:wrap;margin-top:22px}details{padding:0 15px}.small{font-size:13px}}
+@media(max-width:360px){h1{font-size:30px}.sheet{padding:14px}.tabs button{padding:9px 7px}header .brand{letter-spacing:.04em}}
+@media print{body{background:white;color:#111}.sheet,.tabs button{break-inside:avoid}*{print-color-adjust:exact}#lang{display:none}main,header,footer{width:100%}.intro{padding:14px 0}.facts{gap:8px}}
+.source{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:28px;align-items:center}
+.source .sample{display:flex;align-items:center;gap:10px}
+.source select{background:#23484d;color:#f4fff6;max-width:112px;border:1px solid #66807d;border-radius:8px;padding:7px 9px;font:14px var(--mono)}
+.quote{font:24px/1.7 Georgia,serif;letter-spacing:.005em;margin:13px 0 10px;overflow-wrap:anywhere;color:#f7f8f0}
+.quote mark{border-radius:4px;font-family:var(--mono);font-size:.93em;padding:2px 3px}
+.mine{background:var(--peach);color:#722d15}
+.theirs{background:var(--mint);color:#004e3e}
+.discard{font:14px/1.4 var(--mono);color:#b4cac7;display:block}
+.extract{border-left:1px solid #496568;padding-left:26px}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;padding:10px 0}
+.rule+.rule{border-top:1px solid #3d5c60}
+.number{font:700 23px var(--mono);border-radius:7px;min-width:64px;padding:6px 10px;text-align:center}
+.grid{grid-template-columns:1.05fr 1fr}
+.cases h2,.metrics h2{margin-bottom:10px}
+.cases .tabs{margin:16px 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cases .tabs button{padding:10px 4px}
+.pairs{margin-top:8px}
+.line{display:grid;grid-template-columns:minmax(60px,1fr) repeat(3,minmax(0,1.24fr));align-items:center;text-align:center;gap:8px;font-size:14px;border-top:1px solid var(--line);padding:11px 0}
+.line.head{font-size:12px;line-height:1.35;color:var(--sub);min-height:48px;border-top:0;padding:5px 0 8px}
+.line>:first-child{text-align:left}
+.gold{font-weight:600;display:flex;align-items:center;gap:7px}
+.gold i{color:var(--sub);font-style:normal;font-size:12px}
+.gold strong{font:700 20px var(--mono)}
+.status{display:flex;justify-content:center;gap:5px}
+.tick{border:1px solid #d9ded6;background:#f2f3ee;color:#617073;font-size:15px;line-height:26px;min-width:26px;border-radius:50%}
+.tick.yes{border-color:#bde3cd;background:var(--mint);color:#006151;font-weight:800}
+.line .next{font:16px var(--mono)}
+.helpline{font-size:13px;color:var(--sub);margin-top:7px}
+.measure{padding:13px 0 11px;border-top:1px solid var(--line)}
+.measure .row{margin-bottom:9px}
+.measure strong{font:700 15px var(--mono)}
+.measure em{font:600 13px system-ui;color:var(--sub);font-style:normal}
+.measure em.green{color:var(--teal)}.measure em.orange{color:var(--rust)}
+.stat{display:grid;grid-template-columns:84px 1fr 49px;align-items:center;gap:9px;line-height:25px;font-size:13px;color:var(--sub)}
+.readout{font:700 16px var(--mono);text-align:right;color:var(--ink)}
+.track{background:#eef0e9;border-radius:3px;height:12px;overflow:hidden}
+.ink{border-radius:3px;background:#ca713e;display:block;height:100%}
+.ink.after{background:var(--teal)}
+.callout{font-size:14px;line-height:1.55;padding:11px 13px;background:#e6f3eb;color:#194d44;border-radius:8px}
+#explain{margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.cases .tabs{grid-template-columns:1fr 1fr}.gold{gap:4px}.line{gap:4px}.stat{grid-template-columns:73px 1fr 45px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.source{grid-template-columns:minmax(0,1fr);gap:10px}.extract{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0;border-top:1px solid #496568}.rule+.rule{border:0}.quote{margin:10px 0 0}.rule{font-size:14px;padding:5px 0;gap:5px}.number{font-size:19px;min-width:45px}.cases .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.quote{font-size:21px}.source .sample{gap:6px}.source .row{flex-wrap:wrap}.source .small{font-size:12px}.line{font-size:13px}.line.head{font-size:12px}.gold strong{font-size:17px}.line .next{font-size:15px}.tick{min-width:23px;line-height:21px}.cases .tabs{gap:4px}.cases .tabs button{font-size:12px;padding:8px 1px}.number{font-size:18px;padding:5px}.status{gap:3px}.stat{line-height:29px}.rule{font-size:13px}.callout{font-size:14px}}
+@media(max-width:365px){.rule{flex-wrap:wrap}.cases .tabs{grid-template-columns:1fr 1fr}.line{grid-template-columns:.94fr 1fr 1.13fr 1.13fr}.line.head{font-size:11px}.source .kicker{letter-spacing:.02em}}
+#quick{display:none}@media(max-width:780px){#quick{display:block;padding:9px 5px;text-align:center;color:#075b4d;background:#e6f3eb;border-radius:7px;font:bold 16px var(--mono)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg class="logo" viewBox="0 0 35 29" fill="none" aria-hidden="true"><path d="M1 8h9v18H1zM13 2h9v24h-9zM25 13h9v13h-9z" fill="currentColor"/><path d="M1 22h33" stroke="#f6f5ef" stroke-width="2.4"/></svg>AI EVAL REPLAYS<span class="tag">AIME / RULE</span></div>
+ <button id="lang" type="button">English</button>
+</header>
+<noscript>请打开 JavaScript 以操作离线复验。 Enable JavaScript for the offline replay.</noscript>
+<main>
+ <section class="intro">
+  <div class="kicker">DeepInfer &nbsp; / &nbsp; #437 &nbsp; / &nbsp; 28 DEC 2026</div>
+  <h1 id="headline"></h1>
+  <p id="dek"></p>
+ </section>
+ <section class="source sheet dark" aria-labelledby="output">
+  <div>
+   <div class="row"><h2 class="kicker" id="output"></h2><div class="sample"><label for="sample" class="small" id="sampleLabel"></label><select id="sample"></select></div></div>
+   <p class="quote" id="quote" lang="en"></p>
+  </div>
+  <div class="extract">
+   <div class="rule"><span id="oldRule"></span><strong class="number mine" id="old"></strong></div>
+   <div class="rule"><span id="newRule"></span><strong class="number theirs" id="new"></strong></div>
+  </div>
+ </section>
+ <div class="grid">
+  <section class="sheet cases" aria-labelledby="pick">
+   <h2 id="pick"></h2>
+   <p class="small" id="hint"></p>
+   <div class="tabs" role="group" aria-labelledby="pick" id="options">
+    <button value="suffix"></button><button value="draft"></button><button value="neither"></button><button value="both"></button>
+   </div>
+   <div id="quick" aria-hidden="true"></div>
+   <div class="pairs" id="pairs" role="table"></div>
+   <p class="helpline" id="legend"></p>
+  </section>
+  <section class="sheet metrics" aria-labelledby="result">
+   <h2 id="result"></h2>
+   <div id="measures"></div>
+   <p class="callout" id="explain" role="status" aria-live="polite"></p>
+  </section>
+ </div>
+ <section class="facts" id="facts"></section>
+ <details id="method"><summary id="methodTitle"></summary><div id="notes"></div></details>
+ <details id="data"><summary id="dataTitle"></summary><pre id="proof"></pre></details>
+</main>
+<footer><div id="credit"></div><div class="links" id="links"></div></footer>
+<script id="evidence" type="application/json">@EVIDENCE@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const controls=new URLSearchParams(location.search);
+let zh=controls.has("lang") ? controls.get("lang")==="zh" : /^zh/i.test(navigator.language);
+const tr=(en,cn)=>zh?cn:en;
+const records=JSON.parse($("evidence").textContent);
+function set(id,label){$(id).textContent=label;}
+function el(tag,label,cls){
+ const node=document.createElement(tag);
+ if(label!==undefined)node.textContent=label;
+ if(cls)node.className=cls;
+ return node;
+}
+function choose(container,key){
+ for(const b of $(container).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.value===key));
+}
+function common(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("lang").lang=zh?"en":"zh-CN";
+ set("lang",tr("中文","English"));
+ set("methodTitle",tr("Method, attribution and limits","实验方法、作者与适用范围"));
+ set("dataTitle",tr("Inspect these records","核对当前选项的实测记录"));
+}
+function detail(facts,notes,credit,links){
+ $("facts").replaceChildren(...facts.map(([label,body])=>{
+  const box=el("article",undefined,"fact");box.append(el("h3",label),el("p",body));return box;
+ }));
+ $("notes").replaceChildren(...notes.map(n=>el("p",n)));
+ set("credit",credit);
+ $("links").replaceChildren(...links.map(([label,url])=>{
+  const a=el("a",label+" ↗");a.href=url;a.rel="noopener noreferrer";a.target="_blank";return a;
+ }));
+}
+$("lang").onclick=()=>{zh=!zh;render();};
+let mode="suffix",sample=0;
+const pct=v=>Math.round(v*100)+"%";
+for(let i=0;i<records.examples.length;i++){
+ const o=el("option",String(i+1).padStart(2,"0")+" / 48");o.value=i;$("sample").append(o);
+}
+$("sample").onchange=e=>{sample=+e.target.value;update()};
+for(const b of $("options").querySelectorAll("button")){
+ b.onclick=()=>{mode=b.value;update()};
+}
+function ticks(answers){
+ const all=el("span",undefined,"status");
+ for(const answer of answers){
+  const icon=el("span",answer?"✓":"×",answer?"tick yes":"tick");
+  icon.setAttribute("aria-hidden","true");all.append(icon);
+ }
+ all.setAttribute("role","img");
+ all.setAttribute("aria-label",answers.map(v=>v?tr("correct","正确"):tr("incorrect","错误")).join(", "));
+ return all;
+}
+function row(parts,header=false){
+ const t=el("div",undefined,header?"line head":"line");t.setAttribute("role","row");
+ for(const part of parts){
+  const cell=el("div");cell.setAttribute("role",header?"columnheader":"cell");cell.append(part);t.append(cell);
+ }
+ return t;
+}
+function bar(title,v,cls,id){
+ const s=el("div",undefined,"stat");
+ const track=el("span",undefined,"track"),fill=el("span",undefined,"ink "+cls);
+ fill.style.width=pct(v);track.append(fill);track.setAttribute("aria-hidden","true");
+ const val=el("span",pct(v),"readout");val.id=id;s.append(el("span",title),track,val);return s;
+}
+function update(){
+ const item=records.examples[sample],d=records.layouts[mode],chosen=item.runs[mode];
+ const q=$("quote");q.replaceChildren();
+ if(item.preamble)q.append(el("span",item.preamble,"discard"));
+ q.append(item.start,el("mark",item.draft,"theirs"),item.middle,el("mark",item.suffix,"mine"));
+ set("old",item.first[0]);set("new",item.first[1]);
+ choose("options",mode);
+ const labels=[tr("Gold","正确答案"),tr("2nd reply","第二次回答"),tr("Base","原版"),tr("PR #437","提案")];
+ const table=$("pairs");table.setAttribute("aria-label",tr("Two tasks, two grades each","两道题，每题两次判分"));
+ table.replaceChildren(row(labels,true));
+ for(const [j,task] of chosen.entries()){
+  const gold=el("span",undefined,"gold");
+  gold.append(el("i",j===0?"A":"B"),el("strong",task.gold));
+  table.append(row([gold,el("span",task.second,"next"),ticks(task.base),ticks(task.proposal)]));
+ }
+ const m=$("measures");m.replaceChildren();
+ for(const k of [1,2]){
+  const id="Pass@"+k,a=d.base[id],b=d.proposal[id],delta=(b-a)*100;
+  const block=el("div",undefined,"measure"),top=el("div",undefined,"row");
+  const text=delta===0?tr("No change","不变"):(delta>0?"+":"−")+Math.abs(delta)+tr(" pp"," 个百分点");
+  top.append(el("strong",id),el("em",text,delta===0?"":delta>0?"green":"orange"));
+  block.append(top,bar(tr("Base","原版"),a,"before","base"+k),bar(tr("PR #437","提案"),b,"after","proposal"+k));m.append(block);
+ }
+ const text={
+  suffix:tr("A already has a correct second reply. Switching first-reply credit from A to B gives both tasks a hit.","A 已靠第二次答对。第一次的分数从 A 转到 B 后，两题都至少答对了一次。"),
+  draft:tr("B already has a correct second reply. Giving it the first hit as well leaves A with neither reply correct.","B 的第二次已经答对。第一次的分数也转到 B 后，A 两次都没得分。"),
+  neither:tr("Both second replies miss. The first hit changes hands, so one of the two tasks still passes.","两题的第二次回答都错了。第一次得分的题换了，但仍只有一题通过。"),
+  both:tr("Both tasks have a correct second reply. They keep passing even as the first hit changes hands.","两题第二次都答对了。即使第一次得分的题换了，两题也都能通过。")
+ };
+ set("quick","Pass@2   "+pct(d.base["Pass@2"])+" → "+pct(d.proposal["Pass@2"]));
+ set("explain",text[mode]);
+ set("proof",JSON.stringify({example:sample+1,layout:mode,first_reply:item.text,first_predictions:item.first,tasks:chosen,metrics:d},null,2));
+}
+function render(){
+ common();
+ document.title=tr("Who gets credit? · AIME rule replay","同样的通过率，谁拿到了分？ · AIME 规则复验");
+ set("headline",tr("Same pass rate. Who got the points?","同样的通过率，谁拿到了分？"));
+ set("dek",tr("One rule reads the last three digits. The proposed rule skips the grouped number and finds an earlier draft. Change the second reply to see why Pass@2 can move in either direction.","原版取了末尾三位，提案跳过带分隔符的数字后，读到了前面的草稿。换一种第二次回答，看看 Pass@2 为什么能往两个方向变。"));
+ set("output",tr("First reply · A and B","A、B 共同的第一次回答"));
+ set("sampleLabel",tr("Pair","题组"));
+ set("oldRule",tr("Base reads","原版提取"));set("newRule",tr("PR #437 reads","提案提取"));
+ set("pick",tr("Which tasks are right on attempt two?","第二次，哪道题答对了？"));
+ set("hint",tr("A and B have different reference answers. Only their second replies change.","A 和 B 的正确答案不同。切换选项只改变第二次回答。"));
+ const options=[tr("Only A","仅 A 对"),tr("Only B","仅 B 对"),tr("Neither","都不对"),tr("Both","都答对")];
+ [...$("options").children].forEach((b,i)=>b.textContent=options[i]);
+ set("legend",tr("From left to right, attempts 1 and 2. ✓ earns credit. × earns none.","每格从左到右是第一、二次判分。✓ 得分，× 未得分。"));
+ set("result",tr("All 48 pairs · 96 tasks","全部 48 组 · 96 道题"));
+ detail([
+ [tr("Why Pass@1 stays flat","为什么 Pass@1 不变"),tr("Each layout contains 192 replies. Exactly 48 gain credit and 48 lose it. The mean of the two attempts per task stays the same.","每种安排有 192 条回答。48 条新得分，48 条失去分数，随机抽一次的平均通过率保持不变。")],
+ [tr("What Pass@2 counts","Pass@2 怎么算"),tr("A task passes if either reply is correct. Two correct replies to the same task count only once.","同一道题的两次回答只要有一次正确，就算通过。两次都答对也只计一题。")],
+ [tr("A separate policy check","另一种规则会怎样"),tr("A local control stops the fallback at a final grouped integer. It awards neither draft nor suffix. Its results appear in the records below.","本地对照遇到末尾带分隔符的整数就停止回找。草稿和末尾三位都不得分，具体数值见下方记录。")]
+ ],[
+ tr("The 48 pairs combine four number pairs, three separators, two signs and two reasoning prefixes. The left panel shows one pair. The aggregate uses all pairs. Changing the selector changes the example only.","4 组数字、3 种分隔符、2 种符号和 2 种思考前缀组成 48 组。选题只改变展示的例子，统计始终包含全部题组。"),
+ tr("For each of three variants, the rule-only CLI graded four layouts of 192 replies plus 165 controls. It read reversed rank files. The saved grades, extraction sources and summary were checked by task and sample ID on Windows and Linux.","每个版本各用规则评分命令处理四种安排、每种 192 条回答，另有 165 条对照。分片倒序写入，按题号和样本号回读评分、提取来源和汇总。Windows 与 Linux 结果一致。"),
+ tr("The proposal removes 63 grouped-number credits among the controls. With a bare 1,029 it returns no prediction. The draft case is a policy question. These synthetic replies measure scoring behavior only. No model, benchmark questions or LLM judge were used.","提案在对照中消除了 63 次分组数字误给分。单独一个 1,029 会得到空预测。有草稿时如何取值仍需明确。这里只测人工构造回答的评分行为，没有使用真实试题、模型或大模型裁判。"),
+ tr("Base cdd32f0 and proposal 680401a by danishbhi29. The independent control is local. The author’s 12 tests passed on both hosts with the proposal and the control. The base passed 5.","原版 cdd32f0。提案 680401a 来自 danishbhi29。独立对照仅在本地实现。两端作者测试均为原版 5/12，提案和对照 12/12。")
+ ],tr("Independent replay by VelVet8418 · Windows & Linux","VelVet8418 独立复验 · Windows 与 Linux"),[
+ ["DeepInfer #437","https://github.com/deepseek-ai/DeepInfer/pull/437"],
+ [tr("My example","我的最小例子"),"https://github.com/deepseek-ai/DeepInfer/pull/437#issuecomment-8142417326"],
+ [tr("Code & evidence","代码与记录"),"https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/aime-tail"]
+ ]);
+ update();
+}
+render();
+</script>
+</body>
+</html>

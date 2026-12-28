@@ -1,0 +1,24 @@
+{
+  "base": {
+    "local": "di",
+    "commit": "cdd32f0ce5827ccdb817745d961d27c5353ec61e",
+    "repo": "deepseek-ai/DeepInfer",
+    "files": {
+      "eval/score.py": "ad4fa3caaa8d64e0da6896f423d12c04b2508ad6",
+      "eval/common/__init__.py": "9d48db4f9f85e1752cf424c49ee18a6907c3f160",
+      "eval/common/loader.py": "300c20dcfa641fe12d73e9d86116d0985f236dd1",
+      "eval/common/passk.py": "55d830a9ed77fd8fb7a04076c7a4c6e58cbd0595",
+      "eval/common/paths.py": "cf6d2a11b25382718513abc3fdc3785d707271ad",
+      "eval/common/io.py": "7318029bf62292330adc066d808304bfdf4d626d",
+      "eval/aime/bench.py": "a844955b5c14d96ca730f56fd118f3f666250fb9"
+    }
+  },
+  "proposal": {
+    "local": "di437",
+    "commit": "680401a7f69cefc58df98c1cc4142546f6de50d2",
+    "repo": "danishbhi29/DeepInfer",
+    "files": {
+      "eval/aime/bench.py": "c49c333737e7f2be03cd15f0d6e212b479ed26ce"
+    }
+  }
+}

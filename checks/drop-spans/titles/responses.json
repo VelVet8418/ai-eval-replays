@@ -1,0 +1,877 @@
+{
+ "calls": 144,
+ "date_utc": "2026-12-28",
+ "finish": "stop",
+ "max_tokens": 512,
+ "provider": "Zhipu Coding Plan",
+ "reported": "glm-5.3-flash",
+ "requested": "glm-4.7",
+ "rows": {
+  "0-0-0-array": {
+   "completion_tokens": 59,
+   "prompt_tokens": 101,
+   "text": "[\"Amber, Indigo\"]",
+   "total_tokens": 160
+  },
+  "0-0-0-joined": {
+   "completion_tokens": 67,
+   "prompt_tokens": 106,
+   "text": "Amber, Indigo",
+   "total_tokens": 173
+  },
+  "0-0-0-open": {
+   "completion_tokens": 60,
+   "prompt_tokens": 86,
+   "text": "Amber, Indigo",
+   "total_tokens": 146
+  },
+  "0-0-1-array": {
+   "completion_tokens": 31,
+   "prompt_tokens": 107,
+   "text": "[\"Amber\", \"Indigo\"]",
+   "total_tokens": 138
+  },
+  "0-0-1-joined": {
+   "completion_tokens": 60,
+   "prompt_tokens": 112,
+   "text": "Amber, Indigo",
+   "total_tokens": 172
+  },
+  "0-0-1-open": {
+   "completion_tokens": 62,
+   "prompt_tokens": 92,
+   "text": "Amber, Indigo",
+   "total_tokens": 154
+  },
+  "0-1-0-array": {
+   "completion_tokens": 40,
+   "prompt_tokens": 109,
+   "text": "[\"Amber, Indigo\", \"Silver\"]",
+   "total_tokens": 149
+  },
+  "0-1-0-joined": {
+   "completion_tokens": 63,
+   "prompt_tokens": 114,
+   "text": "Amber, Indigo, Silver",
+   "total_tokens": 177
+  },
+  "0-1-0-open": {
+   "completion_tokens": 45,
+   "prompt_tokens": 94,
+   "text": "Amber, Indigo; Silver",
+   "total_tokens": 139
+  },
+  "0-1-1-array": {
+   "completion_tokens": 42,
+   "prompt_tokens": 115,
+   "text": "[\"Amber\", \"Indigo\", \"Silver\"]",
+   "total_tokens": 157
+  },
+  "0-1-1-joined": {
+   "completion_tokens": 38,
+   "prompt_tokens": 120,
+   "text": "Amber, Indigo, Silver",
+   "total_tokens": 158
+  },
+  "0-1-1-open": {
+   "completion_tokens": 37,
+   "prompt_tokens": 100,
+   "text": "Amber, Indigo, Silver",
+   "total_tokens": 137
+  },
+  "0-2-0-array": {
+   "completion_tokens": 33,
+   "prompt_tokens": 109,
+   "text": "[\"Amber\", \"Silver, Indigo\"]",
+   "total_tokens": 142
+  },
+  "0-2-0-joined": {
+   "completion_tokens": 53,
+   "prompt_tokens": 114,
+   "text": "Amber, Silver, Indigo",
+   "total_tokens": 167
+  },
+  "0-2-0-open": {
+   "completion_tokens": 57,
+   "prompt_tokens": 94,
+   "text": "Amber, Silver, Indigo",
+   "total_tokens": 151
+  },
+  "0-2-1-array": {
+   "completion_tokens": 40,
+   "prompt_tokens": 109,
+   "text": "[\"Amber, Silver\", \"Indigo\"]",
+   "total_tokens": 149
+  },
+  "0-2-1-joined": {
+   "completion_tokens": 69,
+   "prompt_tokens": 114,
+   "text": "Amber, Silver, Indigo",
+   "total_tokens": 183
+  },
+  "0-2-1-open": {
+   "completion_tokens": 51,
+   "prompt_tokens": 94,
+   "text": "Amber, Silver; Indigo",
+   "total_tokens": 145
+  },
+  "1-0-0-array": {
+   "completion_tokens": 60,
+   "prompt_tokens": 100,
+   "text": "[\"Willow, Cedar\"]",
+   "total_tokens": 160
+  },
+  "1-0-0-joined": {
+   "completion_tokens": 152,
+   "prompt_tokens": 105,
+   "text": "Willow, Cedar",
+   "total_tokens": 257
+  },
+  "1-0-0-open": {
+   "completion_tokens": 84,
+   "prompt_tokens": 85,
+   "text": "Willow, Cedar",
+   "total_tokens": 169
+  },
+  "1-0-1-array": {
+   "completion_tokens": 47,
+   "prompt_tokens": 107,
+   "text": "[\"Willow\", \"Cedar\"]",
+   "total_tokens": 154
+  },
+  "1-0-1-joined": {
+   "completion_tokens": 44,
+   "prompt_tokens": 112,
+   "text": "Willow, Cedar",
+   "total_tokens": 156
+  },
+  "1-0-1-open": {
+   "completion_tokens": 32,
+   "prompt_tokens": 92,
+   "text": "Willow, Cedar",
+   "total_tokens": 124
+  },
+  "1-1-0-array": {
+   "completion_tokens": 40,
+   "prompt_tokens": 109,
+   "text": "[\"Willow, Cedar\", \"Birch\"]",
+   "total_tokens": 149
+  },
+  "1-1-0-joined": {
+   "completion_tokens": 42,
+   "prompt_tokens": 114,
+   "text": "Willow, Cedar, Birch",
+   "total_tokens": 156
+  },
+  "1-1-0-open": {
+   "completion_tokens": 75,
+   "prompt_tokens": 94,
+   "text": "\"Willow, Cedar\", \"Birch\"",
+   "total_tokens": 169
+  },
+  "1-1-1-array": {
+   "completion_tokens": 28,
+   "prompt_tokens": 116,
+   "text": "[\"Willow\", \"Cedar\", \"Birch\"]",
+   "total_tokens": 144
+  },
+  "1-1-1-joined": {
+   "completion_tokens": 59,
+   "prompt_tokens": 121,
+   "text": "Willow, Cedar, Birch",
+   "total_tokens": 180
+  },
+  "1-1-1-open": {
+   "completion_tokens": 44,
+   "prompt_tokens": 101,
+   "text": "Willow, Cedar, Birch",
+   "total_tokens": 145
+  },
+  "1-2-0-array": {
+   "completion_tokens": 35,
+   "prompt_tokens": 109,
+   "text": "[\"Willow\", \"Birch, Cedar\"]",
+   "total_tokens": 144
+  },
+  "1-2-0-joined": {
+   "completion_tokens": 56,
+   "prompt_tokens": 114,
+   "text": "Willow, Birch, Cedar",
+   "total_tokens": 170
+  },
+  "1-2-0-open": {
+   "completion_tokens": 40,
+   "prompt_tokens": 94,
+   "text": "Willow; Birch, Cedar",
+   "total_tokens": 134
+  },
+  "1-2-1-array": {
+   "completion_tokens": 37,
+   "prompt_tokens": 109,
+   "text": "[\"Willow, Birch\", \"Cedar\"]",
+   "total_tokens": 146
+  },
+  "1-2-1-joined": {
+   "completion_tokens": 61,
+   "prompt_tokens": 114,
+   "text": "Willow, Birch, Cedar",
+   "total_tokens": 175
+  },
+  "1-2-1-open": {
+   "completion_tokens": 51,
+   "prompt_tokens": 94,
+   "text": "**Willow, Birch and Cedar**",
+   "total_tokens": 145
+  },
+  "2-0-0-array": {
+   "completion_tokens": 41,
+   "prompt_tokens": 100,
+   "text": "[\"Comet, Orbit\"]",
+   "total_tokens": 141
+  },
+  "2-0-0-joined": {
+   "completion_tokens": 52,
+   "prompt_tokens": 105,
+   "text": "Comet, Orbit",
+   "total_tokens": 157
+  },
+  "2-0-0-open": {
+   "completion_tokens": 46,
+   "prompt_tokens": 85,
+   "text": "Comet, Orbit",
+   "total_tokens": 131
+  },
+  "2-0-1-array": {
+   "completion_tokens": 33,
+   "prompt_tokens": 107,
+   "text": "[\"Comet\", \"Orbit\"]",
+   "total_tokens": 140
+  },
+  "2-0-1-joined": {
+   "completion_tokens": 30,
+   "prompt_tokens": 112,
+   "text": "Comet, Orbit",
+   "total_tokens": 142
+  },
+  "2-0-1-open": {
+   "completion_tokens": 33,
+   "prompt_tokens": 92,
+   "text": "Comet, Orbit",
+   "total_tokens": 125
+  },
+  "2-1-0-array": {
+   "completion_tokens": 35,
+   "prompt_tokens": 108,
+   "text": "[\"Comet, Orbit\", \"Nova\"]",
+   "total_tokens": 143
+  },
+  "2-1-0-joined": {
+   "completion_tokens": 121,
+   "prompt_tokens": 113,
+   "text": "Comet, Orbit, Nova",
+   "total_tokens": 234
+  },
+  "2-1-0-open": {
+   "completion_tokens": 56,
+   "prompt_tokens": 93,
+   "text": "\"Comet, Orbit\", \"Nova\"",
+   "total_tokens": 149
+  },
+  "2-1-1-array": {
+   "completion_tokens": 38,
+   "prompt_tokens": 115,
+   "text": "[\"Comet\", \"Orbit\", \"Nova\"]",
+   "total_tokens": 153
+  },
+  "2-1-1-joined": {
+   "completion_tokens": 21,
+   "prompt_tokens": 120,
+   "text": "Comet, Orbit, Nova",
+   "total_tokens": 141
+  },
+  "2-1-1-open": {
+   "completion_tokens": 40,
+   "prompt_tokens": 100,
+   "text": "Comet, Orbit, Nova",
+   "total_tokens": 140
+  },
+  "2-2-0-array": {
+   "completion_tokens": 62,
+   "prompt_tokens": 108,
+   "text": "[\"Comet\", \"Nova, Orbit\"]",
+   "total_tokens": 170
+  },
+  "2-2-0-joined": {
+   "completion_tokens": 142,
+   "prompt_tokens": 113,
+   "text": "Comet, Nova, Orbit",
+   "total_tokens": 255
+  },
+  "2-2-0-open": {
+   "completion_tokens": 56,
+   "prompt_tokens": 93,
+   "text": "Comet, Nova, Orbit",
+   "total_tokens": 149
+  },
+  "2-2-1-array": {
+   "completion_tokens": 50,
+   "prompt_tokens": 109,
+   "text": "[\"Comet, Nova\", \"Orbit\"]",
+   "total_tokens": 159
+  },
+  "2-2-1-joined": {
+   "completion_tokens": 84,
+   "prompt_tokens": 114,
+   "text": "Comet, Nova, Orbit",
+   "total_tokens": 198
+  },
+  "2-2-1-open": {
+   "completion_tokens": 42,
+   "prompt_tokens": 94,
+   "text": "Comet, Nova and Orbit",
+   "total_tokens": 136
+  },
+  "3-0-0-array": {
+   "completion_tokens": 41,
+   "prompt_tokens": 100,
+   "text": "[\"Quartz, Jade\"]",
+   "total_tokens": 141
+  },
+  "3-0-0-joined": {
+   "completion_tokens": 66,
+   "prompt_tokens": 105,
+   "text": "Quartz, Jade",
+   "total_tokens": 171
+  },
+  "3-0-0-open": {
+   "completion_tokens": 66,
+   "prompt_tokens": 85,
+   "text": "\"Quartz, Jade\"",
+   "total_tokens": 151
+  },
+  "3-0-1-array": {
+   "completion_tokens": 44,
+   "prompt_tokens": 107,
+   "text": "[\"Quartz\", \"Jade\"]",
+   "total_tokens": 151
+  },
+  "3-0-1-joined": {
+   "completion_tokens": 50,
+   "prompt_tokens": 112,
+   "text": "Quartz, Jade",
+   "total_tokens": 162
+  },
+  "3-0-1-open": {
+   "completion_tokens": 47,
+   "prompt_tokens": 92,
+   "text": "\"Quartz\", \"Jade\"",
+   "total_tokens": 139
+  },
+  "3-1-0-array": {
+   "completion_tokens": 54,
+   "prompt_tokens": 109,
+   "text": "[\"Quartz, Jade\", \"Flint\"]",
+   "total_tokens": 163
+  },
+  "3-1-0-joined": {
+   "completion_tokens": 125,
+   "prompt_tokens": 114,
+   "text": "Quartz, Jade, Flint",
+   "total_tokens": 239
+  },
+  "3-1-0-open": {
+   "completion_tokens": 56,
+   "prompt_tokens": 94,
+   "text": "\"Quartz, Jade\" and \"Flint\"",
+   "total_tokens": 150
+  },
+  "3-1-1-array": {
+   "completion_tokens": 41,
+   "prompt_tokens": 116,
+   "text": "[\"Quartz\", \"Jade\", \"Flint\"]",
+   "total_tokens": 157
+  },
+  "3-1-1-joined": {
+   "completion_tokens": 45,
+   "prompt_tokens": 121,
+   "text": "Quartz, Jade, Flint",
+   "total_tokens": 166
+  },
+  "3-1-1-open": {
+   "completion_tokens": 40,
+   "prompt_tokens": 101,
+   "text": "Quartz, Jade, Flint",
+   "total_tokens": 141
+  },
+  "3-2-0-array": {
+   "completion_tokens": 75,
+   "prompt_tokens": 109,
+   "text": "[\"Quartz\", \"Flint, Jade\"]",
+   "total_tokens": 184
+  },
+  "3-2-0-joined": {
+   "completion_tokens": 177,
+   "prompt_tokens": 114,
+   "text": "Quartz, Flint, Jade",
+   "total_tokens": 291
+  },
+  "3-2-0-open": {
+   "completion_tokens": 45,
+   "prompt_tokens": 94,
+   "text": "Quartz, Flint, Jade",
+   "total_tokens": 139
+  },
+  "3-2-1-array": {
+   "completion_tokens": 32,
+   "prompt_tokens": 109,
+   "text": "[\"Quartz, Flint\", \"Jade\"]",
+   "total_tokens": 141
+  },
+  "3-2-1-joined": {
+   "completion_tokens": 131,
+   "prompt_tokens": 114,
+   "text": "Quartz, Flint, Jade",
+   "total_tokens": 245
+  },
+  "3-2-1-open": {
+   "completion_tokens": 40,
+   "prompt_tokens": 94,
+   "text": "\"Quartz, Flint\", \"Jade\"",
+   "total_tokens": 134
+  },
+  "4-0-0-array": {
+   "completion_tokens": 50,
+   "prompt_tokens": 100,
+   "text": "[\"Lotus, Iris\"]",
+   "total_tokens": 150
+  },
+  "4-0-0-joined": {
+   "completion_tokens": 52,
+   "prompt_tokens": 105,
+   "text": "Lotus, Iris",
+   "total_tokens": 157
+  },
+  "4-0-0-open": {
+   "completion_tokens": 47,
+   "prompt_tokens": 85,
+   "text": "Lotus, Iris",
+   "total_tokens": 132
+  },
+  "4-0-1-array": {
+   "completion_tokens": 30,
+   "prompt_tokens": 107,
+   "text": "[\"Lotus\", \"Iris\"]",
+   "total_tokens": 137
+  },
+  "4-0-1-joined": {
+   "completion_tokens": 63,
+   "prompt_tokens": 112,
+   "text": "Lotus, Iris",
+   "total_tokens": 175
+  },
+  "4-0-1-open": {
+   "completion_tokens": 42,
+   "prompt_tokens": 92,
+   "text": "Lotus and Iris",
+   "total_tokens": 134
+  },
+  "4-1-0-array": {
+   "completion_tokens": 55,
+   "prompt_tokens": 108,
+   "text": "[\"Lotus, Iris\", \"Rose\"]",
+   "total_tokens": 163
+  },
+  "4-1-0-joined": {
+   "completion_tokens": 100,
+   "prompt_tokens": 113,
+   "text": "Lotus, Iris, Rose",
+   "total_tokens": 213
+  },
+  "4-1-0-open": {
+   "completion_tokens": 42,
+   "prompt_tokens": 93,
+   "text": "\"Lotus, Iris\", \"Rose\"",
+   "total_tokens": 135
+  },
+  "4-1-1-array": {
+   "completion_tokens": 59,
+   "prompt_tokens": 115,
+   "text": "[\"Lotus\", \"Iris\", \"Rose\"]",
+   "total_tokens": 174
+  },
+  "4-1-1-joined": {
+   "completion_tokens": 46,
+   "prompt_tokens": 120,
+   "text": "Lotus, Iris, Rose",
+   "total_tokens": 166
+  },
+  "4-1-1-open": {
+   "completion_tokens": 37,
+   "prompt_tokens": 100,
+   "text": "Lotus, Iris, Rose",
+   "total_tokens": 137
+  },
+  "4-2-0-array": {
+   "completion_tokens": 68,
+   "prompt_tokens": 108,
+   "text": "[\"Lotus\", \"Rose, Iris\"]",
+   "total_tokens": 176
+  },
+  "4-2-0-joined": {
+   "completion_tokens": 65,
+   "prompt_tokens": 113,
+   "text": "Lotus, Rose, Iris",
+   "total_tokens": 178
+  },
+  "4-2-0-open": {
+   "completion_tokens": 47,
+   "prompt_tokens": 93,
+   "text": "Lotus; Rose, Iris",
+   "total_tokens": 140
+  },
+  "4-2-1-array": {
+   "completion_tokens": 55,
+   "prompt_tokens": 109,
+   "text": "[\"Lotus, Rose\", \"Iris\"]",
+   "total_tokens": 164
+  },
+  "4-2-1-joined": {
+   "completion_tokens": 138,
+   "prompt_tokens": 114,
+   "text": "Lotus, Rose, Iris",
+   "total_tokens": 252
+  },
+  "4-2-1-open": {
+   "completion_tokens": 43,
+   "prompt_tokens": 94,
+   "text": "Lotus, Rose; Iris",
+   "total_tokens": 137
+  },
+  "5-0-0-array": {
+   "completion_tokens": 42,
+   "prompt_tokens": 101,
+   "text": "[\"Wren, Heron\"]",
+   "total_tokens": 143
+  },
+  "5-0-0-joined": {
+   "completion_tokens": 62,
+   "prompt_tokens": 106,
+   "text": "Wren, Heron",
+   "total_tokens": 168
+  },
+  "5-0-0-open": {
+   "completion_tokens": 77,
+   "prompt_tokens": 86,
+   "text": "Wren, Heron",
+   "total_tokens": 163
+  },
+  "5-0-1-array": {
+   "completion_tokens": 38,
+   "prompt_tokens": 107,
+   "text": "[\"Wren\", \"Heron\"]",
+   "total_tokens": 145
+  },
+  "5-0-1-joined": {
+   "completion_tokens": 50,
+   "prompt_tokens": 112,
+   "text": "Wren, Heron",
+   "total_tokens": 162
+  },
+  "5-0-1-open": {
+   "completion_tokens": 41,
+   "prompt_tokens": 92,
+   "text": "Wren, Heron",
+   "total_tokens": 133
+  },
+  "5-1-0-array": {
+   "completion_tokens": 64,
+   "prompt_tokens": 110,
+   "text": "[\"Wren, Heron\", \"Finch\"]",
+   "total_tokens": 174
+  },
+  "5-1-0-joined": {
+   "completion_tokens": 116,
+   "prompt_tokens": 115,
+   "text": "Wren, Heron, Finch",
+   "total_tokens": 231
+  },
+  "5-1-0-open": {
+   "completion_tokens": 48,
+   "prompt_tokens": 95,
+   "text": "Wren, Heron; Finch",
+   "total_tokens": 143
+  },
+  "5-1-1-array": {
+   "completion_tokens": 44,
+   "prompt_tokens": 116,
+   "text": "[\"Wren\", \"Heron\", \"Finch\"]",
+   "total_tokens": 160
+  },
+  "5-1-1-joined": {
+   "completion_tokens": 39,
+   "prompt_tokens": 121,
+   "text": "Wren, Heron, Finch",
+   "total_tokens": 160
+  },
+  "5-1-1-open": {
+   "completion_tokens": 52,
+   "prompt_tokens": 101,
+   "text": "Wren, Heron, Finch",
+   "total_tokens": 153
+  },
+  "5-2-0-array": {
+   "completion_tokens": 68,
+   "prompt_tokens": 110,
+   "text": "[\"Wren\", \"Finch, Heron\"]",
+   "total_tokens": 178
+  },
+  "5-2-0-joined": {
+   "completion_tokens": 82,
+   "prompt_tokens": 115,
+   "text": "Wren, Finch, Heron",
+   "total_tokens": 197
+  },
+  "5-2-0-open": {
+   "completion_tokens": 57,
+   "prompt_tokens": 95,
+   "text": "Wren, Finch, Heron",
+   "total_tokens": 152
+  },
+  "5-2-1-array": {
+   "completion_tokens": 60,
+   "prompt_tokens": 109,
+   "text": "[\"Wren, Finch\", \"Heron\"]",
+   "total_tokens": 169
+  },
+  "5-2-1-joined": {
+   "completion_tokens": 103,
+   "prompt_tokens": 114,
+   "text": "Wren, Finch, Heron",
+   "total_tokens": 217
+  },
+  "5-2-1-open": {
+   "completion_tokens": 51,
+   "prompt_tokens": 94,
+   "text": "Wren, Finch; Heron",
+   "total_tokens": 145
+  },
+  "6-0-0-array": {
+   "completion_tokens": 42,
+   "prompt_tokens": 101,
+   "text": "[\"Cello, Viola\"]",
+   "total_tokens": 143
+  },
+  "6-0-0-joined": {
+   "completion_tokens": 75,
+   "prompt_tokens": 106,
+   "text": "Cello, Viola",
+   "total_tokens": 181
+  },
+  "6-0-0-open": {
+   "completion_tokens": 51,
+   "prompt_tokens": 86,
+   "text": "Cello, Viola",
+   "total_tokens": 137
+  },
+  "6-0-1-array": {
+   "completion_tokens": 56,
+   "prompt_tokens": 107,
+   "text": "[\"Cello\", \"Viola\"]",
+   "total_tokens": 163
+  },
+  "6-0-1-joined": {
+   "completion_tokens": 42,
+   "prompt_tokens": 112,
+   "text": "Cello, Viola",
+   "total_tokens": 154
+  },
+  "6-0-1-open": {
+   "completion_tokens": 44,
+   "prompt_tokens": 92,
+   "text": "Cello, Viola",
+   "total_tokens": 136
+  },
+  "6-1-0-array": {
+   "completion_tokens": 35,
+   "prompt_tokens": 110,
+   "text": "[\"Cello, Viola\", \"Flute\"]",
+   "total_tokens": 145
+  },
+  "6-1-0-joined": {
+   "completion_tokens": 142,
+   "prompt_tokens": 115,
+   "text": "Cello, Viola, Flute",
+   "total_tokens": 257
+  },
+  "6-1-0-open": {
+   "completion_tokens": 44,
+   "prompt_tokens": 95,
+   "text": "\"Cello, Viola\" and \"Flute\"",
+   "total_tokens": 139
+  },
+  "6-1-1-array": {
+   "completion_tokens": 40,
+   "prompt_tokens": 116,
+   "text": "[\"Cello\", \"Viola\", \"Flute\"]",
+   "total_tokens": 156
+  },
+  "6-1-1-joined": {
+   "completion_tokens": 46,
+   "prompt_tokens": 121,
+   "text": "Cello, Viola, Flute",
+   "total_tokens": 167
+  },
+  "6-1-1-open": {
+   "completion_tokens": 38,
+   "prompt_tokens": 101,
+   "text": "Cello, Viola, Flute",
+   "total_tokens": 139
+  },
+  "6-2-0-array": {
+   "completion_tokens": 42,
+   "prompt_tokens": 110,
+   "text": "[\"Cello\", \"Flute, Viola\"]",
+   "total_tokens": 152
+  },
+  "6-2-0-joined": {
+   "completion_tokens": 134,
+   "prompt_tokens": 115,
+   "text": "Cello, Flute, Viola",
+   "total_tokens": 249
+  },
+  "6-2-0-open": {
+   "completion_tokens": 79,
+   "prompt_tokens": 95,
+   "text": "Cello, Flute, Viola",
+   "total_tokens": 174
+  },
+  "6-2-1-array": {
+   "completion_tokens": 32,
+   "prompt_tokens": 110,
+   "text": "[\"Cello, Flute\", \"Viola\"]",
+   "total_tokens": 142
+  },
+  "6-2-1-joined": {
+   "completion_tokens": 104,
+   "prompt_tokens": 115,
+   "text": "Cello, Flute, Viola",
+   "total_tokens": 219
+  },
+  "6-2-1-open": {
+   "completion_tokens": 41,
+   "prompt_tokens": 95,
+   "text": "\"Cello, Flute\", \"Viola\"",
+   "total_tokens": 136
+  },
+  "7-0-0-array": {
+   "completion_tokens": 62,
+   "prompt_tokens": 100,
+   "text": "[\"Coral, Reef\"]",
+   "total_tokens": 162
+  },
+  "7-0-0-joined": {
+   "completion_tokens": 87,
+   "prompt_tokens": 105,
+   "text": "Coral, Reef",
+   "total_tokens": 192
+  },
+  "7-0-0-open": {
+   "completion_tokens": 75,
+   "prompt_tokens": 85,
+   "text": "\"Coral, Reef\"",
+   "total_tokens": 160
+  },
+  "7-0-1-array": {
+   "completion_tokens": 56,
+   "prompt_tokens": 107,
+   "text": "[\"Coral\", \"Reef\"]",
+   "total_tokens": 163
+  },
+  "7-0-1-joined": {
+   "completion_tokens": 51,
+   "prompt_tokens": 112,
+   "text": "Coral, Reef",
+   "total_tokens": 163
+  },
+  "7-0-1-open": {
+   "completion_tokens": 54,
+   "prompt_tokens": 92,
+   "text": "Coral, Reef",
+   "total_tokens": 146
+  },
+  "7-1-0-array": {
+   "completion_tokens": 73,
+   "prompt_tokens": 109,
+   "text": "[\"Coral, Reef\", \"Tide\"]",
+   "total_tokens": 182
+  },
+  "7-1-0-joined": {
+   "completion_tokens": 104,
+   "prompt_tokens": 114,
+   "text": "Coral, Reef, Tide",
+   "total_tokens": 218
+  },
+  "7-1-0-open": {
+   "completion_tokens": 60,
+   "prompt_tokens": 94,
+   "text": "\"Coral, Reef\", \"Tide\"",
+   "total_tokens": 154
+  },
+  "7-1-1-array": {
+   "completion_tokens": 40,
+   "prompt_tokens": 116,
+   "text": "[\"Coral\", \"Reef\", \"Tide\"]",
+   "total_tokens": 156
+  },
+  "7-1-1-joined": {
+   "completion_tokens": 45,
+   "prompt_tokens": 121,
+   "text": "Coral, Reef, Tide",
+   "total_tokens": 166
+  },
+  "7-1-1-open": {
+   "completion_tokens": 45,
+   "prompt_tokens": 101,
+   "text": "Coral, Reef, Tide",
+   "total_tokens": 146
+  },
+  "7-2-0-array": {
+   "completion_tokens": 30,
+   "prompt_tokens": 109,
+   "text": "[\"Coral\", \"Tide, Reef\"]",
+   "total_tokens": 139
+  },
+  "7-2-0-joined": {
+   "completion_tokens": 40,
+   "prompt_tokens": 114,
+   "text": "Coral, Tide, Reef",
+   "total_tokens": 154
+  },
+  "7-2-0-open": {
+   "completion_tokens": 46,
+   "prompt_tokens": 94,
+   "text": "\"Coral\" and \"Tide, Reef\"",
+   "total_tokens": 140
+  },
+  "7-2-1-array": {
+   "completion_tokens": 57,
+   "prompt_tokens": 109,
+   "text": "[\"Coral, Tide\", \"Reef\"]",
+   "total_tokens": 166
+  },
+  "7-2-1-joined": {
+   "completion_tokens": 102,
+   "prompt_tokens": 114,
+   "text": "Coral, Tide, Reef",
+   "total_tokens": 216
+  },
+  "7-2-1-open": {
+   "completion_tokens": 40,
+   "prompt_tokens": 94,
+   "text": "Coral, Tide and Reef",
+   "total_tokens": 134
+  }
+ },
+ "stream": false,
+ "temperature": 0
+}

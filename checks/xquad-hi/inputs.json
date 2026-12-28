@@ -1,0 +1,34 @@
+{
+ "author": "SinghRohaan",
+ "url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/5141",
+ "base": {
+  "repo": "EleutherAI/lm-evaluation-harness",
+  "commit": "65a25f43a712bceced763bcb2a1e31e16936253f",
+  "files": {
+   "lm_eval/tasks/xquad/utils.py": "45dcc62037022a55e4d07a582e88d4e6065e9148",
+   "lm_eval/tasks/xquad/xquad_hi.yaml": "8daa5dd81706b0870ddf82555e47f780fc5b45b9",
+   "lm_eval/api/squad_metrics.py": "adee81410ecb6cbc65ecf960f9d8860c62e71e8c",
+   "lm_eval/tasks/mlqa/utils.py": "1a0caa1b51b60a675265d129fba14749e832b22c",
+   "lm_eval/tasks/xquad/xquad_common_yaml": "5234b7a0b60b0d06001c150faa0ea30da2762382"
+  }
+ },
+ "head": {
+  "repo": "SinghRohaan/lm-evaluation-harness",
+  "commit": "28ed2c112c591b74c5068920b1c615fadcf16e50",
+  "files": {
+   "lm_eval/tasks/xquad/utils.py": "9d4f239863626c0f400aa36594937b1272d31ca7",
+   "lm_eval/tasks/xquad/xquad_hi.yaml": "933cd4f2d832003ec380ebabac759558838c581d",
+   "tests/test_xquad_hi_metrics.py": "0bac1d93bf9c9f892c82890926f0579b868140e9",
+   "lm_eval/api/squad_metrics.py": "adee81410ecb6cbc65ecf960f9d8860c62e71e8c",
+   "lm_eval/tasks/mlqa/utils.py": "1a0caa1b51b60a675265d129fba14749e832b22c",
+   "lm_eval/tasks/xquad/xquad_common_yaml": "5234b7a0b60b0d06001c150faa0ea30da2762382"
+  }
+ },
+ "corpus": {
+  "repo": "google-deepmind/xquad",
+  "commit": "7d30520c717524000f0d9d2f9c10a069acd9d285",
+  "path": "xquad.hi.json",
+  "blob": "9b29b724ce7eb07aad18bffb81deccf04960c7cf",
+  "sha256": "df2cce3532b37e9beb8979704b5c9a4bf874358f105395a298b89427b43b9d24"
+ }
+}

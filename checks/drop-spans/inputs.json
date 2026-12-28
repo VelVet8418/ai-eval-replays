@@ -1,0 +1,33 @@
+{
+ "bridgebase": {
+  "repo": "huggingface/lighteval",
+  "commit": "b97a6533bec22c4184b88526366fdf5d73d502c9",
+  "files": {
+   "src/lighteval/tasks/tasks/drop_qa.py": "91a6adff7e46e2a02a8a59a2295a515e082dcc04",
+   "src/lighteval/metrics/metrics.py": "82cfbb706fa6dfc2446e8bc900e29775e7fa592a",
+   "src/lighteval/metrics/harness_compatibility/drop.py": "93ff0028b73c8916e6a51addfc13a0bad01d3a91",
+   "src/lighteval/metrics/metrics_sample.py": "6836fccda788c1a8c8f2350a6d0dcff43bcf9711",
+   "src/lighteval/models/model_output.py": "b10ce7f5666b86111e3eebdd958ce2e48c4ae0f6",
+   "src/lighteval/tasks/requests.py": "35b04f5c9c9737511c167aa063cded18436406e2",
+   "src/lighteval/metrics/utils/metric_utils.py": "ddb757d3f84810979ada3206594eeb3fe9708693",
+   "src/lighteval/utils/utils.py": "3ab5976d83bff4d748e74a55adbc91271ebad1ad",
+   "src/lighteval/tasks/tasks/ifbench/instructions.py": "bfdd100672d3d7d0416606f9ff7346e456a31828"
+  }
+ },
+ "bridgeproposal": {
+  "repo": "Roxen-AS/lighteval",
+  "commit": "ba651250187a9cebcd9db27a0e974ee34e42456f",
+  "files": {
+   "src/lighteval/tasks/tasks/drop_qa.py": "a6d40c03cf8ad379c2c6febd55f4aa23d859505f",
+   "tests/unit/tasks/test_drop_qa.py": "a86b23b41e72880eabd9e16825f05ad7ccc91b26"
+  }
+ },
+ "drophead": {
+  "repo": "Songram-Biswas/lighteval",
+  "commit": "672ebd4967be0f8e9768865e4a3932ed4181cd38",
+  "files": {
+   "src/lighteval/metrics/harness_compatibility/drop.py": "4a40f52a49e0cae42270e02fe2e29fcfb8c8777a",
+   "src/lighteval/tasks/tasks/ifbench/instructions.py": "11eac5a38b415697c42dbe50123d303f82396fc7"
+  }
+ }
+}

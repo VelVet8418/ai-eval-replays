@@ -1,0 +1,1205 @@
+{
+ "base": "2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee",
+ "gates": {
+  "golden": 0,
+  "identifiers": 0,
+  "ruff-scope": 0,
+  "ruff-test": 0,
+  "ruff-undefined": 0
+ },
+ "hosts": {
+  "Linux": {
+   "after": {
+    "tests/test_cli_config_and_base_interfaces.py::test_a_bare_model_name_is_refused_for_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_no_think_content_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_the_reasoning_of_a_thinking_reply_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_failing_pillar_is_recorded_and_the_next_pillar_still_runs": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_judge_cascade_holding_the_model_under_test_is_flagged": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_listening_port_is_busy_and_a_closed_one_is_free": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_run_on_a_tpu_host_checks_its_chips_and_records_its_tpu": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_tool_calling_suite_needs_the_tool_call_parser": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_server_startup_timeout_fails_before_any_server_starts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_from_the_environment_is_an_error": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_is_an_error_and_a_valid_one_is_parsed": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_native_server_that_does_not_start_fails_its_pillars_as_harness_errors": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_plugin_declares_tool_calling_with_an_attribute": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tool_loop_turn_ceiling_is_recorded": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_is_named_by_its_environment_and_its_chips_counted": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_validates_num_gpus_as_its_chips_without_the_gpu_tiers": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_empty_shard_is_an_honest_empty_row": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_explicit_busy_port_is_an_error_and_the_automatic_search_skips_busy_ports": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_invalid_parallel_layout_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_base_sends_the_endpoint_key_on_its_requests": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_concurrency_below_one_is_clamped": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--attempt-count-0---attempt-count]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--batch-sizes-0---batch-sizes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit--3---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit-0---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--sandboxes-0---sandboxes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--temperature--0.5---temperature]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_endpoints_are_normalized_to_one_form": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_eval_names_are_case_insensitive": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_every_run_shaping_suite_knob_is_declared": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gguf_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_golden_and_evals_share_one_native_server_per_model": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_takes_idle_gpus_and_refuses_busy_ones": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_without_nvidia_smi": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_incomplete_or_inconsistent_shards_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_indexed_shards_are_disjoint_and_union_to_the_full_list": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[[1]]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[\\xff]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[null]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[{\"conditions\":]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_still_accepts_shards_without_run_metadata": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merged_shards_equal_the_unsharded_count": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_nodes_can_have_their_own_endpoint_but_not_their_own_settings": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_non_tty_progress_logging_interval_step_and_zero_guards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_only_a_local_run_on_a_tpu_host_records_its_tpu": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_ordinary_replies_have_no_residue": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_owned_serve_arguments_are_refused_from_the_flag_and_the_environment": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_parsers_go_to_the_native_server_and_extras_to_every_server": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_provenance_pinning_needs_a_revision_or_a_checksum": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_eval_suite_stamps_the_cascade_and_flags_a_self_judged_gated_suite": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_shaping_knobs_are_snapshotted_by_class": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_sample_keys_are_the_items_own_ids_else_a_stable_hash": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_serve_args_are_shell_split_and_owned_arguments_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_server_flags_are_refused_with_a_remote_endpoint": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_staging_a_model_that_cannot_be_fetched_fails_without_a_traceback": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_termination_signals_become_system_exit_and_handlers_are_restored": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_central_shard_stamp": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_cli_merge_exits_two_on_a_refusal": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_config_carries_the_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_docs_name_the_new_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_dry_run_prints_the_server_plan_and_validates_the_gpus": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_endpoint_key_prefers_vllm_api_key_and_ignores_placeholders": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_exit_code_ranks_harness_errors_above_model_verdicts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_golden_set_and_quality_need_the_parser_on_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_gpu_process_check_is_scoped_to_the_selected_gpus": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_help_names_no_bare_registry_model_and_no_fixed_soft_token_choices": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_limit_is_drawn_from_the_shard": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_parallel_layout_is_validated": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_residue_rule_runs_on_replies_base_receives": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_sandbox_guard_checks_only_sandbox_concurrency": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_served_model_is_matched_never_taken_blindly": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_uniform_rejection_rule": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_visible_tpu_chips_are_accel_devices_else_numbered_vfio_groups": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_tpu_host_gets_a_longer_startup_timeout_and_any_host_an_override": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_traces_carry_their_global_index_and_key_across_shards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_zero_max_output_tokens_is_refused": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_batch_runs_per_instance_logger_names_are_read": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_long_command_with_a_heredoc_is_an_ordinary_long_command": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_is_handed_to_the_suites_worker_thread_and_the_run_record_ends": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_stops_a_batch_running_in_a_worker_thread": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_stall_ends_the_rollout_as_a_named_harness_error": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_an_instance_that_already_ended_is_never_flagged": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_halt_waits_for_a_check_in_progress": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_no_tab_starts_after_a_signal": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_signal_delivered_to_non_main_thread_wakes_run_with_timeout": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_heredoc_rule_is_retired": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_inflight_command_is_the_last_input_without_output": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_suite_a_signal_cut_short_gets_a_failed_record": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_tab_records_the_task_runtime": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_failed_tab_keeps_the_others": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[infra]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[stop]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_as_soon_as_the_first_tab_starts_still_names_every_tab": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_during_worker_start_still_joins_the_spawned_worker": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_in_the_suite_thread_while_a_tab_scores_names_the_completed_and_halted_tabs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_reaches_every_running_tab": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_while_the_tabs_score_still_stops_the_suite": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_lanes_put_the_python_tabs_together_and_every_other_tab_alone": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_tab_stop_record_lists_every_tab_once_in_schedule_order": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_budget_is_dealt_over_the_lanes_and_never_exceeded": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_combined_result_is_the_serial_runs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_lanes_overlap_and_the_python_tabs_do_not": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_smoke_run_shape_runs_four_lanes_at_once_one_worker_each": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_thread_cap_shares_the_box_over_every_lane_as_the_serial_run_did": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_batch_with_no_progress_is_stopped": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[None]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale0]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale1]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale2]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale3]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[text]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_finished_batch_removes_the_task_containers_swe_agent_left": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_hung_batch_ends_in_bounded_time_as_a_named_harness_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_sigterm_to_a_gbench_run_removes_the_batch_containers": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_is_counted_as_agent_stalled_in_the_tab": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_loses_its_task_container_and_is_named": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_table_script_that_printed_nothing_is_a_named_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_read_sweagent_run_names_a_stalled_rollout_whatever_swe_agent_recorded": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_swe_lancer_runs_past_the_cache_file_an_older_gbench_wrote": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_batch_container_gets_an_init_and_the_task_containers_a_label": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_docs_describe_the_limits_the_watchdog_and_the_cleanup": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_task_container_names_follow_swe_rex": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_upstream_limits_and_the_watchdog_bounds_are_the_forks": "passed"
+   },
+   "before": {
+    "tests/test_cli_config_and_base_interfaces.py::test_a_bare_model_name_is_refused_for_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_no_think_content_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_the_reasoning_of_a_thinking_reply_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_failing_pillar_is_recorded_and_the_next_pillar_still_runs": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_judge_cascade_holding_the_model_under_test_is_flagged": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_listening_port_is_busy_and_a_closed_one_is_free": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_run_on_a_tpu_host_checks_its_chips_and_records_its_tpu": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_tool_calling_suite_needs_the_tool_call_parser": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_server_startup_timeout_fails_before_any_server_starts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_from_the_environment_is_an_error": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_is_an_error_and_a_valid_one_is_parsed": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_native_server_that_does_not_start_fails_its_pillars_as_harness_errors": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_plugin_declares_tool_calling_with_an_attribute": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tool_loop_turn_ceiling_is_recorded": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_is_named_by_its_environment_and_its_chips_counted": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_validates_num_gpus_as_its_chips_without_the_gpu_tiers": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_empty_shard_is_an_honest_empty_row": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_explicit_busy_port_is_an_error_and_the_automatic_search_skips_busy_ports": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_invalid_parallel_layout_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_base_sends_the_endpoint_key_on_its_requests": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_concurrency_below_one_is_clamped": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--attempt-count-0---attempt-count]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--batch-sizes-0---batch-sizes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit--3---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit-0---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--sandboxes-0---sandboxes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--temperature--0.5---temperature]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_endpoints_are_normalized_to_one_form": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_eval_names_are_case_insensitive": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_every_run_shaping_suite_knob_is_declared": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gguf_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_golden_and_evals_share_one_native_server_per_model": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_takes_idle_gpus_and_refuses_busy_ones": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_without_nvidia_smi": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_incomplete_or_inconsistent_shards_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_indexed_shards_are_disjoint_and_union_to_the_full_list": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[[1]]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[\\xff]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[null]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[{\"conditions\":]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_still_accepts_shards_without_run_metadata": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merged_shards_equal_the_unsharded_count": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_nodes_can_have_their_own_endpoint_but_not_their_own_settings": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_non_tty_progress_logging_interval_step_and_zero_guards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_only_a_local_run_on_a_tpu_host_records_its_tpu": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_ordinary_replies_have_no_residue": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_owned_serve_arguments_are_refused_from_the_flag_and_the_environment": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_parsers_go_to_the_native_server_and_extras_to_every_server": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_provenance_pinning_needs_a_revision_or_a_checksum": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_eval_suite_stamps_the_cascade_and_flags_a_self_judged_gated_suite": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_shaping_knobs_are_snapshotted_by_class": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_sample_keys_are_the_items_own_ids_else_a_stable_hash": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_serve_args_are_shell_split_and_owned_arguments_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_server_flags_are_refused_with_a_remote_endpoint": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_staging_a_model_that_cannot_be_fetched_fails_without_a_traceback": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_termination_signals_become_system_exit_and_handlers_are_restored": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_central_shard_stamp": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_cli_merge_exits_two_on_a_refusal": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_config_carries_the_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_docs_name_the_new_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_dry_run_prints_the_server_plan_and_validates_the_gpus": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_endpoint_key_prefers_vllm_api_key_and_ignores_placeholders": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_exit_code_ranks_harness_errors_above_model_verdicts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_golden_set_and_quality_need_the_parser_on_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_gpu_process_check_is_scoped_to_the_selected_gpus": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_help_names_no_bare_registry_model_and_no_fixed_soft_token_choices": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_limit_is_drawn_from_the_shard": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_parallel_layout_is_validated": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_residue_rule_runs_on_replies_base_receives": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_sandbox_guard_checks_only_sandbox_concurrency": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_served_model_is_matched_never_taken_blindly": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_uniform_rejection_rule": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_visible_tpu_chips_are_accel_devices_else_numbered_vfio_groups": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_tpu_host_gets_a_longer_startup_timeout_and_any_host_an_override": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_traces_carry_their_global_index_and_key_across_shards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_zero_max_output_tokens_is_refused": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_batch_runs_per_instance_logger_names_are_read": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_long_command_with_a_heredoc_is_an_ordinary_long_command": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_is_handed_to_the_suites_worker_thread_and_the_run_record_ends": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_stops_a_batch_running_in_a_worker_thread": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_stall_ends_the_rollout_as_a_named_harness_error": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_an_instance_that_already_ended_is_never_flagged": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_halt_waits_for_a_check_in_progress": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_no_tab_starts_after_a_signal": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_signal_delivered_to_non_main_thread_wakes_run_with_timeout": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_heredoc_rule_is_retired": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_inflight_command_is_the_last_input_without_output": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_suite_a_signal_cut_short_gets_a_failed_record": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_tab_records_the_task_runtime": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_failed_tab_keeps_the_others": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[infra]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[stop]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_as_soon_as_the_first_tab_starts_still_names_every_tab": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_during_worker_start_still_joins_the_spawned_worker": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_in_the_suite_thread_while_a_tab_scores_names_the_completed_and_halted_tabs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_reaches_every_running_tab": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_while_the_tabs_score_still_stops_the_suite": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_lanes_put_the_python_tabs_together_and_every_other_tab_alone": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_tab_stop_record_lists_every_tab_once_in_schedule_order": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_budget_is_dealt_over_the_lanes_and_never_exceeded": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_combined_result_is_the_serial_runs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_lanes_overlap_and_the_python_tabs_do_not": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_smoke_run_shape_runs_four_lanes_at_once_one_worker_each": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_thread_cap_shares_the_box_over_every_lane_as_the_serial_run_did": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_batch_with_no_progress_is_stopped": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[None]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale0]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale1]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale2]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale3]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[text]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_finished_batch_removes_the_task_containers_swe_agent_left": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_hung_batch_ends_in_bounded_time_as_a_named_harness_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_sigterm_to_a_gbench_run_removes_the_batch_containers": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_is_counted_as_agent_stalled_in_the_tab": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_loses_its_task_container_and_is_named": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_table_script_that_printed_nothing_is_a_named_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_read_sweagent_run_names_a_stalled_rollout_whatever_swe_agent_recorded": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_swe_lancer_runs_past_the_cache_file_an_older_gbench_wrote": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_batch_container_gets_an_init_and_the_task_containers_a_label": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_docs_describe_the_limits_the_watchdog_and_the_cleanup": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_task_container_names_follow_swe_rex": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_upstream_limits_and_the_watchdog_bounds_are_the_forks": "passed"
+   },
+   "original_isolated_exits": null,
+   "policy": {
+    "tests/test_dependency_policy.py::test_dependabot_config_sets_cooldowns_and_covers_repo_ecosystems": "passed",
+    "tests/test_dependency_policy.py::test_eval_extras_do_not_pull_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_every_host_side_import_is_declared_or_explained": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_action_is_pinned_to_a_commit": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_hardens_checkouts_timeouts_and_concurrency": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_scopes_its_token_to_reading_the_repository": "passed",
+    "tests/test_dependency_policy.py::test_host_code_creates_no_virtualenv_and_never_uv_runs": "passed",
+    "tests/test_dependency_policy.py::test_host_code_pulls_no_registry_image_of_its_own_tooling": "passed",
+    "tests/test_dependency_policy.py::test_local_extra_does_not_install_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_no_doc_asks_for_a_separate_virtualenv": "passed",
+    "tests/test_dependency_policy.py::test_one_resolve_holds_every_extra_the_unit_tests_install": "passed",
+    "tests/test_dependency_policy.py::test_require_vllm_message_points_to_provisioning_not_the_local_extra": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[CONTRIBUTING.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[tests/README.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_explained_list_has_no_stale_entry": "passed",
+    "tests/test_dependency_policy.py::test_the_harnesses_that_run_in_images_are_not_declared_for_the_host": "passed",
+    "tests/test_dependency_policy.py::test_the_python_legs_match_requires_python_and_the_classifiers": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[2025.12.17.1-True]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[None-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[pinned-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_workflow_installs_the_extras_it_gates_on_in_one_step": "passed",
+    "tests/test_dependency_policy.py::test_uv_lock_records_exactly_what_pyproject_declares": "passed",
+    "tests/test_markdown_links.py::test_every_documented_eval_command_passes_max_output_tokens": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[7. Packaging / operational (parked)-7-packaging--operational-parked]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Container mode (Docker): client-only CLI image-container-mode-docker-client-only-cli-image]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Notes / caveats-notes--caveats]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[`facts_grounding`: FACTS Grounding-facts_grounding-facts-grounding]": "passed",
+    "tests/test_markdown_links.py::test_markdown_internal_links_and_anchors_resolve": "passed",
+    "tests/test_markdown_links.py::test_strip_fences_and_link_regex_edges": "passed"
+   },
+   "rounds": [
+    [
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ]
+    ],
+    [
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ]
+    ],
+    [
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ]
+    ],
+    [
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ]
+    ],
+    [
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ]
+    ],
+    [
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ]
+    ],
+    [
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ]
+    ],
+    [
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ]
+    ],
+    [
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ]
+    ],
+    [
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ]
+    ]
+   ],
+   "versions": {
+    "pytest": "8.4.2",
+    "pytest_asyncio": "1.4.0",
+    "python": "3.12.4"
+   }
+  },
+  "Windows": {
+   "after": {
+    "tests/test_cli_config_and_base_interfaces.py::test_a_bare_model_name_is_refused_for_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_no_think_content_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_the_reasoning_of_a_thinking_reply_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_failing_pillar_is_recorded_and_the_next_pillar_still_runs": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_judge_cascade_holding_the_model_under_test_is_flagged": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_listening_port_is_busy_and_a_closed_one_is_free": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_run_on_a_tpu_host_checks_its_chips_and_records_its_tpu": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_tool_calling_suite_needs_the_tool_call_parser": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_server_startup_timeout_fails_before_any_server_starts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_from_the_environment_is_an_error": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_is_an_error_and_a_valid_one_is_parsed": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_native_server_that_does_not_start_fails_its_pillars_as_harness_errors": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_plugin_declares_tool_calling_with_an_attribute": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tool_loop_turn_ceiling_is_recorded": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_is_named_by_its_environment_and_its_chips_counted": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_validates_num_gpus_as_its_chips_without_the_gpu_tiers": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_empty_shard_is_an_honest_empty_row": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_explicit_busy_port_is_an_error_and_the_automatic_search_skips_busy_ports": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_invalid_parallel_layout_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_base_sends_the_endpoint_key_on_its_requests": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_concurrency_below_one_is_clamped": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--attempt-count-0---attempt-count]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--batch-sizes-0---batch-sizes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit--3---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit-0---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--sandboxes-0---sandboxes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--temperature--0.5---temperature]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_endpoints_are_normalized_to_one_form": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_eval_names_are_case_insensitive": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_every_run_shaping_suite_knob_is_declared": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gguf_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_golden_and_evals_share_one_native_server_per_model": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_takes_idle_gpus_and_refuses_busy_ones": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_without_nvidia_smi": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_incomplete_or_inconsistent_shards_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_indexed_shards_are_disjoint_and_union_to_the_full_list": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[[1]]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[\\xff]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[null]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[{\"conditions\":]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_still_accepts_shards_without_run_metadata": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merged_shards_equal_the_unsharded_count": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_nodes_can_have_their_own_endpoint_but_not_their_own_settings": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_non_tty_progress_logging_interval_step_and_zero_guards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_only_a_local_run_on_a_tpu_host_records_its_tpu": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_ordinary_replies_have_no_residue": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_owned_serve_arguments_are_refused_from_the_flag_and_the_environment": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_parsers_go_to_the_native_server_and_extras_to_every_server": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_provenance_pinning_needs_a_revision_or_a_checksum": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_eval_suite_stamps_the_cascade_and_flags_a_self_judged_gated_suite": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_shaping_knobs_are_snapshotted_by_class": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_sample_keys_are_the_items_own_ids_else_a_stable_hash": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_serve_args_are_shell_split_and_owned_arguments_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_server_flags_are_refused_with_a_remote_endpoint": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_staging_a_model_that_cannot_be_fetched_fails_without_a_traceback": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_termination_signals_become_system_exit_and_handlers_are_restored": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_central_shard_stamp": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_cli_merge_exits_two_on_a_refusal": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_config_carries_the_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_docs_name_the_new_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_dry_run_prints_the_server_plan_and_validates_the_gpus": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_endpoint_key_prefers_vllm_api_key_and_ignores_placeholders": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_exit_code_ranks_harness_errors_above_model_verdicts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_golden_set_and_quality_need_the_parser_on_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_gpu_process_check_is_scoped_to_the_selected_gpus": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_help_names_no_bare_registry_model_and_no_fixed_soft_token_choices": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_limit_is_drawn_from_the_shard": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_parallel_layout_is_validated": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_residue_rule_runs_on_replies_base_receives": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_sandbox_guard_checks_only_sandbox_concurrency": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_served_model_is_matched_never_taken_blindly": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_uniform_rejection_rule": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_visible_tpu_chips_are_accel_devices_else_numbered_vfio_groups": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_tpu_host_gets_a_longer_startup_timeout_and_any_host_an_override": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_traces_carry_their_global_index_and_key_across_shards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_zero_max_output_tokens_is_refused": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_batch_runs_per_instance_logger_names_are_read": "failed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_long_command_with_a_heredoc_is_an_ordinary_long_command": "failed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_is_handed_to_the_suites_worker_thread_and_the_run_record_ends": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_stops_a_batch_running_in_a_worker_thread": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_stall_ends_the_rollout_as_a_named_harness_error": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_an_instance_that_already_ended_is_never_flagged": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_halt_waits_for_a_check_in_progress": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_no_tab_starts_after_a_signal": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_signal_delivered_to_non_main_thread_wakes_run_with_timeout": "skipped",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_heredoc_rule_is_retired": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_inflight_command_is_the_last_input_without_output": "failed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_suite_a_signal_cut_short_gets_a_failed_record": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_tab_records_the_task_runtime": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_failed_tab_keeps_the_others": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[infra]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[stop]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_as_soon_as_the_first_tab_starts_still_names_every_tab": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_during_worker_start_still_joins_the_spawned_worker": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_in_the_suite_thread_while_a_tab_scores_names_the_completed_and_halted_tabs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_reaches_every_running_tab": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_while_the_tabs_score_still_stops_the_suite": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_lanes_put_the_python_tabs_together_and_every_other_tab_alone": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_tab_stop_record_lists_every_tab_once_in_schedule_order": "failed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_budget_is_dealt_over_the_lanes_and_never_exceeded": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_combined_result_is_the_serial_runs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_lanes_overlap_and_the_python_tabs_do_not": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_smoke_run_shape_runs_four_lanes_at_once_one_worker_each": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_thread_cap_shares_the_box_over_every_lane_as_the_serial_run_did": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_batch_with_no_progress_is_stopped": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[None]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale0]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale1]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale2]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale3]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[text]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_finished_batch_removes_the_task_containers_swe_agent_left": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_hung_batch_ends_in_bounded_time_as_a_named_harness_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_sigterm_to_a_gbench_run_removes_the_batch_containers": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_is_counted_as_agent_stalled_in_the_tab": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_loses_its_task_container_and_is_named": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_table_script_that_printed_nothing_is_a_named_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_read_sweagent_run_names_a_stalled_rollout_whatever_swe_agent_recorded": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_swe_lancer_runs_past_the_cache_file_an_older_gbench_wrote": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_batch_container_gets_an_init_and_the_task_containers_a_label": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_docs_describe_the_limits_the_watchdog_and_the_cleanup": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_task_container_names_follow_swe_rex": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_upstream_limits_and_the_watchdog_bounds_are_the_forks": "passed"
+   },
+   "before": {
+    "tests/test_cli_config_and_base_interfaces.py::test_a_bare_model_name_is_refused_for_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_no_think_content_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_call_deleted_after_the_reasoning_of_a_thinking_reply_is_recovered": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_failing_pillar_is_recorded_and_the_next_pillar_still_runs": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_judge_cascade_holding_the_model_under_test_is_flagged": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_listening_port_is_busy_and_a_closed_one_is_free": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_run_on_a_tpu_host_checks_its_chips_and_records_its_tpu": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_local_tool_calling_suite_needs_the_tool_call_parser": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_server_startup_timeout_fails_before_any_server_starts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_from_the_environment_is_an_error": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_malformed_shard_is_an_error_and_a_valid_one_is_parsed": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_native_server_that_does_not_start_fails_its_pillars_as_harness_errors": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_plugin_declares_tool_calling_with_an_attribute": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tool_loop_turn_ceiling_is_recorded": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_is_named_by_its_environment_and_its_chips_counted": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_a_tpu_host_validates_num_gpus_as_its_chips_without_the_gpu_tiers": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_empty_shard_is_an_honest_empty_row": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_explicit_busy_port_is_an_error_and_the_automatic_search_skips_busy_ports": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_an_invalid_parallel_layout_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_base_sends_the_endpoint_key_on_its_requests": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_concurrency_below_one_is_clamped": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--attempt-count-0---attempt-count]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--batch-sizes-0---batch-sizes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit--3---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--eval-limit-0---eval-limit]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--sandboxes-0---sandboxes]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_counts_below_one_and_negative_temperatures_are_refused[--temperature--0.5---temperature]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_endpoints_are_normalized_to_one_form": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_eval_names_are_case_insensitive": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_every_run_shaping_suite_knob_is_declared": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gguf_is_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_golden_and_evals_share_one_native_server_per_model": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_takes_idle_gpus_and_refuses_busy_ones": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_gpu_selection_without_nvidia_smi": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_incomplete_or_inconsistent_shards_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_indexed_shards_are_disjoint_and_union_to_the_full_list": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[[1]]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[\\xff]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[null]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_refuses_invalid_run_metadata[{\"conditions\":]": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merge_still_accepts_shards_without_run_metadata": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_merged_shards_equal_the_unsharded_count": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_nodes_can_have_their_own_endpoint_but_not_their_own_settings": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_non_tty_progress_logging_interval_step_and_zero_guards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_only_a_local_run_on_a_tpu_host_records_its_tpu": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_ordinary_replies_have_no_residue": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_owned_serve_arguments_are_refused_from_the_flag_and_the_environment": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_parsers_go_to_the_native_server_and_extras_to_every_server": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_provenance_pinning_needs_a_revision_or_a_checksum": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_eval_suite_stamps_the_cascade_and_flags_a_self_judged_gated_suite": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_run_shaping_knobs_are_snapshotted_by_class": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_sample_keys_are_the_items_own_ids_else_a_stable_hash": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_serve_args_are_shell_split_and_owned_arguments_are_refused": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_server_flags_are_refused_with_a_remote_endpoint": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_staging_a_model_that_cannot_be_fetched_fails_without_a_traceback": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_central_shard_stamp": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_cli_merge_exits_two_on_a_refusal": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_config_carries_the_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_docs_name_the_new_interfaces": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_dry_run_prints_the_server_plan_and_validates_the_gpus": "failed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_endpoint_key_prefers_vllm_api_key_and_ignores_placeholders": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_exit_code_ranks_harness_errors_above_model_verdicts": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_golden_set_and_quality_need_the_parser_on_a_local_run": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_gpu_process_check_is_scoped_to_the_selected_gpus": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_help_names_no_bare_registry_model_and_no_fixed_soft_token_choices": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_limit_is_drawn_from_the_shard": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_parallel_layout_is_validated": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_residue_rule_runs_on_replies_base_receives": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_sandbox_guard_checks_only_sandbox_concurrency": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_served_model_is_matched_never_taken_blindly": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_uniform_rejection_rule": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_the_visible_tpu_chips_are_accel_devices_else_numbered_vfio_groups": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_tpu_host_gets_a_longer_startup_timeout_and_any_host_an_override": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_traces_carry_their_global_index_and_key_across_shards": "passed",
+    "tests/test_cli_config_and_base_interfaces.py::test_zero_max_output_tokens_is_refused": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_batch_runs_per_instance_logger_names_are_read": "failed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_long_command_with_a_heredoc_is_an_ordinary_long_command": "failed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_stops_a_batch_running_in_a_worker_thread": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_stall_ends_the_rollout_as_a_named_harness_error": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_an_instance_that_already_ended_is_never_flagged": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_halt_waits_for_a_check_in_progress": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_no_tab_starts_after_a_signal": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_signal_delivered_to_non_main_thread_wakes_run_with_timeout": "skipped",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_heredoc_rule_is_retired": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_inflight_command_is_the_last_input_without_output": "failed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_suite_a_signal_cut_short_gets_a_failed_record": "passed",
+    "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_the_tab_records_the_task_runtime": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_failed_tab_keeps_the_others": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[infra]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_missing_prerequisite_or_a_stop_waits_for_the_running_tabs_and_starts_no_more[stop]": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_during_worker_start_still_joins_the_spawned_worker": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_lanes_put_the_python_tabs_together_and_every_other_tab_alone": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_tab_stop_record_lists_every_tab_once_in_schedule_order": "failed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_budget_is_dealt_over_the_lanes_and_never_exceeded": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_combined_result_is_the_serial_runs": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_lanes_overlap_and_the_python_tabs_do_not": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_smoke_run_shape_runs_four_lanes_at_once_one_worker_each": "passed",
+    "tests/test_swe_bench_live_parallel_tabs.py::test_the_thread_cap_shares_the_box_over_every_lane_as_the_serial_run_did": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_batch_with_no_progress_is_stopped": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[None]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale0]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale1]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale2]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[stale3]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_cache_file_of_another_shape_is_read_again_and_replaced[text]": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_finished_batch_removes_the_task_containers_swe_agent_left": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_hung_batch_ends_in_bounded_time_as_a_named_harness_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_is_counted_as_agent_stalled_in_the_tab": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_stalled_rollout_loses_its_task_container_and_is_named": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_table_script_that_printed_nothing_is_a_named_error": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_read_sweagent_run_names_a_stalled_rollout_whatever_swe_agent_recorded": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_swe_lancer_runs_past_the_cache_file_an_older_gbench_wrote": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_batch_container_gets_an_init_and_the_task_containers_a_label": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_docs_describe_the_limits_the_watchdog_and_the_cleanup": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_task_container_names_follow_swe_rex": "passed",
+    "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_the_upstream_limits_and_the_watchdog_bounds_are_the_forks": "passed"
+   },
+   "original_isolated_exits": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+   ],
+   "policy": {
+    "tests/test_dependency_policy.py::test_dependabot_config_sets_cooldowns_and_covers_repo_ecosystems": "passed",
+    "tests/test_dependency_policy.py::test_eval_extras_do_not_pull_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_every_host_side_import_is_declared_or_explained": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_action_is_pinned_to_a_commit": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_hardens_checkouts_timeouts_and_concurrency": "passed",
+    "tests/test_dependency_policy.py::test_every_workflow_scopes_its_token_to_reading_the_repository": "passed",
+    "tests/test_dependency_policy.py::test_host_code_creates_no_virtualenv_and_never_uv_runs": "passed",
+    "tests/test_dependency_policy.py::test_host_code_pulls_no_registry_image_of_its_own_tooling": "passed",
+    "tests/test_dependency_policy.py::test_local_extra_does_not_install_the_serving_stack": "passed",
+    "tests/test_dependency_policy.py::test_no_doc_asks_for_a_separate_virtualenv": "passed",
+    "tests/test_dependency_policy.py::test_one_resolve_holds_every_extra_the_unit_tests_install": "passed",
+    "tests/test_dependency_policy.py::test_require_vllm_message_points_to_provisioning_not_the_local_extra": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[CONTRIBUTING.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_contributor_docs_give_the_workflows_install[tests/README.md]": "passed",
+    "tests/test_dependency_policy.py::test_the_explained_list_has_no_stale_entry": "passed",
+    "tests/test_dependency_policy.py::test_the_harnesses_that_run_in_images_are_not_declared_for_the_host": "passed",
+    "tests/test_dependency_policy.py::test_the_python_legs_match_requires_python_and_the_classifiers": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[2025.12.17.1-True]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[None-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_session_summary_names_a_bfcl_eval_release_other_than_the_pin[pinned-False]": "passed",
+    "tests/test_dependency_policy.py::test_the_workflow_installs_the_extras_it_gates_on_in_one_step": "passed",
+    "tests/test_dependency_policy.py::test_uv_lock_records_exactly_what_pyproject_declares": "passed",
+    "tests/test_markdown_links.py::test_every_documented_eval_command_passes_max_output_tokens": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[7. Packaging / operational (parked)-7-packaging--operational-parked]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Container mode (Docker): client-only CLI image-container-mode-docker-client-only-cli-image]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[Notes / caveats-notes--caveats]": "passed",
+    "tests/test_markdown_links.py::test_github_anchor_matches_common_headings[`facts_grounding`: FACTS Grounding-facts_grounding-facts-grounding]": "passed",
+    "tests/test_markdown_links.py::test_markdown_internal_links_and_anchors_resolve": "passed",
+    "tests/test_markdown_links.py::test_strip_fences_and_link_regex_edges": "passed"
+   },
+   "rounds": [
+    [
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ]
+    ],
+    [
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ]
+    ],
+    [
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ]
+    ],
+    [
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ]
+    ],
+    [
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ]
+    ],
+    [
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ]
+    ],
+    [
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ]
+    ],
+    [
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ]
+    ],
+    [
+     [
+      1,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ]
+    ],
+    [
+     [
+      1,
+      "passed"
+     ],
+     [
+      0,
+      "passed"
+     ],
+     [
+      6,
+      "passed"
+     ],
+     [
+      5,
+      "passed"
+     ],
+     [
+      4,
+      "passed"
+     ],
+     [
+      3,
+      "passed"
+     ],
+     [
+      2,
+      "passed"
+     ]
+    ]
+   ],
+   "versions": {
+    "pytest": "9.2.0",
+    "pytest_asyncio": "1.5.0",
+    "python": "3.12.4"
+   }
+  }
+ },
+ "sha256": "fc8098e5b194bdc5e997db03f680f398fc83da20283057bd106fe13f561ac7f8",
+ "targets": [
+  "tests/test_cli_config_and_base_interfaces.py::test_termination_signals_become_system_exit_and_handlers_are_restored",
+  "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py::test_a_signal_is_handed_to_the_suites_worker_thread_and_the_run_record_ends",
+  "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_reaches_every_running_tab",
+  "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_under_suite_timeout_while_the_tabs_score_still_stops_the_suite",
+  "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_in_the_suite_thread_while_a_tab_scores_names_the_completed_and_halted_tabs",
+  "tests/test_swe_bench_live_parallel_tabs.py::test_a_signal_as_soon_as_the_first_tab_starts_still_names_every_tab",
+  "tests/test_swe_lancer_cache_and_sweagent_watchdog.py::test_a_sigterm_to_a_gbench_run_removes_the_batch_containers"
+ ]
+}

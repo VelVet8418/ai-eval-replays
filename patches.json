@@ -386,5 +386,107 @@
    "tests/test_gemini_thinking_allowance_merge.py",
    "tests/test_mcp_bench_toolbench_credentials_and_judge.py"
   ]
+ },
+ "gbench/v080/missing-traces.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "2a3519e50b87bd4672a82cb91a6061949520ea55",
+  "sha256": "e62c1899c74a92c4fef45833f722ed1d8deed9b33029273f383cd04f2907b076",
+  "before": [
+   {
+    "path": "docs/distributed-gbench.md",
+    "blob": "64ff95939f9d10bcf71f0e798a4f67a4aca3407f",
+    "length": 18494
+   },
+   {
+    "path": "gbench/merge.py",
+    "blob": "308d1e72be224be594162798f9f1ea98ec59c42e",
+    "length": 53176
+   },
+   {
+    "path": "tests/test_run_directories_merge_and_license_headers.py",
+    "blob": "7ddc635201fa351a385d95be5a6b9f7fb6d546ba",
+    "length": 30080
+   }
+  ],
+  "paths": [
+   "docs/distributed-gbench.md",
+   "gbench/merge.py",
+   "tests/test_run_directories_merge_and_license_headers.py"
+  ]
+ },
+ "gbench/v080/mount-paths.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "2a3519e50b87bd4672a82cb91a6061949520ea55",
+  "sha256": "45eb9382984f5417dc5df1b55ea803e4553fc8bd0a857d65f39e7e01ab651189",
+  "before": [
+   {
+    "path": "tests/test_shard_native_suites.py",
+    "blob": "600e464ecac43e6f803ed3ab1bede5d3b7b80bae",
+    "length": 32076
+   }
+  ],
+  "paths": [
+   "tests/test_shard_native_suites.py"
+  ]
+ },
+ "gbench/v080/source-index.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "2a3519e50b87bd4672a82cb91a6061949520ea55",
+  "sha256": "999f7b11cc1575e3519d97c319bc3e16e9504bb8b35b619675aa48b2f9c2cdef",
+  "before": [
+   {
+    "path": "docs/distributed-gbench.md",
+    "blob": "64ff95939f9d10bcf71f0e798a4f67a4aca3407f",
+    "length": 18494
+   },
+   {
+    "path": "gbench/merge.py",
+    "blob": "308d1e72be224be594162798f9f1ea98ec59c42e",
+    "length": 53176
+   },
+   {
+    "path": "tests/test_run_directories_merge_and_license_headers.py",
+    "blob": "7ddc635201fa351a385d95be5a6b9f7fb6d546ba",
+    "length": 30080
+   }
+  ],
+  "paths": [
+   "docs/distributed-gbench.md",
+   "gbench/merge.py",
+   "tests/test_run_directories_merge_and_license_headers.py"
+  ]
+ },
+ "gbench/signals/sigterm-handling.patch": {
+  "repo": "google-deepmind/gbench",
+  "base": "2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee",
+  "sha256": "fc8098e5b194bdc5e997db03f680f398fc83da20283057bd106fe13f561ac7f8",
+  "before": [
+   {
+    "path": "tests/test_cli_config_and_base_interfaces.py",
+    "blob": "2af95c69a13d2869e60b42d7cb1f4ae804c1d2a6",
+    "length": 61899
+   },
+   {
+    "path": "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py",
+    "blob": "fc2521fc3dffe822c262272cf351e9fe54b140ca",
+    "length": 20369
+   },
+   {
+    "path": "tests/test_swe_bench_live_parallel_tabs.py",
+    "blob": "6b3efd84b1bd3b1439717f3e75edb6dc87918b01",
+    "length": 26408
+   },
+   {
+    "path": "tests/test_swe_lancer_cache_and_sweagent_watchdog.py",
+    "blob": "8681a39f451b03289988118ce5023f71b52157ca",
+    "length": 25046
+   }
+  ],
+  "paths": [
+   "tests/test_cli_config_and_base_interfaces.py",
+   "tests/test_swe_bench_live_heredoc_hang_and_signal_stop.py",
+   "tests/test_swe_bench_live_parallel_tabs.py",
+   "tests/test_swe_lancer_cache_and_sweagent_watchdog.py"
+  ]
  }
 }

@@ -1,0 +1,126 @@
+{
+ "Windows": {
+  "author_tests": {
+   "base": {
+    "cases": {
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[-1,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,000,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1\\\\,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1{,}029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[</think>1,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1, 29-expected2]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1,029 candidates, final answer: 29-expected0]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[29, done-expected1]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[</think>-029-expected3]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[\\\\boxed{1,029}-expected4]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_tail_window_does_not_split_a_grouped_integer": "failed"
+    },
+    "exit": 1,
+    "pytest": "9.2.0",
+    "python": "3.12.4"
+   },
+   "control": {
+    "cases": {
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[-1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,000,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1\\\\,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1{,}029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[</think>1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1, 29-expected2]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1,029 candidates, final answer: 29-expected0]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[29, done-expected1]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[</think>-029-expected3]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[\\\\boxed{1,029}-expected4]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_tail_window_does_not_split_a_grouped_integer": "passed"
+    },
+    "exit": 0,
+    "pytest": "9.2.0",
+    "python": "3.12.4"
+   },
+   "proposal": {
+    "cases": {
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[-1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,000,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1\\\\,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1{,}029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[</think>1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1, 29-expected2]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1,029 candidates, final answer: 29-expected0]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[29, done-expected1]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[</think>-029-expected3]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[\\\\boxed{1,029}-expected4]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_tail_window_does_not_split_a_grouped_integer": "passed"
+    },
+    "exit": 0,
+    "pytest": "9.2.0",
+    "python": "3.12.4"
+   }
+  },
+  "sha256": "cb4f2147a199a6b1be5e99b5895116f07160921be2b6aed0c70646e83fba1ab6"
+ },
+ "Linux": {
+  "author_tests": {
+   "base": {
+    "cases": {
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[-1,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,000,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1\\\\,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1{,}029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[</think>1,029]": "failed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1, 29-expected2]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1,029 candidates, final answer: 29-expected0]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[29, done-expected1]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[</think>-029-expected3]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[\\\\boxed{1,029}-expected4]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_tail_window_does_not_split_a_grouped_integer": "failed"
+    },
+    "exit": 1,
+    "pytest": "9.1.1",
+    "python": "3.12.4"
+   },
+   "control": {
+    "cases": {
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[-1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,000,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1\\\\,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1{,}029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[</think>1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1, 29-expected2]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1,029 candidates, final answer: 29-expected0]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[29, done-expected1]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[</think>-029-expected3]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[\\\\boxed{1,029}-expected4]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_tail_window_does_not_split_a_grouped_integer": "passed"
+    },
+    "exit": 0,
+    "pytest": "9.1.1",
+    "python": "3.12.4"
+   },
+   "proposal": {
+    "cases": {
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[-1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,000,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1\\\\,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[1{,}029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouped_integer_is_not_a_tail_answer[</think>1,029]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1, 29-expected2]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[1,029 candidates, final answer: 29-expected0]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[29, done-expected1]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[</think>-029-expected3]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_grouping_preserves_other_answer_paths[\\\\boxed{1,029}-expected4]": "passed",
+     "tests/unit/test_aime_tail_numbers.py::test_tail_window_does_not_split_a_grouped_integer": "passed"
+    },
+    "exit": 0,
+    "pytest": "9.1.1",
+    "python": "3.12.4"
+   }
+  },
+  "sha256": "cb4f2147a199a6b1be5e99b5895116f07160921be2b6aed0c70646e83fba1ab6"
+ }
+}

@@ -447,7 +447,18 @@ def main():
     if not __debug__:
         raise SystemExit("Enable assertions. Remove -O or -OO.")
     manifest = data("patches.json")
-    check(len(manifest) == 23, "patch count")
+    check(len(manifest) == 27, "patch count")
+    for rel, row in manifest.items():
+        if not rel.startswith(("gbench/v080/", "gbench/signals/")):
+            continue
+        patch = (ROOT / rel).read_text(encoding="utf8")
+        paths = re.findall(r"^diff --git a/(\S+) b/\1$", patch, re.MULTILINE)
+        blobs = re.findall(r"^index ([0-9a-f]+)\.\.", patch, re.MULTILINE)
+        check(paths and paths == row["paths"] == [x["path"] for x in row["before"]], rel)
+        check(len(blobs) == len(paths) and all(
+            x["blob"].startswith(prefix) and x["length"] > 0
+            for x, prefix in zip(row["before"], blobs)
+        ), rel + " input blobs")
     for rel, row in manifest.items():
         check(sha((ROOT / rel).read_bytes()) == row["sha256"], rel)
     placement()
@@ -571,9 +582,26 @@ def main():
         ("checks/parser-replays/inspect", b"58 lost credit, 86 unchanged", b"710 altered Inspect"),
         ("mle/assembly/multiseed", b"19 complete positions", b"407 altered multi-seed"),
         ("checks/duplex-arguments", b"36 of 128 constructed rows", b"2162 altered voice"),
+        ("gbench/signals", b"7 signal tests x 10 orders", b"172 altered gbench signal"),
+        ("checks/aime-tail", b"7992 boundary cases", b"112 altered DeepInfer"),
+        ("checks/uw-order", b"1728 order pairs", b"134 altered MLE-Bench"),
+        ("checks/cookbook-merged", b"512 additional discrepancies", b"2518 altered Cookbook"),
+        ("checks/xquad-hi", b"1190 Hindi references", b"345 altered XQuAD"),
+        ("checks/drop-spans", b"60 multi-span choices", b"302 altered LightEval"),
     ]:
-        check(marker in command(directory, "verify.py"), directory + " results")
-        check(edits in command(directory, "test_offline.py"), directory + " negative controls")
+        record = command(directory, "verify.py")
+        controls = command(directory, "test_offline.py")
+        check(marker in record, directory + " results")
+        check(edits in controls, directory + " negative controls")
+        if directory == "checks/drop-spans":
+            check(b"9536 first choices" in record and b"144 recorded responses" in record,
+                  "DROP references and synthetic title lists")
+            check(b"664 altered validation records" in controls and b"1104 altered title records" in controls,
+                  "DROP validation and title controls")
+    for name in ["aime-tail", "uw-order", "xquad-hi", "drop-spans"]:
+        command("checks/" + name, "build.py", "--check")
+    print("Dec 28    Signal tests, DeepInfer, MLE-Bench, Cookbook, Hindi punctuation and DROP.")
+    print("Titles    144 stored replies. 24 matching pairs when joined, zero as JSON arrays.")
     command("gbench/v080", "build.py", "--check")
     command("mle/assembly/multiseed", "build.py", "--check")
     command("checks/duplex-arguments", "build.py", "--check")

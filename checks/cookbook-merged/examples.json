@@ -1,0 +1,82 @@
+{
+ "telugu": [
+  "కారు",
+  "కూర"
+ ],
+ "devanagari": [
+  "दिन",
+  "दीन"
+ ],
+ "latin": [
+  "Café",
+  "CAFÉ!"
+ ],
+ "greek-order": [
+  "ᾴ",
+  "ᾴ"
+ ],
+ "greek-composed": [
+  "ᾴ",
+  "ᾴ"
+ ],
+ "hangul": [
+  "한",
+  "한"
+ ],
+ "hebrew": [
+  "שׁ",
+  "שׂ"
+ ],
+ "kana": [
+  "が",
+  "が"
+ ],
+ "fold": [
+  "Straße",
+  "STRASSE!"
+ ],
+ "separators": [
+  "window-seat",
+  "  Window   SEAT "
+ ],
+ "underscore": [
+  "window_seat",
+  "window seat"
+ ],
+ "digits": [
+  "１２",
+  "12"
+ ],
+ "signed": [
+  -2,
+  "2"
+ ],
+ "decimal": [
+  1.5,
+  "1.5"
+ ],
+ "boolean": [
+  true,
+  1
+ ],
+ "null": [
+  null,
+  "None"
+ ],
+ "plane-text": [
+  "Gate ✈︎ 12",
+  "Gate 12"
+ ],
+ "plane-emoji": [
+  "Gate ✈️ 12",
+  "Gate 12"
+ ],
+ "after-punct": [
+  "A-́B",
+  "A B"
+ ],
+ "attached": [
+  "Á-B",
+  "A B"
+ ]
+}

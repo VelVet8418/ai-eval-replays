@@ -4,6 +4,17 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
+**28 December** · [Run one check](FIRST_USE.md) · [Tests for portable signal handling](gbench/signals/) · [Replays of two merged Cookbook changes](checks/cookbook-merged/)
+
+| Try the standalone study | What changes while the answer stays fixed? | Evidence |
+|---|---|---|
+| [One book or two?](https://velvet8418.github.io/ai-eval-replays/checks/drop-spans/?lang=en) | 559 of 9,536 reference-derived answers lose exact match. In a separate experiment, 24 different pairs of title lists produce identical comma-separated replies. | [DROP callbacks](checks/drop-spans/) · [144 synthetic prompts and responses](checks/drop-spans/titles/) |
+| [Move a row](https://velvet8418.github.io/ai-eval-replays/checks/uw-order/?lang=en) | A prediction with both slices mislabeled earns full credit in 24 of 576 row orders on the base. Matching by ID and class fixes its score at 0.6. | [MLE-Bench #182](checks/uw-order/) |
+| [Add a Hindi full stop](https://velvet8418.github.io/ai-eval-replays/checks/xquad-hi/?lang=en) | The base gives zero exact matches. The proposed Hindi scorer accepts all 1,190 transformed references. Empty and wrong controls stay at zero. | [XQuAD Hindi](checks/xquad-hi/) |
+| [Look past the average](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=en) | A scoring change swaps 48 gains for 48 losses. The share of problems solved in two tries can rise or fall. | [DeepInfer #437](checks/aime-tail/) |
+
+[gbench #276](https://github.com/google-deepmind/gbench/pull/276) changes four test files. Seven Windows tests previously ended pytest. They now pass in ten different orders on each system. The [record](gbench/signals/) includes pre-existing failures, skips and a separate integration run. The other projects above credit the authors of the proposals. These comparisons do not estimate accuracy on unseen model outputs.
+
 **27 December** · [Try the four-answer example](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=en) · [Save a standalone copy](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html) · [Evidence and commands](gbench/v080/)
 
 Two right out of four scores 50%. Lose a record while combining runs and the same answers can produce **33.33% or 66.67%**. [gbench #245](https://github.com/google-deepmind/gbench/pull/245) checks for missing traces. [#246](https://github.com/google-deepmind/gbench/pull/246) keeps the sources for every model and format. [#247](https://github.com/google-deepmind/gbench/pull/247) preserves drive letters in two test doubles. All three were submitted separately against v0.8.0.
@@ -127,6 +138,15 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 [同一个名字，为什么评分不同？](https://velvet8418.github.io/ai-eval-replays/checks/duplex-arguments/?lang=zh)　原版和作者补丁各通过 68 次，逐项检查却有 36 次改变。[核对 Unicode 和评分记录](checks/duplex-arguments/#中文摘要)
 
 [五份报告能拼出几轮评测？](https://velvet8418.github.io/ai-eval-replays/mle/assembly/multiseed/?lang=zh)　[复算 1,554 条公开结果](mle/assembly/multiseed/#中文摘要)　[用 Inspect AI 回读 144 项评分](checks/parser-replays/inspect/#中文摘要)
+
+**12 月 28 日**　[复跑一项](FIRST_USE.md)　[四份 gbench 补丁的组合验证](gbench/signals/)　[两份已合入的 Cookbook 修复复验](checks/cookbook-merged/)
+
+- [一本书，还是两本书？](https://velvet8418.github.io/ai-eval-replays/checks/drop-spans/?lang=zh) 将验证集首个参考答案原样送回，切换评分器后有 559 条失分。另用 144 条合成书单问答比较不同格式能否保留书名边界。[记录与限制](checks/drop-spans/)
+- [换一换提交行序](https://velvet8418.github.io/ai-eval-replays/checks/uw-order/?lang=zh) 两张合成切片的类别全错时，原版仍有 24 种行序得满分。按标识与类别配对后，576 种顺序都得 0.6。[实测](checks/uw-order/)
+- [只加一个句号](https://velvet8418.github.io/ai-eval-replays/checks/xquad-hi/?lang=zh) 在印地语参考答案末尾追加句号后，原版 0 条精确匹配，提案 1,190 条匹配。[实测](checks/xquad-hi/)
+- [平均分没变，哪些题改判了？](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=zh) 每组 48 道得分、48 道失分，两次作答至少答对一次的比例可以向任一方向变动。[实测](checks/aime-tail/)
+
+本人提交的 [gbench #276](https://github.com/google-deepmind/gbench/pull/276) 仅修改四个测试文件。原来会直接终止 Windows pytest 的 7 个测试已在两端各换序运行 10 轮，每轮全过。[原有失败和限制](gbench/signals/)均保留。其他项目的提案与合并归原作者。
 
 **12 月 27 日**　[四道题答对两题，为什么会得到 66.67%？](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=zh)　[下载离线演示](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html)　[复验记录与限制](gbench/v080/#中文摘要)
 

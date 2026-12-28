@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>AI Eval Replays · DROP · 逗号里的答案</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#182f34;--sub:#506365;--line:#d6dcd5;--teal:#00695c;--mint:#d0f0dc;--rust:#98441e;--peach:#fde1ca;--dark:#102e34;--lilac:#eeebff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{color-scheme:light;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:var(--rust)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2964c9;outline-offset:4px}
+button{border:1px solid transparent;background:transparent;border-radius:8px;line-height:1.3;padding:.6em .85em;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{opacity:.46;cursor:default}
+main,header,footer{width:min(1120px,92%);margin:0 auto}
+header,.row,footer,.brand,.picker,.tabs,.actions{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{min-height:67px;border-bottom:1px solid #b9c6be;font-size:14px}
+.brand{gap:10px;font-size:12px;letter-spacing:.14em;font-weight:760}
+.logo{display:block;color:var(--teal);width:32px;flex-shrink:0}
+.tag{font:12px var(--mono);letter-spacing:.04em;color:var(--sub);border-left:1px solid #b9c6be;padding-left:14px}
+#lang{background:var(--paper);border:1px solid #bec9c0;padding:8px 15px;font-size:14px;min-height:38px}
+#lang:hover{border-color:var(--teal)}
+.intro{padding:36px 0 26px}
+.kicker{font:700 12px/1.45 var(--mono);letter-spacing:.09em;color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(34px,4.5vw,58px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;max-width:1000px;margin:10px 0 13px;text-wrap:balance}
+:lang(zh) h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:650;letter-spacing:-.035em;line-height:1.22}
+.intro p{color:var(--sub);max-width:880px;font-size:clamp(16px,1.6vw,18px);text-wrap:pretty}
+h2{font-weight:680;font-size:clamp(18px,2.25vw,23px);line-height:1.32;letter-spacing:-.025em}
+h3{font-size:16px;line-height:1.45}
+.small{font-size:14px;color:var(--sub);line-height:1.55}
+.mono,code{font-family:var(--mono);font-size:.93em;overflow-wrap:anywhere}
+.sheet{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;min-width:0}
+.dark{background:var(--dark);color:#f7faf4;border-color:var(--dark)}
+.dark .small{color:#c0d4d3}
+.dark .kicker{color:#a3e4c5}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button{font-size:14px;font-weight:630;background:#eff1ec;min-height:42px}
+.tabs button[aria-pressed=true]{color:#fff;background:var(--teal)}
+.dark .tabs button{background:#25454a;color:#d4e0dd}
+.dark .tabs button[aria-pressed=true]{background:#f4f6f0;color:#132f34}
+.dark button:hover{border-color:#c2f0db}
+.dark button:focus-visible,.dark select:focus-visible{outline-color:#fff8bd}
+.grid{display:grid;gap:18px;margin:18px 0 0}
+label,button{user-select:none}
+.facts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.fact{padding:17px 6px;border-top:2px solid #aec4ba}
+.fact p{font-size:15px;color:var(--sub);margin-top:6px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:0 20px;min-width:0}
+summary{cursor:pointer;padding:16px 0;font-weight:650;color:var(--teal)}
+details p{font-size:15px;max-width:940px;margin-bottom:14px}
+pre{padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0e9;font:13px/1.65 var(--mono);max-height:48vh;overflow:auto}
+footer{align-items:flex-start;gap:14px;border-top:1px solid #bbc9c2;margin:34px auto 0;padding:20px 0 32px;color:var(--sub);font-size:13px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+.nowrap{white-space:nowrap}
+@media(max-width:800px){.intro{padding:27px 0 22px}.sheet{padding:20px}.facts{grid-template-columns:1fr;gap:0}.fact{border-top-width:1px;padding:15px 0}.fact p{margin-top:3px}.grid{gap:14px;margin-top:14px}}
+@media(max-width:570px){header{min-height:57px}.brand{font-size:11px;letter-spacing:.1em;gap:8px}.brand .logo{width:27px}.tag{display:none}.sheet{padding:17px;border-radius:13px}h1{font-size:35px}header,.row{gap:9px}.intro p{font-size:15px}.intro{padding:23px 0 19px}.intro .kicker{font-size:11px}.tabs button{font-size:13px;padding:10px}.grid{gap:12px;margin-top:12px}footer{flex-wrap:wrap;margin-top:22px}details{padding:0 15px}.small{font-size:13px}}
+@media(max-width:360px){h1{font-size:30px}.sheet{padding:14px}.tabs button{padding:9px 7px}header .brand{letter-spacing:.04em}}
+@media print{body{background:white;color:#111}.sheet,.tabs button{break-inside:avoid}*{print-color-adjust:exact}#lang{display:none}main,header,footer{width:100%}.intro{padding:14px 0}.facts{gap:8px}}
+.topline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#formats{gap:5px}
+#formats button{padding:10px 16px}
+#pager{gap:6px}
+#pager button,select{background:var(--paper);border:1px solid #b9c8bf;border-radius:9px;padding:9px;font-size:15px;min-width:40px;min-height:41px}
+#pager button{font-weight:700;font-size:17px;line-height:1}
+#duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:14px 0}
+.titlecard{display:flex;flex-direction:column;padding:20px 22px}
+.titlecard h3{display:flex;align-items:center;gap:9px}
+.marker{font:700 14px var(--mono);background:#d8ece0;color:#145342;padding:5px 8px;border-radius:5px}
+.titlecard:nth-child(2) .marker{background:var(--lilac);color:#594893}
+.books{display:flex;flex-wrap:wrap;gap:7px;align-content:center;min-height:69px;margin:9px 0 14px}
+.book{display:inline-block;position:relative;border-radius:4px 8px 8px 4px;color:#173e38;background:#d9efe2;border-left:6px double #237965;padding:9px 16px 11px;font:500 clamp(21px,2.7vw,30px)/1.2 Georgia,serif;box-shadow:inset 0 -4px #bbdaca,0 2px 2px #14312e10;overflow-wrap:anywhere}
+.titlecard:nth-child(2) .book{background:#eeebff;border-color:#665b90;color:#3c315c;box-shadow:inset 0 -4px #d8d4ec,0 2px 2px #34296010}
+.reply{border-top:1px dashed #c0cabe;padding:12px 0;margin-top:auto}
+.answer{font:600 clamp(16px,1.75vw,20px)/1.55 var(--mono);word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap;padding:5px 0;color:#162f33;min-height:43px}
+.grades{display:flex;flex-wrap:wrap;gap:5px}
+.flag{font:650 13px/1.3 system-ui,sans-serif;background:#d8efe1;color:#10513f;padding:6px 9px;border-radius:6px}
+.flag.miss{color:#793a1a;background:#fbe7d6}
+.tally{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px;padding:20px 24px}
+#verdict{font-size:clamp(19px,2.25vw,26px);margin-bottom:5px}
+#count{color:#abebc9;font:500 24px Georgia,serif;white-space:nowrap}
+#dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:8px 0}
+#dots button{padding:0;border-radius:5px;min-height:31px;min-width:0;border:2px solid transparent;background:#2d5658;color:#f3fffb;font:600 13px var(--mono)}
+#dots button.hit{background:#ffd2ad;color:#5b2f14}
+#dots button[aria-pressed=true],#dots button:hover{outline:2px solid white;outline-offset:1px}
+#key{font-size:12px}
+.sectionstart{margin:35px 0 13px}
+.sectionstart .kicker{margin-bottom:8px}
+#valdesc{max-width:895px;color:var(--sub);margin-top:6px}
+#subgroup{border:1px solid var(--line);padding:8px 11px;font-size:14px;min-width:160px}
+.hist{display:grid;grid-template-columns:minmax(175px,1fr) minmax(0,2.6fr) 6em;align-items:center;gap:18px;font-size:15px;min-height:39px}
+.hist strong{text-align:right;font-family:var(--mono);font-size:16px;white-space:nowrap}
+.hist .rail{background:#f5e5d8;border-radius:4px;overflow:hidden}
+.hist i{display:block;background:#328471;height:15px}
+.hist:first-child i{background:#587476}
+.hist:nth-child(2) i{background:#23665c}
+#legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;color:var(--sub);margin:12px 0}
+#legend span:before{content:"";background:#328471;display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px;vertical-align:-1px}
+#legend span+span:before{background:#f5e5d8}
+#net{border-top:1px solid #d6dcd5;padding-top:13px;margin-top:9px;font-weight:560}
+@media(max-width:810px){.tally{grid-template-columns:1fr;gap:13px}.topline{gap:10px}#dots button{min-height:35px}.titlecard{padding:16px}.books{min-height:51px}.book{font-size:21px;padding:10px}.hist{gap:10px;grid-template-columns:minmax(130px,1fr) minmax(0,1.7fr) 4em;font-size:14px}.grades .flag{font-size:12px}.sectionstart{margin-top:24px}}
+@media(max-width:610px){#duo{grid-template-columns:1fr;gap:9px;margin:11px 0}.titlecard{padding:14px}.titlecard h3{font-size:15px}.books{margin:8px 0 11px;min-height:38px}.book{font-size:20px;padding:7px 12px 10px}.answer{min-height:29px;font-size:16px}.reply{padding:6px 0 4px}.reply .small{font-size:12px}.grades{gap:4px}.flag{padding:5px 7px}.tally{padding:16px}#formats button{font-size:13px;padding:9px}#dots{grid-template-columns:repeat(8,1fr);gap:6px}#dots button{min-height:32px}.hist{grid-template-columns:1fr 4em;gap:4px 8px;margin:11px 0}.hist .rail{grid-column:1/-1;grid-row:2}.hist i{height:11px}.hist strong{font-size:14px}#net{font-size:14px}#valdesc{font-size:15px}#count{font-size:22px}#subgroup{font-size:14px}.titlecard .small{margin:0}}
+@media(max-width:370px){#formats button{font-size:12px;padding:7px}#dots button{min-height:28px;font-size:12px}.flag{padding:4px 6px}.answer{font-size:14px}.book{font-size:18px}.sheet{padding:13px}#subgroup{min-width:0;max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg class="logo" viewBox="0 0 35 29" fill="none" aria-hidden="true"><path d="M1 8h9v18H1zM13 2h9v24h-9zM25 13h9v13h-9z" fill="currentColor"/><path d="M1 22h33" stroke="#f6f5ef" stroke-width="2.4"/></svg>AI EVAL REPLAYS<span class="tag">DROP / SPANS</span></div>
+ <button id="lang" type="button">English</button>
+</header>
+<noscript>请打开 JavaScript 以操作离线复验。 Enable JavaScript for the offline replay.</noscript>
+<main>
+ <section class="intro">
+  <div class="kicker">Answer format · 24 pairs / 9,536 rows</div>
+  <h1 id="headline"></h1>
+  <p id="dek"></p>
+ </section>
+ <section aria-labelledby="headline">
+  <div class="topline">
+   <div class="tabs" id="formats" role="group" aria-label="Format"><button value="open"></button><button value="joined"></button><button value="array"></button></div>
+   <div class="picker" id="pager"><button id="prev" type="button">←</button><select id="pair"></select><button id="next" type="button">→</button></div>
+  </div>
+  <div id="duo"></div>
+  <div class="sheet dark tally">
+   <div aria-live="polite"><h2 id="verdict"></h2><p class="small" id="why"></p></div>
+   <div><div class="row"><div id="question" class="small"></div><div id="count"></div></div><div id="dots" role="group" aria-labelledby="question"></div><p id="key" class="small"></p></div>
+  </div>
+ </section>
+ <section>
+  <div class="sectionstart">
+   <div class="kicker" id="parttwo"></div>
+   <h2 id="valtitle"></h2><p id="valdesc"></p>
+  </div>
+  <div class="sheet">
+   <div class="topline"><h3 id="vtotal"></h3><select id="subgroup"></select></div>
+   <div id="legend"></div><div id="scores" aria-live="polite"></div>
+   <div id="net"></div>
+  </div>
+ </section>
+ <section class="facts" id="facts"></section>
+ <details id="method"><summary id="methodTitle"></summary><div id="notes"></div></details>
+ <details id="data"><summary id="dataTitle"></summary><pre id="proof"></pre></details>
+</main>
+<footer><div id="credit"></div><div class="links" id="links"></div></footer>
+<script id="evidence" type="application/json">@EVIDENCE@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const controls=new URLSearchParams(location.search);
+let zh=controls.has("lang") ? controls.get("lang")==="zh" : /^zh/i.test(navigator.language);
+const tr=(en,cn)=>zh?cn:en;
+const records=JSON.parse($("evidence").textContent);
+function set(id,label){$(id).textContent=label;}
+function el(tag,label,cls){
+ const node=document.createElement(tag);
+ if(label!==undefined)node.textContent=label;
+ if(cls)node.className=cls;
+ return node;
+}
+function choose(container,key){
+ for(const b of $(container).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.value===key));
+}
+function common(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("lang").lang=zh?"en":"zh-CN";
+ set("lang",tr("中文","English"));
+ set("methodTitle",tr("Method, attribution and limits","实验方法、作者与适用范围"));
+ set("dataTitle",tr("Inspect these records","核对当前选项的实测记录"));
+}
+function detail(facts,notes,credit,links){
+ $("facts").replaceChildren(...facts.map(([label,body])=>{
+  const box=el("article",undefined,"fact");box.append(el("h3",label),el("p",body));return box;
+ }));
+ $("notes").replaceChildren(...notes.map(n=>el("p",n)));
+ set("credit",credit);
+ $("links").replaceChildren(...links.map(([label,url])=>{
+  const a=el("a",label+" ↗");a.href=url;a.rel="noopener noreferrer";a.target="_blank";return a;
+ }));
+}
+$("lang").onclick=()=>{zh=!zh;render();};
+let mode="joined",which=0,scope="all";
+const options={open:["Open format","不指定格式"],joined:["Comma-separated","逗号连接"],array:["JSON array","JSON 数组"]};
+const groups={all:["All first answers","全部首个答案"],multiple_refs:["Alternative answers available","另有备选答案"],n1:["One span","单片段答案"],multiple:["Multiple spans","多片段答案"],internal_delimiter:["Comma and space inside","片段内有逗号和空格"],internal_comma:["Any comma inside","片段内有逗号"]};
+for(let i=2;i<=8;i++)groups["n"+i]=[i+" spans",i+" 个片段"];
+const pp=v=>v.toLocaleString("en-US"),same=pair=>pair[0].text===pair[1].text;
+function move(k){which=(k+24)%24;update();}
+$("pair").onchange=e=>move(+e.target.value);
+$("prev").onclick=()=>move(which-1);$("next").onclick=()=>move(which+1);
+$("subgroup").onchange=e=>{scope=e.target.value;update();};
+for(const b of $("formats").children)b.onclick=()=>{mode=b.value;update();};
+for(let i=0;i<24;i++){
+ const b=el("button",String(i+1));b.type="button";b.value=String(i);b.onclick=()=>move(i);$("dots").append(b);
+}
+function titlebox(record,i){
+ const box=el("article",undefined,"sheet titlecard"),h=el("h3"),s=record.spans,n=s.length;
+ h.append(el("span",i?"B":"A","marker"),document.createTextNode(tr(n+" selected "+(n===1?"title":"titles"),"入选 "+n+" 本书")));
+ const books=el("div",undefined,"books");
+ books.append(...s.map(title=>el("span",title,"book")));
+ const reply=el("div",undefined,"reply");
+ reply.append(el("p",tr("Recorded answer","模型原回答"),"small"),el("div",record.text,"answer"));
+ const scores=el("div",undefined,"grades");
+ for(const [code,label]of [["base",tr("Exact","原版")],["drop",tr("DROP raw","整串 DROP")],["split",tr("Split","按逗号和空格切")],["decoded",tr("Decoded","先解码")]]){
+  const grade=record.scores[code];if(!grade)continue;
+  scores.append(el("span",label+" "+grade.em,grade.em?"flag":"flag miss"));
+ }
+ box.append(h,books,reply,scores);return box;
+}
+function update(){
+ const list=records.examples[mode],pair=list[which],hit=same(pair),cnt=records.counts[mode][0];
+ $("pair").value=String(which);$("subgroup").value=scope;
+ choose("formats",mode);choose("dots",String(which));
+ $("duo").replaceChildren(...pair.map(titlebox));
+ set("verdict",hit?tr("Two lists, exactly the same reply.","两份书单，回答一模一样。"):tr("The two replies are different.","两条回答能区分开。"));
+ let text=mode==="array"?tr("Each title has its own place in the array. Decoding the 48 replies preserved every title and its position.","数组给每本书留了独立的位置。48 条回答解码后，书名和顺序都正确。"):
+ hit?tr("From the reply alone, there is no way to tell which commas belong inside a title.","只看这条回答，无法判断哪个逗号属于书名，哪个逗号用来分隔两本书。"):
+ tr("Without a prescribed separator, the model sometimes uses quotes, semicolons or words to distinguish titles. The scores below each answer are exact matches.","没有规定分隔符时，模型有时会用引号、分号或连接词区分书名。每条回答下方显示的是精确匹配结果。");
+ set("why",text);
+ set("count",cnt+" / 24");
+ for(const b of $("dots").children){
+  const s=same(list[+b.value]);b.className=s?"hit":"";
+  b.setAttribute("aria-label",tr("Pair "+(+b.value+1)+(s?", identical":", different"),"第 "+(+b.value+1)+" 对"+(s?"，回答相同":"，回答不同")));
+ }
+ const d=records.validation,n=d.groups[scope],c=d.cases,r=d.contrasts["route-comma_space"][scope];
+ set("vtotal",tr("Exact matches in "+pp(n)+" rows","精确匹配数 · 共 "+pp(n)+" 条"));
+ const bars=[];
+ for(const [key,label] of [["base",tr("Original matcher","原版整串匹配")],["route",tr("DROP, one string","专用评分器，整串")],["comma_space",tr("Split on comma + space","按逗号和空格切分")],["comma",tr("Split at every comma","遇到逗号就切分")],["structured",tr("Use known boundaries","提供已知片段边界")]]){
+  const v=c[key][scope].em,box=el("div",undefined,"hist"),rail=el("div",undefined,"rail"),bar=el("i");
+  box.dataset.key=key;bar.style.width=(100*v/n)+"%";rail.append(bar);rail.setAttribute("aria-hidden","true");
+  box.append(el("span",label),rail,el("strong",pp(v)));bars.push(box);
+ }
+ $("scores").replaceChildren(...bars);
+ set("net",tr("Compared with one string, splitting on comma + space restores "+pp(r["01"])+" matches and loses "+pp(r["10"])+". "+pp(r["00"])+" miss both ways.","相对于整串送入专用评分器，按逗号和空格切分恢复 "+pp(r["01"])+" 条，又失去 "+pp(r["10"])+" 条。两种方式都未匹配的有 "+pp(r["00"])+" 条。"));
+ set("proof",JSON.stringify({model:records.model,request:records.request,mode,instruction:records.instructions[mode],pair:which+1,samples:pair,identical:hit,identicalPairs:cnt,validationGroup:scope,perSampleTransitions:r,observed:Object.fromEntries(Object.entries(c).map(([k,row])=>[k,row[scope]]))},null,2));
+}
+function render(){
+ common();document.title=tr("One comma, two book lists · DROP","一个逗号，两份书单 · DROP");
+ set("headline",tr("One book or two?","一本书，还是两本书？"));
+ set("dek",tr("A title can contain a comma. Compare two book lists, then change the requested answer format. Each example shows a real response to a synthetic question.","书名里也有逗号。对照两份自拟书单，切换作答格式，查看模型实际给出的回答。"));
+ $("formats").setAttribute("aria-label",tr("Answer format","作答格式"));
+ for(const b of $("formats").children)b.textContent=tr(...options[b.value]);
+ $("pair").replaceChildren(...Array.from({length:24},(_,i)=>new Option(tr("Pair "+(i+1)+" / 24","第 "+(i+1)+" 对 ／ 24"),String(i))));
+ $("subgroup").replaceChildren(...Object.entries(groups).map(([k,v])=>new Option(tr(...v),k)));
+ for(const [key,en,cn]of [["prev","Previous pair","上一对"],["next","Next pair","下一对"],["pair","Choose a pair","选择书单"],["subgroup","Reference subset","选择参考答案子集"]]){
+  $(key).setAttribute("aria-label",tr(en,cn));
+ }
+ set("question",tr("Pairs with identical replies","回答完全相同的题目对"));
+ set("key",tr("Peach means identical. Pick a number to inspect a pair.","浅橙色表示两条回答相同。点击编号查看这一对。"));
+ set("parttwo",tr("Separate check · DROP validation split","另一组实测 · DROP 验证集"));
+ set("valtitle",tr("What if the task gets its own answer back?","把标准答案原样交回去，会得满分吗？"));
+ set("valdesc",tr("Return each task’s first formatted answer, keeping all reference alternatives. Of 9,536 rows, 559 lose credit when the dedicated scorer reads one string. Filter by the structure of the first answer.","逐题回填第一个参考答案，保留其他可接受答案。专用评分器把整串当成一个片段，9,536 条里有 559 条因此失分。可按首个答案的结构筛选。"));
+ $("legend").replaceChildren(el("span",tr("Matched","匹配")),el("span",tr("Missed","未匹配")));
+ detail([
+  [tr("How to read a grade","怎样读分数"),tr("1 means an exact match and 0 means a miss. A split uses a comma followed by a space. The decoded option parses a JSON array first.","1 表示精确匹配，0 表示未匹配。切分使用逗号加空格，解码则先读取 JSON 数组。")],
+  [tr("Why splitting fails","为什么不能一律切开"),tr("In 21 validation rows the separator occurs inside an answer span. Splitting leaves eleven unmatched and costs another ten correct answers.","验证集中有 21 条答案的片段内部也有这个分隔符。切分后，其中 11 条仍未匹配，另外 10 条从对变错。")],
+  [tr("Two distinct experiments","两个实验分开看"),tr("The book lists test 144 generated responses. The validation split uses fixed answers and no model. Neither is an estimate of model accuracy.","书单实验用了 144 条模型回答。验证集实验只用固定答案，没有调用模型。两组都不能当作模型正确率。")]
+ ],[tr("Each book pair was designed to produce the same comma-joined string from different title lists. The API request used glm-4.7. All 144 replies reported glm-5.3-flash. Windows and Linux regraded the same replies.","每一对题目都经过专门设计，两份不同书单连起来会得到相同文字。API 请求指定 glm-4.7，144 条回复均报告 glm-5.3-flash。Windows 和 Linux 对同一批回答重新评分。"),
+ tr("The separate validation check uses lighteval/drop_harness at 9bab3c8 and compares the sample callbacks at b97a653 and Roxen-AS’s ba65125. It bypasses corpus aggregation. Known span boundaries are a diagnostic that depends on the reference.","另一组验证使用 lighteval/drop_harness 的 9bab3c8，对照 b97a653 和 Roxen-AS 的 ba65125。只汇总单题匹配数，不使用整库聚合函数。已知边界依赖参考答案，仅作诊断。"),
+ tr("Selected upstream definitions ran with a substitute task configuration container. The complete pipeline was not executed. The model call used only the synthetic book passages.","只执行选取的上游定义，任务配置容器用轻量替身，未跑完整流程。发送给模型的只有合成书单题。")],
+ tr("LightEval #1626 by Roxen-AS · Independent replay by VelVet8418","LightEval #1626 作者 Roxen-AS · 独立复验 VelVet8418"),
+ [[tr("Validation note","验证集短评"),"https://github.com/huggingface/lighteval/pull/1626#issuecomment-8145065312"],[tr("Title data","书单记录"),"https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/drop-spans/titles"],[tr("Reproduce","复跑方法"),"https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/drop-spans"]]);
+ update();
+}
+render();
+</script>
+</body>
+</html>

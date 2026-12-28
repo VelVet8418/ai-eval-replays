@@ -512,17 +512,27 @@ const publicLinks=[
  ["CSV counts", "@URL@/tree/main/checks/realtime-counts"],
  ["Five reports", "mle/assembly/multiseed/index.html"],
  ["Inspect AI", "@URL@/tree/main/checks/parser-replays/inspect"],
- ["Tool grading", "checks/duplex-arguments/index.html"]
+ ["Tool grading", "checks/duplex-arguments/index.html"],
+ ["One book or two?", "checks/drop-spans/index.html", "一本书，还是两本书？"],
+ ["Permute four rows", "checks/uw-order/index.html", "换一换四行的顺序"],
+ ["Add a Hindi full stop", "checks/xquad-hi/index.html", "加一个印地语句号"],
+ ["Same Pass@1, different tasks", "checks/aime-tail/index.html", "平均分不变，哪些题改判？"],
+ ["Seven signal tests", "@URL@/tree/main/gbench/signals", "七个信号测试"],
+ ["Two merged Cookbook changes", "@URL@/tree/main/checks/cookbook-merged", "两份 Cookbook 合入复验"]
 ];
 function publicWork(){
  const label=$('signals');
  label.textContent=tr('Upstream work','上游贡献');
- $('activity').replaceChildren(label,...publicLinks.map(([title,url],i)=>{
+ $('activity').replaceChildren(label,...publicLinks.map(([title,url,cn],i)=>{
   const a=link(title,'');a.href=url;
+  if(cn){
+   a.textContent=tr(title,cn)+' ↗';
+   if(url.endsWith('index.html'))a.href=url+tr('?lang=en','?lang=zh');
+  }
   if(i===3)a.textContent=tr('MLE-Bench #169 check ↗','MLE-Bench #169 复核 ↗');
   if(i===1)a.textContent=tr('Gemini #1700 merged ↗','Gemini #1700 已合并 ↗');
   if(i===2)a.textContent=tr('gbench #142 merged ↗','gbench #142 已合并 ↗');
-  if(i===6)a.textContent=tr('Eleven review notes ↗','十一条实测反馈 ↗');
+  if(i===6)a.textContent=tr('Independent review notes ↗','独立复验记录 ↗');
   if(i===7)a.textContent=tr('Try the seed matrix ↗','试算缺行与补零 ↗');
   if(i===8)a.textContent=tr('Move a DeepEP mask ↗','移动 DeepEP 掩码 ↗');
   if(i===9)a.textContent=tr('Explore eight rank reversals ↗','查看八次排名翻转 ↗');
@@ -548,7 +558,9 @@ function publicWork(){
  const note=document.createElement('span');
  note.id='companions';
  note.textContent=tr('Downloaded just this file? Open online','只下载了本页？可在线打开');
- for (const [name,path] of [[tr('Matrix','缺行试算'),'mle/assembly/'],[tr('Ranking','排名'),'mle/assembly/ranking/'],[tr('DeepEP routing','DeepEP 路由'),'checks/deepep/orders/'],[tr('Wording','排除句措辞'),'checks/abcd/revision/wording/'],[tr('Table formats','读表格式'),'mle/assembly/ranking/reading/confirmation/']]){
+ const studies=publicLinks.filter(([,url,cn])=>cn && url.endsWith('index.html'))
+  .map(([title,url,cn])=>[tr(title,cn),url.slice(0,-10)+tr('?lang=en','?lang=zh')]);
+ for (const [name,path] of [...studies,[tr('Matrix','缺行试算'),'mle/assembly/'],[tr('Ranking','排名'),'mle/assembly/ranking/'],[tr('DeepEP routing','DeepEP 路由'),'checks/deepep/orders/'],[tr('Wording','排除句措辞'),'checks/abcd/revision/wording/'],[tr('Table formats','读表格式'),'mle/assembly/ranking/reading/confirmation/']]){
   const a=link(name,'');
   a.href='https://velvet8418.github.io/ai-eval-replays/'+path;
   note.append(' ',a);

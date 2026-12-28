@@ -1,0 +1,9 @@
+{
+ "commit": "9bab3c8c1b5241e83b9e2350b1c9f3940c86fc53",
+ "repo": "lighteval/drop_harness",
+ "path": "data/validation-00000-of-00001-1b0a18bf14d15be8.parquet",
+ "size": 1320357,
+ "sha256": "418f007d9960488ccf1d2902bb44bd925898f1855d34eb1254dc0421cdef5aa7",
+ "split": "validation",
+ "count": 9536
+}

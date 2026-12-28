@@ -8,6 +8,12 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| Can the scorer recognize a reference it was given? | `python -I -B -S -X utf8 checks/drop-spans/verify.py` | [9,536 fixed inputs and 144 separate generated replies](checks/drop-spans/). No API calls. |
+| Can row order change a perfect score? | `python -I -B -S -X utf8 checks/uw-order/verify.py` | [1,728 order pairs and 384 invalid submissions](checks/uw-order/). |
+| Can a mark change a Hindi grade? | `python -I -B -S -X utf8 checks/xquad-hi/verify.py` | [1,190 references with ten treatments](checks/xquad-hi/). |
+| Does unchanged Pass@1 imply an unchanged grade? | `python -I -B -S -X utf8 checks/aime-tail/verify.py` | [48 gains and 48 losses per layout](checks/aime-tail/). |
+| Did a signal stop pytest? | `python -I -B -S -X utf8 gbench/signals/verify.py` | [Seven test IDs and ten orders per host](gbench/signals/). No signals are sent by the offline check. |
+| What did the two Cookbook merges change? | `python -I -B -S -X utf8 checks/cookbook-merged/verify.py` | [CSV and Unicode tests against the merge parents](checks/cookbook-merged/). |
 | What changed when the SDK handled local timestamp errors? | `python -I -B -S -X utf8 checks/timestamps/sdk/verify.py` | [Four source trees](checks/timestamps/sdk/) on two hosts, with 8 native Windows fallbacks and all 188 selected tests passing on the revised code. |
 | Can one word change a parsed answer? | `python -I -B -S -X utf8 checks/abcd/revision/wording/verify.py --cross-check` | [Two scorers](checks/abcd/revision/wording/) agree on 384 replies and 55 matched pairs. |
 | Did the next shell command run after the solver failed? | `python -I -B -S -X utf8 3fs/shell/verify.py` | [Nine archived outcomes](3fs/shell/) including three timeouts that left the old matrix intact. |

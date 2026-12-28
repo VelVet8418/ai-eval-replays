@@ -1,0 +1,25 @@
+{
+ "base": {
+  "folder": "mle",
+  "repo": "openai/mle-bench",
+  "commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "files": {
+   "mlebench/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "mlebench/competitions/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "mlebench/utils.py": "f6ff0bb2f76e9252daf8a2d9097118cab38b89f5",
+   "mlebench/grade_helpers.py": "5a55bf54eced3780bd9cad75a6bda7936ab95585",
+   "mlebench/metrics.py": "95265738687e541a6b7a5d20164d59c972038952",
+   "mlebench/competitions/utils.py": "e36ff65107e4cd43c5c407c44c4a534ba1d448e5",
+   "mlebench/competitions/uw-madison-gi-tract-image-segmentation/grade.py": "772950058b06d4fd2ab6d93c4b45de185914137e"
+  }
+ },
+ "proposal": {
+  "folder": "mle182",
+  "repo": "prateekkumbar4546/mle-bench",
+  "commit": "d0ab636cc2cd69f2f885d0bdcd6669522a8f8e05",
+  "files": {
+   "mlebench/competitions/uw-madison-gi-tract-image-segmentation/grade.py": "6d80bb8d44377cac894993fa78a2f78651549e39",
+   "tests/unit/test_uw_madison_grading_alignment.py": "2ef133cffd34ee5a7af6e15803d48585598776c9"
+  }
+ }
+}

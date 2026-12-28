@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>AI Eval Replays · XQuAD · 一枚标点</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#182f34;--sub:#506365;--line:#d6dcd5;--teal:#00695c;--mint:#d0f0dc;--rust:#98441e;--peach:#fde1ca;--dark:#102e34;--lilac:#eeebff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{color-scheme:light;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:var(--rust)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2964c9;outline-offset:4px}
+button{border:1px solid transparent;background:transparent;border-radius:8px;line-height:1.3;padding:.6em .85em;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{opacity:.46;cursor:default}
+main,header,footer{width:min(1120px,92%);margin:0 auto}
+header,.row,footer,.brand,.picker,.tabs,.actions{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{min-height:67px;border-bottom:1px solid #b9c6be;font-size:14px}
+.brand{gap:10px;font-size:12px;letter-spacing:.14em;font-weight:760}
+.logo{display:block;color:var(--teal);width:32px;flex-shrink:0}
+.tag{font:12px var(--mono);letter-spacing:.04em;color:var(--sub);border-left:1px solid #b9c6be;padding-left:14px}
+#lang{background:var(--paper);border:1px solid #bec9c0;padding:8px 15px;font-size:14px;min-height:38px}
+#lang:hover{border-color:var(--teal)}
+.intro{padding:36px 0 26px}
+.kicker{font:700 12px/1.45 var(--mono);letter-spacing:.09em;color:var(--teal);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(34px,4.5vw,58px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;max-width:1000px;margin:10px 0 13px;text-wrap:balance}
+:lang(zh) h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:650;letter-spacing:-.035em;line-height:1.22}
+.intro p{color:var(--sub);max-width:880px;font-size:clamp(16px,1.6vw,18px);text-wrap:pretty}
+h2{font-weight:680;font-size:clamp(18px,2.25vw,23px);line-height:1.32;letter-spacing:-.025em}
+h3{font-size:16px;line-height:1.45}
+.small{font-size:14px;color:var(--sub);line-height:1.55}
+.mono,code{font-family:var(--mono);font-size:.93em;overflow-wrap:anywhere}
+.sheet{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;min-width:0}
+.dark{background:var(--dark);color:#f7faf4;border-color:var(--dark)}
+.dark .small{color:#c0d4d3}
+.dark .kicker{color:#a3e4c5}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button{font-size:14px;font-weight:630;background:#eff1ec;min-height:42px}
+.tabs button[aria-pressed=true]{color:#fff;background:var(--teal)}
+.dark .tabs button{background:#25454a;color:#d4e0dd}
+.dark .tabs button[aria-pressed=true]{background:#f4f6f0;color:#132f34}
+.dark button:hover{border-color:#c2f0db}
+.dark button:focus-visible,.dark select:focus-visible{outline-color:#fff8bd}
+.grid{display:grid;gap:18px;margin:18px 0 0}
+label,button{user-select:none}
+.facts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.fact{padding:17px 6px;border-top:2px solid #aec4ba}
+.fact p{font-size:15px;color:var(--sub);margin-top:6px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:0 20px;min-width:0}
+summary{cursor:pointer;padding:16px 0;font-weight:650;color:var(--teal)}
+details p{font-size:15px;max-width:940px;margin-bottom:14px}
+pre{padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0e9;font:13px/1.65 var(--mono);max-height:48vh;overflow:auto}
+footer{align-items:flex-start;gap:14px;border-top:1px solid #bbc9c2;margin:34px auto 0;padding:20px 0 32px;color:var(--sub);font-size:13px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+.nowrap{white-space:nowrap}
+@media(max-width:800px){.intro{padding:27px 0 22px}.sheet{padding:20px}.facts{grid-template-columns:1fr;gap:0}.fact{border-top-width:1px;padding:15px 0}.fact p{margin-top:3px}.grid{gap:14px;margin-top:14px}}
+@media(max-width:570px){header{min-height:57px}.brand{font-size:11px;letter-spacing:.1em;gap:8px}.brand .logo{width:27px}.tag{display:none}.sheet{padding:17px;border-radius:13px}h1{font-size:35px}header,.row{gap:9px}.intro p{font-size:15px}.intro{padding:23px 0 19px}.intro .kicker{font-size:11px}.tabs button{font-size:13px;padding:10px}.grid{gap:12px;margin-top:12px}footer{flex-wrap:wrap;margin-top:22px}details{padding:0 15px}.small{font-size:13px}}
+@media(max-width:360px){h1{font-size:30px}.sheet{padding:14px}.tabs button{padding:9px 7px}header .brand{letter-spacing:.04em}}
+@media print{body{background:white;color:#111}.sheet,.tabs button{break-inside:avoid}*{print-color-adjust:exact}#lang{display:none}main,header,footer{width:100%}.intro{padding:14px 0}.facts{gap:8px}}
+.workbench{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+.case{margin-top:16px;padding:18px 20px;border-radius:12px;background:#eaf5e9;text-align:center}
+.letter{font:600 clamp(30px,3.5vw,42px)/1.62 "Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+.letter .delta{color:#97411c;border-bottom:2px solid #cb8758}
+#sample{min-height:69px;display:flex;justify-content:center;align-items:center;white-space:pre-wrap;flex-wrap:wrap}
+.case .small{font-size:13px}
+#tools{margin-top:16px;gap:6px}
+#tools button{padding:9px 12px;font-size:14px}
+#tools button small{display:inline-block;font:600 16px "Nirmala UI",system-ui,sans-serif;margin-right:5px}
+#explain{padding-top:16px}
+#comparison{margin:16px 0 8px;gap:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:9px 0 19px}
+.stats>div{min-width:0}
+.stats .n{font:500 clamp(33px,4vw,52px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+.bar{height:10px;width:100%;border-radius:6px;background:#39545a;overflow:hidden;margin:9px 0 7px}
+.bar i{display:block;height:100%;border-radius:6px;background:#9be2bd}
+.stats>div:first-child .bar i{background:#ffbe8e}
+.stats>div:first-child .n{color:#ffca9f}
+.stats>div:last-child .n{color:#a0e4be}
+.stats h3{font-size:15px;margin-bottom:8px}
+.scoreline{border-top:1px solid #446065;padding:12px 0 5px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:start;font-size:14px}
+.scoreline>div{min-width:0}
+.scoreline b{font:600 15px var(--mono);display:block;letter-spacing:-.02em}
+.scoreline span, .scoreline .head{color:#c0d4d3}
+.tokenbox{display:flex;gap:5px;flex-wrap:wrap}
+.tokenbox i{font:500 17px/1.55 "Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif;background:#264a4e;color:#eaf4ef;border-radius:6px;padding:3px 8px;overflow-wrap:anywhere}
+#outcome{padding:15px 0 0;color:#beeccc;font-weight:600}
+@media(max-width:850px){.workbench{grid-template-columns:1fr}.case{padding:12px}.stats .n{font-size:39px}.stats{gap:12px}.scoreline{font-size:13px}.letter{font-size:33px}#sample{min-height:55px}}
+@media(max-width:510px){.scoreline b{font-size:13px}.scoreline{grid-template-columns:1fr 1fr 1fr;gap:5px}.tokenbox i{font-size:15px;padding:3px 5px}#tools button{padding:7px 9px;font-size:13px}.stats .n{font-size:34px}.stats h3{font-size:14px}.stats .small{font-size:13px}#comparison button{padding:9px 10px}}
+@media(max-width:365px){.scoreline{grid-template-columns:1fr 1fr}.scoreline>.head{grid-column:1/-1}.stats .n{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg class="logo" viewBox="0 0 35 29" fill="none" aria-hidden="true"><path d="M1 8h9v18H1zM13 2h9v24h-9zM25 13h9v13h-9z" fill="currentColor"/><path d="M1 22h33" stroke="#f6f5ef" stroke-width="2.4"/></svg>AI EVAL REPLAYS<span class="tag">XQuAD / HI</span></div>
+ <button id="lang" type="button">English</button>
+</header>
+<noscript>请打开 JavaScript 以操作离线复验。 Enable JavaScript for the offline replay.</noscript>
+<main>
+ <section class="intro">
+  <div class="kicker">Language · 1,190 × 10</div>
+  <h1 id="headline"></h1>
+  <p id="dek"></p>
+ </section>
+ <div class="grid workbench">
+  <section class="sheet">
+   <h2 id="pick"></h2>
+   <div class="case"><div class="small" id="example"></div><div class="letter" id="sample" dir="ltr" lang="hi"></div><div class="small" id="meaning"></div></div>
+   <div class="tabs" id="tools" role="group" aria-labelledby="pick"></div>
+   <p class="small" id="explain"></p>
+  </section>
+  <section class="sheet dark">
+   <h2 id="countLabel"></h2>
+   <div id="comparison" class="tabs" role="group" aria-labelledby="countLabel"></div>
+   <div id="results" aria-live="polite" aria-atomic="true">
+    <div class="stats" id="bars"></div>
+    <div class="scoreline"><div class="head" id="meanLabel"></div><b id="baseMean"></b><b id="endMean"></b></div>
+    <div class="scoreline"><div class="head" id="zeros"></div><b id="baseZero"></b><b id="endZero"></b></div>
+    <div class="scoreline"><div class="head" id="tokenLabel"></div><div class="tokenbox" id="left"></div><div class="tokenbox" id="right"></div></div>
+    <p id="outcome"></p>
+   </div>
+  </section>
+ </div>
+ <section class="facts" id="facts"></section>
+ <details id="method"><summary id="methodTitle"></summary><div id="notes"></div></details>
+ <details id="data"><summary id="dataTitle"></summary><pre id="proof"></pre></details>
+</main>
+<footer><div id="credit"></div><div class="links" id="links"></div></footer>
+<script id="evidence" type="application/json">{"danda":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.4345720226,"ordered":"3528d9359a04aabc98206cebbe6c1e263e1aff60a790f9b0df968f93d3a6da86","zero_f1":410},"comparison":{"base":{"both":0,"changed":1190,"f1_down":0,"f1_up":1190,"gains":1190,"indices":"afef6483674d3b01a8c1208b4bb276a52a66dce0fe11671b935b3ea20a5ac0c0","losses":0,"neither":0},"two":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0}},"head":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"input":"\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936\u0964","tokens":{"base":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936\u0964"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"two":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"]},"two":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0}},"double":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.4345720226,"ordered":"3528d9359a04aabc98206cebbe6c1e263e1aff60a790f9b0df968f93d3a6da86","zero_f1":410},"comparison":{"base":{"both":0,"changed":1190,"f1_down":0,"f1_up":1190,"gains":1190,"indices":"afef6483674d3b01a8c1208b4bb276a52a66dce0fe11671b935b3ea20a5ac0c0","losses":0,"neither":0},"two":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0}},"head":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"input":"\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936\u0965","tokens":{"base":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936\u0965"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"two":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"]},"two":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0}},"empty":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190},"comparison":{"base":{"both":0,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":1190},"two":{"both":0,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":1190}},"head":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190},"input":"","tokens":{"base":[],"head":[],"two":[]},"two":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190}},"other":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190},"comparison":{"base":{"both":0,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":1190},"two":{"both":0,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":1190}},"head":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190},"input":"zzcheck987654321","tokens":{"base":["zzcheck987654321"],"head":["zzcheck987654321"],"two":["zzcheck987654321"]},"two":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190}},"partial":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.7929416325,"ordered":"bd89c6eeeb3690b5086025c6c8f7be3603ced906636f77aa826faf1b585068a0","zero_f1":0},"comparison":{"base":{"both":0,"changed":1,"f1_down":0,"f1_up":1,"gains":0,"indices":"dc0d9780d5db32ff7dbd668850fec6e52b7ed2a21beaffef979c3f4ef3e93979","losses":0,"neither":1190},"two":{"both":0,"changed":1,"f1_down":0,"f1_up":1,"gains":0,"indices":"dc0d9780d5db32ff7dbd668850fec6e52b7ed2a21beaffef979c3f4ef3e93979","losses":0,"neither":1190}},"head":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.7929533855,"ordered":"4b5c275be7952d7bc64fff6249a04f9d52aec152720588cc1cc65070111236ed","zero_f1":0},"input":"\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936 zzcheck987654321\u0964","tokens":{"base":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936","zzcheck987654321\u0964"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936","zzcheck987654321"],"two":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936","zzcheck987654321"]},"two":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.7929416325,"ordered":"bd89c6eeeb3690b5086025c6c8f7be3603ced906636f77aa826faf1b585068a0","zero_f1":0}},"period":{"base":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"comparison":{"base":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0},"two":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0}},"head":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"input":"\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936.","tokens":{"base":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"two":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"]},"two":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0}},"quoted":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.2135560346,"ordered":"8dc295a7d270842ad3c1e9893a16b33298948ed0daac507e4a695489110fe440","zero_f1":716},"comparison":{"base":{"both":0,"changed":1190,"f1_down":0,"f1_up":1190,"gains":1190,"indices":"afef6483674d3b01a8c1208b4bb276a52a66dce0fe11671b935b3ea20a5ac0c0","losses":0,"neither":0},"two":{"both":0,"changed":1190,"f1_down":0,"f1_up":1190,"gains":1190,"indices":"afef6483674d3b01a8c1208b4bb276a52a66dce0fe11671b935b3ea20a5ac0c0","losses":0,"neither":0}},"head":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"input":"\u201c\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936\u201d","tokens":{"base":["\u201c\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936\u201d"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"two":["\u201c\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936\u201d"]},"two":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.2135560346,"ordered":"8dc295a7d270842ad3c1e9893a16b33298948ed0daac507e4a695489110fe440","zero_f1":716}},"space":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.7929416325,"ordered":"bd89c6eeeb3690b5086025c6c8f7be3603ced906636f77aa826faf1b585068a0","zero_f1":0},"comparison":{"base":{"both":0,"changed":1190,"f1_down":0,"f1_up":1190,"gains":1190,"indices":"afef6483674d3b01a8c1208b4bb276a52a66dce0fe11671b935b3ea20a5ac0c0","losses":0,"neither":0},"two":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0}},"head":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"input":"\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936 \u0964","tokens":{"base":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936","\u0964"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"two":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"]},"two":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0}},"verbatim":{"base":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"comparison":{"base":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0},"two":{"both":1190,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":0}},"head":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0},"input":"\u0928\u0940\u0932\u093e \u0906\u0915\u093e\u0936","tokens":{"base":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"head":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"],"two":["\u0928\u0940\u0932\u093e","\u0906\u0915\u093e\u0936"]},"two":{"count":1190,"exact":1190,"full_f1":1190,"mean_f1":1.0,"ordered":"546a43cc28ae1162416399fd8c2aeafb0f25a778a222174eb565e21595fcca9d","zero_f1":0}},"wrong-ending":{"base":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190},"comparison":{"base":{"both":0,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":1190},"two":{"both":0,"changed":0,"f1_down":0,"f1_up":0,"gains":0,"indices":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","losses":0,"neither":1190}},"head":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190},"input":"zzcheck987654321\u0964","tokens":{"base":["zzcheck987654321\u0964"],"head":["zzcheck987654321"],"two":["zzcheck987654321"]},"two":{"count":1190,"exact":0,"full_f1":0,"mean_f1":0.0,"ordered":"393f3605a5214d3cef97765618b5a923bd0a31caa8c5e582c47c807f9d24954c","zero_f1":1190}}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const controls=new URLSearchParams(location.search);
+let zh=controls.has("lang") ? controls.get("lang")==="zh" : /^zh/i.test(navigator.language);
+const tr=(en,cn)=>zh?cn:en;
+const records=JSON.parse($("evidence").textContent);
+function set(id,label){$(id).textContent=label;}
+function el(tag,label,cls){
+ const node=document.createElement(tag);
+ if(label!==undefined)node.textContent=label;
+ if(cls)node.className=cls;
+ return node;
+}
+function choose(container,key){
+ for(const b of $(container).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.value===key));
+}
+function common(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("lang").lang=zh?"en":"zh-CN";
+ set("lang",tr("中文","English"));
+ set("methodTitle",tr("Method, attribution and limits","实验方法、作者与适用范围"));
+ set("dataTitle",tr("Inspect these records","核对当前选项的实测记录"));
+}
+function detail(facts,notes,credit,links){
+ $("facts").replaceChildren(...facts.map(([label,body])=>{
+  const box=el("article",undefined,"fact");box.append(el("h3",label),el("p",body));return box;
+ }));
+ $("notes").replaceChildren(...notes.map(n=>el("p",n)));
+ set("credit",credit);
+ $("links").replaceChildren(...links.map(([label,url])=>{
+  const a=el("a",label+" ↗");a.href=url;a.rel="noopener noreferrer";a.target="_blank";return a;
+ }));
+}
+$("lang").onclick=()=>{zh=!zh;render();};
+const labels={
+ danda:["।","Danda","印地语句号"],double:["॥","Double","双句号"],space:["␣।","After space","加空格"],period:[".","Period","英文句点"],verbatim:["","Unchanged","原样"],quoted:["“ ”","Quotes","引号"],other:["","Wrong token","错误词"],empty:["","Empty","空回答"],"wrong-ending":["","Wrong + ।","错误词加句号"],partial:["","Extra token","多一个词"]
+};
+let group="danda",right="head";
+function addButtons(id,list,fn){
+ for(const [key,value] of Object.entries(list)){
+  const b=el("button");b.type="button";b.value=key;b.onclick=()=>{fn(key);render();};$(id).append(b);
+ }
+}
+addButtons("tools",labels,val=>{group=val});
+addButtons("comparison",{head:1,two:1},val=>{right=val});
+const num=v=>v.toLocaleString("en-US");
+const mean=v=>v.toFixed(6);
+function render(){
+ common();
+ document.title=tr("One punctuation mark · XQuAD Hindi","一枚标点 · XQuAD 印地语");
+ set("headline",tr("One mark, 1,190 different grades","只加一个句号，1,190 条全改判"));
+ set("dek",tr("Append a Hindi full stop to every reference. Compare the two graders, then try a space or an extra word. Each setting uses the same 1,190 answers.","给每条印地语参考答案加一个句号，再试试留一个空格，或者多写一个词。每次比较都用同一批 1,190 条答案。"));
+ set("pick",tr("Change the answer","换一种写法"));
+ set("example",tr("Illustration only · “blue sky”","自拟示例 · 原意为“蓝天”"));
+ const data=records[group],old=data.base,now=data[right],what=data.input;
+ const sample=$("sample");sample.replaceChildren();
+ if(what===""){sample.append(el("span","∅","delta"))}
+ else if(what.startsWith("नीला आकाश")){sample.append(document.createTextNode("नीला आकाश"));const added=what.slice("नीला आकाश".length);if(added)sample.append(el("span",added,"delta"))}
+ else sample.append(el("span",what,"delta"));
+ set("meaning",({danda:"U+0964",double:"U+0965",space:"U+0020 + U+0964",quoted:"U+201C · U+201D",period:"U+002E",empty:tr("0 characters","0 个字符")})[group]||tr("Fixed transformation","固定变体"));
+ for(const b of $("tools").children){
+  const [mark,en,cn]=labels[b.value];b.replaceChildren();
+  if(mark)b.append(el("small",mark));
+  b.append(document.createTextNode(tr(en,cn)));
+ }
+ for(const b of $("comparison").children)b.textContent=b.value==="head"?tr("PR #5141","提案 #5141"):tr("Remove only । and ॥","只去掉 । 和 ॥");
+ choose("tools",group);choose("comparison",right);
+ const notes={
+  danda:tr("The base grader keeps the mark on the last word. That word no longer matches, so even a one-word reference can receive zero token credit.","原版把句号留在最后一个词里，导致这个词不再匹配。如果答案只有一个词，连部分分也可能拿不到。"),
+  double:tr("With the double danda, the scores match the single danda for every row.","双句号和单句号在每条参考答案上给出的分数都相同。"),
+  space:tr("A space keeps every original word intact. The extra token still prevents an exact match on the base.","有了空格，所有原词都能匹配，但多出的标点依然会让原版的精确匹配失败。"),
+  quoted:tr("The proposed Hindi rules also remove curly quotes. The two-mark control leaves them in place.","提案也会去掉弯引号。只移除两种句号的本地对照保留了引号。"),
+  verbatim:tr("The untouched reference is the positive control. Both graders give full credit.","原样答案是正对照。两种评分器都给满分。"),
+  period:tr("Both graders already remove an ASCII period.","两种评分器都会去掉英文句点。"),
+  partial:tr("The extra wrong word blocks exact match. One token F1 changes because the Hindi rule keeps a token removed by the English article rule.","多出的错误词使精确匹配为零。印地语规则保留了一个被英语冠词规则移除的词，因此有一条的 F1 略变。")
+ };
+ set("explain",notes[group]||tr("This negative control should never earn credit. No answer in this split normalizes to this response.","这组负对照应该得零分。归一化后，验证集中没有参考答案等于这个回答。"));
+ set("countLabel",tr("Exact matches out of 1,190","精确匹配数 · 共 1,190 条"));
+ const names=[tr("Base","原版"),right==="head"?tr("Proposal","作者提案"):tr("Two marks only","仅去两种句号")];
+ $("bars").replaceChildren(...[old,now].map((m,i)=>{
+  const box=el("div"),line=el("div",undefined,"bar"),fill=el("i");
+  fill.style.width=(100*m.exact/m.count)+"%";line.append(fill);line.setAttribute("aria-hidden","true");
+  box.append(el("h3",names[i]),el("div",num(m.exact),"n"),line,el("p",num(m.count-m.exact)+tr(" missed"," 条未匹配"),"small"));return box;
+ }));
+ set("meanLabel",tr("Mean token F1","平均词元 F1"));set("zeros",tr("Zero F1","F1 为零"));set("tokenLabel",tr("Example tokens","示例分词"));
+ for(const [ix,mode] of ["base",right].entries()){
+  const prefix=ix?"end":"base",node=$(ix?"right":"left"),ts=data.tokens[mode];
+  set(prefix+"Mean",mean(data[mode].mean_f1));set(prefix+"Zero",num(data[mode].zero_f1));node.replaceChildren(...(ts.length?ts:["∅"]).map(t=>el("i",t)));
+ }
+ const diff=now.exact-old.exact;
+ set("outcome",diff?tr(num(diff)+" more exact matches.", "精确匹配增加 "+num(diff)+" 条。"):tr("The exact match count stays the same.","精确匹配数不变。"));
+ set("proof",JSON.stringify({transformation:group,example:what,base:old,[right]:now,versions:["65a25f4",right==="head"?"28ed2c1":"two-mark control"]},null,2));
+ detail([
+ [tr("Exact match","精确匹配"),tr("Every normalized word must match in order. A single changed word can turn full credit into zero.","归一化后，所有词都要按顺序一致。只要有一个词变了，满分就可能变成零分。")],
+ [tr("Token F1","词元 F1"),tr("Partial overlap still earns credit. With a danda attached, 410 answers lose all F1 on the base. A space cuts that count to zero.","部分重合也有分。句号紧贴原词时，原版有 410 条 F1 降至零。在句号前留空格后，零分数降至 0 条。")],
+ [tr("What this measures","实验范围"),tr("Every input starts from a reference. These results measure formatting sensitivity. They cannot estimate model performance.","从参考答案逐条构造输入，测量评分器对书写方式的敏感度。不能据此推断模型表现。")]
+ ],[tr("The official XQuAD Hindi split at 7d30520 has 1,190 questions and 1,085 distinct answers. Marks were appended unconditionally, including three references that already ended with a mark.","官方 XQuAD 印地语集 7d30520 含 1,190 题，参考答案有 1,085 种。即使原句已经带有句号，实验也照样追加，涉及 3 条。"),
+ tr("On Windows and Linux, the base callback at 65a25f4 and SinghRohaan’s Hindi callback at 28ed2c1 ran in isolation. Seven proposal tests passed on each host. No model or full harness was run.","Windows 和 Linux 都独立执行了原版 65a25f4 与 SinghRohaan 提案 28ed2c1 的评分函数，作者的 7 项测试均通过。未运行模型或完整评测框架。"),
+ tr("The two-mark option is an independent control. The example above is illustrative. The displayed scores and order-sensitive fingerprints come from the full split.","仅去两种句号是独立对照。上面的短语是自拟示例。得分和按顺序计算的指纹来自完整数据。")],
+ tr("Proposal by SinghRohaan · Independent replay by VelVet8418","提案作者 SinghRohaan · 独立复验 VelVet8418"),
+ [[tr("Review note","复验短评"),"https://github.com/EleutherAI/lm-evaluation-harness/pull/5141#issuecomment-8144602908"],["XQuAD","https://github.com/google-deepmind/xquad/tree/7d30520c717524000f0d9d2f9c10a069acd9d285"],[tr("Reproduce","复跑方法"),"https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/xquad-hi"]]);
+}
+render();
+</script>
+</body>
+</html>
