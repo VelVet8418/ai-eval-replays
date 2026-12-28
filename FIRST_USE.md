@@ -8,6 +8,7 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| Can a missing score change the verdict on a complete group? | `python -I -B -S -X utf8 checks/same-forty/verify.py` | [2,330 settings](checks/same-forty/), with 198 changes under a locally proposed rule. |
 | Does a draft still score after the author’s edit? | `python -I -B -S -X utf8 checks/aime-tail/revision/check.py` | [432 draft credits removed](checks/aime-tail/revision/), with 1,296 controls unchanged. |
 | Can an extra output position receive input? | `python -I -B -S -X utf8 checks/ort-output/verify.py` | [204 one-dimensional models](checks/ort-output/) checked offline without a runtime installation. |
 | Can a Python peer run during the wait? | `python -I -B -S -X utf8 3fs/fsync/build.py --check` | [Two Linux builds of each configuration and 288 calls](3fs/fsync/). The offline check does not load native code. |
@@ -65,6 +66,8 @@ A Codex agent tried four studies in a separate Windows copy under a path with sp
 A second exercise found four altered records that passed individual checks. Two altered timing traces and a swap of two response times could preserve summary checks. The standalone verifiers now also check the full decompressed data. The doctor checker also distinguishes JSON `false` from integer `0`. The [Qlib native recipe](checks/qlib/native/#reproduce) now stops on a failed replay. Eight simulated shell outcomes covered success and failures during installation, patching, replay or pytest. This shell check tests error handling only.
 
 ## 中文使用说明
+
+[同样的 40 题](checks/same-forty/#中文说明)可直接在浏览器打开 `checks/same-forty/index.html`。在仓库根目录运行 `python -I -B -S -X utf8 checks/same-forty/verify.py`，能重算 2,330 组比较结果。
 
 先完整解压，在根目录打开终端。运行 `python --version` 确认版本至少为 3.11。若系统默认版本偏低，可将命令中的 `python` 换成已安装的 Windows `py -3.12` 或 Linux `python3.12`。首表按问题列出各项复验命令。核对 DeepSpec 两份修复的组合还需要 Git，其余入口可按左栏的问题直接选用。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
 

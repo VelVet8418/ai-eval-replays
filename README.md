@@ -4,6 +4,10 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
+**Same 40 questions** · [Try the comparison](https://velvet8418.github.io/ai-eval-replays/checks/same-forty/?lang=en&case=6.12.6.0) · [Single-file download](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-forty/index.html) · [Evidence and checks](checks/same-forty/)
+
+A scored 34 out of 40, B scored 40. Change one unscored reply in a second group to an actual error. Neither group's primary scores move. Watch what happens to the verdict across 2,330 recorded comparisons with a local candidate.
+
 **Boundary Notes** · [Open six experiments](https://velvet8418.github.io/ai-eval-replays/checks/boundary-notes/?lang=en) · [Single-file download](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/boundary-notes/index.html) · [Evidence and offline checks](checks/boundary-notes/)
 
 A timestamp can be one day late. A row count can match while the list inside a row differs. Trace these and four more cases with a bilingual page, keyboard controls and downloadable observations.
@@ -144,6 +148,10 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+**同样的 40 题**　[试试第七道错答](https://velvet8418.github.io/ai-eval-replays/checks/same-forty/?lang=zh&case=6.12.6.0)　[下载单文件](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-forty/index.html)　[来源与离线核验](checks/same-forty/#中文说明)
+
+目标组 A 答对 34 题，B 答对全部 40 题。在另一组里把一道未评分改为真实错答，两个组的主分析分数都不变。用 2,330 组固定回答看本地候选如何复核判决。
 
 **交界处**　[打开六组实测](https://velvet8418.github.io/ai-eval-replays/checks/boundary-notes/?lang=zh)　[下载单文件](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/boundary-notes/index.html)　[来源与离线核验](checks/boundary-notes/#中文说明)
 

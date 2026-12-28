@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-SCRIPT_SIGNATURE'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>同样的 40 题 · Same forty</title>
+<meta name="description" content="A paired gbench comparison with 2,330 recorded settings. Explore the effect of missing scores. 一组 40 道题不变，只改另一组的评分情况。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23173130'/%3E%3Ccircle cx='12' cy='20' r='6' fill='%23f3f8ec'/%3E%3Cpath d='M21 20h14M28 13v14' stroke='%23d8f883' stroke-width='4'/%3E%3C/svg%3E">
+<style>REPLAY_CSS</style>
+</head>
+<body>
+<a id="skip" href="#experiment" data-msg="skip"></a>
+<header class="bar">
+  <div class="wrap flex">
+    <div class="brand">
+      <svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true">
+        <path d="M2 3h12v24H2zM20 3h16v24H20z" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="8" cy="10" r="2.4" fill="currentColor"/><circle cx="8" cy="20" r="2.4" fill="currentColor"/>
+        <path d="M23.5 10h9M28 5.5v9" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="28" cy="20" r="2.4" fill="currentColor"/>
+      </svg>
+      <span data-msg="brand"></span>
+      <span class="project">gbench <span>--compare</span></span>
+    </div>
+    <nav class="tools" aria-label="Language and actions" data-a11y="tools">
+      <div class="lang" role="group" data-a11y="language">
+        <button type="button" id="zh" lang="zh-Hans" aria-pressed="true">中文</button>
+        <button type="button" id="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="export" type="button" class="iconBtn" data-a11y="export">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+        <span data-msg="export"></span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="mast">
+    <div>
+      <div class="kicker"><span class="starter"></span><span data-msg="kicker"></span></div>
+      <h1 data-msg="title"></h1>
+      <p data-msg="intro"></p>
+    </div>
+    <button type="button" id="reset" class="iconBtn">
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3.7 8.7a6.7 6.7 0 1 1 1.2 5.2M3 3.6v5.5h5.5"/></svg>
+      <span data-msg="reset"></span>
+    </button>
+  </div>
+  <section id="experiment" tabindex="-1" aria-labelledby="chooseLabel">
+    <div class="controls">
+      <h2 id="chooseLabel" class="sr" data-msg="choose"></h2>
+      <div class="presets" role="group" aria-labelledby="chooseLabel">
+        <button class="preset" type="button" data-preset="ties"><i class="mini tie" aria-hidden="true"></i><span data-msg="ties"></span></button>
+        <button class="preset" type="button" data-preset="missing"><i class="mini lost" aria-hidden="true"></i><span data-msg="missing"></span></button>
+        <button class="preset" type="button" data-preset="wrong"><i class="mini wrong" aria-hidden="true"></i><span data-msg="wrong"></span></button>
+      </div>
+      <button type="button" class="iconBtn swap" id="flip" data-a11y="flip" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m13 2 4 4-4 4m4-4H3m4 4-4 4 4 4m-4-4h14"/></svg>
+        <span data-msg="flip"></span><span class="swapShort" aria-hidden="true">A⇄B</span>
+      </button>
+    </div>
+    <div class="deck">
+      <section class="inputs" aria-labelledby="inputHeading">
+        <h2 class="sr" data-msg="questions" id="inputHeading"></h2>
+        <div class="piece">
+          <div class="head"><h3><span data-msg="focus"></span><span class="tag" data-msg="fixed"></span></h3><div class="score" id="scores"></div></div>
+          <div class="dots" id="targetDots" role="img"></div>
+          <div id="focusSummary" class="summary"></div>
+        </div>
+        <div class="piece other">
+          <div class="head"><h3 data-msg="neighbor"></h3><span id="countSummary" class="hint"></span></div>
+          <div class="dots" id="neighborDots" role="img"></div>
+          <div id="neighborSummary" class="summary"></div>
+        </div>
+        <div class="sliderBox" id="mixBox">
+          <div class="counter"><label for="genuine" id="gLabel" data-msg="gLabel"></label>
+            <div class="change">
+              <button type="button" id="subtract" data-a11y="less"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <span id="gVal" aria-hidden="true"></span>
+              <button type="button" id="add" data-a11y="more"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12M8 2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+          <input type="range" id="genuine" min="0" max="12" step="1" value="0" aria-describedby="rangeExplain">
+          <div class="rangeFoot" id="rangeExplain"><span data-msg="zero"></span><span data-msg="all"></span></div>
+        </div>
+        <p class="edgecase" id="edgeCase" hidden></p>
+      </section>
+      <section class="result" aria-labelledby="resultHeading">
+        <div class="resultHead"><h2 id="resultHeading" data-msg="decision"></h2><span id="changed"></span></div>
+        <div class="decisionBlock">
+          <div class="labels"><span data-msg="old"></span><span class="value" id="oldP"></span></div>
+          <strong id="oldResult" class="verdict"></strong>
+          <div class="track" aria-hidden="true"><span class="segment" id="oldMark"></span></div>
+          <div class="scale duplicate" aria-hidden="true"><span>0</span><b>0.05</b><span>0.125</span></div>
+        </div>
+        <div class="decisionBlock alternate">
+          <div class="labels"><span data-msg="new"></span><span class="value" id="newP"></span></div>
+          <strong id="newResult" class="verdict"></strong>
+          <div class="track" aria-hidden="true"><span class="segment" id="newMark"></span></div>
+          <div class="scale" aria-hidden="true"><span>0</span><b>0.05</b><span>0.125</span></div>
+        </div>
+        <p id="why"></p>
+        <div class="resultFoot"><span id="interval"></span><a href="#math" id="explain"><span data-msg="math"></span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M2 7l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+      </section>
+    </div>
+    <div class="live sr" role="status" aria-live="polite" aria-atomic="true" id="announce"></div>
+    <div class="underDeck">
+      <div><span class="arrow" aria-hidden="true">↗</span><span id="nudge"></span> <button type="button" id="tryIt"></button></div>
+      <span id="identifier" class="hint"></span>
+    </div>
+    <details id="options">
+      <summary data-msg="options"></summary>
+      <div class="moreControls">
+        <div class="tuning"><div><label for="hits" data-msg="hits"></label><span id="hitValue" aria-hidden="true"></span></div>
+          <input type="range" min="5" max="9" step="1" value="6" id="hits">
+          <div class="ends"><span>5</span><span>9</span></div></div>
+        <div class="tuning"><div><label for="total" data-msg="total"></label><span id="totalValue" aria-hidden="true"></span></div>
+          <input type="range" min="0" max="20" step="1" value="12" id="total" aria-describedby="totalHelp">
+          <div class="ends"><span>0</span><span>20</span></div></div>
+        <div>
+          <label for="mode" data-msg="mode"></label>
+          <select id="mode"><option value="normal" data-msg="normal"></option><option value="single" data-msg="single"></option><option value="disjoint" data-msg="disjoint"></option></select>
+        </div>
+      </div>
+      <p id="totalHelp" data-msg="help"></p>
+    </details>
+  </section>
+  <section class="methods" id="math" tabindex="-1" aria-labelledby="mh">
+    <div class="methodCopy"><p class="overline" data-msg="details"></p><h2 id="mh" data-msg="steps"></h2><p id="method1"></p><p id="method2"></p></div>
+    <div>
+      <table>
+        <caption data-msg="caption"></caption>
+        <thead><tr><th scope="col" data-msg="metric"></th><th scope="col" data-msg="primary"></th><th scope="col" data-msg="repeat"></th></tr></thead>
+        <tbody id="values"></tbody>
+      </table>
+      <p id="tableNote"></p>
+    </div>
+  </section>
+  <details class="sources" id="sources">
+    <summary data-msg="sources"></summary>
+    <div class="proof">
+      <div><h2 data-msg="totalCases"></h2><p data-msg="evidence"></p><p id="platforms"></p></div>
+      <div><h2 data-msg="limits"></h2><p data-msg="scope"></p><p data-msg="independent"></p></div>
+    </div>
+    <div class="sourceRefs">
+      <a href="https://github.com/google-deepmind/gbench/blob/2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee/gbench/compare.py" rel="noreferrer" data-msg="sourceCode"></a>
+      <button type="button" id="downloadAll" data-msg="downloadAll"></button>
+      <a href="#experiment" data-msg="back"></a>
+    </div>
+    <p class="hash" id="hash"></p>
+  </details>
+  <noscript>请启用 JavaScript 以查看实测记录。 This file needs JavaScript to replay the comparisons.</noscript>
+</main>
+<footer class="wrap"><span data-msg="footer"></span><span id="offline" data-msg="offline"></span></footer>
+<script type="application/json" id="observations">REPLAY_JSON</script>
+<script>REPLAY_CODE</script>
+</body>
+</html>

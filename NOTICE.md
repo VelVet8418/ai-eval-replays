@@ -1,5 +1,7 @@
 # Sources and changes
 
+- [Same 40 questions](checks/same-forty/) uses synthetic local replies with [gbench at 2bbf4a3](https://github.com/google-deepmind/gbench/tree/2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee) and a local candidate. It contains the replay code and selected output fields, including the comparison notes. gbench is distributed under [Apache 2.0](https://github.com/google-deepmind/gbench/blob/2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee/LICENSE). The [method and limits](checks/same-forty/#what-was-measured) distinguish recorded outputs from calculations made by this replay.
+
 - [Boundary Notes](checks/boundary-notes/) presents derived observations from public NOAA NDBC files, Siphon fixtures and synthetic cases run with Liblouis, pvlib, Apache Arrow, dateparser and Speech Rule Engine. [Source reports, versions and limitations](checks/boundary-notes/#sources-and-limits) accompany the replay. The upstream sources and raw station files are not redistributed.
 
 - The [DeepInfer follow-up](checks/aime-tail/revision/) tests two versions of [danishbhi29’s #437](https://github.com/deepseek-ai/DeepInfer/pull/437). The scorer and author tests remain external inputs. The local study supplies synthetic replies, test identities, outcomes and a separate offline verifier.

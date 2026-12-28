@@ -608,6 +608,11 @@ def main():
     check(b"1020 altered convolution" in command(folder, "test_records.py"), "ORT controls")
     check(b"204 displayed cases" in command(folder, "build.py", "--check"), "ORT view")
     print("ORT       Compared 204 outputs with direct sums on a fixed 1D grid.")
+    folder = "checks/same-forty"
+    check(b"2,330 paired settings" in command(folder, "verify.py"), "paired comparisons")
+    check(b"9300 altered observations and 23" in command(folder, "test_records.py"), "paired controls")
+    check(b"Offline replay" in command(folder, "build.py", "--check"), "paired page")
+    print("Same 40   Paired scores, 2,330 settings and 9,323 negative controls.")
     folder = "checks/boundary-notes"
     check(b"1425 selectable states" in command(folder, "verify.py"), "six recorded experiments")
     check(b"1429 altered records" in command(folder, "test_records.py"), "boundary controls")
