@@ -598,6 +598,12 @@ def main():
                   "DROP references and synthetic title lists")
             check(b"664 altered validation records" in controls and b"1104 altered title records" in controls,
                   "DROP validation and title controls")
+    folder = "3fs/fsync"
+    check(b"0/24 then 24/24" in command(folder, "verify.py"), "3FS peer acknowledgement")
+    check(b"1008 altered fsync" in command(folder, "test_offline.py"), "3FS first controls")
+    check(b"1020 altered rebuild" in command(folder, "test_repeat.py"), "3FS repeat controls")
+    check(b"288 displayed observations" in command(folder, "build.py", "--check"), "3FS repeat and view")
+    print("3FS       Peer replied inside 0 of 24 then 24 of 24 simulated waits in each build series.")
     for name in ["aime-tail", "uw-order", "xquad-hi", "drop-spans"]:
         command("checks/" + name, "build.py", "--check")
     print("Dec 28    Signal tests, DeepInfer, MLE-Bench, Cookbook, Hindi punctuation and DROP.")

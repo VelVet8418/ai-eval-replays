@@ -15,6 +15,8 @@ When can an automated run look successful while its result is missing or incompl
 
 [gbench #276](https://github.com/google-deepmind/gbench/pull/276) changes four test files. Seven Windows tests previously ended pytest. They now pass in ten different orders on each system. The [record](gbench/signals/) includes pre-existing failures, skips and a separate integration run. The other projects above credit the authors of the proposals. These comparisons do not estimate accuracy on unseen model outputs.
 
+**DeepSeek 3FS** · [Can a second Python thread run during a wait?](https://velvet8418.github.io/ai-eval-replays/3fs/fsync/?lang=en) In a controlled binding test, a peer replied in 0 of 24 original calls and 24 of 24 calls with [nautaa’s #566](https://github.com/deepseek-ai/3FS/pull/566). A fresh build reproduced the result. [Two runs and instructions](3fs/fsync/) include hold and release controls. The wait is simulated, so these times cannot measure storage speed.
+
 **27 December** · [Try the four-answer example](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=en) · [Save a standalone copy](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html) · [Evidence and commands](gbench/v080/)
 
 Two right out of four scores 50%. Lose a record while combining runs and the same answers can produce **33.33% or 66.67%**. [gbench #245](https://github.com/google-deepmind/gbench/pull/245) checks for missing traces. [#246](https://github.com/google-deepmind/gbench/pull/246) keeps the sources for every model and format. [#247](https://github.com/google-deepmind/gbench/pull/247) preserves drive letters in two test doubles. All three were submitted separately against v0.8.0.
@@ -147,6 +149,8 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 - [平均分没变，哪些题改判了？](https://velvet8418.github.io/ai-eval-replays/checks/aime-tail/?lang=zh) 每组 48 道得分、48 道失分，两次作答至少答对一次的比例可以向任一方向变动。[实测](checks/aime-tail/)
 
 本人提交的 [gbench #276](https://github.com/google-deepmind/gbench/pull/276) 仅修改四个测试文件。原来会直接终止 Windows pytest 的 7 个测试已在两端各换序运行 10 轮，每轮全过。[原有失败和限制](gbench/signals/)均保留。其他项目的提案与合并归原作者。
+
+**DeepSeek 3FS**　[一个线程在等，另一个能继续吗？](https://velvet8418.github.io/ai-eval-replays/3fs/fsync/?lang=zh) 在模拟等待结束前，原版的同伴线程有 0/24 次发出了确认，nautaa 的 #566 提案有 24/24 次。重新编译后结果一致。只测了绑定片段，没有测真实存储速度。[两轮记录与复跑方法](3fs/fsync/)
 
 **12 月 27 日**　[四道题答对两题，为什么会得到 66.67%？](https://velvet8418.github.io/ai-eval-replays/gbench/v080/?lang=zh)　[下载离线演示](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/gbench/v080/index.html)　[复验记录与限制](gbench/v080/#中文摘要)
 

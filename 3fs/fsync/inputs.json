@@ -1,0 +1,24 @@
+{
+ "repo": "deepseek-ai/3FS",
+ "pr": 566,
+ "file": "src/lib/py/fuse_io_binding.cc",
+ "proposer": "nautaa",
+ "url": "https://github.com/deepseek-ai/3FS/pull/566",
+ "base": "20e7166e210ee281e4a9994f148545c1e6a21006",
+ "head": "7c6157b4c566f45c6f95c1fb024cb83f9a6ace86",
+ "head_repo": "nautaa/3FS",
+ "base_blob": "cf4e8dd61cb29bcd2823150b427888cf0d277a02",
+ "head_blob": "0717e45553c5ca30a9938b76ebc7870a1c41f9b7",
+ "headers": {
+  "stable": {
+   "commit": "aa304c9c7d725ffb9d10af08a3b34cb372307020",
+   "header_map": "3139c9f93644331e82632197e67aca297891d8ff0a266031404618e88480aab4",
+   "count": 27
+  },
+  "next": {
+   "commit": "83e172376743fdfa2cf2e64c106727113369cd1c",
+   "header_map": "730da1bb63bf63e013537707e95bbe0177fb0bd4965d8d575d2998eb170bdab6",
+   "count": 65
+  }
+ }
+}

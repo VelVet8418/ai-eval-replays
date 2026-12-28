@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>3FS · Python threads</title>
+<style>
+:root{--paper:#f6f5ef;--text:#122f34;--muted:#4b6165;--teal:#076555;--green:#0e715a;--fish:#aa4d2c;--stroke:#bcc9c4;--card:#fffefa;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);background:var(--paper);font-variant-numeric:tabular-nums}body,h1,h2,p,figure{margin:0}
+main{width:min(1020px,92%);margin:auto}button,select{font:inherit;cursor:pointer;color:var(--text);background:var(--card);border:1px solid #a9bab4;border-radius:8px;padding:7px 12px;min-height:39px}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}a:hover{color:var(--fish)}:is(a,button,select,summary):focus-visible{outline:3px solid #2464c4;outline-offset:3px}
+header,.bar,footer,.legend,.line,.out,.measure,.status{display:flex;align-items:center;gap:14px}
+header,.bar,footer,.status{justify-content:space-between}header{height:69px;border-bottom:1px solid var(--stroke);font-weight:700;letter-spacing:.11em;font-size:12px}
+#lang{font:600 14px system-ui,sans-serif}.emblem{display:inline-flex;align-items:center;gap:10px}.mark{width:30px;height:22px;display:inline-block;background:linear-gradient(0deg,var(--teal) 0 28%,transparent 28% 42%,var(--teal) 42% 100%);clip-path:polygon(0 25%,28% 25%,28% 100%,36% 100%,36% 0,65% 0,65% 100%,73% 100%,73% 48%,100% 48%,100% 100%,0 100%)}
+.intro{padding:32px 0 24px}.eyebrow,.minor{font:650 12px/1.5 var(--mono);letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+h1{font:500 clamp(38px,5.2vw,65px)/1.04 Georgia,serif;max-width:18em;letter-spacing:-.05em;margin:11px 0 14px;text-wrap:balance}
+:lang(zh) h1{font:700 clamp(33px,4.6vw,53px)/1.24 SimSun,"Songti SC",serif;letter-spacing:-.04em}
+#intro{font-size:18px;line-height:1.6;max-width:78ch;color:var(--muted);text-wrap:pretty}
+.filter{display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr auto;gap:14px;align-items:end;padding:16px 0 18px;border-top:1px solid var(--stroke)}
+label{font-size:13px;font-weight:650;display:grid;gap:6px;min-width:0}
+select{width:100%;font-size:15px;font-weight:500;min-width:0;padding:7px 5px 7px 9px}
+#reset{font-size:14px;font-weight:600;background:none}
+.main{padding:26px 30px 23px;background:var(--card);border:1px solid #cdd8d1;border-radius:17px}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.02em;text-wrap:balance}.legend{font-size:13px;color:var(--muted);flex-wrap:wrap;gap:6px 14px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.out{gap:0;padding:21px 0 17px;align-items:stretch}
+.version{flex:1;min-width:0}.version:first-child{border-right:1px solid var(--stroke);padding-right:5%}.version:last-child{padding-left:5%}
+.line{justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}
+.sha,.minor{font-size:12px}.sha{font-family:var(--mono);font-weight:500;color:var(--muted)}
+.measure{gap:11px;align-items:baseline;padding:6px 0 15px}.measure strong{font:500 65px/1.05 Georgia,serif;letter-spacing:-.03em}.measure .den{font:500 27px Georgia,serif;color:var(--muted)}
+#base .measure{color:var(--fish)}#head .measure{color:var(--teal)}
+.marks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+i.stamp{height:12px;width:12px;display:inline-grid;place-content:center;border-radius:3px;flex-shrink:0}
+.marks i{width:100%;height:22px;border-radius:4px}
+.yes{background:var(--green)}.no{background:#f7e4d9;border:1px solid #ce906f}
+.yes:after{content:"";display:block;width:4px;height:4px;background:white;border-radius:50%}
+.no:after{content:"";display:block;width:6px;height:1.5px;background:#984325}
+#caption,#interpret,.note{font-size:15px;line-height:1.6;color:var(--muted)}#caption{margin-bottom:18px;text-wrap:pretty}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 8%;padding:13px 18px;background:#eef3ed;border-radius:11px}
+.status{font-size:14px;gap:9px}.status b{font:600 16px var(--mono);white-space:nowrap}
+#interpret{margin:14px 0 0}details{border-bottom:1px solid var(--stroke);padding:15px 0}details:first-of-type{margin-top:9px}
+summary{font-size:16px;font-weight:650;cursor:pointer}details p{margin-top:12px;color:var(--muted);line-height:1.7;max-width:86ch}
+pre{max-height:390px;overflow:auto;padding:15px;background:#edf0ed;font:13px/1.55 var(--mono);border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:20px 0 33px;font-size:14px;flex-wrap:wrap}.links{display:flex;gap:9px 17px;flex-wrap:wrap}
+@media(max-width:780px){.filter{grid-template-columns:1fr 1.34fr;gap:10px}.bar{align-items:flex-start;flex-direction:column;gap:8px}.main{padding:20px}.controls{grid-template-columns:1fr}.line{align-items:start;flex-direction:column;gap:2px}.measure strong{font-size:54px}#reset{min-height:36px;padding:3px 9px;justify-self:start}.intro{padding:24px 0 20px}#intro{font-size:16px}.marks{gap:4px}.marks i{height:19px}}
+@media(max-width:490px){.main{padding:16px 13px}.filter{grid-template-columns:1fr 1.22fr;gap:9px}.eyebrow{font-size:11px;letter-spacing:.04em}
+h1{font-size:37px}:lang(zh) h1{font-size:32px}.intro{padding:19px 0 14px}h2{font-size:18px}.bar{gap:10px}.legend{font-size:12px}.marks{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.marks i{height:15px}.measure strong{font-size:48px}.measure .den{font-size:22px}.measure{gap:6px}.line{font-size:14px}
+.version:first-child{padding-right:4%}.version:last-child{padding-left:4%}header{height:57px}.emblem{font-size:11px;letter-spacing:.09em}.controls{padding:11px 10px}#interpret,#caption,.note{font-size:14px}.status{font-size:13px}.status b{font-size:14px}select{font-size:14px}label{font-size:12px}.out{padding:17px 0}.sha{font-size:11px}}
+@media(max-width:345px){.filter{grid-template-columns:1fr 1.1fr}select{font-size:13px;padding:5px 1px}.line{font-size:13px}:lang(zh) h1{font-size:29px}h1{font-size:33px}#lang{padding:5px 8px}}
+@media print{button{display:none}html{print-color-adjust:exact}.main{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><div class="emblem"><span class="mark" aria-hidden="true"></span> AI EVAL REPLAYS</div><button id="lang" type="button">中文</button></header>
+<noscript>Enable JavaScript for offline filtering. 请启用 JavaScript 以便离线筛选。</noscript>
+<div class="intro"><div class="eyebrow">DeepSeek 3FS / #566 · Linux · CPython 3.12.4</div><h1 id="title"></h1><p id="intro"></p></div>
+<div class="filter">
+<label><span id="runLabel"></span><select id="run"></select></label>
+<label><span id="buildLabel"></span><select id="build"></select></label>
+<label><span id="waitLabel"></span><select id="wait"></select></label>
+<label><span id="statusLabel"></span><select id="status"></select></label>
+<button type="button" id="reset"></button>
+</div>
+<section class="main" aria-labelledby="question"><div class="bar"><h2 id="question"></h2><div class="legend"><span><i class="stamp yes"></i><span id="hit"></span></span><span><i class="stamp no"></i><span id="miss"></span></span></div></div>
+<div class="out" aria-live="polite" aria-atomic="true">
+<div class="version" id="base"><div class="line"><span id="baseTitle"></span><span class="sha">20e7166</span></div><div class="measure"><strong id="baseCount"></strong><span class="den" id="baseTotal"></span></div><div class="marks" id="baseMarks" aria-hidden="true"></div></div>
+<div class="version" id="head"><div class="line"><span id="headTitle"></span><span class="sha">7c6157b</span></div><div class="measure"><strong id="headCount"></strong><span class="den" id="headTotal"></span></div><div class="marks" id="headMarks" aria-hidden="true"></div></div>
+</div>
+<p id="caption"></p>
+<div class="controls"><div class="status"><span id="holdLabel"></span><b id="hold"></b></div><div class="status"><span id="releaseLabel"></span><b id="release"></b></div></div>
+<p id="interpret"></p></section>
+<details id="method"><summary id="why"></summary><p id="steps"></p><p id="limits"></p></details>
+<details id="data"><summary id="evidence"></summary><p id="schema"></p><pre id="proof" tabindex="0"></pre></details>
+<footer><span class="note" id="credit"></span><div class="links"><a target="_blank" rel="noopener noreferrer" id="pr" href="https://github.com/deepseek-ai/3FS/pull/566"></a><a target="_blank" rel="noopener noreferrer" id="src" href="https://github.com/VelVet8418/ai-eval-replays/tree/main/3fs/fsync"></a><a target="_blank" rel="noopener noreferrer" id="home" href="https://velvet8418.github.io/ai-eval-replays/"></a></div></footer>
+</main><script id="records" type="application/json">@DATA@</script>
+<script>
+'use strict';
+const el=k=>document.getElementById(k);
+const set=(k,v)=>{el(k).textContent=v};
+const runs=JSON.parse(el('records').textContent);
+const locale=new URLSearchParams(location.search).get('lang');
+let zh=locale?locale==='zh':navigator.language.startsWith('zh');
+const t=(a,b)=>zh?b:a;
+const modes=['classic','next','abi3'];
+function options(key,values){
+ const n=el(key),old=n.value;
+ n.replaceChildren(...values.map(([v,label])=>new Option(label,v)));
+ if(old)n.value=old;
+}
+function label(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ set('lang',t('中文','English'));el('lang').lang=zh?'en':'zh-CN';
+ set('title',t('Can a second thread run while the first waits?','一个线程在等，另一个能继续吗？'));
+ document.title='3FS · '+el('title').textContent;
+ set('intro',t('A Python thread calls force_fsync. A second thread tries to answer before the wait ends. Switch between two Linux builds of the same experiment to see when the reply gets through.','一个 Python 线程调用 force_fsync，另一个线程要在等待结束前发出确认。切换两轮独立编译的 Linux 实验，看看确认消息什么时候能到。'));
+ set('runLabel',t('Run','实验轮次'));set('buildLabel',t('pybind11 build','pybind11 构建'));set('waitLabel',t('Wait limit','最长等待'));set('statusLabel',t('Return code','模拟返回值'));
+ const all=t('All','全部');
+ options('run',[['first',t('First','第一轮')],['repeat',t('Rebuild','重新编译')]]);
+ options('build',[['all',t('All three','三种全部')],['classic','2.10.0'],['next','3.2.0a0'],['abi3',t('3.2.0a0 · limited','3.2.0a0 · 受限')]]);
+ options('wait',[['all',all],['100','100 ms'],['350','350 ms']]);
+ options('status',[['all',all],['0',t('Success · 0','成功 · 0')],['-1',t('Failure · −1','失败 · −1')]]);
+ set('reset',t('Reset','重置'));set('question',t('Did the reply arrive in time?','等待结束前收到确认了吗？'));
+ set('hit',t('In time','及时收到'));set('miss',t('Wait ended first','等待先结束'));
+ set('baseTitle',t('Original','原版'));set('headTitle',t('nautaa’s change','nautaa 的提案'));
+ set('caption',t('Each mark represents one call. A late reply means the peer could only return to Python after the stand-in stopped waiting.','每个格子代表一次调用。如果等待先结束，同伴线程就没能在这段时间内回到 Python 发出确认。'));
+ set('holdLabel',t('Control · keep the lock','对照 · 一直持有锁'));set('releaseLabel',t('Control · release it','对照 · 主动释放锁'));
+ set('why',t('What does this test establish?','这个实验能说明什么？'));
+ set('steps',t('CPython normally requires the global interpreter lock (GIL) to execute Python code. Both versions use a stand-in for ioctl. Once it starts waiting, it wakes a peer. The peer has to return to Python and call an acknowledgement function. The proposal releases the GIL around ioctl. Controls keep or release it explicitly, once per version for each matched trial.','在这里，CPython 执行 Python 代码时需要持有全局解释器锁（GIL）。两个版本的 ioctl 替身都会在进入等待时唤醒同伴线程。后者必须先回到 Python，才能调用确认函数。提案只在调用 ioctl 时释放锁。两种对照分别强制持有锁、主动释放锁，两个版本各运行一遍。'));
+ set('limits',t('Only the selected binding was compiled. No actual filesystem, mount or device call ran. The newer pybind11 headers were also tested with Py_LIMITED_API=0x030C0000. The wait returns when the peer answers or the timer expires. Elapsed times do not measure storage latency.','只编译了选定的绑定片段，未挂载 3FS 或调用真实设备。新版 pybind11 还加测了 Py_LIMITED_API=0x030C0000。收到确认或超时都会结束等待，因此耗时不能代表存储延迟。'));
+ set('evidence',t('See the selected calls','逐条查看选中的调用'));
+ set('schema',t('Columns are build, version, function, wait limit in ms, requested status, dummy descriptor, returned status, timely reply and elapsed ms. Each combination runs once in each order.','字段依次为构建、版本、函数、等待上限（毫秒）、设定返回值、模拟文件描述符、实际返回值、是否及时确认和耗时（毫秒）。每个组合按正序、逆序各跑一次。'));
+ set('credit',t('Independent check by VelVet8418 · 28 Dec 2026','独立复验 VelVet8418 · 2026 年 12 月 28 日'));
+ set('pr',t('Original PR ↗','原提案 ↗'));set('src',t('Source and records ↗','代码和记录 ↗'));set('home',t('All studies ↗','全部实验 ↗'));
+ el('home').href='https://velvet8418.github.io/ai-eval-replays/?lang='+t('en','zh');
+ paint();
+}
+function paint(){
+ const [run,build,wait,status]=['run','build','wait','status'].map(k=>el(k).value);
+ const current=runs[run],rows=[];
+ for(const m of modes){
+  if(build!=='all'&&build!==m)continue;
+  for(const v of ['base','head']){
+   for(const row of current[m+'_'+v]){
+    if(wait!=='all'&&row[1]!==Number(wait))continue;
+    if(status!=='all'&&row[2]!==Number(status))continue;
+    rows.push([m,v,...row]);
+   }
+  }
+ }
+ const hits=items=>items.filter(r=>r[7]).length;
+ for(const side of ['base','head']){
+  const calls=rows.filter(r=>r[1]===side&&r[2]==='force_fsync');
+  set(side+'Count',hits(calls));set(side+'Total','/ '+calls.length);
+  el(side+'Marks').replaceChildren(...calls.map(r=>{
+   const i=document.createElement('i');i.className='stamp '+(r[7]?'yes':'no');return i;
+  }));
+ }
+ for(const path of ['hold','release']){
+  const calls=rows.filter(r=>r[2]===path);
+  set(path,hits(calls)+' / '+calls.length);
+ }
+ const kept=rows.filter(r=>r[4]===r[6]).length;
+ set('interpret',t('The controls pool both versions. '+kept+' of '+rows.length+' calls returned the requested status, including controls. Timing comes from a simulated wait.','对照合并统计两个版本。含对照在内，'+rows.length+' 次调用有 '+kept+' 次保留了设定的返回值。等待由替身模拟。'));
+ set('proof','{\n  "run": '+JSON.stringify(run)+',\n  "count": '+rows.length+',\n  "calls": [\n    '+rows.map(r=>JSON.stringify(r)).join(',\n    ')+'\n  ]\n}');
+}
+for(const id of ['run','build','wait','status'])el(id).onchange=paint;
+el('lang').onclick=()=>{zh=!zh;label()};
+el('reset').onclick=()=>{for(const k of ['run','build','wait','status'])el(k).selectedIndex=0;paint()};
+label();
+</script></body></html>

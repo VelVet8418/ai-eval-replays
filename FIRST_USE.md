@@ -8,6 +8,7 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| Can a Python peer run during the wait? | `python -I -B -S -X utf8 3fs/fsync/build.py --check` | [Two Linux builds of each configuration and 288 calls](3fs/fsync/). The offline check does not load native code. |
 | Can the scorer recognize a reference it was given? | `python -I -B -S -X utf8 checks/drop-spans/verify.py` | [9,536 fixed inputs and 144 separate generated replies](checks/drop-spans/). No API calls. |
 | Can row order change a perfect score? | `python -I -B -S -X utf8 checks/uw-order/verify.py` | [1,728 order pairs and 384 invalid submissions](checks/uw-order/). |
 | Can a mark change a Hindi grade? | `python -I -B -S -X utf8 checks/xquad-hi/verify.py` | [1,190 references with ten treatments](checks/xquad-hi/). |
@@ -63,7 +64,7 @@ A second exercise found four altered records that passed individual checks. Two 
 
 ## 中文使用说明
 
-先完整解压，在根目录打开终端。运行 `python --version` 确认版本至少为 3.11。若系统默认版本偏低，可将命令中的 `python` 换成已安装的 Windows `py -3.12` 或 Linux `python3.12`。首表列出 14 个独立入口。核对 DeepSpec 两份修复的组合还需要 Git，其余入口可按左栏的问题直接选用。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
+先完整解压，在根目录打开终端。运行 `python --version` 确认版本至少为 3.11。若系统默认版本偏低，可将命令中的 `python` 换成已安装的 Windows `py -3.12` 或 Linux `python3.12`。首表按问题列出各项复验命令。核对 DeepSpec 两份修复的组合还需要 Git，其余入口可按左栏的问题直接选用。想看错误数据会不会被拦住，可运行 `python -I -B -S -X utf8 test_replays.py`。它会在临时目录重放 15 条正常命令，逐一修改 28 份记录，核对拒绝原因。完整核验另需 Git，执行 `python -I -B -S -X utf8 verify.py`。
 
 上方 [GPT-OSS](checks/abcd/revision/) 与 [DeepInfer](checks/parsers/rounding/) 两条带 `--fetch` 的命令会下载固定版本的 5 个或 4 个缺失文件，并校验每份文件的 SHA-256。去掉这个选项后即可离线复测。GPT-OSS 应显示 A → D 和 0 → 48。DeepInfer 应显示 1,379 → 12 和 278 个布局差异。修改过的输入会触发报错，工具不会覆盖已有文件。
 
