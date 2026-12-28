@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-SIGNED_CODE'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="description" content="用真实的观测记录和可复现实验，观察时间、文字与数字在软件中发生的变化。">
+<title>交界处 · Boundary Notes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%230c3741' width='48' height='48' rx='10'/%3E%3Ccircle cx='24' cy='24' r='13' fill='%23f6af62'/%3E%3Cpath d='M5 35L43 13' stroke='%230c3741' stroke-width='5'/%3E%3C/svg%3E">
+<style>FULL_STYLE</style>
+</head>
+<body>
+<a class="skip" href="#experiment" id="skip"></a>
+<div class="wrap">
+<header class="mast">
+ <a id="brand" class="brand" href="#coast" aria-label="交界处 · Boundary Notes">
+ <svg width="46" height="46" viewBox="0 0 50 50" aria-hidden="true"><defs><clipPath id="disc"><circle cx="25" cy="25" r="22"/></clipPath></defs>
+ <g clip-path="url(#disc)"><rect width="50" height="50" fill="#123e48"/><circle cx="26" cy="23" r="15" fill="#f69a54"/><path d="M0 32 Q13 40 28 26 T55 17 L53 52H0Z" fill="#123e48"/><path d="M0 30 Q13 38 28 24 T55 15 M0 35 Q13 43 28 29 T55 20 M0 40 Q13 48 28 34 T55 25" fill="none" stroke="#f7f5ed" stroke-width="2.3"/></g></svg>
+ <span><b>交界处</b><i>Boundary Notes</i></span></a>
+ <div class="mast-end"><span id="edition"></span><button id="lang" type="button" aria-label="Switch to English" lang="en">English</button><button id="info" type="button" aria-haspopup="dialog"><span id="infoText"></span><span class="question" aria-hidden="true">?</span></button></div>
+</header>
+<nav id="chapters"><div role="tablist" id="tabs"></div></nav>
+<main><div id="experiment" role="tabpanel" tabindex="0">
+ <div class="story" id="story"></div>
+ <div class="lab">
+ <section id="picture" class="picture"></section>
+ <section id="controls" class="controls"></section>
+ </div>
+ <span role="status" class="sr" id="update" aria-atomic="true"></span>
+ <div id="below"></div>
+ <div id="turn"></div>
+</div></main>
+<footer><span id="credit"></span><span class="marks" aria-hidden="true">◐&nbsp;&nbsp;◒&nbsp;&nbsp;◑</span><span id="footertext"></span></footer>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle"><button id="close" type="button" aria-label="关闭">×</button><div id="how"></div></dialog>
+<noscript>此文件需要 JavaScript 才能显示实测记录。This offline file requires JavaScript.</noscript>
+<script id="observations" type="application/json">ALL_DATA</script>
+<script>FULL_SCRIPT</script>
+</body>
+</html>

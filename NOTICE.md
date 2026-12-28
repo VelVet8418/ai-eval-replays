@@ -1,5 +1,7 @@
 # Sources and changes
 
+- [Boundary Notes](checks/boundary-notes/) presents derived observations from public NOAA NDBC files, Siphon fixtures and synthetic cases run with Liblouis, pvlib, Apache Arrow, dateparser and Speech Rule Engine. [Source reports, versions and limitations](checks/boundary-notes/#sources-and-limits) accompany the replay. The upstream sources and raw station files are not redistributed.
+
 - The [DeepInfer follow-up](checks/aime-tail/revision/) tests two versions of [danishbhi29’s #437](https://github.com/deepseek-ai/DeepInfer/pull/437). The scorer and author tests remain external inputs. The local study supplies synthetic replies, test identities, outcomes and a separate offline verifier.
 - The [1D transposed convolution study](checks/ort-output/) builds on [pyrelontech’s report](https://github.com/microsoft/onnxruntime/issues/35042). The supplied ONNX graphs were generated with ONNX helpers from small synthetic inputs. The local sum, CPU observations, scripts and view are independent work. PyTorch, ONNX, NumPy and ONNX Runtime are optional external packages for fresh runs.
 

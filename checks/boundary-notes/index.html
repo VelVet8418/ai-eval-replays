@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-GBF0WJlIOqliMbEOX9/fKW07fI7IqHaPJaA8OZ2Rngg='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="description" content="用真实的观测记录和可复现实验，观察时间、文字与数字在软件中发生的变化。">
+<title>交界处 · Boundary Notes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%230c3741' width='48' height='48' rx='10'/%3E%3Ccircle cx='24' cy='24' r='13' fill='%23f6af62'/%3E%3Cpath d='M5 35L43 13' stroke='%230c3741' stroke-width='5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--paper:#f7f5ee;--ink:#132f34;--low:#4d6667;--line:#ccd2c9;--dark:#0c343e;--light:#eaf3ed;--hot:#ffb66d;--hot-ink:#a5421d;--mint:#8cdccc;--blue:#116965;--serif:Georgia,"Times New Roman","Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;--sans:"Segoe UI",Inter,Arial,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;--mono:"Cascadia Mono",Consolas,ui-monospace,"Liberation Mono",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,summary{font:inherit;color:inherit;accent-color:var(--blue)}
+button,summary,select,input[type=range]{cursor:pointer}
+button{background:none;border:none;padding:0;line-height:1.35;touch-action:manipulation}
+button:hover,summary:hover,a:hover{color:var(--hot-ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,dialog:focus-visible{outline:3px solid #bf4c20;outline-offset:4px}
+button:active{transform:translateY(1px)}
+a{color:inherit;text-underline-offset:.23em}
+h1,h2,h3,p{margin:0}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.skip:focus{position:fixed;z-index:20;left:2rem;top:1.2rem;background:white;padding:12px}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,91.5vw);margin:auto}
+.mast,.mast-end,.brand,nav [role=tab],footer,.topic-line,.row,.ruler-head,.knob,.split,.pager,.memo summary,.gauge,.hintrow,.leg,.chips,.guide-head,.term,.stage-head,.value-line{display:flex;align-items:center}
+.mast,footer,.row,.ruler-head,.split,.pager,.memo summary,.term,.stage-head,.value-line{justify-content:space-between}
+.mast{min-height:88px}
+.brand{gap:12px;text-decoration:none;white-space:nowrap}
+.brand span{display:flex;align-items:baseline;gap:16px}
+.brand b{font:700 26px/1.1 var(--serif);letter-spacing:.09em}
+.brand i{font:italic 21px/1.1 var(--serif);letter-spacing:-.02em}
+.mast-end{gap:22px}
+#edition{font:12px var(--mono);letter-spacing:.045em;color:var(--low);padding-right:18px;border-right:1px solid var(--line)}
+#info,#lang,#close{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-size:14px;font-weight:600}
+.question{font:italic bold 16px/20px var(--serif);height:22px;width:22px;border-radius:50%;display:inline-block;text-align:center;border:1.5px solid}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid var(--line)}
+nav [role=tab]{position:relative;min-height:56px;justify-content:center;gap:10px;font-weight:600;font-size:15px;color:var(--low)}
+nav [role=tab]:before{content:"";position:absolute;left:0;bottom:0;right:0;height:3px;background:transparent}
+nav [role=tab]+button:after{content:"";position:absolute;left:0;top:33%;height:34%;border-left:1px solid var(--line)}
+nav [role=tab][aria-selected=true]{color:var(--ink)}
+nav [role=tab][aria-selected=true]:before{background:#c75724}
+nav [role=tab]:hover{color:var(--hot-ink);background:#edece4}
+nav small{font:13px var(--mono);letter-spacing:.045em;font-weight:normal}
+nav [aria-selected=true] small{color:var(--hot-ink)}
+#experiment:focus-visible{outline:3px solid var(--hot-ink);outline-offset:6px}
+.story{display:flex;gap:36px;align-items:flex-end;justify-content:space-between;padding:36px 0 30px}
+.topic-line{font:600 12px var(--mono);letter-spacing:.075em;gap:13px;color:var(--blue);text-transform:uppercase;margin-bottom:12px;flex-wrap:wrap}
+.tag{color:var(--hot-ink)}
+.topic-line i{width:34px;border-top:1px solid #929e93}
+h1{font:700 clamp(40px,4.05vw,62px)/1.16 var(--serif);letter-spacing:.025em;text-wrap:balance}
+:lang(en) h1{letter-spacing:-.045em;font-size:clamp(38px,4vw,60px);font-weight:500}
+.story p{font-size:16px;color:var(--low);margin-top:13px;max-width:835px;line-height:1.7;text-wrap:pretty}
+.stat{text-align:right;flex-shrink:0;padding-bottom:3px;font-size:14px;color:var(--low)}
+.stat b{display:block;font:500 clamp(46px,5.5vw,82px)/1 var(--serif);letter-spacing:-.05em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;margin-bottom:7px}
+.stat b small{font-size:.4em;letter-spacing:-.02em;padding-left:.25em}
+.lab{display:grid;grid-template-columns:1.93fr 1fr;align-items:stretch;border-radius:7px;background:#fffef9;box-shadow:0 0 0 1px #c7cfc5;overflow:hidden}
+.picture{display:flex;flex-direction:column;position:relative;background-color:var(--dark);color:var(--light);padding:25px 30px 24px;min-height:425px;min-width:0;isolation:isolate;overflow:hidden}
+.picture:before{position:absolute;pointer-events:none;inset:0;content:"";z-index:-1;background:radial-gradient(ellipse 55% 95% at 24% 52%,#1e656540,transparent),linear-gradient(to right,#c3ebda09 1px,transparent 1px),linear-gradient(0deg,#c3ebda09 1px,transparent 1px);background-size:auto,36px 36px,36px 36px;background-position:center}
+.stage-head{font:13px var(--mono);letter-spacing:.05em;color:#c9e2db;line-height:1.6;gap:12px}
+.stage-head b{display:inline-flex;align-items:center;gap:9px;font-weight:500}
+.stage-head b:before{content:"";width:7px;height:7px;background:var(--mint);border-radius:50%;display:block;flex-shrink:0}
+.stage-head span{text-align:right}
+.controls{padding:26px clamp(23px,2.4vw,36px) 24px;display:flex;flex-direction:column;gap:19px;min-width:0}
+.controls h2{font:700 23px/1.28 var(--serif)}
+.controls p,.controls label,.controls fieldset,.controls .unit{font-size:14px}
+.controls p{color:var(--low);line-height:1.7}
+.controls .part{min-width:0;display:block}
+.part>.cap,legend,.ruler-head{font-size:13px;color:var(--low);margin-bottom:7px;font-weight:600;display:block}
+fieldset{margin:0;padding:0;min-width:0;border:none}
+select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px 34px 8px 12px;font-size:15px;background-color:#f9f9f4;border:1px solid #abbdb5;border-radius:4px;line-height:1.45}
+.chips{gap:5px;flex-wrap:wrap;padding:3px;background:#eef0ea;border:1px solid #d5ddd4;border-radius:5px}
+.chips button{flex:1 1 auto;min-height:37px;border-radius:3px;padding:6px 10px;font-size:14px;font-weight:600;transition:background .18s}
+.chips [aria-pressed=true]{background:var(--ink);color:white}
+.chips button:hover:not([aria-pressed=true]){background:#f9f9f4}
+.unit{margin-top:auto;display:flex;gap:6px;flex-direction:column;padding-top:16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.unit strong{letter-spacing:.01em}
+.unit .num,.micro,.clock,.symbol,.code,.pill,.term code,.output,.dataframe,.num,.dateiso{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.unit .num{font-size:22px;color:var(--blue);line-height:1.35}
+picture,svg{display:block}
+.art{display:flex;align-items:center;flex:1;justify-content:center;margin:auto 0;min-width:0}
+.art-col{flex:1;width:100%}
+.art svg{width:100%;max-width:100%;overflow:visible}
+svg text{font-family:var(--mono)}
+.chart-note{border-top:1px solid #ffffff36;padding-top:16px;font-size:14px;line-height:1.55;color:#d8e8e1;text-wrap:pretty;letter-spacing:.005em}
+.chart-note b{font-weight:600;color:white}
+.hot{color:var(--hot)}
+.mint{color:var(--mint)}
+.low{color:var(--low)}
+.small{font-size:13px}
+.micro{font-size:12px;letter-spacing:.045em}
+.hot-ink{color:var(--hot-ink)}
+.green-ink{color:var(--blue)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ruler-head{display:flex;gap:12px}
+.ruler-head output{font-family:var(--mono);font-size:15px;color:var(--ink)}
+input[type=range]{display:block;width:100%;margin:0;height:32px}
+.ruler-foot{font:12px var(--mono);color:var(--low);display:flex;justify-content:space-between;margin-top:2px}
+#below{padding:28px 0 0}
+.observations{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.note{padding:0 14px 0 0}
+.note+.note{border-left:1px solid var(--line);padding-left:28px}
+.note h2{font-size:14px;display:flex;align-items:center;gap:9px;font-weight:650;margin-bottom:5px}
+.note h2:before{content:"";display:inline-block;width:7px;height:7px;background:var(--blue);border-radius:100%}
+.note:last-child h2:before{background:transparent;box-shadow:0 0 0 1.6px var(--hot-ink)}
+.note p,.memo p{font-size:14px;color:var(--low);line-height:1.78}
+.memo{margin-top:27px;border-block:1px solid var(--line)}
+.memo summary{padding:17px 0;font-size:15px;font-weight:600;gap:18px;list-style:none}
+.memo summary::-webkit-details-marker{display:none}
+.memo summary:after{content:"+";font-size:24px;font-weight:400;font-family:var(--mono);line-height:1}
+.memo[open] summary:after{content:"−"}
+.memo .appendix{padding-bottom:24px}
+.appendix p{margin-bottom:14px;max-width:960px}
+.table-box{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:4px;max-height:440px;margin-bottom:18px}
+.table-box:focus-visible{outline:3px solid var(--hot-ink);outline-offset:3px}
+table{border-collapse:collapse;font-size:14px;text-align:left;line-height:1.55;width:100%;white-space:nowrap;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+th,td{padding:10px 16px;border-bottom:1px solid #dae0d7}
+thead th{position:sticky;top:0;background:#e7eee5;z-index:1}
+tbody tr:last-child td{border:none}
+tbody tr:nth-child(even){background:#ffffff5e}
+tbody tr.mark{background:#f8e5cf}
+.sources{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.sources code{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+.download,.jump{font-size:14px;display:inline-flex;min-height:40px;align-items:center;gap:12px;color:var(--blue);text-decoration:underline;text-underline-offset:.26em;font-weight:600}
+.pager{padding:18px 0;gap:12px}
+.pager button{display:inline-flex;text-align:left;align-items:center;font-size:15px;gap:12px;min-height:44px}
+.pager button:last-of-type{text-align:right}
+.pager i{font-style:normal;font-size:22px}
+footer{border-top:1px solid var(--line);color:var(--low);padding:22px 0 36px;font-size:12px;gap:14px;flex-wrap:wrap}
+footer span:first-child{font:italic 17px var(--serif)}
+.marks{font-size:16px;color:var(--blue)}
+dialog{max-height:85dvh;max-width:min(92vw,550px);padding:38px;border-radius:8px;color:var(--ink);border:1px solid var(--line);background:var(--paper)}
+dialog::backdrop{background:#06282cca}
+#close{width:44px;font-weight:400;font-size:27px;position:absolute;top:6px;right:8px}
+dialog h2{font:700 32px var(--serif);margin-bottom:14px}
+dialog h3{font-size:15px;margin:20px 0 5px}
+dialog p{font-size:15px;color:var(--low)}
+dialog .checksum{margin-top:22px;font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+@media (max-width:1040px){
+ .wrap{width:92vw}.picture{padding:23px;min-height:410px}.controls{padding:24px;gap:16px}.lab{grid-template-columns:1.65fr 1fr}.story{gap:24px}
+ .story p{font-size:15px}.chips button{font-size:13px;padding:6px 9px}.observations{gap:20px}.note+.note{padding-left:20px}.note{padding-right:0}
+}
+@media(max-width:820px){
+ .lab{grid-template-columns:1fr}.story{padding:28px 0 24px}.stat b{font-size:48px}.stat{font-size:12px}
+ .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start}
+ .controls>h2,.controls>.unit,.controls>.wide,.controls>.pair{grid-column:1/-1}
+ .controls>.pair{gap:24px}
+ .controls .unit{padding-top:12px}
+ .observations{grid-template-columns:1fr;gap:12px}.note+.note{border:0;padding-left:0}
+ #edition{display:none}
+ nav [role=tab]{gap:7px;font-size:14px}
+ .picture{min-height:0;gap:18px}
+ .art{min-height:260px}
+}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 32px)}.mast{min-height:69px}.mast-end{gap:12px}.brand{gap:8px}.brand svg{width:34px;height:34px}.brand span{display:grid;gap:1px}.brand b{font-size:19px}.brand i{font-size:13px}
+ #infoText{display:none}#info{min-width:34px}.question{width:23px;height:23px}#lang{font-size:14px}
+ #tabs{grid-template-columns:repeat(3,1fr)}
+ nav [role=tab]{min-height:44px;font-size:13px;gap:7px}nav [role=tab]:nth-child(4):after{display:none}nav small{font-size:11px}
+ .story{display:block;padding:22px 1px 20px}.topic-line{gap:10px;font-size:11px;margin-bottom:10px;letter-spacing:.035em}
+ .topic-line i{width:21px}
+ h1,:lang(en) h1{font-size:clamp(30px,7.75vw,40px);line-height:1.2}
+ .story p{font-size:14px;margin-top:10px}
+ .stat{margin-top:14px;display:flex;align-items:baseline;gap:9px;text-align:left;font-size:13px;padding-bottom:0}
+ .stat b{font-size:33px;margin:0}
+ .picture{padding:18px 16px;gap:16px}.art{min-height:0}
+ .stage-head,.micro{font-size:11px}.stage-head{align-items:flex-start;gap:8px}.stage-head b{gap:6px}
+ .controls{display:flex;padding:18px 17px;gap:14px;align-items:stretch}
+ .controls h2{font-size:21px}.controls>.pair{gap:12px}
+ .chips button{min-height:38px;padding:6px 7px}.chips{gap:3px}
+ .chart-note{font-size:13px;padding-top:12px}#below{padding-top:20px}
+ .note p,.memo p,.controls p,table{font-size:14px}
+ .note{padding:0 1px}
+ .memo{margin-top:22px}.memo summary{font-size:14px}.table-box{max-height:340px}
+ th,td{padding:8px 12px}
+ .marks{display:none}
+ footer{padding:18px 0 30px;gap:6px 20px}.pager{padding:14px 0}.pager button{font-size:14px;gap:7px}.pager .micro{display:none}
+ dialog{padding:28px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.picture{border:1px solid CanvasText;forced-color-adjust:none;background-color:#0c343e;color:white}button,select{border:1px solid ButtonText}button[aria-pressed=true],button[aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}.lab{border:1px solid CanvasText}}
+@media print{.mast-end,nav,#turn,.download,dialog,.skip{display:none!important}body{background:white}.wrap{width:100%}.picture{print-color-adjust:exact;-webkit-print-color-adjust:exact}.mast{min-height:54px}.story{padding-top:15px}.lab{box-shadow:none;border:1px solid var(--line);break-inside:avoid}.table-box{max-height:none;overflow:visible}table{font-size:10px;white-space:normal}thead th{position:static}th,td{padding:4px}tr{break-inside:avoid}.controls{padding:15px}.picture{padding:16px}h1,:lang(en) h1{font-size:34px}.observations{gap:8px}footer{padding:10px}}
+.sea-view{display:grid;grid-template-columns:46% 54%;align-items:center;margin:0 auto;padding:10px 0 14px}
+.sea-view .clock-dial{margin:auto;max-width:320px;filter:drop-shadow(0 12px 14px #03212a40)}
+.marine{display:flex;flex-direction:column;align-items:center;gap:8px}
+.art svg.buoy-art{width:95%;max-width:340px}
+.sea-report{text-align:center;margin-top:-3px}
+.sea-report .clock{font-size:clamp(16px,1.68vw,24px);letter-spacing:.035em;margin-top:3px}
+.marine-type,.cells-row.heading,.math-row>span:not(.dot-strip){color:#bcd9d6;font-size:13px;letter-spacing:.035em}
+.chart-note b.mint,.cells-row.mint,.math-lines .indicator{color:var(--mint)}
+.chart-note b.hot,.cells-row.hot,.math-lines .indicator{color:var(--hot)}
+.unit .num.hot-ink{color:var(--hot-ink)}
+.dot-strip{display:flex;justify-content:center;gap:4px;max-width:100%;flex:1 1 auto;min-width:0}
+.dot-strip svg.tile{display:block;flex:0 1 46px;min-width:0;max-width:46px}
+.tactile{display:flex;flex-direction:column;align-items:center;min-width:0;gap:8px;justify-content:center}
+.cells-row{display:grid;grid-template-columns:1fr 2.8fr 1fr;gap:14px;align-items:center;font:normal clamp(24px,2.25vw,34px)/1.25 var(--serif);padding:21px 0}
+.cells-row+.cells-row{border-top:1px solid #c7ebe42c}
+.cells-row.heading{font-family:var(--sans);line-height:1.55;padding-bottom:13px}
+.cells-row.heading span:nth-child(2){text-align:center}
+.cells-row span:last-child:not(.dot-strip){text-align:right}
+.dot-index{font:12px/1.5 var(--mono);letter-spacing:.04em;text-align:center;color:#deeee9}
+.math-lines{padding-bottom:16px}
+.math-row{display:grid;grid-template-columns:59px minmax(0,1fr) 32px;align-items:center;gap:14px;padding:15px 0}
+.math-row:nth-child(2){border-top:1px solid #c7ebe42c}
+.math-row .micro{text-align:right}
+.math-row .tile.indicator{background-color:#ffb56533;border-radius:6px}
+.equation{font:normal clamp(38px,4vw,54px)/1.2 var(--serif);text-align:center;margin:18px auto 17px}
+.little-dots{line-height:1.65;color:var(--blue);font-size:14px}
+.pv-fig{margin:12px auto}
+.pv-data,.pv-key,.parquet-legend{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono)}
+.pv-data{font-size:13px;color:#c5dcd8;line-height:1.45;padding:8px 0}
+.pv-data b{display:block;font-size:clamp(18px,2.25vw,26px);font-weight:500;margin-top:3px}
+.pv-data>span:nth-child(2){text-align:right}
+.pv-key,.parquet-legend{font:13px var(--sans);color:#cde4dc;justify-content:flex-start;gap:22px;margin:6px 0 0}
+.pv-key span:last-child,.parquet-legend span:last-child{margin-left:auto;font-size:12px}
+.pv-key i{display:inline-block;vertical-align:middle;margin-right:6px;width:22px;border-top:2px dashed #8eb8b8}
+.pv-key span:nth-child(2) i{border-top:2px solid #fff}
+.readback{margin:20px auto 28px}
+.parquet-row{display:grid;grid-template-columns:88px 1fr 92px;align-items:center;gap:16px;padding:12px 10px;font:normal 19px var(--mono);font-variant-numeric:tabular-nums;border-left:3px solid transparent}
+.parquet-row.chosen{background:#c8f0e015;border-color:var(--mint)}
+.parquet-row>span:last-child,.parquet-row b{text-align:right}
+.parquet-row b{font-weight:500}
+.parquet-head{font:13px var(--sans);color:#cbe1dd;margin-bottom:5px}
+.bar{position:relative;display:flex;overflow:hidden;height:25px;background:repeating-linear-gradient(122deg,#ffb66d,#ffb66d 5px,#e89654 5px,#e89654 8px);border-radius:2px}
+.bar i{flex:none;background:var(--mint);transition:width .25s}
+.bar em{display:block;inset:0;position:absolute;background:linear-gradient(90deg,transparent calc(100% - 1px),#0c343e88 calc(100% - 1px));background-size:5% 100%}
+.parquet-legend{margin:22px 10px 0}
+.parquet-legend span:not(:last-child):before{content:"";display:inline-block;vertical-align:middle;width:13px;height:13px;border-radius:2px;margin-right:7px;background:var(--mint)}
+.parquet-legend .bad:before{background:repeating-linear-gradient(122deg,#ffb66d,#ffb66d 3px,#d17a3b 3px,#d17a3b 5px)!important}
+.date-string{text-align:center;font-size:clamp(24px,2.4vw,33px);color:#fff5dc;line-height:1.65;padding:10px 0 5px;overflow-wrap:anywhere}
+.cal-pair{display:grid;grid-template-columns:1fr 40px 1fr;max-width:640px;gap:14px;align-items:start;margin:10px auto 20px}
+.cal{padding:12px 14px 16px;text-align:center;border:1px solid #adc9c54d;background:#0828327a;border-radius:4px}
+.cal-name{color:#cbe1dd;font-size:13px}
+.dateiso{font-size:clamp(18px,1.88vw,25px);margin-bottom:12px;letter-spacing:.01em}
+.week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;justify-items:center;color:#e1eee9;font:14px var(--mono);row-gap:1px}
+.week{font-size:12px;color:#b9d2d0;border-top:1px solid #b9d2d04a;padding:10px 0 6px}
+.cal-days i{font-style:normal;width:100%;max-width:28px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.cal-days i.selected{background:var(--hot);color:#092e38;font-weight:700}
+.mint .cal-days i.selected{background:var(--mint)}
+.connector{align-self:center;text-align:center;font-size:32px;font-family:var(--serif)}
+@media(min-width:821px) and (max-width:1050px){.cells-row{grid-template-columns:1fr 2.45fr 1fr;gap:10px}.dot-index{font-size:11px}.sea-report .clock{font-size:16px}.parquet-row{grid-template-columns:72px 1fr 84px;font-size:16px;gap:12px}.parquet-head{font-size:12px}.cal-pair{grid-template-columns:1fr 21px 1fr;gap:10px}.cal{padding:10px 8px}.cal-days{font-size:13px}.cal-name,.week{font-size:12px}}
+@media(max-width:650px){
+ .sea-view{grid-template-columns:50% 50%;padding:0}
+ .sea-report{margin-top:0}.sea-report .clock{font-size:clamp(13px,3.65vw,18px);letter-spacing:0;max-width:13ch;margin:4px auto 0;line-height:1.4}
+ .marine{gap:3px}.marine-type{font-size:11px;letter-spacing:0}.art svg.buoy-art{width:99%}
+ .cells-row{grid-template-columns:1fr 2.4fr 1fr;font-size:clamp(18px,4.8vw,26px);gap:6px;padding:16px 0}
+ .cells-row.heading{font-size:11px;letter-spacing:0;padding:0 0 10px}.dot-strip{gap:2px}.dot-index{font-size:11px;line-height:1.4;letter-spacing:0}
+ .dot-strip svg.tile{max-width:33px;flex-basis:33px}
+ .math-row{grid-template-columns:45px minmax(0,1fr) 16px;gap:6px;padding:15px 0}
+ .math-row>span:not(.dot-strip){font-size:11px;letter-spacing:0}.math-lines{padding-bottom:0}.equation{margin:8px 0 14px;font-size:34px}
+ .pv-fig{margin:0 auto 5px}.pv-key,.parquet-legend{font-size:11px;gap:12px}
+ .pv-key span:last-child,.parquet-legend span:last-child{font-size:10px}.pv-key i{width:14px}
+ .pv-data{font-size:12px;padding:0 0 6px}
+ .pv-data b{font-size:19px}.readback{margin:0 auto 10px}
+ .parquet-row{grid-template-columns:59px 1fr 70px;padding:10px 2px 10px 7px;gap:5px;font-size:14px}
+ .parquet-head{font-size:11px}.bar{height:18px}.parquet-legend{margin:18px 0 0}
+ .cal-pair{gap:6px;grid-template-columns:1fr 16px 1fr;margin:5px auto 0}.connector{font-size:19px}
+ .cal{padding:7px 5px 12px}.dateiso{margin-bottom:4px;font-size:clamp(14px,3.8vw,19px)}.cal-name{font-size:11px}
+ .week,.cal-days{font-size:clamp(10px,2.7vw,14px)}.week{font-size:10px;padding:7px 0 5px}
+ .date-string{font-size:22px;padding:0 0 5px}
+}
+@media(max-width:365px){
+ .sea-view{grid-template-columns:52% 48%}.marine-type{font-size:10px}
+ .cells-row{grid-template-columns:1fr 2.15fr 1fr;font-size:16px}
+ .cal-pair{gap:6px;grid-template-columns:1fr 1fr}.cal-pair .connector{display:none}.dateiso{font-size:14px}
+ .week,.cal-days{font-size:10px}.cal{padding-inline:4px}
+ .pv-key span:last-child{width:100%;text-align:right}
+ .math-row{grid-template-columns:42px minmax(0,1fr);gap:5px}.math-row .micro{display:none}
+}
+@media(prefers-contrast:more){:root{--low:#2f464b;--line:#7b8b82}.picture{background:#03232c}.dot-strip .tile circle[fill-opacity="1"]{stroke:currentColor;stroke-width:1px}}</style>
+</head>
+<body>
+<a class="skip" href="#experiment" id="skip"></a>
+<div class="wrap">
+<header class="mast">
+ <a id="brand" class="brand" href="#coast" aria-label="交界处 · Boundary Notes">
+ <svg width="46" height="46" viewBox="0 0 50 50" aria-hidden="true"><defs><clipPath id="disc"><circle cx="25" cy="25" r="22"/></clipPath></defs>
+ <g clip-path="url(#disc)"><rect width="50" height="50" fill="#123e48"/><circle cx="26" cy="23" r="15" fill="#f69a54"/><path d="M0 32 Q13 40 28 26 T55 17 L53 52H0Z" fill="#123e48"/><path d="M0 30 Q13 38 28 24 T55 15 M0 35 Q13 43 28 29 T55 20 M0 40 Q13 48 28 34 T55 25" fill="none" stroke="#f7f5ed" stroke-width="2.3"/></g></svg>
+ <span><b>交界处</b><i>Boundary Notes</i></span></a>
+ <div class="mast-end"><span id="edition"></span><button id="lang" type="button" aria-label="Switch to English" lang="en">English</button><button id="info" type="button" aria-haspopup="dialog"><span id="infoText"></span><span class="question" aria-hidden="true">?</span></button></div>
+</header>
+<nav id="chapters"><div role="tablist" id="tabs"></div></nav>
+<main><div id="experiment" role="tabpanel" tabindex="0">
+ <div class="story" id="story"></div>
+ <div class="lab">
+ <section id="picture" class="picture"></section>
+ <section id="controls" class="controls"></section>
+ </div>
+ <span role="status" class="sr" id="update" aria-atomic="true"></span>
+ <div id="below"></div>
+ <div id="turn"></div>
+</div></main>
+<footer><span id="credit"></span><span class="marks" aria-hidden="true">◐&nbsp;&nbsp;◒&nbsp;&nbsp;◑</span><span id="footertext"></span></footer>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle"><button id="close" type="button" aria-label="关闭">×</button><div id="how"></div></dialog>
+<noscript>此文件需要 JavaScript 才能显示实测记录。This offline file requires JavaScript.</noscript>
+<script id="observations" type="application/json">{"coast":{"base":"676d4907b01683fbe04945c5553225657110fe15","totals":{"archive":{"rows":17163,"mismatch_rows":57,"wrong":103,"valid":22534,"missing":5360},"stations":{"rows":26252,"mismatch_rows":211,"wrong":283,"valid":29472,"missing":9875,"same_instant":3343},"grid":{"rows":33000,"mismatch_rows":18360,"wrong":21960,"valid":48060,"missing":1440,"same_instant":2146}},"examples":[{"station":"PVGF1","series":"supl","field":"PTIME","report":"2018-07-31T00:00","clock":"2356","old":"2018-07-31T23:56","new":"2018-07-30T23:56","lag":4,"wrong":46,"valid":10731,"rows":10731,"row":151},{"station":"PVGF1","series":"supl","field":"WTIME","report":"2018-07-31T00:00","clock":"2359","old":"2018-07-31T23:59","new":"2018-07-30T23:59","lag":1,"wrong":46,"valid":10731,"rows":10731,"row":151},{"station":"41008","series":"cwind","field":"GTIME","report":"2018-08-01T00:50","clock":"2358","old":"2018-08-01T23:58","new":"2018-07-31T23:58","lag":52,"wrong":11,"valid":1072,"rows":6432,"row":85},{"station":"AMAA2","series":"cwind","field":"GTIME","report":"2026-12-28T00:30","clock":"2345","old":"2026-12-28T23:45","new":"2026-12-27T23:45","lag":45,"wrong":75,"valid":2193,"rows":6580,"row":97},{"station":"41004","series":"supl","field":"PTIME","report":"2026-12-28T00:00","clock":"2359","old":"2026-12-28T23:59","new":"2026-12-27T23:59","lag":1,"wrong":41,"valid":6541,"rows":6541,"row":100},{"station":"41004","series":"supl","field":"WTIME","report":"2026-12-26T00:00","clock":"2355","old":"2026-12-26T23:55","new":"2026-12-25T23:55","lag":5,"wrong":39,"valid":6533,"rows":6541,"row":386},{"station":"46059","series":"supl","field":"PTIME","report":"2026-12-27T00:00","clock":"2353","old":"2026-12-27T23:53","new":"2026-12-26T23:53","lag":7,"wrong":41,"valid":6554,"rows":6554,"row":244},{"station":"46059","series":"supl","field":"WTIME","report":"2026-12-28T00:00","clock":"2354","old":"2026-12-28T23:54","new":"2026-12-27T23:54","lag":6,"wrong":41,"valid":6554,"rows":6554,"row":100},{"station":"PILM4","series":"cwind","field":"GTIME","report":"2026-12-28T00:00","clock":"2330","old":"2026-12-28T23:30","new":"2026-12-27T23:30","lag":30,"wrong":46,"valid":1097,"rows":6577,"row":97}]},"louis":{"version":"3.40.0","g1":[["αε","αance","⠨⠁⠨⠑","αε","⠨⠁⠁⠝⠉⠑","αance"],["αν","αsion","⠨⠁⠨⠝","αν","⠨⠁⠎⠊⠕⠝","αsion"],["ασ","αless","⠨⠁⠨⠎","ασ","⠨⠁⠇⠑⠎⠎","αless"],["ατ","αount","⠨⠁⠨⠞","ατ","⠨⠁⠕⠥⠝⠞","αount"],["αδ","αound","⠨⠁⠨⠙","αδ","⠨⠁⠕⠥⠝⠙","αound"],["βε","βance","⠨⠃⠨⠑","βε","⠨⠃⠁⠝⠉⠑","βance"],["βν","βsion","⠨⠃⠨⠝","βν","⠨⠃⠎⠊⠕⠝","βsion"],["βσ","βless","⠨⠃⠨⠎","βσ","⠨⠃⠇⠑⠎⠎","βless"],["βτ","βount","⠨⠃⠨⠞","βτ","⠨⠃⠕⠥⠝⠞","βount"],["βδ","βound","⠨⠃⠨⠙","βδ","⠨⠃⠕⠥⠝⠙","βound"],["γε","γance","⠨⠛⠨⠑","γε","⠨⠛⠁⠝⠉⠑","γance"],["γν","γsion","⠨⠛⠨⠝","γν","⠨⠛⠎⠊⠕⠝","γsion"],["γσ","γless","⠨⠛⠨⠎","γσ","⠨⠛⠇⠑⠎⠎","γless"],["γτ","γount","⠨⠛⠨⠞","γτ","⠨⠛⠕⠥⠝⠞","γount"],["γδ","γound","⠨⠛⠨⠙","γδ","⠨⠛⠕⠥⠝⠙","γound"],["δε","δance","⠨⠙⠨⠑","δε","⠨⠙⠁⠝⠉⠑","δance"],["δν","δsion","⠨⠙⠨⠝","δν","⠨⠙⠎⠊⠕⠝","δsion"],["δσ","δless","⠨⠙⠨⠎","δσ","⠨⠙⠇⠑⠎⠎","δless"],["δτ","δount","⠨⠙⠨⠞","δτ","⠨⠙⠕⠥⠝⠞","δount"],["δδ","δound","⠨⠙⠨⠙","δδ","⠨⠙⠕⠥⠝⠙","δound"],["εε","εance","⠨⠑⠨⠑","εε","⠨⠑⠁⠝⠉⠑","εance"],["εν","εsion","⠨⠑⠨⠝","εν","⠨⠑⠎⠊⠕⠝","εsion"],["εσ","εless","⠨⠑⠨⠎","εσ","⠨⠑⠇⠑⠎⠎","εless"],["ετ","εount","⠨⠑⠨⠞","ετ","⠨⠑⠕⠥⠝⠞","εount"],["εδ","εound","⠨⠑⠨⠙","εδ","⠨⠑⠕⠥⠝⠙","εound"],["ζε","ζance","⠨⠵⠨⠑","ζε","⠨⠵⠁⠝⠉⠑","ζance"],["ζν","ζsion","⠨⠵⠨⠝","ζν","⠨⠵⠎⠊⠕⠝","ζsion"],["ζσ","ζless","⠨⠵⠨⠎","ζσ","⠨⠵⠇⠑⠎⠎","ζless"],["ζτ","ζount","⠨⠵⠨⠞","ζτ","⠨⠵⠕⠥⠝⠞","ζount"],["ζδ","ζound","⠨⠵⠨⠙","ζδ","⠨⠵⠕⠥⠝⠙","ζound"],["ηε","ηance","⠨⠱⠨⠑","ηε","⠨⠱⠁⠝⠉⠑","ηance"],["ην","ηsion","⠨⠱⠨⠝","ην","⠨⠱⠎⠊⠕⠝","ηsion"],["ησ","ηless","⠨⠱⠨⠎","ησ","⠨⠱⠇⠑⠎⠎","ηless"],["ητ","ηount","⠨⠱⠨⠞","ητ","⠨⠱⠕⠥⠝⠞","ηount"],["ηδ","ηound","⠨⠱⠨⠙","ηδ","⠨⠱⠕⠥⠝⠙","ηound"],["θε","θance","⠨⠹⠨⠑","θε","⠨⠹⠁⠝⠉⠑","θance"],["θν","θsion","⠨⠹⠨⠝","θν","⠨⠹⠎⠊⠕⠝","θsion"],["θσ","θless","⠨⠹⠨⠎","θσ","⠨⠹⠇⠑⠎⠎","θless"],["θτ","θount","⠨⠹⠨⠞","θτ","⠨⠹⠕⠥⠝⠞","θount"],["θδ","θound","⠨⠹⠨⠙","θδ","⠨⠹⠕⠥⠝⠙","θound"],["ιε","ιance","⠨⠊⠨⠑","ιε","⠨⠊⠁⠝⠉⠑","ιance"],["ιν","ιsion","⠨⠊⠨⠝","ιν","⠨⠊⠎⠊⠕⠝","ιsion"],["ισ","ιless","⠨⠊⠨⠎","ισ","⠨⠊⠇⠑⠎⠎","ιless"],["ιτ","ιount","⠨⠊⠨⠞","ιτ","⠨⠊⠕⠥⠝⠞","ιount"],["ιδ","ιound","⠨⠊⠨⠙","ιδ","⠨⠊⠕⠥⠝⠙","ιound"],["κε","κance","⠨⠅⠨⠑","κε","⠨⠅⠁⠝⠉⠑","κance"],["κν","κsion","⠨⠅⠨⠝","κν","⠨⠅⠎⠊⠕⠝","κsion"],["κσ","κless","⠨⠅⠨⠎","κσ","⠨⠅⠇⠑⠎⠎","κless"],["κτ","κount","⠨⠅⠨⠞","κτ","⠨⠅⠕⠥⠝⠞","κount"],["κδ","κound","⠨⠅⠨⠙","κδ","⠨⠅⠕⠥⠝⠙","κound"],["λε","λance","⠨⠇⠨⠑","λε","⠨⠇⠁⠝⠉⠑","λance"],["λν","λsion","⠨⠇⠨⠝","λν","⠨⠇⠎⠊⠕⠝","λsion"],["λσ","λless","⠨⠇⠨⠎","λσ","⠨⠇⠇⠑⠎⠎","λless"],["λτ","λount","⠨⠇⠨⠞","λτ","⠨⠇⠕⠥⠝⠞","λount"],["λδ","λound","⠨⠇⠨⠙","λδ","⠨⠇⠕⠥⠝⠙","λound"],["με","μance","⠨⠍⠨⠑","µε","⠨⠍⠁⠝⠉⠑","µance"],["μν","μsion","⠨⠍⠨⠝","µν","⠨⠍⠎⠊⠕⠝","µsion"],["μσ","μless","⠨⠍⠨⠎","µσ","⠨⠍⠇⠑⠎⠎","µless"],["μτ","μount","⠨⠍⠨⠞","µτ","⠨⠍⠕⠥⠝⠞","µount"],["μδ","μound","⠨⠍⠨⠙","µδ","⠨⠍⠕⠥⠝⠙","µound"],["νε","νance","⠨⠝⠨⠑","νε","⠨⠝⠁⠝⠉⠑","νance"],["νν","νsion","⠨⠝⠨⠝","νν","⠨⠝⠎⠊⠕⠝","νsion"],["νσ","νless","⠨⠝⠨⠎","νσ","⠨⠝⠇⠑⠎⠎","νless"],["ντ","νount","⠨⠝⠨⠞","ντ","⠨⠝⠕⠥⠝⠞","νount"],["νδ","νound","⠨⠝⠨⠙","νδ","⠨⠝⠕⠥⠝⠙","νound"],["ξε","ξance","⠨⠭⠨⠑","ξε","⠨⠭⠁⠝⠉⠑","ξance"],["ξν","ξsion","⠨⠭⠨⠝","ξν","⠨⠭⠎⠊⠕⠝","ξsion"],["ξσ","ξless","⠨⠭⠨⠎","ξσ","⠨⠭⠇⠑⠎⠎","ξless"],["ξτ","ξount","⠨⠭⠨⠞","ξτ","⠨⠭⠕⠥⠝⠞","ξount"],["ξδ","ξound","⠨⠭⠨⠙","ξδ","⠨⠭⠕⠥⠝⠙","ξound"],["οε","οance","⠨⠕⠨⠑","οε","⠨⠕⠁⠝⠉⠑","οance"],["ον","οsion","⠨⠕⠨⠝","ον","⠨⠕⠎⠊⠕⠝","οsion"],["οσ","οless","⠨⠕⠨⠎","οσ","⠨⠕⠇⠑⠎⠎","οless"],["οτ","οount","⠨⠕⠨⠞","οτ","⠨⠕⠕⠥⠝⠞","οount"],["οδ","οound","⠨⠕⠨⠙","οδ","⠨⠕⠕⠥⠝⠙","οound"],["πε","πance","⠨⠏⠨⠑","πε","⠨⠏⠁⠝⠉⠑","πance"],["πν","πsion","⠨⠏⠨⠝","πν","⠨⠏⠎⠊⠕⠝","πsion"],["πσ","πless","⠨⠏⠨⠎","πσ","⠨⠏⠇⠑⠎⠎","πless"],["πτ","πount","⠨⠏⠨⠞","πτ","⠨⠏⠕⠥⠝⠞","πount"],["πδ","πound","⠨⠏⠨⠙","πδ","⠨⠏⠕⠥⠝⠙","πound"],["ρε","ρance","⠨⠗⠨⠑","ρε","⠨⠗⠁⠝⠉⠑","ρance"],["ρν","ρsion","⠨⠗⠨⠝","ρν","⠨⠗⠎⠊⠕⠝","ρsion"],["ρσ","ρless","⠨⠗⠨⠎","ρσ","⠨⠗⠇⠑⠎⠎","ρless"],["ρτ","ρount","⠨⠗⠨⠞","ρτ","⠨⠗⠕⠥⠝⠞","ρount"],["ρδ","ρound","⠨⠗⠨⠙","ρδ","⠨⠗⠕⠥⠝⠙","ρound"],["σε","σance","⠨⠎⠨⠑","σε","⠨⠎⠁⠝⠉⠑","σance"],["σν","σsion","⠨⠎⠨⠝","σν","⠨⠎⠎⠊⠕⠝","σsion"],["σσ","σless","⠨⠎⠨⠎","σσ","⠨⠎⠇⠑⠎⠎","σless"],["στ","σount","⠨⠎⠨⠞","στ","⠨⠎⠕⠥⠝⠞","σount"],["σδ","σound","⠨⠎⠨⠙","σδ","⠨⠎⠕⠥⠝⠙","σound"],["τε","τance","⠨⠞⠨⠑","τε","⠨⠞⠁⠝⠉⠑","τance"],["τν","τsion","⠨⠞⠨⠝","τν","⠨⠞⠎⠊⠕⠝","τsion"],["τσ","τless","⠨⠞⠨⠎","τσ","⠨⠞⠇⠑⠎⠎","τless"],["ττ","τount","⠨⠞⠨⠞","ττ","⠨⠞⠕⠥⠝⠞","τount"],["τδ","τound","⠨⠞⠨⠙","τδ","⠨⠞⠕⠥⠝⠙","τound"],["υε","υance","⠨⠥⠨⠑","υε","⠨⠥⠁⠝⠉⠑","υance"],["υν","υsion","⠨⠥⠨⠝","υν","⠨⠥⠎⠊⠕⠝","υsion"],["υσ","υless","⠨⠥⠨⠎","υσ","⠨⠥⠇⠑⠎⠎","υless"],["υτ","υount","⠨⠥⠨⠞","υτ","⠨⠥⠕⠥⠝⠞","υount"],["υδ","υound","⠨⠥⠨⠙","υδ","⠨⠥⠕⠥⠝⠙","υound"],["φε","φance","⠨⠋⠨⠑","φε","⠨⠋⠁⠝⠉⠑","φance"],["φν","φsion","⠨⠋⠨⠝","φν","⠨⠋⠎⠊⠕⠝","φsion"],["φσ","φless","⠨⠋⠨⠎","φσ","⠨⠋⠇⠑⠎⠎","φless"],["φτ","φount","⠨⠋⠨⠞","φτ","⠨⠋⠕⠥⠝⠞","φount"],["φδ","φound","⠨⠋⠨⠙","φδ","⠨⠋⠕⠥⠝⠙","φound"],["χε","χance","⠨⠯⠨⠑","χε","⠨⠯⠁⠝⠉⠑","χance"],["χν","χsion","⠨⠯⠨⠝","χν","⠨⠯⠎⠊⠕⠝","χsion"],["χσ","χless","⠨⠯⠨⠎","χσ","⠨⠯⠇⠑⠎⠎","χless"],["χτ","χount","⠨⠯⠨⠞","χτ","⠨⠯⠕⠥⠝⠞","χount"],["χδ","χound","⠨⠯⠨⠙","χδ","⠨⠯⠕⠥⠝⠙","χound"],["ψε","ψance","⠨⠽⠨⠑","ψε","⠨⠽⠁⠝⠉⠑","ψance"],["ψν","ψsion","⠨⠽⠨⠝","ψν","⠨⠽⠎⠊⠕⠝","ψsion"],["ψσ","ψless","⠨⠽⠨⠎","ψσ","⠨⠽⠇⠑⠎⠎","ψless"],["ψτ","ψount","⠨⠽⠨⠞","ψτ","⠨⠽⠕⠥⠝⠞","ψount"],["ψδ","ψound","⠨⠽⠨⠙","ψδ","⠨⠽⠕⠥⠝⠙","ψound"],["ωε","ωance","⠨⠺⠨⠑","ωε","⠨⠺⠁⠝⠉⠑","ωance"],["ων","ωsion","⠨⠺⠨⠝","ων","⠨⠺⠎⠊⠕⠝","ωsion"],["ωσ","ωless","⠨⠺⠨⠎","ωσ","⠨⠺⠇⠑⠎⠎","ωless"],["ωτ","ωount","⠨⠺⠨⠞","ωτ","⠨⠺⠕⠥⠝⠞","ωount"],["ωδ","ωound","⠨⠺⠨⠙","ωδ","⠨⠺⠕⠥⠝⠙","ωound"]],"g2":[["αε","αance","⠨⠁⠨⠑","αance","⠨⠁⠨⠑","αance"],["αν","αsion","⠨⠁⠨⠝","αsion","⠨⠁⠨⠝","αsion"],["ασ","αless","⠨⠁⠨⠎","αless","⠨⠁⠨⠎","αless"],["ατ","αount","⠨⠁⠨⠞","αount","⠨⠁⠨⠞","αount"],["αδ","αound","⠨⠁⠨⠙","αound","⠨⠁⠨⠙","αound"],["βε","βance","⠨⠃⠨⠑","βance","⠨⠃⠨⠑","βance"],["βν","βsion","⠨⠃⠨⠝","βsion","⠨⠃⠨⠝","βsion"],["βσ","βless","⠨⠃⠨⠎","βless","⠨⠃⠨⠎","βless"],["βτ","βount","⠨⠃⠨⠞","βount","⠨⠃⠨⠞","βount"],["βδ","βound","⠨⠃⠨⠙","βound","⠨⠃⠨⠙","βound"],["γε","γance","⠨⠛⠨⠑","γance","⠨⠛⠨⠑","γance"],["γν","γsion","⠨⠛⠨⠝","γsion","⠨⠛⠨⠝","γsion"],["γσ","γless","⠨⠛⠨⠎","γless","⠨⠛⠨⠎","γless"],["γτ","γount","⠨⠛⠨⠞","γount","⠨⠛⠨⠞","γount"],["γδ","γound","⠨⠛⠨⠙","γound","⠨⠛⠨⠙","γound"],["δε","δance","⠨⠙⠨⠑","δance","⠨⠙⠨⠑","δance"],["δν","δsion","⠨⠙⠨⠝","δsion","⠨⠙⠨⠝","δsion"],["δσ","δless","⠨⠙⠨⠎","δless","⠨⠙⠨⠎","δless"],["δτ","δount","⠨⠙⠨⠞","δount","⠨⠙⠨⠞","δount"],["δδ","δound","⠨⠙⠨⠙","δound","⠨⠙⠨⠙","δound"],["εε","εance","⠨⠑⠨⠑","εance","⠨⠑⠨⠑","εance"],["εν","εsion","⠨⠑⠨⠝","εsion","⠨⠑⠨⠝","εsion"],["εσ","εless","⠨⠑⠨⠎","εless","⠨⠑⠨⠎","εless"],["ετ","εount","⠨⠑⠨⠞","εount","⠨⠑⠨⠞","εount"],["εδ","εound","⠨⠑⠨⠙","εound","⠨⠑⠨⠙","εound"],["ζε","ζance","⠨⠵⠨⠑","ζance","⠨⠵⠨⠑","ζance"],["ζν","ζsion","⠨⠵⠨⠝","ζsion","⠨⠵⠨⠝","ζsion"],["ζσ","ζless","⠨⠵⠨⠎","ζless","⠨⠵⠨⠎","ζless"],["ζτ","ζount","⠨⠵⠨⠞","ζount","⠨⠵⠨⠞","ζount"],["ζδ","ζound","⠨⠵⠨⠙","ζound","⠨⠵⠨⠙","ζound"],["ηε","ηance","⠨⠱⠨⠑","ηance","⠨⠱⠨⠑","ηance"],["ην","ηsion","⠨⠱⠨⠝","ηsion","⠨⠱⠨⠝","ηsion"],["ησ","ηless","⠨⠱⠨⠎","ηless","⠨⠱⠨⠎","ηless"],["ητ","ηount","⠨⠱⠨⠞","ηount","⠨⠱⠨⠞","ηount"],["ηδ","ηound","⠨⠱⠨⠙","ηound","⠨⠱⠨⠙","ηound"],["θε","θance","⠨⠹⠨⠑","θance","⠨⠹⠨⠑","θance"],["θν","θsion","⠨⠹⠨⠝","θsion","⠨⠹⠨⠝","θsion"],["θσ","θless","⠨⠹⠨⠎","θless","⠨⠹⠨⠎","θless"],["θτ","θount","⠨⠹⠨⠞","θount","⠨⠹⠨⠞","θount"],["θδ","θound","⠨⠹⠨⠙","θound","⠨⠹⠨⠙","θound"],["ιε","ιance","⠨⠊⠨⠑","ιance","⠨⠊⠨⠑","ιance"],["ιν","ιsion","⠨⠊⠨⠝","ιsion","⠨⠊⠨⠝","ιsion"],["ισ","ιless","⠨⠊⠨⠎","ιless","⠨⠊⠨⠎","ιless"],["ιτ","ιount","⠨⠊⠨⠞","ιount","⠨⠊⠨⠞","ιount"],["ιδ","ιound","⠨⠊⠨⠙","ιound","⠨⠊⠨⠙","ιound"],["κε","κance","⠨⠅⠨⠑","κance","⠨⠅⠨⠑","κance"],["κν","κsion","⠨⠅⠨⠝","κsion","⠨⠅⠨⠝","κsion"],["κσ","κless","⠨⠅⠨⠎","κless","⠨⠅⠨⠎","κless"],["κτ","κount","⠨⠅⠨⠞","κount","⠨⠅⠨⠞","κount"],["κδ","κound","⠨⠅⠨⠙","κound","⠨⠅⠨⠙","κound"],["λε","λance","⠨⠇⠨⠑","λance","⠨⠇⠨⠑","λance"],["λν","λsion","⠨⠇⠨⠝","λsion","⠨⠇⠨⠝","λsion"],["λσ","λless","⠨⠇⠨⠎","λless","⠨⠇⠨⠎","λless"],["λτ","λount","⠨⠇⠨⠞","λount","⠨⠇⠨⠞","λount"],["λδ","λound","⠨⠇⠨⠙","λound","⠨⠇⠨⠙","λound"],["με","μance","⠨⠍⠨⠑","µε","⠨⠍⠨⠑","µε"],["μν","μsion","⠨⠍⠨⠝","µν","⠨⠍⠨⠝","µν"],["μσ","μless","⠨⠍⠨⠎","µσ","⠨⠍⠨⠎","µσ"],["μτ","μount","⠨⠍⠨⠞","µτ","⠨⠍⠨⠞","µτ"],["μδ","μound","⠨⠍⠨⠙","µδ","⠨⠍⠨⠙","µδ"],["νε","νance","⠨⠝⠨⠑","νance","⠨⠝⠨⠑","νance"],["νν","νsion","⠨⠝⠨⠝","νsion","⠨⠝⠨⠝","νsion"],["νσ","νless","⠨⠝⠨⠎","νless","⠨⠝⠨⠎","νless"],["ντ","νount","⠨⠝⠨⠞","νount","⠨⠝⠨⠞","νount"],["νδ","νound","⠨⠝⠨⠙","νound","⠨⠝⠨⠙","νound"],["ξε","ξance","⠨⠭⠨⠑","ξance","⠨⠭⠨⠑","ξance"],["ξν","ξsion","⠨⠭⠨⠝","ξsion","⠨⠭⠨⠝","ξsion"],["ξσ","ξless","⠨⠭⠨⠎","ξless","⠨⠭⠨⠎","ξless"],["ξτ","ξount","⠨⠭⠨⠞","ξount","⠨⠭⠨⠞","ξount"],["ξδ","ξound","⠨⠭⠨⠙","ξound","⠨⠭⠨⠙","ξound"],["οε","οance","⠨⠕⠨⠑","οance","⠨⠕⠨⠑","οance"],["ον","οsion","⠨⠕⠨⠝","οsion","⠨⠕⠨⠝","οsion"],["οσ","οless","⠨⠕⠨⠎","οless","⠨⠕⠨⠎","οless"],["οτ","οount","⠨⠕⠨⠞","οount","⠨⠕⠨⠞","οount"],["οδ","οound","⠨⠕⠨⠙","οound","⠨⠕⠨⠙","οound"],["πε","πance","⠨⠏⠨⠑","πance","⠨⠏⠨⠑","πance"],["πν","πsion","⠨⠏⠨⠝","πsion","⠨⠏⠨⠝","πsion"],["πσ","πless","⠨⠏⠨⠎","πless","⠨⠏⠨⠎","πless"],["πτ","πount","⠨⠏⠨⠞","πount","⠨⠏⠨⠞","πount"],["πδ","πound","⠨⠏⠨⠙","πound","⠨⠏⠨⠙","πound"],["ρε","ρance","⠨⠗⠨⠑","ρance","⠨⠗⠨⠑","ρance"],["ρν","ρsion","⠨⠗⠨⠝","ρsion","⠨⠗⠨⠝","ρsion"],["ρσ","ρless","⠨⠗⠨⠎","ρless","⠨⠗⠨⠎","ρless"],["ρτ","ρount","⠨⠗⠨⠞","ρount","⠨⠗⠨⠞","ρount"],["ρδ","ρound","⠨⠗⠨⠙","ρound","⠨⠗⠨⠙","ρound"],["σε","σance","⠨⠎⠨⠑","σance","⠨⠎⠨⠑","σance"],["σν","σsion","⠨⠎⠨⠝","σsion","⠨⠎⠨⠝","σsion"],["σσ","σless","⠨⠎⠨⠎","σless","⠨⠎⠨⠎","σless"],["στ","σount","⠨⠎⠨⠞","σount","⠨⠎⠨⠞","σount"],["σδ","σound","⠨⠎⠨⠙","σound","⠨⠎⠨⠙","σound"],["τε","τance","⠨⠞⠨⠑","τance","⠨⠞⠨⠑","τance"],["τν","τsion","⠨⠞⠨⠝","τsion","⠨⠞⠨⠝","τsion"],["τσ","τless","⠨⠞⠨⠎","τless","⠨⠞⠨⠎","τless"],["ττ","τount","⠨⠞⠨⠞","τount","⠨⠞⠨⠞","τount"],["τδ","τound","⠨⠞⠨⠙","τound","⠨⠞⠨⠙","τound"],["υε","υance","⠨⠥⠨⠑","υance","⠨⠥⠨⠑","υance"],["υν","υsion","⠨⠥⠨⠝","υsion","⠨⠥⠨⠝","υsion"],["υσ","υless","⠨⠥⠨⠎","υless","⠨⠥⠨⠎","υless"],["υτ","υount","⠨⠥⠨⠞","υount","⠨⠥⠨⠞","υount"],["υδ","υound","⠨⠥⠨⠙","υound","⠨⠥⠨⠙","υound"],["φε","φance","⠨⠋⠨⠑","φance","⠨⠋⠨⠑","φance"],["φν","φsion","⠨⠋⠨⠝","φsion","⠨⠋⠨⠝","φsion"],["φσ","φless","⠨⠋⠨⠎","φless","⠨⠋⠨⠎","φless"],["φτ","φount","⠨⠋⠨⠞","φount","⠨⠋⠨⠞","φount"],["φδ","φound","⠨⠋⠨⠙","φound","⠨⠋⠨⠙","φound"],["χε","χance","⠨⠯⠨⠑","χance","⠨⠯⠨⠑","χance"],["χν","χsion","⠨⠯⠨⠝","χsion","⠨⠯⠨⠝","χsion"],["χσ","χless","⠨⠯⠨⠎","χless","⠨⠯⠨⠎","χless"],["χτ","χount","⠨⠯⠨⠞","χount","⠨⠯⠨⠞","χount"],["χδ","χound","⠨⠯⠨⠙","χound","⠨⠯⠨⠙","χound"],["ψε","ψance","⠨⠽⠨⠑","ψance","⠨⠽⠨⠑","ψance"],["ψν","ψsion","⠨⠽⠨⠝","ψsion","⠨⠽⠨⠝","ψsion"],["ψσ","ψless","⠨⠽⠨⠎","ψless","⠨⠽⠨⠎","ψless"],["ψτ","ψount","⠨⠽⠨⠞","ψount","⠨⠽⠨⠞","ψount"],["ψδ","ψound","⠨⠽⠨⠙","ψound","⠨⠽⠨⠙","ψound"],["ωε","ωance","⠨⠺⠨⠑","ωance","⠨⠺⠨⠑","ωance"],["ων","ωsion","⠨⠺⠨⠝","ωsion","⠨⠺⠨⠝","ωsion"],["ωσ","ωless","⠨⠺⠨⠎","ωless","⠨⠺⠨⠎","ωless"],["ωτ","ωount","⠨⠺⠨⠞","ωount","⠨⠺⠨⠞","ωount"],["ωδ","ωound","⠨⠺⠨⠙","ωound","⠨⠺⠨⠙","ωound"]]},"solar":{"base":"23eedb2175b29a98ab0917549c508a6e0c6679a5","sites":[{"coords":[24.71,46.68,612],"year":2023,"hours":8760,"traces":{"cases":{"complete":{"ac":[8242262,8142798,8047264,7787860,7209524,6002008,2564397,0,0,0,0,0,0,0,0,0,0,0,8270,2956130,6178416,7292132,7825715,8061159,8143934,8139497,8044152,7784891,7206464,5998266,2562038,0,0,0,0,0,0,0,0,0,0,0,4371,2926143,6165034,7284500,7820638,8057198,8140432,8136221,8041066,7781946,7203378,5994299,2558568,0,0,0,0,0,0,0,0,0,0,0,570,2895845,6151674,7276952,7815634,8053279],"t":[531321,557269,554231,545670,526556,487173,381988,295203,285302,285217,285217,285217,285217,285217,285217,285217,285217,285217,287132,371617,476826,522739,543809,553373,556951,557151,554119,545564,526449,487047,381900,295192,285302,285217,285217,285217,285217,285217,285217,285217,285217,285217,287008,370741,476314,522450,543619,553228,556824,557033,554009,545459,526341,486914,381781,295173,285301,285217,285217,285217,285217,285217,285217,285217,285217,285217,286888,369857,475802,522163,543432,553084]},"missing":{"ac":[8242262,8142798,8047264,7787860,7209524,6002008,2564397,0,0,0,0,0,0,0,0,0,0,0,8270,2956130,6178416,7292132,7825715,8061159,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t":[531321,557269,554231,545670,526556,487173,381988,295203,285302,285217,285217,285217,285217,285217,285217,285217,285217,285217,287132,371617,476826,522739,543809,553373,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"unconditionally_zeroed":{"ac":[8242262,8142798,8047264,7787860,7209524,6002008,2564397,0,0,0,0,0,0,0,0,0,0,0,8270,2956130,6178416,7292132,7825715,8061159,8695652,8235272,8044157,7784891,7206464,5998266,2562038,0,0,0,0,0,0,0,0,0,0,0,4371,2926143,6165034,7284500,7820638,8057198,8140432,8136221,8041066,7781946,7203378,5994299,2558568,0,0,0,0,0,0,0,0,0,0,0,570,2895845,6151674,7276952,7815634,8053279],"t":[531321,557269,554231,545670,526556,487173,381988,295203,285302,285217,285217,285217,285217,285217,285217,285217,285217,285217,287132,371617,476826,522739,543809,553373,315959,531105,554118,545564,526449,487047,381900,295192,285302,285217,285217,285217,285217,285217,285217,285217,285217,285217,287008,370741,476314,522450,543619,553228,556824,557033,554009,545459,526341,486914,381781,295173,285301,285217,285217,285217,285217,285217,285217,285217,285217,285217,286888,369857,475802,522163,543432,553084]}},"daylight":[true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true],"poa":[9669069,9664318,9536685,9190862,8430551,6891008,2862728,25916,0,0,0,0,0,0,0,0,0,0,71506,3267012,7061793,8513155,9228110,9549570,9664281,9659848,9532479,9186886,8426538,6886304,2859861,25835,0,0,0,0,0,0,0,0,0,0,66888,3233703,7044854,8503076,9221278,9544201,9659529,9655406,9528308,9182942,8422490,6881320,2855773,25642,0,0,0,0,0,0,0,0,0,0,62387,3200080,7027948,8493111,9214543,9538892],"utc":["2023-07-02T08:30:00+00:00","2023-07-02T09:30:00+00:00","2023-07-02T10:30:00+00:00","2023-07-02T11:30:00+00:00","2023-07-02T12:30:00+00:00","2023-07-02T13:30:00+00:00","2023-07-02T14:30:00+00:00","2023-07-02T15:30:00+00:00","2023-07-02T16:30:00+00:00","2023-07-02T17:30:00+00:00","2023-07-02T18:30:00+00:00","2023-07-02T19:30:00+00:00","2023-07-02T20:30:00+00:00","2023-07-02T21:30:00+00:00","2023-07-02T22:30:00+00:00","2023-07-02T23:30:00+00:00","2023-07-03T00:30:00+00:00","2023-07-03T01:30:00+00:00","2023-07-03T02:30:00+00:00","2023-07-03T03:30:00+00:00","2023-07-03T04:30:00+00:00","2023-07-03T05:30:00+00:00","2023-07-03T06:30:00+00:00","2023-07-03T07:30:00+00:00","2023-07-03T08:30:00+00:00","2023-07-03T09:30:00+00:00","2023-07-03T10:30:00+00:00","2023-07-03T11:30:00+00:00","2023-07-03T12:30:00+00:00","2023-07-03T13:30:00+00:00","2023-07-03T14:30:00+00:00","2023-07-03T15:30:00+00:00","2023-07-03T16:30:00+00:00","2023-07-03T17:30:00+00:00","2023-07-03T18:30:00+00:00","2023-07-03T19:30:00+00:00","2023-07-03T20:30:00+00:00","2023-07-03T21:30:00+00:00","2023-07-03T22:30:00+00:00","2023-07-03T23:30:00+00:00","2023-07-04T00:30:00+00:00","2023-07-04T01:30:00+00:00","2023-07-04T02:30:00+00:00","2023-07-04T03:30:00+00:00","2023-07-04T04:30:00+00:00","2023-07-04T05:30:00+00:00","2023-07-04T06:30:00+00:00","2023-07-04T07:30:00+00:00","2023-07-04T08:30:00+00:00","2023-07-04T09:30:00+00:00","2023-07-04T10:30:00+00:00","2023-07-04T11:30:00+00:00","2023-07-04T12:30:00+00:00","2023-07-04T13:30:00+00:00","2023-07-04T14:30:00+00:00","2023-07-04T15:30:00+00:00","2023-07-04T16:30:00+00:00","2023-07-04T17:30:00+00:00","2023-07-04T18:30:00+00:00","2023-07-04T19:30:00+00:00","2023-07-04T20:30:00+00:00","2023-07-04T21:30:00+00:00","2023-07-04T22:30:00+00:00","2023-07-04T23:30:00+00:00","2023-07-05T00:30:00+00:00","2023-07-05T01:30:00+00:00","2023-07-05T02:30:00+00:00","2023-07-05T03:30:00+00:00","2023-07-05T04:30:00+00:00","2023-07-05T05:30:00+00:00","2023-07-05T06:30:00+00:00","2023-07-05T07:30:00+00:00"]},"energy":{"complete":24.050492,"missing":8.031793,"unconditionally_zeroed":24.115242},"night":4343,"positive_omitted":28},{"coords":[35.0,-110.0,1500],"year":2024,"hours":8784,"traces":{"cases":{"complete":{"ac":[8695652,8695652,8695652,8695652,8695652,8695652,8320462,7197170,2632790,0,0,0,0,0,0,0,0,0,0,40831,3584349,7558214,8454955,8695652,8695652,8695652,8695652,8695652,8695652,8695652,8315810,7190568,2623359,0,0,0,0,0,0,0,0,0,0,33439,3543950,7543315,8446952,8695652,8695652,8695652,8695652,8695652,8695652,8695652,8311040,7183547,2612140,0,0,0,0,0,0,0,0,0,0,26232,3502562,7528246,8438915,8695652],"t":[556462,584503,584076,584564,584565,580207,565439,528353,390851,295254,285243,285217,285217,285217,285217,285217,285217,285217,285217,288778,391610,521941,564686,579818,584276,584332,583900,584387,584396,580047,565273,528128,390544,295210,285242,285217,285217,285217,285217,285217,285217,285217,285217,288502,390417,521336,564371,579604,584095,584155,583718,584205,584223,579884,565103,527890,390186,295157,285240,285217,285217,285217,285217,285217,285217,285217,285217,288232,389199,520722,564055,579388]},"missing":{"ac":[8695652,8695652,8695652,8695652,8695652,8695652,8320462,7197170,2632790,0,0,0,0,0,0,0,0,0,0,40831,3584349,7558214,8454955,8695652,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t":[556462,584503,584076,584564,584565,580207,565439,528353,390851,295254,285243,285217,285217,285217,285217,285217,285217,285217,285217,288778,391610,521941,564686,579818,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"unconditionally_zeroed":{"ac":[8695652,8695652,8695652,8695652,8695652,8695652,8320462,7197170,2632790,0,0,0,0,0,0,0,0,0,0,40831,3584349,7558214,8454955,8695652,8695652,8695652,8695652,8695652,8695652,8695652,8315810,7190568,2623359,0,0,0,0,0,0,0,0,0,0,33439,3543950,7543315,8446952,8695652,8695652,8695652,8695652,8695652,8695652,8695652,8311040,7183547,2612140,0,0,0,0,0,0,0,0,0,0,26232,3502562,7528246,8438915,8695652],"t":[556462,584503,584076,584564,584565,580207,565439,528353,390851,295254,285243,285217,285217,285217,285217,285217,285217,285217,285217,288778,391610,521941,564686,579818,319206,556008,583899,584387,584396,580047,565273,528128,390544,295210,285242,285217,285217,285217,285217,285217,285217,285217,285217,288502,390417,521336,564371,579604,584095,584155,583718,584205,584223,579884,565103,527890,390186,295157,285240,285217,285217,285217,285217,285217,285217,285217,285217,288232,389199,520722,564055,579388]}},"daylight":[true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,true,true,true,true,true],"poa":[10716274,10703618,10686735,10709441,10706975,10521240,9914208,8423511,3029023,7663,0,0,0,0,0,0,0,0,0,132986,4035871,8823279,10072558,10575425,10709563,10697006,10679934,10702639,10700494,10515139,9907855,8414869,3017998,7323,0,0,0,0,0,0,0,0,0,122672,3990613,8803362,10061477,10567530,10702708,10690191,10672913,10695645,10693873,10508932,9901342,8405684,3005029,6920,0,0,0,0,0,0,0,0,0,112576,3944315,8783222,10050350,10559559],"utc":["2024-07-01T17:30:00+00:00","2024-07-01T18:30:00+00:00","2024-07-01T19:30:00+00:00","2024-07-01T20:30:00+00:00","2024-07-01T21:30:00+00:00","2024-07-01T22:30:00+00:00","2024-07-01T23:30:00+00:00","2024-07-02T00:30:00+00:00","2024-07-02T01:30:00+00:00","2024-07-02T02:30:00+00:00","2024-07-02T03:30:00+00:00","2024-07-02T04:30:00+00:00","2024-07-02T05:30:00+00:00","2024-07-02T06:30:00+00:00","2024-07-02T07:30:00+00:00","2024-07-02T08:30:00+00:00","2024-07-02T09:30:00+00:00","2024-07-02T10:30:00+00:00","2024-07-02T11:30:00+00:00","2024-07-02T12:30:00+00:00","2024-07-02T13:30:00+00:00","2024-07-02T14:30:00+00:00","2024-07-02T15:30:00+00:00","2024-07-02T16:30:00+00:00","2024-07-02T17:30:00+00:00","2024-07-02T18:30:00+00:00","2024-07-02T19:30:00+00:00","2024-07-02T20:30:00+00:00","2024-07-02T21:30:00+00:00","2024-07-02T22:30:00+00:00","2024-07-02T23:30:00+00:00","2024-07-03T00:30:00+00:00","2024-07-03T01:30:00+00:00","2024-07-03T02:30:00+00:00","2024-07-03T03:30:00+00:00","2024-07-03T04:30:00+00:00","2024-07-03T05:30:00+00:00","2024-07-03T06:30:00+00:00","2024-07-03T07:30:00+00:00","2024-07-03T08:30:00+00:00","2024-07-03T09:30:00+00:00","2024-07-03T10:30:00+00:00","2024-07-03T11:30:00+00:00","2024-07-03T12:30:00+00:00","2024-07-03T13:30:00+00:00","2024-07-03T14:30:00+00:00","2024-07-03T15:30:00+00:00","2024-07-03T16:30:00+00:00","2024-07-03T17:30:00+00:00","2024-07-03T18:30:00+00:00","2024-07-03T19:30:00+00:00","2024-07-03T20:30:00+00:00","2024-07-03T21:30:00+00:00","2024-07-03T22:30:00+00:00","2024-07-03T23:30:00+00:00","2024-07-04T00:30:00+00:00","2024-07-04T01:30:00+00:00","2024-07-04T02:30:00+00:00","2024-07-04T03:30:00+00:00","2024-07-04T04:30:00+00:00","2024-07-04T05:30:00+00:00","2024-07-04T06:30:00+00:00","2024-07-04T07:30:00+00:00","2024-07-04T08:30:00+00:00","2024-07-04T09:30:00+00:00","2024-07-04T10:30:00+00:00","2024-07-04T11:30:00+00:00","2024-07-04T12:30:00+00:00","2024-07-04T13:30:00+00:00","2024-07-04T14:30:00+00:00","2024-07-04T15:30:00+00:00","2024-07-04T16:30:00+00:00"]},"energy":{"complete":29.569754,"missing":9.865834,"unconditionally_zeroed":29.569754},"night":4335,"positive_omitted":41},{"coords":[-33.86,151.2,50],"year":2023,"hours":8760,"traces":{"cases":{"complete":{"ac":[5359080,3988746,346360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,413585,4127226,5330695,4937882,4571020,4578538,4953862,5329163,4021766,363586,0,0,0,0,0,0,0,0,0,0,0,0,0,0,417529,4138108,5341088,4949701,4583123,4589321,4963020,5338522,4056479,381930,0,0,0,0,0,0,0,0,0,0,0,0,0,0,422685,4151310,5352370,4962414,4596205,4601130,4973162],"t":[443894,422567,315025,287061,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302492,409490,457522,451698,440701,439695,449718,460671,423523,315698,287130,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302614,409809,457856,452063,441073,440032,450013,460977,424530,316409,287202,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302773,410198,458224,452458,441475,440401,450339]},"missing":{"ac":[5359080,3988746,346360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,413585,4127226,5330695,4937882,4571020,4578538,4953862,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t":[443894,422567,315025,287061,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302492,409490,457522,451698,440701,439695,449718,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"unconditionally_zeroed":{"ac":[5359080,3988746,346360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,413585,4127226,5330695,4937882,4571020,4578538,4953862,5694053,4053312,363587,0,0,0,0,0,0,0,0,0,0,0,0,0,0,417529,4138108,5341088,4949701,4583123,4589321,4963020,5338522,4056479,381930,0,0,0,0,0,0,0,0,0,0,0,0,0,0,422685,4151310,5352370,4962414,4596205,4601130,4973162],"t":[443894,422567,315025,287061,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302492,409490,457522,451698,440701,439695,449718,303769,405373,315696,287130,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302614,409809,457856,452063,441073,440032,450013,460977,424530,316409,287202,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,285217,302773,410198,458224,452458,441475,440401,450339]}},"daylight":[true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true],"poa":[6114075,4552998,567112,0,0,0,0,0,0,0,0,0,0,0,0,0,0,645697,4675801,6118821,5717367,5322497,5328108,5729296,6124126,4589780,588116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,650234,4687801,6130887,5730680,5335837,5340038,5739767,6135292,4628514,610360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,656217,4702404,6144032,5745032,5350281,5353121,5751369],"utc":["2023-07-02T04:30:00+00:00","2023-07-02T05:30:00+00:00","2023-07-02T06:30:00+00:00","2023-07-02T07:30:00+00:00","2023-07-02T08:30:00+00:00","2023-07-02T09:30:00+00:00","2023-07-02T10:30:00+00:00","2023-07-02T11:30:00+00:00","2023-07-02T12:30:00+00:00","2023-07-02T13:30:00+00:00","2023-07-02T14:30:00+00:00","2023-07-02T15:30:00+00:00","2023-07-02T16:30:00+00:00","2023-07-02T17:30:00+00:00","2023-07-02T18:30:00+00:00","2023-07-02T19:30:00+00:00","2023-07-02T20:30:00+00:00","2023-07-02T21:30:00+00:00","2023-07-02T22:30:00+00:00","2023-07-02T23:30:00+00:00","2023-07-03T00:30:00+00:00","2023-07-03T01:30:00+00:00","2023-07-03T02:30:00+00:00","2023-07-03T03:30:00+00:00","2023-07-03T04:30:00+00:00","2023-07-03T05:30:00+00:00","2023-07-03T06:30:00+00:00","2023-07-03T07:30:00+00:00","2023-07-03T08:30:00+00:00","2023-07-03T09:30:00+00:00","2023-07-03T10:30:00+00:00","2023-07-03T11:30:00+00:00","2023-07-03T12:30:00+00:00","2023-07-03T13:30:00+00:00","2023-07-03T14:30:00+00:00","2023-07-03T15:30:00+00:00","2023-07-03T16:30:00+00:00","2023-07-03T17:30:00+00:00","2023-07-03T18:30:00+00:00","2023-07-03T19:30:00+00:00","2023-07-03T20:30:00+00:00","2023-07-03T21:30:00+00:00","2023-07-03T22:30:00+00:00","2023-07-03T23:30:00+00:00","2023-07-04T00:30:00+00:00","2023-07-04T01:30:00+00:00","2023-07-04T02:30:00+00:00","2023-07-04T03:30:00+00:00","2023-07-04T04:30:00+00:00","2023-07-04T05:30:00+00:00","2023-07-04T06:30:00+00:00","2023-07-04T07:30:00+00:00","2023-07-04T08:30:00+00:00","2023-07-04T09:30:00+00:00","2023-07-04T10:30:00+00:00","2023-07-04T11:30:00+00:00","2023-07-04T12:30:00+00:00","2023-07-04T13:30:00+00:00","2023-07-04T14:30:00+00:00","2023-07-04T15:30:00+00:00","2023-07-04T16:30:00+00:00","2023-07-04T17:30:00+00:00","2023-07-04T18:30:00+00:00","2023-07-04T19:30:00+00:00","2023-07-04T20:30:00+00:00","2023-07-04T21:30:00+00:00","2023-07-04T22:30:00+00:00","2023-07-04T23:30:00+00:00","2023-07-05T00:30:00+00:00","2023-07-05T01:30:00+00:00","2023-07-05T02:30:00+00:00","2023-07-05T03:30:00+00:00"]},"energy":{"complete":11.613961,"missing":3.8607,"unconditionally_zeroed":11.653604},"night":4380,"positive_omitted":20}]},"arrow":{"cases":[{"n":10000,"mismatch_by_id":4632,"pyarrow":"19.0.1","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":5632,"pyarrow":"19.0.1","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":4632,"pyarrow":"23.0.0","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":5632,"pyarrow":"23.0.0","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":0,"pyarrow":"24.0.0","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":0,"pyarrow":"24.0.0","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":0,"pyarrow":"26.0.1","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":0,"pyarrow":"26.0.1","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":0,"pyarrow":"10.0.1","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":0,"pyarrow":"10.0.1","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":0,"pyarrow":"11.0.0","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":0,"pyarrow":"11.0.0","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":0,"pyarrow":"14.0.2","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":0,"pyarrow":"14.0.2","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":10000,"mismatch_by_id":4632,"pyarrow":"19.0.1","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"171f726ed91bb149f58a73ca68c6605d79970ac48e323b02e868980f1ff24451","files":7,"group":0},{"n":11000,"mismatch_by_id":5632,"pyarrow":"19.0.1","python":"3.10.12","numpy":"1.26.4","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":0},{"n":11000,"mismatch_by_id":0,"pyarrow":"19.0.1","python":"3.12.4","numpy":"2.2.6","partitioned":false,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":1,"group":2048},{"n":11000,"mismatch_by_id":5632,"pyarrow":"19.0.1","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":2048},{"n":11000,"mismatch_by_id":0,"pyarrow":"24.0.0","python":"3.12.4","numpy":"2.2.6","partitioned":false,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":1,"group":2048},{"n":11000,"mismatch_by_id":0,"pyarrow":"24.0.0","python":"3.12.4","numpy":"2.2.6","partitioned":true,"input_digest":"934f116e2ae2c2b09119480cd5367eae87d6ca1b5031ca9018b2cc1a11db5630","files":7,"group":2048}],"paired":[{"pyarrow":"19.0.1","chunks":157,"group":0,"per_file":157,"wrong":0},{"pyarrow":"19.0.1","chunks":157,"group":64,"per_file":23,"wrong":0},{"pyarrow":"19.0.1","chunks":1,"group":0,"per_file":1,"wrong":4632},{"pyarrow":"19.0.1","chunks":1,"group":64,"per_file":23,"wrong":4632},{"pyarrow":"24.0.0","chunks":157,"group":0,"per_file":157,"wrong":0},{"pyarrow":"24.0.0","chunks":157,"group":64,"per_file":23,"wrong":0},{"pyarrow":"24.0.0","chunks":1,"group":0,"per_file":1,"wrong":0},{"pyarrow":"24.0.0","chunks":1,"group":64,"per_file":23,"wrong":0}]},"dates":{"base":"cd349a2e47ee1cbcf32dae7a3b7cbd2e7fbfdaac","candidate":"953f014e9d0a80e6b2dd0c2827b1452b8c8edd65","overview":{"n":225090,"nlangs":205,"old":200012,"new":200497,"changed":485,"unique_cases":213283,"unique_inputs":213283,"changed_unique":333,"regressions":0,"other":0},"counts":{"th":{"n":1098,"old":335,"new":366,"gain":31},"mr":{"n":1098,"old":1036,"new":1098,"gain":62},"gu":{"n":1098,"old":1036,"new":1098,"gain":62},"my":{"n":1098,"old":1068,"new":1098,"gain":30},"pa":{"n":1098,"old":1008,"new":1098,"gain":90},"pa-Guru":{"n":1098,"old":1008,"new":1098,"gain":90},"si":{"n":1098,"old":1008,"new":1098,"gain":90},"dyo":{"n":1098,"old":1068,"new":1098,"gain":30}},"examples":[["th","medium","2024-03-01","1 มี.ค. 2024","2024-01-01T00:00:00"],["th","medium","2024-03-02","2 มี.ค. 2024","2024-01-02T00:00:00"],["th","medium","2024-03-03","3 มี.ค. 2024","2024-01-03T00:00:00"],["th","medium","2024-03-04","4 มี.ค. 2024","2024-01-04T00:00:00"],["th","medium","2024-03-05","5 มี.ค. 2024","2024-01-05T00:00:00"],["th","medium","2024-03-06","6 มี.ค. 2024","2024-01-06T00:00:00"],["th","medium","2024-03-07","7 มี.ค. 2024","2024-01-07T00:00:00"],["th","medium","2024-03-08","8 มี.ค. 2024","2024-01-08T00:00:00"],["th","medium","2024-03-09","9 มี.ค. 2024","2024-01-09T00:00:00"],["th","medium","2024-03-10","10 มี.ค. 2024","2024-01-10T00:00:00"],["th","medium","2024-03-11","11 มี.ค. 2024","2024-01-11T00:00:00"],["th","medium","2024-03-12","12 มี.ค. 2024","2024-01-12T00:00:00"],["th","medium","2024-03-13","13 มี.ค. 2024","2024-01-13T00:00:00"],["th","medium","2024-03-14","14 มี.ค. 2024","2024-01-14T00:00:00"],["th","medium","2024-03-15","15 มี.ค. 2024","2024-01-15T00:00:00"],["th","medium","2024-03-16","16 มี.ค. 2024","2024-01-16T00:00:00"],["th","medium","2024-03-17","17 มี.ค. 2024","2024-01-17T00:00:00"],["th","medium","2024-03-18","18 มี.ค. 2024","2024-01-18T00:00:00"],["th","medium","2024-03-19","19 มี.ค. 2024","2024-01-19T00:00:00"],["th","medium","2024-03-20","20 มี.ค. 2024","2024-01-20T00:00:00"],["th","medium","2024-03-21","21 มี.ค. 2024","2024-01-21T00:00:00"],["th","medium","2024-03-22","22 มี.ค. 2024","2024-01-22T00:00:00"],["th","medium","2024-03-23","23 มี.ค. 2024","2024-01-23T00:00:00"],["th","medium","2024-03-24","24 มี.ค. 2024","2024-01-24T00:00:00"],["th","medium","2024-03-25","25 มี.ค. 2024","2024-01-25T00:00:00"],["th","medium","2024-03-26","26 มี.ค. 2024","2024-01-26T00:00:00"],["th","medium","2024-03-27","27 มี.ค. 2024","2024-01-27T00:00:00"],["th","medium","2024-03-28","28 มี.ค. 2024","2024-01-28T00:00:00"],["th","medium","2024-03-29","29 มี.ค. 2024","2024-01-29T00:00:00"],["th","medium","2024-03-30","30 มี.ค. 2024","2024-01-30T00:00:00"],["th","medium","2024-03-31","31 มี.ค. 2024","2024-01-31T00:00:00"],["mr","medium","2024-05-01","1 मे, 2024","2026-05-15T12:00:00"],["mr","medium","2024-05-02","2 मे, 2024","2026-04-15T12:00:00"],["mr","medium","2024-05-03","3 मे, 2024","2026-03-15T12:00:00"],["mr","medium","2024-05-04","4 मे, 2024","2026-02-15T12:00:00"],["mr","medium","2024-05-05","5 मे, 2024","2026-01-15T12:00:00"],["mr","medium","2024-05-06","6 मे, 2024","2025-12-15T12:00:00"],["mr","medium","2024-05-07","7 मे, 2024","2025-11-15T12:00:00"],["mr","medium","2024-05-08","8 मे, 2024","2025-10-15T12:00:00"],["mr","medium","2024-05-09","9 मे, 2024","2025-09-15T12:00:00"],["mr","medium","2024-05-10","10 मे, 2024","2025-08-15T12:00:00"],["mr","medium","2024-05-11","11 मे, 2024","2025-07-15T12:00:00"],["mr","medium","2024-05-12","12 मे, 2024","2025-06-15T12:00:00"],["mr","medium","2024-05-13","13 मे, 2024","2025-05-15T12:00:00"],["mr","medium","2024-05-14","14 मे, 2024","2025-04-15T12:00:00"],["mr","medium","2024-05-15","15 मे, 2024","2025-03-15T12:00:00"],["mr","medium","2024-05-16","16 मे, 2024","2025-02-15T12:00:00"],["mr","medium","2024-05-17","17 मे, 2024","2025-01-15T12:00:00"],["mr","medium","2024-05-18","18 मे, 2024","2024-12-15T12:00:00"],["mr","medium","2024-05-19","19 मे, 2024","2024-11-15T12:00:00"],["mr","medium","2024-05-20","20 मे, 2024","2024-10-15T12:00:00"],["mr","medium","2024-05-21","21 मे, 2024","2024-09-15T12:00:00"],["mr","medium","2024-05-22","22 मे, 2024","2024-08-15T12:00:00"],["mr","medium","2024-05-23","23 मे, 2024","2024-07-15T12:00:00"],["mr","medium","2024-05-24","24 मे, 2024","2024-06-15T12:00:00"],["mr","medium","2024-05-25","25 मे, 2024","2024-05-15T12:00:00"],["mr","medium","2024-05-26","26 मे, 2024","2024-04-15T12:00:00"],["mr","medium","2024-05-27","27 मे, 2024","2024-03-15T12:00:00"],["mr","medium","2024-05-28","28 मे, 2024","2024-02-15T12:00:00"],["mr","medium","2024-05-29","29 मे, 2024","2024-01-15T12:00:00"],["mr","medium","2024-05-30","30 मे, 2024","2023-12-15T12:00:00"],["mr","medium","2024-05-31","31 मे, 2024","2023-11-15T12:00:00"],["mr","long","2024-05-01","1 मे, 2024","2026-05-15T12:00:00"],["mr","long","2024-05-02","2 मे, 2024","2026-04-15T12:00:00"],["mr","long","2024-05-03","3 मे, 2024","2026-03-15T12:00:00"],["mr","long","2024-05-04","4 मे, 2024","2026-02-15T12:00:00"],["mr","long","2024-05-05","5 मे, 2024","2026-01-15T12:00:00"],["mr","long","2024-05-06","6 मे, 2024","2025-12-15T12:00:00"],["mr","long","2024-05-07","7 मे, 2024","2025-11-15T12:00:00"],["mr","long","2024-05-08","8 मे, 2024","2025-10-15T12:00:00"],["mr","long","2024-05-09","9 मे, 2024","2025-09-15T12:00:00"],["mr","long","2024-05-10","10 मे, 2024","2025-08-15T12:00:00"],["mr","long","2024-05-11","11 मे, 2024","2025-07-15T12:00:00"],["mr","long","2024-05-12","12 मे, 2024","2025-06-15T12:00:00"],["mr","long","2024-05-13","13 मे, 2024","2025-05-15T12:00:00"],["mr","long","2024-05-14","14 मे, 2024","2025-04-15T12:00:00"],["mr","long","2024-05-15","15 मे, 2024","2025-03-15T12:00:00"],["mr","long","2024-05-16","16 मे, 2024","2025-02-15T12:00:00"],["mr","long","2024-05-17","17 मे, 2024","2025-01-15T12:00:00"],["mr","long","2024-05-18","18 मे, 2024","2024-12-15T12:00:00"],["mr","long","2024-05-19","19 मे, 2024","2024-11-15T12:00:00"],["mr","long","2024-05-20","20 मे, 2024","2024-10-15T12:00:00"],["mr","long","2024-05-21","21 मे, 2024","2024-09-15T12:00:00"],["mr","long","2024-05-22","22 मे, 2024","2024-08-15T12:00:00"],["mr","long","2024-05-23","23 मे, 2024","2024-07-15T12:00:00"],["mr","long","2024-05-24","24 मे, 2024","2024-06-15T12:00:00"],["mr","long","2024-05-25","25 मे, 2024","2024-05-15T12:00:00"],["mr","long","2024-05-26","26 मे, 2024","2024-04-15T12:00:00"],["mr","long","2024-05-27","27 मे, 2024","2024-03-15T12:00:00"],["mr","long","2024-05-28","28 मे, 2024","2024-02-15T12:00:00"],["mr","long","2024-05-29","29 मे, 2024","2024-01-15T12:00:00"],["mr","long","2024-05-30","30 मे, 2024","2023-12-15T12:00:00"],["mr","long","2024-05-31","31 मे, 2024","2023-11-15T12:00:00"],["gu","medium","2024-05-01","1 મે, 2024","2026-05-15T12:00:00"],["gu","medium","2024-05-02","2 મે, 2024","2026-04-15T12:00:00"],["gu","medium","2024-05-03","3 મે, 2024","2026-03-15T12:00:00"],["gu","medium","2024-05-04","4 મે, 2024","2026-02-15T12:00:00"],["gu","medium","2024-05-05","5 મે, 2024","2026-01-15T12:00:00"],["gu","medium","2024-05-06","6 મે, 2024","2025-12-15T12:00:00"],["gu","medium","2024-05-07","7 મે, 2024","2025-11-15T12:00:00"],["gu","medium","2024-05-08","8 મે, 2024","2025-10-15T12:00:00"],["gu","medium","2024-05-09","9 મે, 2024","2025-09-15T12:00:00"],["gu","medium","2024-05-10","10 મે, 2024","2025-08-15T12:00:00"],["gu","medium","2024-05-11","11 મે, 2024","2025-07-15T12:00:00"],["gu","medium","2024-05-12","12 મે, 2024","2025-06-15T12:00:00"],["gu","medium","2024-05-13","13 મે, 2024","2025-05-15T12:00:00"],["gu","medium","2024-05-14","14 મે, 2024","2025-04-15T12:00:00"],["gu","medium","2024-05-15","15 મે, 2024","2025-03-15T12:00:00"],["gu","medium","2024-05-16","16 મે, 2024","2025-02-15T12:00:00"],["gu","medium","2024-05-17","17 મે, 2024","2025-01-15T12:00:00"],["gu","medium","2024-05-18","18 મે, 2024","2024-12-15T12:00:00"],["gu","medium","2024-05-19","19 મે, 2024","2024-11-15T12:00:00"],["gu","medium","2024-05-20","20 મે, 2024","2024-10-15T12:00:00"],["gu","medium","2024-05-21","21 મે, 2024","2024-09-15T12:00:00"],["gu","medium","2024-05-22","22 મે, 2024","2024-08-15T12:00:00"],["gu","medium","2024-05-23","23 મે, 2024","2024-07-15T12:00:00"],["gu","medium","2024-05-24","24 મે, 2024","2024-06-15T12:00:00"],["gu","medium","2024-05-25","25 મે, 2024","2024-05-15T12:00:00"],["gu","medium","2024-05-26","26 મે, 2024","2024-04-15T12:00:00"],["gu","medium","2024-05-27","27 મે, 2024","2024-03-15T12:00:00"],["gu","medium","2024-05-28","28 મે, 2024","2024-02-15T12:00:00"],["gu","medium","2024-05-29","29 મે, 2024","2024-01-15T12:00:00"],["gu","medium","2024-05-30","30 મે, 2024","2023-12-15T12:00:00"],["gu","medium","2024-05-31","31 મે, 2024","2023-11-15T12:00:00"],["gu","long","2024-05-01","1 મે, 2024","2026-05-15T12:00:00"],["gu","long","2024-05-02","2 મે, 2024","2026-04-15T12:00:00"],["gu","long","2024-05-03","3 મે, 2024","2026-03-15T12:00:00"],["gu","long","2024-05-04","4 મે, 2024","2026-02-15T12:00:00"],["gu","long","2024-05-05","5 મે, 2024","2026-01-15T12:00:00"],["gu","long","2024-05-06","6 મે, 2024","2025-12-15T12:00:00"],["gu","long","2024-05-07","7 મે, 2024","2025-11-15T12:00:00"],["gu","long","2024-05-08","8 મે, 2024","2025-10-15T12:00:00"],["gu","long","2024-05-09","9 મે, 2024","2025-09-15T12:00:00"],["gu","long","2024-05-10","10 મે, 2024","2025-08-15T12:00:00"],["gu","long","2024-05-11","11 મે, 2024","2025-07-15T12:00:00"],["gu","long","2024-05-12","12 મે, 2024","2025-06-15T12:00:00"],["gu","long","2024-05-13","13 મે, 2024","2025-05-15T12:00:00"],["gu","long","2024-05-14","14 મે, 2024","2025-04-15T12:00:00"],["gu","long","2024-05-15","15 મે, 2024","2025-03-15T12:00:00"],["gu","long","2024-05-16","16 મે, 2024","2025-02-15T12:00:00"],["gu","long","2024-05-17","17 મે, 2024","2025-01-15T12:00:00"],["gu","long","2024-05-18","18 મે, 2024","2024-12-15T12:00:00"],["gu","long","2024-05-19","19 મે, 2024","2024-11-15T12:00:00"],["gu","long","2024-05-20","20 મે, 2024","2024-10-15T12:00:00"],["gu","long","2024-05-21","21 મે, 2024","2024-09-15T12:00:00"],["gu","long","2024-05-22","22 મે, 2024","2024-08-15T12:00:00"],["gu","long","2024-05-23","23 મે, 2024","2024-07-15T12:00:00"],["gu","long","2024-05-24","24 મે, 2024","2024-06-15T12:00:00"],["gu","long","2024-05-25","25 મે, 2024","2024-05-15T12:00:00"],["gu","long","2024-05-26","26 મે, 2024","2024-04-15T12:00:00"],["gu","long","2024-05-27","27 મે, 2024","2024-03-15T12:00:00"],["gu","long","2024-05-28","28 મે, 2024","2024-02-15T12:00:00"],["gu","long","2024-05-29","29 મે, 2024","2024-01-15T12:00:00"],["gu","long","2024-05-30","30 મે, 2024","2023-12-15T12:00:00"],["gu","long","2024-05-31","31 મે, 2024","2023-11-15T12:00:00"],["my","medium","2024-01-01","2024 ဇန် 1","2024-06-01T00:00:00"],["my","medium","2024-01-02","2024 ဇန် 2","2024-06-02T00:00:00"],["my","medium","2024-01-03","2024 ဇန် 3","2024-06-03T00:00:00"],["my","medium","2024-01-04","2024 ဇန် 4","2024-06-04T00:00:00"],["my","medium","2024-01-05","2024 ဇန် 5","2024-06-05T00:00:00"],["my","medium","2024-01-06","2024 ဇန် 6","2024-06-06T00:00:00"],["my","medium","2024-01-07","2024 ဇန် 7","2024-06-07T00:00:00"],["my","medium","2024-01-08","2024 ဇန် 8","2024-06-08T00:00:00"],["my","medium","2024-01-09","2024 ဇန် 9","2024-06-09T00:00:00"],["my","medium","2024-01-10","2024 ဇန် 10","2024-06-10T00:00:00"],["my","medium","2024-01-11","2024 ဇန် 11","2024-06-11T00:00:00"],["my","medium","2024-01-12","2024 ဇန် 12","2024-06-12T00:00:00"],["my","medium","2024-01-13","2024 ဇန် 13","2024-06-13T00:00:00"],["my","medium","2024-01-14","2024 ဇန် 14","2024-06-14T00:00:00"],["my","medium","2024-01-15","2024 ဇန် 15","2024-06-15T00:00:00"],["my","medium","2024-01-16","2024 ဇန် 16","2024-06-16T00:00:00"],["my","medium","2024-01-17","2024 ဇန် 17","2024-06-17T00:00:00"],["my","medium","2024-01-18","2024 ဇန် 18","2024-06-18T00:00:00"],["my","medium","2024-01-19","2024 ဇန် 19","2024-06-19T00:00:00"],["my","medium","2024-01-20","2024 ဇန် 20","2024-06-20T00:00:00"],["my","medium","2024-01-21","2024 ဇန် 21","2024-06-21T00:00:00"],["my","medium","2024-01-22","2024 ဇန် 22","2024-06-22T00:00:00"],["my","medium","2024-01-23","2024 ဇန် 23","2024-06-23T00:00:00"],["my","medium","2024-01-24","2024 ဇန် 24","2024-06-24T00:00:00"],["my","medium","2024-01-25","2024 ဇန် 25","2024-06-25T00:00:00"],["my","medium","2024-01-26","2024 ဇန် 26","2024-06-26T00:00:00"],["my","medium","2024-01-27","2024 ဇန် 27","2024-06-27T00:00:00"],["my","medium","2024-01-28","2024 ဇန် 28","2024-06-28T00:00:00"],["my","medium","2024-01-29","2024 ဇန် 29","2024-06-29T00:00:00"],["my","medium","2024-01-30","2024 ဇန် 30","2024-06-30T00:00:00"],["pa","medium","2024-06-01","1 ਜੂਨ 2024","2024-01-01T00:00:00"],["pa","medium","2024-06-02","2 ਜੂਨ 2024","2024-01-02T00:00:00"],["pa","medium","2024-06-03","3 ਜੂਨ 2024","2024-01-03T00:00:00"],["pa","medium","2024-06-04","4 ਜੂਨ 2024","2024-01-04T00:00:00"],["pa","medium","2024-06-05","5 ਜੂਨ 2024","2024-01-05T00:00:00"],["pa","medium","2024-06-06","6 ਜੂਨ 2024","2024-01-06T00:00:00"],["pa","medium","2024-06-07","7 ਜੂਨ 2024","2024-01-07T00:00:00"],["pa","medium","2024-06-08","8 ਜੂਨ 2024","2024-01-08T00:00:00"],["pa","medium","2024-06-09","9 ਜੂਨ 2024","2024-01-09T00:00:00"],["pa","medium","2024-06-10","10 ਜੂਨ 2024","2024-01-10T00:00:00"],["pa","medium","2024-06-11","11 ਜੂਨ 2024","2024-01-11T00:00:00"],["pa","medium","2024-06-12","12 ਜੂਨ 2024","2024-01-12T00:00:00"],["pa","medium","2024-06-13","13 ਜੂਨ 2024","2024-01-13T00:00:00"],["pa","medium","2024-06-14","14 ਜੂਨ 2024","2024-01-14T00:00:00"],["pa","medium","2024-06-15","15 ਜੂਨ 2024","2024-01-15T00:00:00"],["pa","medium","2024-06-16","16 ਜੂਨ 2024","2024-01-16T00:00:00"],["pa","medium","2024-06-17","17 ਜੂਨ 2024","2024-01-17T00:00:00"],["pa","medium","2024-06-18","18 ਜੂਨ 2024","2024-01-18T00:00:00"],["pa","medium","2024-06-19","19 ਜੂਨ 2024","2024-01-19T00:00:00"],["pa","medium","2024-06-20","20 ਜੂਨ 2024","2024-01-20T00:00:00"],["pa","medium","2024-06-21","21 ਜੂਨ 2024","2024-01-21T00:00:00"],["pa","medium","2024-06-22","22 ਜੂਨ 2024","2024-01-22T00:00:00"],["pa","medium","2024-06-23","23 ਜੂਨ 2024","2024-01-23T00:00:00"],["pa","medium","2024-06-24","24 ਜੂਨ 2024","2024-01-24T00:00:00"],["pa","medium","2024-06-25","25 ਜੂਨ 2024","2024-01-25T00:00:00"],["pa","medium","2024-06-26","26 ਜੂਨ 2024","2024-01-26T00:00:00"],["pa","medium","2024-06-27","27 ਜੂਨ 2024","2024-01-27T00:00:00"],["pa","medium","2024-06-28","28 ਜੂਨ 2024","2024-01-28T00:00:00"],["pa","medium","2024-06-29","29 ਜੂਨ 2024","2024-01-29T00:00:00"],["pa","medium","2024-06-30","30 ਜੂਨ 2024","2024-01-30T00:00:00"],["pa","long","2024-06-01","1 ਜੂਨ 2024","2024-01-01T00:00:00"],["pa","long","2024-06-02","2 ਜੂਨ 2024","2024-01-02T00:00:00"],["pa","long","2024-06-03","3 ਜੂਨ 2024","2024-01-03T00:00:00"],["pa","long","2024-06-04","4 ਜੂਨ 2024","2024-01-04T00:00:00"],["pa","long","2024-06-05","5 ਜੂਨ 2024","2024-01-05T00:00:00"],["pa","long","2024-06-06","6 ਜੂਨ 2024","2024-01-06T00:00:00"],["pa","long","2024-06-07","7 ਜੂਨ 2024","2024-01-07T00:00:00"],["pa","long","2024-06-08","8 ਜੂਨ 2024","2024-01-08T00:00:00"],["pa","long","2024-06-09","9 ਜੂਨ 2024","2024-01-09T00:00:00"],["pa","long","2024-06-10","10 ਜੂਨ 2024","2024-01-10T00:00:00"],["pa","long","2024-06-11","11 ਜੂਨ 2024","2024-01-11T00:00:00"],["pa","long","2024-06-12","12 ਜੂਨ 2024","2024-01-12T00:00:00"],["pa","long","2024-06-13","13 ਜੂਨ 2024","2024-01-13T00:00:00"],["pa","long","2024-06-14","14 ਜੂਨ 2024","2024-01-14T00:00:00"],["pa","long","2024-06-15","15 ਜੂਨ 2024","2024-01-15T00:00:00"],["pa","long","2024-06-16","16 ਜੂਨ 2024","2024-01-16T00:00:00"],["pa","long","2024-06-17","17 ਜੂਨ 2024","2024-01-17T00:00:00"],["pa","long","2024-06-18","18 ਜੂਨ 2024","2024-01-18T00:00:00"],["pa","long","2024-06-19","19 ਜੂਨ 2024","2024-01-19T00:00:00"],["pa","long","2024-06-20","20 ਜੂਨ 2024","2024-01-20T00:00:00"],["pa","long","2024-06-21","21 ਜੂਨ 2024","2024-01-21T00:00:00"],["pa","long","2024-06-22","22 ਜੂਨ 2024","2024-01-22T00:00:00"],["pa","long","2024-06-23","23 ਜੂਨ 2024","2024-01-23T00:00:00"],["pa","long","2024-06-24","24 ਜੂਨ 2024","2024-01-24T00:00:00"],["pa","long","2024-06-25","25 ਜੂਨ 2024","2024-01-25T00:00:00"],["pa","long","2024-06-26","26 ਜੂਨ 2024","2024-01-26T00:00:00"],["pa","long","2024-06-27","27 ਜੂਨ 2024","2024-01-27T00:00:00"],["pa","long","2024-06-28","28 ਜੂਨ 2024","2024-01-28T00:00:00"],["pa","long","2024-06-29","29 ਜੂਨ 2024","2024-01-29T00:00:00"],["pa","long","2024-06-30","30 ਜੂਨ 2024","2024-01-30T00:00:00"],["pa","full","2024-06-01","ਸ਼ਨਿੱਚਰਵਾਰ, 1 ਜੂਨ 2024","2024-01-01T00:00:00"],["pa","full","2024-06-02","ਐਤਵਾਰ, 2 ਜੂਨ 2024","2024-01-02T00:00:00"],["pa","full","2024-06-03","ਸੋਮਵਾਰ, 3 ਜੂਨ 2024","2024-01-03T00:00:00"],["pa","full","2024-06-04","ਮੰਗਲਵਾਰ, 4 ਜੂਨ 2024","2024-01-04T00:00:00"],["pa","full","2024-06-05","ਬੁੱਧਵਾਰ, 5 ਜੂਨ 2024","2024-01-05T00:00:00"],["pa","full","2024-06-06","ਵੀਰਵਾਰ, 6 ਜੂਨ 2024","2024-01-06T00:00:00"],["pa","full","2024-06-07","ਸ਼ੁੱਕਰਵਾਰ, 7 ਜੂਨ 2024","2024-01-07T00:00:00"],["pa","full","2024-06-08","ਸ਼ਨਿੱਚਰਵਾਰ, 8 ਜੂਨ 2024","2024-01-08T00:00:00"],["pa","full","2024-06-09","ਐਤਵਾਰ, 9 ਜੂਨ 2024","2024-01-09T00:00:00"],["pa","full","2024-06-10","ਸੋਮਵਾਰ, 10 ਜੂਨ 2024","2024-01-10T00:00:00"],["pa","full","2024-06-11","ਮੰਗਲਵਾਰ, 11 ਜੂਨ 2024","2024-01-11T00:00:00"],["pa","full","2024-06-12","ਬੁੱਧਵਾਰ, 12 ਜੂਨ 2024","2024-01-12T00:00:00"],["pa","full","2024-06-13","ਵੀਰਵਾਰ, 13 ਜੂਨ 2024","2024-01-13T00:00:00"],["pa","full","2024-06-14","ਸ਼ੁੱਕਰਵਾਰ, 14 ਜੂਨ 2024","2024-01-14T00:00:00"],["pa","full","2024-06-15","ਸ਼ਨਿੱਚਰਵਾਰ, 15 ਜੂਨ 2024","2024-01-15T00:00:00"],["pa","full","2024-06-16","ਐਤਵਾਰ, 16 ਜੂਨ 2024","2024-01-16T00:00:00"],["pa","full","2024-06-17","ਸੋਮਵਾਰ, 17 ਜੂਨ 2024","2024-01-17T00:00:00"],["pa","full","2024-06-18","ਮੰਗਲਵਾਰ, 18 ਜੂਨ 2024","2024-01-18T00:00:00"],["pa","full","2024-06-19","ਬੁੱਧਵਾਰ, 19 ਜੂਨ 2024","2024-01-19T00:00:00"],["pa","full","2024-06-20","ਵੀਰਵਾਰ, 20 ਜੂਨ 2024","2024-01-20T00:00:00"],["pa","full","2024-06-21","ਸ਼ੁੱਕਰਵਾਰ, 21 ਜੂਨ 2024","2024-01-21T00:00:00"],["pa","full","2024-06-22","ਸ਼ਨਿੱਚਰਵਾਰ, 22 ਜੂਨ 2024","2024-01-22T00:00:00"],["pa","full","2024-06-23","ਐਤਵਾਰ, 23 ਜੂਨ 2024","2024-01-23T00:00:00"],["pa","full","2024-06-24","ਸੋਮਵਾਰ, 24 ਜੂਨ 2024","2024-01-24T00:00:00"],["pa","full","2024-06-25","ਮੰਗਲਵਾਰ, 25 ਜੂਨ 2024","2024-01-25T00:00:00"],["pa","full","2024-06-26","ਬੁੱਧਵਾਰ, 26 ਜੂਨ 2024","2024-01-26T00:00:00"],["pa","full","2024-06-27","ਵੀਰਵਾਰ, 27 ਜੂਨ 2024","2024-01-27T00:00:00"],["pa","full","2024-06-28","ਸ਼ੁੱਕਰਵਾਰ, 28 ਜੂਨ 2024","2024-01-28T00:00:00"],["pa","full","2024-06-29","ਸ਼ਨਿੱਚਰਵਾਰ, 29 ਜੂਨ 2024","2024-01-29T00:00:00"],["pa","full","2024-06-30","ਐਤਵਾਰ, 30 ਜੂਨ 2024","2024-01-30T00:00:00"],["pa-Guru","medium","2024-06-01","1 ਜੂਨ 2024","2024-01-01T00:00:00"],["pa-Guru","medium","2024-06-02","2 ਜੂਨ 2024","2024-01-02T00:00:00"],["pa-Guru","medium","2024-06-03","3 ਜੂਨ 2024","2024-01-03T00:00:00"],["pa-Guru","medium","2024-06-04","4 ਜੂਨ 2024","2024-01-04T00:00:00"],["pa-Guru","medium","2024-06-05","5 ਜੂਨ 2024","2024-01-05T00:00:00"],["pa-Guru","medium","2024-06-06","6 ਜੂਨ 2024","2024-01-06T00:00:00"],["pa-Guru","medium","2024-06-07","7 ਜੂਨ 2024","2024-01-07T00:00:00"],["pa-Guru","medium","2024-06-08","8 ਜੂਨ 2024","2024-01-08T00:00:00"],["pa-Guru","medium","2024-06-09","9 ਜੂਨ 2024","2024-01-09T00:00:00"],["pa-Guru","medium","2024-06-10","10 ਜੂਨ 2024","2024-01-10T00:00:00"],["pa-Guru","medium","2024-06-11","11 ਜੂਨ 2024","2024-01-11T00:00:00"],["pa-Guru","medium","2024-06-12","12 ਜੂਨ 2024","2024-01-12T00:00:00"],["pa-Guru","medium","2024-06-13","13 ਜੂਨ 2024","2024-01-13T00:00:00"],["pa-Guru","medium","2024-06-14","14 ਜੂਨ 2024","2024-01-14T00:00:00"],["pa-Guru","medium","2024-06-15","15 ਜੂਨ 2024","2024-01-15T00:00:00"],["pa-Guru","medium","2024-06-16","16 ਜੂਨ 2024","2024-01-16T00:00:00"],["pa-Guru","medium","2024-06-17","17 ਜੂਨ 2024","2024-01-17T00:00:00"],["pa-Guru","medium","2024-06-18","18 ਜੂਨ 2024","2024-01-18T00:00:00"],["pa-Guru","medium","2024-06-19","19 ਜੂਨ 2024","2024-01-19T00:00:00"],["pa-Guru","medium","2024-06-20","20 ਜੂਨ 2024","2024-01-20T00:00:00"],["pa-Guru","medium","2024-06-21","21 ਜੂਨ 2024","2024-01-21T00:00:00"],["pa-Guru","medium","2024-06-22","22 ਜੂਨ 2024","2024-01-22T00:00:00"],["pa-Guru","medium","2024-06-23","23 ਜੂਨ 2024","2024-01-23T00:00:00"],["pa-Guru","medium","2024-06-24","24 ਜੂਨ 2024","2024-01-24T00:00:00"],["pa-Guru","medium","2024-06-25","25 ਜੂਨ 2024","2024-01-25T00:00:00"],["pa-Guru","medium","2024-06-26","26 ਜੂਨ 2024","2024-01-26T00:00:00"],["pa-Guru","medium","2024-06-27","27 ਜੂਨ 2024","2024-01-27T00:00:00"],["pa-Guru","medium","2024-06-28","28 ਜੂਨ 2024","2024-01-28T00:00:00"],["pa-Guru","medium","2024-06-29","29 ਜੂਨ 2024","2024-01-29T00:00:00"],["pa-Guru","medium","2024-06-30","30 ਜੂਨ 2024","2024-01-30T00:00:00"],["pa-Guru","long","2024-06-01","1 ਜੂਨ 2024","2024-01-01T00:00:00"],["pa-Guru","long","2024-06-02","2 ਜੂਨ 2024","2024-01-02T00:00:00"],["pa-Guru","long","2024-06-03","3 ਜੂਨ 2024","2024-01-03T00:00:00"],["pa-Guru","long","2024-06-04","4 ਜੂਨ 2024","2024-01-04T00:00:00"],["pa-Guru","long","2024-06-05","5 ਜੂਨ 2024","2024-01-05T00:00:00"],["pa-Guru","long","2024-06-06","6 ਜੂਨ 2024","2024-01-06T00:00:00"],["pa-Guru","long","2024-06-07","7 ਜੂਨ 2024","2024-01-07T00:00:00"],["pa-Guru","long","2024-06-08","8 ਜੂਨ 2024","2024-01-08T00:00:00"],["pa-Guru","long","2024-06-09","9 ਜੂਨ 2024","2024-01-09T00:00:00"],["pa-Guru","long","2024-06-10","10 ਜੂਨ 2024","2024-01-10T00:00:00"],["pa-Guru","long","2024-06-11","11 ਜੂਨ 2024","2024-01-11T00:00:00"],["pa-Guru","long","2024-06-12","12 ਜੂਨ 2024","2024-01-12T00:00:00"],["pa-Guru","long","2024-06-13","13 ਜੂਨ 2024","2024-01-13T00:00:00"],["pa-Guru","long","2024-06-14","14 ਜੂਨ 2024","2024-01-14T00:00:00"],["pa-Guru","long","2024-06-15","15 ਜੂਨ 2024","2024-01-15T00:00:00"],["pa-Guru","long","2024-06-16","16 ਜੂਨ 2024","2024-01-16T00:00:00"],["pa-Guru","long","2024-06-17","17 ਜੂਨ 2024","2024-01-17T00:00:00"],["pa-Guru","long","2024-06-18","18 ਜੂਨ 2024","2024-01-18T00:00:00"],["pa-Guru","long","2024-06-19","19 ਜੂਨ 2024","2024-01-19T00:00:00"],["pa-Guru","long","2024-06-20","20 ਜੂਨ 2024","2024-01-20T00:00:00"],["pa-Guru","long","2024-06-21","21 ਜੂਨ 2024","2024-01-21T00:00:00"],["pa-Guru","long","2024-06-22","22 ਜੂਨ 2024","2024-01-22T00:00:00"],["pa-Guru","long","2024-06-23","23 ਜੂਨ 2024","2024-01-23T00:00:00"],["pa-Guru","long","2024-06-24","24 ਜੂਨ 2024","2024-01-24T00:00:00"],["pa-Guru","long","2024-06-25","25 ਜੂਨ 2024","2024-01-25T00:00:00"],["pa-Guru","long","2024-06-26","26 ਜੂਨ 2024","2024-01-26T00:00:00"],["pa-Guru","long","2024-06-27","27 ਜੂਨ 2024","2024-01-27T00:00:00"],["pa-Guru","long","2024-06-28","28 ਜੂਨ 2024","2024-01-28T00:00:00"],["pa-Guru","long","2024-06-29","29 ਜੂਨ 2024","2024-01-29T00:00:00"],["pa-Guru","long","2024-06-30","30 ਜੂਨ 2024","2024-01-30T00:00:00"],["pa-Guru","full","2024-06-01","ਸ਼ਨਿੱਚਰਵਾਰ, 1 ਜੂਨ 2024","2024-01-01T00:00:00"],["pa-Guru","full","2024-06-02","ਐਤਵਾਰ, 2 ਜੂਨ 2024","2024-01-02T00:00:00"],["pa-Guru","full","2024-06-03","ਸੋਮਵਾਰ, 3 ਜੂਨ 2024","2024-01-03T00:00:00"],["pa-Guru","full","2024-06-04","ਮੰਗਲਵਾਰ, 4 ਜੂਨ 2024","2024-01-04T00:00:00"],["pa-Guru","full","2024-06-05","ਬੁੱਧਵਾਰ, 5 ਜੂਨ 2024","2024-01-05T00:00:00"],["pa-Guru","full","2024-06-06","ਵੀਰਵਾਰ, 6 ਜੂਨ 2024","2024-01-06T00:00:00"],["pa-Guru","full","2024-06-07","ਸ਼ੁੱਕਰਵਾਰ, 7 ਜੂਨ 2024","2024-01-07T00:00:00"],["pa-Guru","full","2024-06-08","ਸ਼ਨਿੱਚਰਵਾਰ, 8 ਜੂਨ 2024","2024-01-08T00:00:00"],["pa-Guru","full","2024-06-09","ਐਤਵਾਰ, 9 ਜੂਨ 2024","2024-01-09T00:00:00"],["pa-Guru","full","2024-06-10","ਸੋਮਵਾਰ, 10 ਜੂਨ 2024","2024-01-10T00:00:00"],["pa-Guru","full","2024-06-11","ਮੰਗਲਵਾਰ, 11 ਜੂਨ 2024","2024-01-11T00:00:00"],["pa-Guru","full","2024-06-12","ਬੁੱਧਵਾਰ, 12 ਜੂਨ 2024","2024-01-12T00:00:00"],["pa-Guru","full","2024-06-13","ਵੀਰਵਾਰ, 13 ਜੂਨ 2024","2024-01-13T00:00:00"],["pa-Guru","full","2024-06-14","ਸ਼ੁੱਕਰਵਾਰ, 14 ਜੂਨ 2024","2024-01-14T00:00:00"],["pa-Guru","full","2024-06-15","ਸ਼ਨਿੱਚਰਵਾਰ, 15 ਜੂਨ 2024","2024-01-15T00:00:00"],["pa-Guru","full","2024-06-16","ਐਤਵਾਰ, 16 ਜੂਨ 2024","2024-01-16T00:00:00"],["pa-Guru","full","2024-06-17","ਸੋਮਵਾਰ, 17 ਜੂਨ 2024","2024-01-17T00:00:00"],["pa-Guru","full","2024-06-18","ਮੰਗਲਵਾਰ, 18 ਜੂਨ 2024","2024-01-18T00:00:00"],["pa-Guru","full","2024-06-19","ਬੁੱਧਵਾਰ, 19 ਜੂਨ 2024","2024-01-19T00:00:00"],["pa-Guru","full","2024-06-20","ਵੀਰਵਾਰ, 20 ਜੂਨ 2024","2024-01-20T00:00:00"],["pa-Guru","full","2024-06-21","ਸ਼ੁੱਕਰਵਾਰ, 21 ਜੂਨ 2024","2024-01-21T00:00:00"],["pa-Guru","full","2024-06-22","ਸ਼ਨਿੱਚਰਵਾਰ, 22 ਜੂਨ 2024","2024-01-22T00:00:00"],["pa-Guru","full","2024-06-23","ਐਤਵਾਰ, 23 ਜੂਨ 2024","2024-01-23T00:00:00"],["pa-Guru","full","2024-06-24","ਸੋਮਵਾਰ, 24 ਜੂਨ 2024","2024-01-24T00:00:00"],["pa-Guru","full","2024-06-25","ਮੰਗਲਵਾਰ, 25 ਜੂਨ 2024","2024-01-25T00:00:00"],["pa-Guru","full","2024-06-26","ਬੁੱਧਵਾਰ, 26 ਜੂਨ 2024","2024-01-26T00:00:00"],["pa-Guru","full","2024-06-27","ਵੀਰਵਾਰ, 27 ਜੂਨ 2024","2024-01-27T00:00:00"],["pa-Guru","full","2024-06-28","ਸ਼ੁੱਕਰਵਾਰ, 28 ਜੂਨ 2024","2024-01-28T00:00:00"],["pa-Guru","full","2024-06-29","ਸ਼ਨਿੱਚਰਵਾਰ, 29 ਜੂਨ 2024","2024-01-29T00:00:00"],["pa-Guru","full","2024-06-30","ਐਤਵਾਰ, 30 ਜੂਨ 2024","2024-01-30T00:00:00"],["si","medium","2024-06-01","2024 ජූනි 1","2024-01-01T00:00:00"],["si","medium","2024-06-02","2024 ජූනි 2","2024-01-02T00:00:00"],["si","medium","2024-06-03","2024 ජූනි 3","2024-01-03T00:00:00"],["si","medium","2024-06-04","2024 ජූනි 4","2024-01-04T00:00:00"],["si","medium","2024-06-05","2024 ජූනි 5","2024-01-05T00:00:00"],["si","medium","2024-06-06","2024 ජූනි 6","2024-01-06T00:00:00"],["si","medium","2024-06-07","2024 ජූනි 7","2024-01-07T00:00:00"],["si","medium","2024-06-08","2024 ජූනි 8","2024-01-08T00:00:00"],["si","medium","2024-06-09","2024 ජූනි 9","2024-01-09T00:00:00"],["si","medium","2024-06-10","2024 ජූනි 10","2024-01-10T00:00:00"],["si","medium","2024-06-11","2024 ජූනි 11","2024-01-11T00:00:00"],["si","medium","2024-06-12","2024 ජූනි 12","2024-01-12T00:00:00"],["si","medium","2024-06-13","2024 ජූනි 13","2024-01-13T00:00:00"],["si","medium","2024-06-14","2024 ජූනි 14","2024-01-14T00:00:00"],["si","medium","2024-06-15","2024 ජූනි 15","2024-01-15T00:00:00"],["si","medium","2024-06-16","2024 ජූනි 16","2024-01-16T00:00:00"],["si","medium","2024-06-17","2024 ජූනි 17","2024-01-17T00:00:00"],["si","medium","2024-06-18","2024 ජූනි 18","2024-01-18T00:00:00"],["si","medium","2024-06-19","2024 ජූනි 19","2024-01-19T00:00:00"],["si","medium","2024-06-20","2024 ජූනි 20","2024-01-20T00:00:00"],["si","medium","2024-06-21","2024 ජූනි 21","2024-01-21T00:00:00"],["si","medium","2024-06-22","2024 ජූනි 22","2024-01-22T00:00:00"],["si","medium","2024-06-23","2024 ජූනි 23","2024-01-23T00:00:00"],["si","medium","2024-06-24","2024 ජූනි 24","2024-01-24T00:00:00"],["si","medium","2024-06-25","2024 ජූනි 25","2024-01-25T00:00:00"],["si","medium","2024-06-26","2024 ජූනි 26","2024-01-26T00:00:00"],["si","medium","2024-06-27","2024 ජූනි 27","2024-01-27T00:00:00"],["si","medium","2024-06-28","2024 ජූනි 28","2024-01-28T00:00:00"],["si","medium","2024-06-29","2024 ජූනි 29","2024-01-29T00:00:00"],["si","medium","2024-06-30","2024 ජූනි 30","2024-01-30T00:00:00"],["si","long","2024-06-01","2024 ජූනි 1","2024-01-01T00:00:00"],["si","long","2024-06-02","2024 ජූනි 2","2024-01-02T00:00:00"],["si","long","2024-06-03","2024 ජූනි 3","2024-01-03T00:00:00"],["si","long","2024-06-04","2024 ජූනි 4","2024-01-04T00:00:00"],["si","long","2024-06-05","2024 ජූනි 5","2024-01-05T00:00:00"],["si","long","2024-06-06","2024 ජූනි 6","2024-01-06T00:00:00"],["si","long","2024-06-07","2024 ජූනි 7","2024-01-07T00:00:00"],["si","long","2024-06-08","2024 ජූනි 8","2024-01-08T00:00:00"],["si","long","2024-06-09","2024 ජූනි 9","2024-01-09T00:00:00"],["si","long","2024-06-10","2024 ජූනි 10","2024-01-10T00:00:00"],["si","long","2024-06-11","2024 ජූනි 11","2024-01-11T00:00:00"],["si","long","2024-06-12","2024 ජූනි 12","2024-01-12T00:00:00"],["si","long","2024-06-13","2024 ජූනි 13","2024-01-13T00:00:00"],["si","long","2024-06-14","2024 ජූනි 14","2024-01-14T00:00:00"],["si","long","2024-06-15","2024 ජූනි 15","2024-01-15T00:00:00"],["si","long","2024-06-16","2024 ජූනි 16","2024-01-16T00:00:00"],["si","long","2024-06-17","2024 ජූනි 17","2024-01-17T00:00:00"],["si","long","2024-06-18","2024 ජූනි 18","2024-01-18T00:00:00"],["si","long","2024-06-19","2024 ජූනි 19","2024-01-19T00:00:00"],["si","long","2024-06-20","2024 ජූනි 20","2024-01-20T00:00:00"],["si","long","2024-06-21","2024 ජූනි 21","2024-01-21T00:00:00"],["si","long","2024-06-22","2024 ජූනි 22","2024-01-22T00:00:00"],["si","long","2024-06-23","2024 ජූනි 23","2024-01-23T00:00:00"],["si","long","2024-06-24","2024 ජූනි 24","2024-01-24T00:00:00"],["si","long","2024-06-25","2024 ජූනි 25","2024-01-25T00:00:00"],["si","long","2024-06-26","2024 ජූනි 26","2024-01-26T00:00:00"],["si","long","2024-06-27","2024 ජූනි 27","2024-01-27T00:00:00"],["si","long","2024-06-28","2024 ජූනි 28","2024-01-28T00:00:00"],["si","long","2024-06-29","2024 ජූනි 29","2024-01-29T00:00:00"],["si","long","2024-06-30","2024 ජූනි 30","2024-01-30T00:00:00"],["si","full","2024-06-01","2024 ජූනි 1, සෙනසුරාදා","2024-01-01T00:00:00"],["si","full","2024-06-02","2024 ජූනි 2, ඉරිදා","2024-01-02T00:00:00"],["si","full","2024-06-03","2024 ජූනි 3, සඳුදා","2024-01-03T00:00:00"],["si","full","2024-06-04","2024 ජූනි 4, අඟහරුවාදා","2024-01-04T00:00:00"],["si","full","2024-06-05","2024 ජූනි 5, බදාදා","2024-01-05T00:00:00"],["si","full","2024-06-06","2024 ජූනි 6, බ්‍රහස්පතින්දා","2024-01-06T00:00:00"],["si","full","2024-06-07","2024 ජූනි 7, සිකුරාදා","2024-01-07T00:00:00"],["si","full","2024-06-08","2024 ජූනි 8, සෙනසුරාදා","2024-01-08T00:00:00"],["si","full","2024-06-09","2024 ජූනි 9, ඉරිදා","2024-01-09T00:00:00"],["si","full","2024-06-10","2024 ජූනි 10, සඳුදා","2024-01-10T00:00:00"],["si","full","2024-06-11","2024 ජූනි 11, අඟහරුවාදා","2024-01-11T00:00:00"],["si","full","2024-06-12","2024 ජූනි 12, බදාදා","2024-01-12T00:00:00"],["si","full","2024-06-13","2024 ජූනි 13, බ්‍රහස්පතින්දා","2024-01-13T00:00:00"],["si","full","2024-06-14","2024 ජූනි 14, සිකුරාදා","2024-01-14T00:00:00"],["si","full","2024-06-15","2024 ජූනි 15, සෙනසුරාදා","2024-01-15T00:00:00"],["si","full","2024-06-16","2024 ජූනි 16, ඉරිදා","2024-01-16T00:00:00"],["si","full","2024-06-17","2024 ජූනි 17, සඳුදා","2024-01-17T00:00:00"],["si","full","2024-06-18","2024 ජූනි 18, අඟහරුවාදා","2024-01-18T00:00:00"],["si","full","2024-06-19","2024 ජූනි 19, බදාදා","2024-01-19T00:00:00"],["si","full","2024-06-20","2024 ජූනි 20, බ්‍රහස්පතින්දා","2024-01-20T00:00:00"],["si","full","2024-06-21","2024 ජූනි 21, සිකුරාදා","2024-01-21T00:00:00"],["si","full","2024-06-22","2024 ජූනි 22, සෙනසුරාදා","2024-01-22T00:00:00"],["si","full","2024-06-23","2024 ජූනි 23, ඉරිදා","2024-01-23T00:00:00"],["si","full","2024-06-24","2024 ජූනි 24, සඳුදා","2024-01-24T00:00:00"],["si","full","2024-06-25","2024 ජූනි 25, අඟහරුවාදා","2024-01-25T00:00:00"],["si","full","2024-06-26","2024 ජූනි 26, බදාදා","2024-01-26T00:00:00"],["si","full","2024-06-27","2024 ජූනි 27, බ්‍රහස්පතින්දා","2024-01-27T00:00:00"],["si","full","2024-06-28","2024 ජූනි 28, සිකුරාදා","2024-01-28T00:00:00"],["si","full","2024-06-29","2024 ජූනි 29, සෙනසුරාදා","2024-01-29T00:00:00"],["si","full","2024-06-30","2024 ජූනි 30, ඉරිදා","2024-01-30T00:00:00"],["dyo","medium","2024-07-01","1 Sú 2024","2024-06-01T00:00:00"],["dyo","medium","2024-07-02","2 Sú 2024","2024-06-02T00:00:00"],["dyo","medium","2024-07-03","3 Sú 2024","2024-06-03T00:00:00"],["dyo","medium","2024-07-04","4 Sú 2024","2024-06-04T00:00:00"],["dyo","medium","2024-07-05","5 Sú 2024","2024-06-05T00:00:00"],["dyo","medium","2024-07-06","6 Sú 2024","2024-06-06T00:00:00"],["dyo","medium","2024-07-07","7 Sú 2024","2024-06-07T00:00:00"],["dyo","medium","2024-07-08","8 Sú 2024","2024-06-08T00:00:00"],["dyo","medium","2024-07-09","9 Sú 2024","2024-06-09T00:00:00"],["dyo","medium","2024-07-10","10 Sú 2024","2024-06-10T00:00:00"],["dyo","medium","2024-07-11","11 Sú 2024","2024-06-11T00:00:00"],["dyo","medium","2024-07-12","12 Sú 2024","2024-06-12T00:00:00"],["dyo","medium","2024-07-13","13 Sú 2024","2024-06-13T00:00:00"],["dyo","medium","2024-07-14","14 Sú 2024","2024-06-14T00:00:00"],["dyo","medium","2024-07-15","15 Sú 2024","2024-06-15T00:00:00"],["dyo","medium","2024-07-16","16 Sú 2024","2024-06-16T00:00:00"],["dyo","medium","2024-07-17","17 Sú 2024","2024-06-17T00:00:00"],["dyo","medium","2024-07-18","18 Sú 2024","2024-06-18T00:00:00"],["dyo","medium","2024-07-19","19 Sú 2024","2024-06-19T00:00:00"],["dyo","medium","2024-07-20","20 Sú 2024","2024-06-20T00:00:00"],["dyo","medium","2024-07-21","21 Sú 2024","2024-06-21T00:00:00"],["dyo","medium","2024-07-22","22 Sú 2024","2024-06-22T00:00:00"],["dyo","medium","2024-07-23","23 Sú 2024","2024-06-23T00:00:00"],["dyo","medium","2024-07-24","24 Sú 2024","2024-06-24T00:00:00"],["dyo","medium","2024-07-25","25 Sú 2024","2024-06-25T00:00:00"],["dyo","medium","2024-07-26","26 Sú 2024","2024-06-26T00:00:00"],["dyo","medium","2024-07-27","27 Sú 2024","2024-06-27T00:00:00"],["dyo","medium","2024-07-28","28 Sú 2024","2024-06-28T00:00:00"],["dyo","medium","2024-07-29","29 Sú 2024","2024-06-29T00:00:00"],["dyo","medium","2024-07-30","30 Sú 2024","2024-06-30T00:00:00"]]},"nemeth":{"base":"b7fd932ba945ae2a39456f0ada5811fd82e60c17","version":"5.0.0-rc.5","examples":[["|α| ‖x‖","⠳⠨⠁⠳⠳⠳⠭⠳⠳","⠳⠨⠁⠳⠐⠳⠳⠭⠳⠳"],["|a| |b|","⠳⠁⠳⠳⠃⠳","⠳⠁⠳⠐⠳⠃⠳"],["‖x‖ ‖y‖","⠳⠳⠭⠳⠳⠳⠳⠽⠳⠳","⠳⠳⠭⠳⠳⠐⠳⠳⠽⠳⠳"],["‖x‖ |b|","⠳⠳⠭⠳⠳⠳⠃⠳","⠳⠳⠭⠳⠳⠐⠳⠃⠳"],["|a| |b| |c|","⠳⠁⠳⠳⠃⠳⠳⠉⠳","⠳⠁⠳⠐⠳⠃⠳⠐⠳⠉⠳"],["|a| · |b|","⠳⠁⠳⠡⠳⠃⠳","⠳⠁⠳⠡⠳⠃⠳"],["|a| + |b|","⠳⠁⠳⠬⠳⠃⠳","⠳⠁⠳⠬⠳⠃⠳"],["‖x‖","⠳⠳⠭⠳⠳","⠳⠳⠭⠳⠳"],["(a)(b)","⠷⠁⠾⠷⠃⠾","⠷⠁⠾⠷⠃⠾"],["|a|² |b|","⠳⠁⠳⠘⠆⠐⠳⠃⠳","⠳⠁⠳⠘⠆⠐⠳⠃⠳"]]}}</script>
+<script>'use strict';
+(() => {
+const id=x=>document.getElementById(x);
+const D=JSON.parse(id('observations').textContent);
+let en=new URLSearchParams(location.search).get('lang')==='en';
+const t=(cn,us)=>en?us:cn;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const two=n=>String(n).padStart(2,'0');
+const val=(v,precision=1)=>v===null?t('缺失','missing'):(v/10000).toFixed(precision);
+const keys=['coast','louis','solar','arrow','dates','nemeth'];
+const names=()=>[t('浮标时刻','Buoys'),t('盲文回译','Braille'),t('光伏温度','Solar'),t('数据回读','Parquet'),t('月份识别','Dates'),t('数学盲文','Math')];
+const locale=()=>t('zh-Hans','en');
+const station=(date,space=' ' )=>date.slice(0,10)+space+date.slice(11,16);
+const hash=()=>keys.indexOf(location.hash.slice(1));
+let scene=Math.max(0,hash());
+let panel,notesOpen=false;
+const s={station:0,side:1,greek:0,ending:0,grade:2,site:0,solarMode:1,hour:25,track:0,version:0,rows:10000,platform:0,chunk:0,rg:64,langId:'th',style:'medium',day:14,math:0};
+const pager=()=>`<div class="pager"><button type="button" data-go="${(scene+5)%6}"><i aria-hidden="true">←</i>${names()[(scene+5)%6]}</button><span class="micro low">${two(scene+1)} &nbsp;/&nbsp; 06</span><button type="button" data-go="${(scene+1)%6}">${names()[(scene+1)%6]}<i aria-hidden="true">→</i></button></div>`;
+function select(k,label,items,extra=''){
+ return `<label class="part ${extra}" for="i-${k}"><span class="cap">${label}</span><select data-k="${k}" id="i-${k}">${items.map((o,i)=>{let [key,txt]=Array.isArray(o)?o:[i,o];return `<option value="${esc(key)}"${String(s[k])===String(key)?' selected':''}>${esc(txt)}</option>`;}).join('')}</select></label>`;
+}
+function toggle(k,label,items,extra=''){
+ return `<fieldset class="part ${extra}"><legend>${label}</legend><div class="chips">${items.map((o,i)=>{let [key,txt]=Array.isArray(o)?o:[i,o];return `<button type="button" data-k="${k}" data-v="${esc(key)}" id="i-${k}-${esc(key)}" aria-pressed="${String(s[k])===String(key)}">${esc(txt)}</button>`;}).join('')}</div></fieldset>`;
+}
+function slider(k,label,end,description){
+ return `<label class="part wide" for="i-${k}"><span class="ruler-head"><span>${label}</span><output id="amount" for="i-${k}">${s[k]} / ${end}</output></span><input type="range" data-k="${k}" id="i-${k}" min="1" max="${end}" value="${s[k]}" aria-valuetext="${esc(description)}"><span class="ruler-foot"><span>01</span><span>${two(end)}</span></span></label>`;
+}
+const unit=(title,msg)=>`<div class="unit" id="unit"><strong>${title}</strong><p>${msg}</p></div>`;
+const header=(label,txt)=>`<div class="stage-head"><b>${label}</b><span>${txt}</span></div>`;
+const artwork=(drawing,alt)=>`<div class="art" role="img" aria-label="${esc(alt)}"><div class="art-col" aria-hidden="true">${drawing}</div></div>`;
+const info=x=>`<div class="chart-note">${x}</div>`;
+const summary=(main,lead,count,sub,project,state)=>`<div class="headline"><div class="topic-line"><span>${String(scene+1).padStart(2,'0')} / ${project}</span><i></i><span class="tag">${state}</span></div><h1>${main}</h1><p>${lead}</p></div><div class="stat"><b>${count}</b>${sub}</div>`;
+const sheet=(titles,rows,ix=-1)=>`<div tabindex="0" role="region" aria-label="${t('实测数据表，可滚动','Measurements, scrollable')}" class="table-box"><table><thead><tr>${titles.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr${i===ix?' class="mark"':''}>${row.map(z=>'<td>'+esc(z)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+const extras=(o)=>`<div class="observations">${o.notes.map((p,i)=>`<section class="note"><h2>${[t('观察','Observation'),t('对照','Control'),t('边界','Limits')][i]}</h2><p>${p}</p></section>`).join('')}</div>
+<details class="memo" id="record" ${notesOpen?'open':''}><summary>${t('实验方法、数据与来源','Experiment, measurements & sources')}</summary><div class="appendix"><p>${o.method}</p>${o.table}<div class="sources"><code>${o.source}</code><button class="download" type="button" id="export">${t('导出本组实测 JSON','Export case data as JSON')} ↓</button></div></div></details>`;
+function showGuide(){
+ id('close').setAttribute('aria-label',t('关闭说明','Close guide'));
+ id('how').innerHTML=`<h2 id="guideTitle">${t('这本实验笔记','About these notes')}</h2>
+ <p>${t('六组软件实测，记录看似微小的边界条件怎样改变一个结果。所有图形和数据随文件保存，不需要联网。','Six experiments on small changes with measurable consequences. All charts and data are embedded and work offline.')}</p>
+ <h3>${t('如何操作','How to explore')}</h3>
+ <p>${t('在章节栏用左右方向键切换，Home 与 End 跳到两端。用 Tab 移动到选择框、按钮或滑杆。每页底部可展开原始数值和方法，导出本章数据。按 Esc 关闭本页。','Use arrow keys, Home or End on the chapter bar. Tab through choices and sliders. Expand the experiment below each chart for a table and a JSON download. Press Escape to close.')}</p>
+ <h3>${t('数据从哪里来','Where the data comes from')}</h3>
+ <p>${t('这些数值来自固定版本的真实软件运行。浮标页包含公开观测，其余选用合成或受控输入。页面在本地回放记录，不会实时运行这些库。项目名称与编号供查阅，截至 2026 年 12 月 29 日凌晨（北京时间），标为本地补丁的两项尚未提交。','These are outputs captured from pinned software. The buoy case includes public observations. Other cases use synthetic or controlled inputs. The page replays recorded data locally. Project names and numbers are references. The two local patches were unsubmitted as of early 29 December 2026 (UTC+8).')}</p>
+ <h3>${t('制作说明','Credits')}</h3>
+ <p>${t('VelVet8418 的开源复验记录。OpenAI Codex 协助实验、代码与呈现，智谱 GLM 提供部分测试设想。原报告人的贡献在各章方法里列出。','Open-source testing by VelVet8418 with assistance from OpenAI Codex for experiments, code and presentation, and Zhipu GLM for some test ideas. Original reports are credited in each chapter.')}</p>
+ <p class="checksum">DATA · SHA-256<br>142bed4883ecf8a57cc559278123fa78f29e0237703adba9a450e39de3f07188</p>`;
+}
+function nav(){
+ document.documentElement.lang=locale();
+ id('skip').textContent=t('跳至实验','Skip to experiment');
+ id('edition').textContent=t('离线版　/　2026.12','OFFLINE  /  2026.12');
+ id('lang').textContent=t('English','中文');
+ id('lang').lang=t('en','zh-Hans');
+ id('lang').setAttribute('aria-label',t('Switch to English','切换到中文'));
+ id('infoText').textContent=t('阅读指南','Guide');
+ id('info').setAttribute('aria-label',t('阅读指南','Guide'));
+ id('tabs').setAttribute('aria-label',t('选择实验','Choose an experiment'));
+ id('chapters').setAttribute('aria-label',t('六组实验','Six experiments'));
+ id('tabs').innerHTML=names().map((name,i)=>`<button role="tab" type="button" id="chapter${i}" aria-controls="experiment" aria-selected="${scene===i}" tabindex="${scene===i?0:-1}" data-go="${i}"><small>${two(i+1)}</small>${name}</button>`).join('');
+ id('experiment').setAttribute('aria-labelledby','chapter'+scene);
+ id('picture').setAttribute('aria-label',t('可视化结果','Visual results'));
+ id('controls').setAttribute('aria-label',t('选择对照条件','Choose controls'));
+ id('turn').innerHTML=pager();
+ id('credit').textContent='VelVet8418  /  Boundary Notes';
+ id('footertext').textContent=t('本地回放 · 各章附方法与数据','Offline replay · Methods in each chapter');
+ document.title=names()[scene]+t(' · 交界处',' · Boundary Notes');
+ showGuide();
+}
+function render(target='',slide=false){
+ const lastTop=window.scrollY;
+ const current=id('record');if(current)notesOpen=current.open;
+ panel=[coast,louis,solar,arrow,dates,nemeth][scene]();
+ id('story').innerHTML=panel.story;
+ id('picture').innerHTML=panel.picture;
+ if(slide){
+  const tmp=document.createElement('div');
+  tmp.innerHTML=panel.controls;
+  id('unit').innerHTML=tmp.querySelector('#unit').innerHTML;
+  id('amount').textContent=tmp.querySelector('#amount').textContent;
+  id(target).setAttribute('aria-valuetext',tmp.querySelector('[type=range]').getAttribute('aria-valuetext'));
+ }else id('controls').innerHTML=panel.controls;
+ const existing=id('below').querySelector('.table-box');
+ const st=existing?[existing.scrollLeft,existing.scrollTop]:[0,0];
+ id('below').innerHTML=extras(panel);
+ id('record').addEventListener('toggle',ev=>{if(ev.target.isConnected)notesOpen=ev.target.open});
+ const box=id('below').querySelector('.table-box');
+ if(box){box.scrollLeft=st[0];box.scrollTop=st[1]}
+ if(target){
+  const ctrl=id(target);
+  if(ctrl&&!slide)ctrl.focus({preventScroll:true});
+  if(window.scrollY!==lastTop)window.scrollTo({top:lastTop,behavior:'instant'});
+  if(!slide)id('update').textContent=panel.alt;
+ }
+}
+function go(idx,focus=true){
+ if(idx<0||idx>=keys.length)return;
+ scene=idx;
+ notesOpen=false;
+ id('below').replaceChildren();
+ try{history.replaceState(null,'','#'+keys[scene])}catch{}
+ nav();render();
+ if(focus){id('chapter'+scene).focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});id('update').textContent=document.querySelector('h1').textContent}
+}
+function apply(el){
+ const k=el.dataset.k;
+ if(!Object.prototype.hasOwnProperty.call(s,k))return;
+ const v=el.dataset.v??el.value;
+ s[k]=typeof s[k]==='number'?Number(v):v;
+ if(k==='langId'||k==='style'){
+  const group=D.dates.examples.filter(x=>x[0]===s.langId);
+  if(!group.some(x=>x[1]===s.style))s.style='medium';
+  s.day=Math.min(s.day,group.filter(x=>x[1]===s.style).length);
+ }
+ if(k==='platform'||k==='track')s.version=0;
+ render(el.id,el.type==='range');
+}
+function save(){
+ const doc={collection:'Boundary Notes',case:keys[scene],software:panel.source,experiment:panel.method,scope:panel.notes,measurements:D[keys[scene]]};
+ const blob=new Blob([JSON.stringify(doc,null,2)+'\n'],{type:'application/json;charset=utf-8'});
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(blob);
+ link.download='boundary-notes-'+keys[scene]+'.json';
+ document.body.appendChild(link);
+ link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),4000);
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ if(button.dataset.go!==undefined){go(Number(button.dataset.go));return}
+ if(button.dataset.k){apply(button);return}
+ switch(button.id){
+ case 'lang':en=!en;nav();render('lang');break;
+ case 'info':id('guide').showModal();break;
+ case 'close':id('guide').close();break;
+ case 'export':save();break;
+ }
+});
+id('brand').addEventListener('click',e=>{e.preventDefault();go(0)});
+id('tabs').addEventListener('keydown',e=>{
+ const idx={ArrowLeft:(scene+5)%6,ArrowRight:(scene+1)%6,Home:0,End:5}[e.key];
+ if(idx!==undefined){e.preventDefault();go(idx)}
+});
+id('controls').addEventListener('change',e=>{if(e.target.tagName==='SELECT')apply(e.target)});
+id('controls').addEventListener('input',e=>{if(e.target.type==='range')apply(e.target)});
+id('skip').addEventListener('click',e=>{e.preventDefault();id('experiment').focus({preventScroll:true});id('experiment').scrollIntoView({block:'start'})});
+window.addEventListener('hashchange',()=>{if(hash()>=0)go(hash(),false)});
+
+function lighthouse(lag,good,report,instant){
+ const ticks=Array.from({length:60},(_,i)=>{
+  const a=i*Math.PI/30;
+  const r=i%5===0?111:117;
+  return `<line x1="${(144+Math.sin(a)*r).toFixed(2)}" x2="${(144+Math.sin(a)*121).toFixed(2)}" y1="${(142-Math.cos(a)*r).toFixed(2)}" y2="${(142-Math.cos(a)*121).toFixed(2)}" stroke="${i%5===0?'#a9d7c9':'#699093'}" stroke-width="${i%5===0?1.7:1}"/>`;
+ }).join('');
+ const angle=-lag*Math.PI/30;
+ const x=144+Math.sin(angle)*126,y=142-Math.cos(angle)*126;
+ const hue=good?'#8ce4d1':'#ffb36c';
+ const label=good?'−'+lag+' min':'+'+(1440-lag)+' min';
+ const waves=Array.from({length:13},(_,i)=>{
+  const dx=-22+i*3.25;
+  let path='M-80 '+(188+i*10);
+  for(let j=-80;j<=840;j+=9){
+   const q=186+10*i+6*Math.sin((j+dx)*.047+i*.13)+4*Math.sin(j*.083+1.2)+5*Math.cos(j*.019+i*.18);
+   path+=' L'+j+' '+q.toFixed(2);
+  }
+  return `<path d="${path}" fill="none" stroke="${i%3?'#66c4b1':'#9fe0c7'}" opacity="${(.5-i*.027).toFixed(2)}" stroke-width="1.3"/>`;
+ }).join('');
+ const ring=`<svg viewBox="0 0 288 286" class="clock-dial" focusable="false">
+ <circle cx="144" cy="142" r="126" stroke="#6a9693" fill="#0a3039"/>
+ <circle cx="144" cy="142" r="103" stroke="#3a6568" fill="none" stroke-dasharray="2 4"/>
+ ${ticks}
+ <path d="M${x.toFixed(3)} ${y.toFixed(3)} A126 126 0 ${lag>30?1:0} 1 144 16" fill="none" stroke="${hue}" stroke-width="5" stroke-linecap="round"/>
+ <path d="M144 4L137 14H151Z" fill="#f8f6ee"/>
+ <circle r="7" cx="${x}" cy="${y}" fill="${hue}" stroke="#092b35" stroke-width="2.5"/>
+ <g fill="#b1cec9" font-size="11" text-anchor="middle"><text x="144" y="52">0</text><text x="144" y="242">−30</text><text x="51" y="146">−15</text><text x="237" y="146">−45</text></g>
+ <text x="144" y="106" font-size="13" fill="${hue}" text-anchor="middle" letter-spacing="1.2">${instant.slice(0,10)}</text>
+ <text x="144" y="157" font-size="47" font-weight="500" letter-spacing="-2" fill="#fffdf4" text-anchor="middle">${instant.slice(11)}</text>
+ <text x="144" y="188" font-size="16" fill="${hue}" text-anchor="middle">${label}</text>
+ <text x="144" y="214" font-size="11.5" letter-spacing="2.8" fill="#a7cdca" text-anchor="middle">UTC</text></svg>`;
+ const buoy=`<svg class="buoy-art" viewBox="0 0 360 205" focusable="false"><defs><clipPath id="water"><rect width="360" height="205"/></clipPath></defs><g clip-path="url(#water)">
+ <circle cx="236" cy="84" r="69" fill="#ffd08a" opacity=".07"/>
+ <circle cx="236" cy="84" r="54" fill="#ffb86e"/>
+ <path d="M0 132H360" stroke="#9bd2cd" stroke-opacity=".6" stroke-dasharray="3 5"/>
+ <path d="M0 126Q40 119 68 126T139 128T222 126T300 131T360 123V196H0Z" fill="#0c343e"/>
+ <g transform="translate(0 -60)">${waves}</g>
+ <g transform="translate(122 35)" stroke-linejoin="round">
+ <path d="M-7 88L-2 17H4L12 88M-1 30H6L-4 45H8L-5 61H9L-6 77H11" stroke="#ecebd6" fill="none" stroke-width="2"/>
+ <path d="M0 15V-9M-10 6H8M-8 23H8M0 3L-7 -3" stroke="#e6eddf" stroke-width="1.8" fill="none"/>
+ <circle cx="0" cy="-9" r="3" fill="#ffb267"/>
+ <rect x="-10" y="9" width="20" height="7" rx="2" fill="#ffad63"/>
+ <path d="M-17 68H13L7 78H-24Z" fill="#246778" stroke="#ecf1d9" stroke-width="1.5"/>
+ <path d="M-22 84H22L27 91L-27 91Z" fill="#ffb264"/>
+ <path d="M-36 91L36 91L28 103H-24Z" fill="#ffb264" stroke="#0c343e" stroke-width="2"/>
+ <path d="M-36 91H36M-17 84V77M-28 91V81H-19M21 85V77" fill="none" stroke="#f3edd5" stroke-width="2"/>
+ <path d="M8 -13A10 10 0 0 1 8 -4 M13 -17A15 15 0 0 1 13 0" fill="none" stroke="#a4d8cf" stroke-width="1.5"/>
+ </g><path d="M15 44H55M32 52H67M292 56H330 M299 63H339 M38 91H75 M252 90H294" stroke="#b5dad3" fill="none" stroke-width="1.5" opacity=".65"/></g></svg>`;
+ return `<div class="sea-view">${ring}<div class="marine">${buoy}<div class="sea-report"><div class="marine-type">${t('报告时间','Report time')} · UTC</div><div class="clock">${station(report)}</div></div></div></div>`;
+}
+function coast(){
+ const data=D.coast,rows=data.examples,now=rows[s.station],good=!!s.side;
+ const eventName={PTIME:t('最低气压','Lowest pressure'),WTIME:t('最高风速','Highest wind'),GTIME:t('阵风','Gust')};
+ const when=good?now.new:now.old,minutes=good?now.lag:1440-now.lag;
+ const phrase=t(good?`比报告早 ${minutes} 分钟`:`比报告晚 ${Math.floor(minutes/60)} 小时 ${two(minutes%60)} 分钟`,good?`${minutes} min before the report`:`${Math.floor(minutes/60)} h ${two(minutes%60)} min after the report`);
+ const alt=`${now.station} · ${eventName[now.field]} · ${station(when)} UTC · ${phrase}`;
+ const view=header(now.station+'　/　'+now.field,now.series.toUpperCase()+' · UTC')+
+ artwork(lighthouse(now.lag,good,now.report,when),alt)+info(`<b class="${good?'mint':'hot'}">${phrase}</b>　${t('刻度表示距报告时刻的分钟数。切换日期算法，比较时间差。','The dial counts back from the report in minutes. Switch parsers to compare the dates.')}`);
+ const actions=`<h2>${t('读一条跨夜记录','Read a midnight report')}</h2>`+
+ select('station',t('观测站与字段','Station and field'),rows.map(x=>x.station+' · '+eventName[x.field]+'  /  '+x.clock), 'wide')+
+ toggle('side',t('如何补上日期','Assign the date'),[t('沿用报告日','Original'),t('回看一小时','Candidate')])+
+ unit(`<div class="term"><span>${t('事件时间','Event time')}</span><span class="micro">${now.field} ${now.clock}</span></div><div class="num ${good?'':'hot-ink'}">${station(when)} <span class="micro">UTC</span></div>`,
+ t(`本站样本中，这个字段有 ${fmt(now.valid)} 条有效记录，其中 ${now.wrong} 条跨过午夜。`,`Of ${fmt(now.valid)} valid timestamps in this field, ${now.wrong} crossed midnight.`));
+ return {story:summary(t('午夜前，还是一天后？','Just before midnight, or a day late?'),
+ t('海上报告有日期，风速和气压极值只记时分。照搬报告日期，几分钟前的事件就可能跑到未来。','The report carries a date. Its wind and pressure extremes carry only a clock time. Reusing the report date can move an earlier event into the future.'),
+ '386',t('六份观测样本中日期错位的时间字段','misdated fields in six observation files'),'SIPHON · NOAA NDBC',t('本地补丁','Local patch')),
+ picture:view,controls:actions,alt,
+ notes:[
+ t('四个站点共 26,252 行，211 行受影响。一行可同时记录气压与风速时刻，共有 283 个字段错位。','Across 26,252 rows at four stations, 211 rows were affected. One row can contain both pressure and wind times, yielding 283 fields.'),
+ t('另两份 2018 年样本有 57 行、103 个字段错位。修复后，两批的 386 个字段都与独立计算一致。','Two project fixtures from 2018 added 103 misdated fields in 57 rows. The patch aligned all 386 with an independent clock calculation.'),
+ t('只检查连续风和补充观测。修复仅在前一日的时刻落入报告前一小时内时生效。没有检验设备时钟。','Only continuous wind and supplemental data were tested. The candidate uses the preceding date only within the reporting hour. Sensor clocks were not validated.')],
+ method:t('2026-12-28 固定存档来自 NOAA NDBC 的 AMAA2、PILM4、41004、46059。另从 Siphon 的录制样本提取 41008 和 PVGF1。下表每个字段各展示第一条跨日记录。用报告时刻减去钟面相差的分钟数独立验算。两端离线回放真实解析器，Windows 使用 pandas 2.3.3，Linux 使用 2.1.4、2.3.3 和 3.1.2。仅替换网络取数步骤。','NOAA NDBC files for AMAA2, PILM4, 41004 and 46059 were captured on 2026-12-28. Siphon fixtures supplied 41008 and PVGF1. Each row below is the first rollover for a field. Expected timestamps were computed by subtracting elapsed clock minutes from the report. The same parsers ran offline on Windows with pandas 2.3.3 and Linux with 2.1.4, 2.3.3 and 3.1.2. Only the fetch was substituted.'),
+ table:sheet([t('站点','Station'),t('字段','Field'),'HHMM',t('报告 UTC','Report UTC'),t('原版','Before'),t('候选','After'),t('跨日 / 有效','Rolled / valid')],rows.map(x=>[x.station,x.field,x.clock,station(x.report),station(x.old),station(x.new),x.wrong+' / '+fmt(x.valid)]),s.station),
+ source:'Unidata/siphon @ '+data.base.slice(0,12)+' · NOAA NDBC / Measurement Descriptions'};
+}
+const pointList=cell=>Array.from({length:8},(_,i)=>i+1).filter(n=>(cell.codePointAt(0)-0x2800)&(1<<(n-1)));
+const speakDots=cells=>Array.from(cells,c=>pointList(c).join(t('、',', '))||'0').join(t('。下一方 ',' / next cell '));
+const dotsText=cells=>Array.from(cells,c=>pointList(c).join('')||'0').join(' · ');
+function dots(cells,focus=false){
+ return `<span class="dot-strip" style="--cells:${cells.length}">${Array.from(cells,(c,j)=>{
+  const dots=pointList(c);
+  return `<svg class="tile ${focus&&c==='⠐'?'indicator':''}" viewBox="0 0 46 68" role="presentation"><rect x="0.5" y="0.5" width="45" height="67" rx="6" stroke="currentColor" fill="currentColor" fill-opacity=".06" stroke-opacity=".3"/>${[1,2,3,4,5,6].map(n=>`<circle cx="${n>3?32:14}" cy="${16+18*((n-1)%3)}" r="${dots.includes(n)?5.5:2.8}" fill="currentColor" fill-opacity="${dots.includes(n)?1:.19}"/>`).join('')}</svg>`;
+ }).join('')}</span>`;
+}
+function cellsLine(name,cells,back,tone,highlight=false){
+ return `<div class="cells-row ${tone}"><span class="cells-label">${name}</span><div class="tactile">${dots(cells,highlight)}<div class="dot-index">${dotsText(cells)}</div></div><span class="cells-answer">${back}</span></div>`;
+}
+function louis(){
+ const {g1,g2,version}=D.louis;
+ const prefixes=Array.from('αβγδεζηθικλμνξοπρστυφχψω');
+ const r=s.greek*5+s.ending,rows=s.grade===2?g2:g1;
+ const [a,b,ca,da,cb,db]=rows[r];
+ const same=ca===cb,mu=s.greek===11;
+ const alt=t(`${a} 编为点位 ${speakDots(ca)}，回译 ${da}。${b} 编为点位 ${speakDots(cb)}，回译 ${db}。`,
+ `${a}, dots ${speakDots(ca)}, back to ${da}. ${b}, dots ${speakDots(cb)}, back to ${db}.`);
+ const view=header('LIBLOUIS　/　'+version,'UEB · GRADE '+s.grade)+artwork(`<div class="emboss">
+ <div class="cells-row heading"><span>${t('输入','Input')}</span><span>${t('盲文与点位','Cells and dot numbers')}</span><span>${t('回译','Decoded')}</span></div>
+ ${cellsLine(a,ca,da,'mint') }${cellsLine(b,cb,db,'hot')}</div>`,alt)+info(`<b>${same?t('两种写法，点位完全一样。','Two inputs share the very same cells.'):t('两种写法，点位可以区分。','The cell sequences are distinguishable.')}</b> ${mu?t('回译首字符 µ 是微符号 U+00B5，输入 μ 是 U+03BC。','Decoded µ is the micro sign U+00B5. Input μ is Greek U+03BC.'):t('每个小框是一方盲文，框下列出凸点编号。','One box per cell. The numbers list its raised dots.')}`);
+ const ui=`<h2>${t('对照两种写法','Compare two spellings')}</h2>`+
+ `<div class="pair">${select('greek',t('希腊首字母','First letter'),prefixes.map(p=>p+'  ·  U+'+p.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')))}${select('ending',t('结尾组合','Endings'),['ε / ance','ν / sion','σ / less','τ / ount','δ / ound'])}</div>`+
+ toggle('grade',t('英语盲文表','English braille table'),[[1,t('一级 · 非缩写','Grade 1')],[2,t('二级 · 缩写','Grade 2')]])+
+ unit(t(same?'120 对共享点位':'0 对共享点位',same?'120 pairs share cells':'No pairs share cells'),same?
+ t('115 对回译成希腊字母与拉丁字母的组合。另外 5 对以 μ 开头，结果是微符号加希腊字母。','115 pairs decoded as mixed Greek and Latin. All five starting with μ returned the micro sign and a Greek letter.'):
+ t('一级表能区分这 120 对，但 μ 仍可能回译为 µ。点位不同不保证逐字符往返。','Grade 1 separates all 120 pairs. Greek μ can still become µ, so a distinct encoding alone does not ensure a lossless round trip.'));
+ return {story:summary(same?t('两种写法，共用一串点','Two spellings, one line of dots'):t('两种写法，两串点','Two distinct cell sequences'),
+ t('先把希腊字母和混合拼写转换为英语盲文，再译回文本。切换盲文表，看看哪一步丢失了区别。','Encode Greek and mixed-script strings as English braille, then decode them. Switch tables to see when a distinction disappears.'),
+ same?'120<small>/ 120</small>':'0<small>/ 120</small>',t('当前表中点位相同的输入对','pairs sharing cells in this table'),'LIBLOUIS #2279',t('已反馈','Reported')),
+ picture:view,controls:ui,alt,
+ notes:[t('24 个希腊小写首字母搭配五组结尾，不含词尾变体 ς。两种拼写的点位在二级表中完全重合。','Twenty-four lowercase Greek initials, excluding final sigma ς, were paired with five endings. All pairs collided in Grade 2.'),
+ t('Windows 与 Linux 上，命令行工具和 C 接口逐条一致。在单词中间也能出现展开，例如 αεα 回译为 αanceα。','Command-line and C interface results agreed on Windows and Linux. Expansion occurred inside a string too. For instance, αεα decoded as αanceα.'),
+ t('这是合成文本的可逆性测试。共享点位只说明无法从点位唯一恢复拼写，不能据此规定读法。','These are synthetic round trips. Shared cells do not identify a unique source spelling and do not settle how a reader should interpret it.')],
+ method:t('依据 BhavJain07 的示例扩展。分别使用 unicode-without-blank.dis 与 en-ueb-g1.ctb 或 en-ueb-g2.ctb。表内每组数字是一方凸点编号，左列从上到下为 1、2、3，右列为 4、5、6。表中展示所选首字母在两张表下的全部结尾。','Extended from examples by BhavJain07. Each run used unicode-without-blank.dis and either en-ueb-g1.ctb or en-ueb-g2.ctb. Dots 1–3 run down the left column, 4–6 down the right. The table shows both grades for the selected initial.'),
+ table:sheet([t('级别','Grade'),t('输入 A','Input A'),t('A 点位','A dots'),t('回译 A','Decoded A'),t('输入 B','Input B'),t('B 点位','B dots'),t('回译 B','Decoded B')],[g1,g2].flatMap((g,h)=>g.slice(s.greek*5,s.greek*5+5).map(x=>[h+1,x[0],dotsText(x[2]),x[3],x[1],dotsText(x[4]),x[5]])),(s.grade-1)*5+s.ending),
+ source:'liblouis/liblouis #2279 · Liblouis '+version+' · UEB'};
+}
+function nemeth(){
+ const data=D.nemeth,[m,a,b]=data.examples[s.math];
+ const n=b.length-a.length;
+ const alt=t(`公式 ${m}。原版点位 ${speakDots(a)}。候选点位 ${speakDots(b)}。增加 ${n} 方。`,
+ `Expression ${m}. Original dots ${speakDots(a)}. Candidate dots ${speakDots(b)}. ${n} cells added.`);
+ const row=(name,seq,mark)=>`<div class="math-row"><span>${name}</span>${dots(seq,mark)}<span class="micro">${two(seq.length)}</span></div>`;
+ const view=header('NEMETH　/　24.1(i)',t('第 5 点','DOT 5'))+artwork(`<div class="equation">${m}</div><div class="math-lines">${row(t('原版','Base'),a,false)}${row(t('候选','Patch'),b,n>0)}</div>`,alt)+info(n?t('橙色框中只有第 5 点凸起。它把前一组的结束符和下一组的开始符隔开。','Only dot 5 is raised in the orange cell. It separates the closing bar from the next opening bar.'):
+ t('这组对照的两行相同。单个范数内部、显式运算符和已隔开的竖线都保留原样。','Both rows match. The single norm, explicit operations and interrupted boundaries stay unchanged.'));
+ const controls=`<h2>${t('找出竖线的边界','Locate the boundary')}</h2>`+
+ select('math',t('公式或对照','Expression or control'),data.examples.map(e=>e[0]),'wide')+
+ `<div><div class="part"><span class="cap">${t('候选点位','Candidate dot numbers')}</span><div class="code little-dots">${dotsText(b)}</div></div></div>`+
+ unit(t(`新增 ${n} 方分隔符`,`${n} indicator cell${n===1?'':'s'} added`),n?
+ t('在隐式乘法中，若相接的两条竖线分别是闭合符和开启符，就插入一方多用途指示符。','For implicit products, one multipurpose indicator separates an adjacent closing and opening vertical bar.'):
+ t('分隔符只加在相邻的闭合与开启竖线之间。表达式里原有的第 5 点也可能表示回到基线。','Only adjacent closing and opening bars trigger an insertion. An existing dot 5 can also signal a return to the baseline.'));
+ return {story:summary(t('一方盲文，分开两道竖线','One cell between two bars'),
+ t('两个绝对值或范数连写时，连续的竖线容易混在一起。比较原版和候选补丁在同一公式上的输出。','Adjacent absolute values and norms can produce a run of indistinguishable bars. Compare the same expression before and after the candidate patch.'),
+ '5<small>/ 7</small>',t('新增用例中由失败转为通过','new cases that changed from fail to pass'),'SPEECH RULE ENGINE #932',t('本地补丁','Local patch')),
+ picture:view,controls,alt,notes:[
+ t('报告中的三种连写都补上了分隔符。右侧因子带上标或下标时，仍需检查前面的竖线。','The three reported products gained separators. A superscript or subscript on the right factor still leaves the leading bar exposed.'),
+ t('新增 7 项全过，含两个原本就通过的对照。默认动作与单元测试共 323,391 项通过。另启用默认排除的 Nemeth 动作测试，失败从 666 项减到 664 项。','All seven new cases passed, including two existing-behavior controls. Default action and unit tests passed 323,391 cases. In the separately enabled Nemeth action suite, failures decreased from 666 to 664.'),
+ t('改动同步更新了一条旧预期。没有测试实体点显器，也不涵盖竖线长短和粗细的所有排版差异。','One prior expected value was updated. No physical braille display was tested. The patch does not cover every difference in bar thickness or height.')],
+ method:t('报告人 rbeezer。依据 BANA《Nemeth Code 2022》第 24.1(i) 节示例 24-19 和 24-20。通过项目的 TeX 转 MathML 工具，再调用真实的 toSpeech。主测为 Linux、Node 22.14.0。下表中的数字按盲文点位排列。','Reported by rbeezer. Based on BANA Nemeth Code 2022 §24.1(i), Examples 24-19 and 24-20. The project’s TeX-to-MathML converter fed the real toSpeech API on Linux with Node 22.14.0. The groups below list dot positions.'),
+ table:sheet([t('公式','Expression'),t('原版点位','Original dots'),t('候选点位','Candidate dots'),t('新增方数','Added')],data.examples.map(r=>[r[0],dotsText(r[1]),dotsText(r[2]),r[2].length-r[1].length]),s.math),
+ source:'Speech-Rule-Engine/speech-rule-engine #932 · '+data.version+' · '+data.base.slice(0,12)};
+}
+function solarChart(ts,condition,hour){
+ const i=hour-1,chosen=ts.cases[condition],base=ts.cases.complete;
+ const pos=j=>8+9*j;
+ const x=pos(i);
+ const plots=[['t',20,65],['ac',0,1000]];
+ const layer=([key,lo,hi],offset)=>{
+  const y0=offset*137+18;
+  const y=v=>y0+96-(v/10000-lo)*96/(hi-lo);
+  const trace=values=>{
+   let path='',lift=true;
+   for(let j=0;j<72;j++){
+    if(values[j]===null){lift=true;continue}
+    path+=(lift?'M':' L')+pos(j)+' '+y(values[j]).toFixed(2);
+    lift=false;
+   }
+   return path;
+  };
+  const val=chosen[key][i];
+  const line=`<path d="${trace(base[key])}" fill="none" stroke="#8eb8b8" stroke-width="2.2" stroke-dasharray="4 5"/><path d="${trace(chosen[key])}" fill="none" stroke="${offset?'#8de0cb':'#ffbc76'}" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const range=`<g fill="#d3e4df" font-size="17" text-anchor="end"><text x="716" y="${y0+5}">${hi}</text><text x="716" y="${y0+100}">${lo}</text></g>`;
+  const frame=`<path d="M8 ${y0}H647 M8 ${y0+96}H647 M8 ${y0+48}H647" fill="none" stroke="#e4f1e3" stroke-opacity=".15"/>`;
+  const point=val===null?`<circle cx="${x}" cy="${y0+48}" r="7" stroke="#ffb76e" stroke-width="2.8" fill="#123944"/><path d="M${x-5} ${y0+53}l10 -10" stroke="#ffb76e" stroke-width="2"/>`:`<circle cx="${x}" cy="${y(val)}" r="6.5" fill="${offset?'#8de0cb':'#ffbc76'}" stroke="#0c343e" stroke-width="2.5"/>`;
+  const masked=condition==='missing'&&offset===0?`<rect x="${pos(24)}" y="${y0}" width="423" height="96" fill="url(#hatch)"/>`:'';
+  return masked+frame+line+point+range;
+ };
+ const guides=[1,13,25,37,49,61,72].map(h=>`<path d="M${pos(h-1)} 13V257" stroke="#8fc2bc" stroke-opacity=".32" stroke-dasharray="3 6"/><text fill="#c4dcd9" x="${pos(h-1)}" y="284" text-anchor="middle" font-size="18">${two(h)}</text>`).join('');
+ return `<div class="pv-fig"><div class="pv-data">
+ <span>${t('电池温度','Cell temp.')} <b class="hot">${val(chosen.t[i])}${chosen.t[i]===null?'':' °C'}</b></span>
+ <span>${t('交流功率','AC power')} <b class="mint">${val(chosen.ac[i],1)} W</b></span></div>
+ <svg viewBox="-8 0 730 294" focusable="false">
+ <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 10L10 0M9 11L11 9" stroke="#ffb36c" stroke-opacity=".25" stroke-width="2"/></pattern></defs>
+ ${guides}<path d="M${pos(24)} 5V259" stroke="#d9a06c" stroke-width="2.25" stroke-dasharray="4 5"/>
+ <path d="M${x} 5V259" stroke="#fff" stroke-width="1.7" opacity=".92"/>
+ ${plots.map(layer).join('')}</svg>
+ <div class="pv-key"><span><i></i>${t('完整参考','Complete')}</span><span><i></i>${t('当前条件','Selected')}</span><span>${t('横轴为小时序号','Hour of run')}</span></div></div>`;
+}
+function solar(){
+ const data=D.solar,sites=data.sites,site=sites[s.site],series=site.traces,mode=['complete','missing','unconditionally_zeroed'][s.solarMode],curr=series.cases[mode];
+ const index=s.hour-1,time=station(series.utc[index]),energy=site.energy[mode],temp=val(curr.t[index]),power=val(curr.ac[index]);
+ const displayT=curr.t[index]===null?temp:temp+' °C';
+ const input=index===24&&s.solarMode!==0?(s.solarMode===1?t('缺失','missing'):'0 W/m²'):val(series.poa[index])+' W/m²';
+ const totalLost=curr.t.filter(q=>q===null).length;
+ const modes=[t('完整','Complete'),t('缺失一笔','One gap'),t('缺口补零','Fill zero')];
+ const opts=['24.71° N, 46.68° E','35.00° N, 110.00° W','33.86° S, 151.20° E'];
+ const alt=t(`第 ${s.hour} 小时，电池温度 ${displayT}，交流功率 ${power} W，辐照度 ${input}。`,`Hour ${s.hour}. Cell temperature ${displayT}. AC power ${power} W. Irradiance ${input}.`);
+ const view=header('FUENTES　/　72 H',time+' UTC')+artwork(solarChart(series,mode,s.hour),alt)+info(`<b>${t('72 小时累计','72-hour yield')}　${energy.toFixed(3)} kWh/kWp</b>　${t('第 25 小时的原始辐照度','Original irradiance at hour 25')}　${val(series.poa[24])} W/m²`);
+ const controls=`<h2>${t('移动到第 25 小时','Inspect hour 25')}</h2>`+
+ select('site',t('模拟地点 · 纬度与经度','Simulated site · lat, lon'),opts,'wide')+
+ toggle('solarMode',t('第 25 小时的总辐照度','Total irradiance at hour 25'),modes,'wide')+
+ slider('hour',t('查看小时','Inspect hour'),72,alt)+unit(t(`总辐照度　${input}`,`Irradiance　${input}`),
+ t(`电池温度 ${displayT}，交流功率 ${power} W。`,`Cell temperature ${displayT}. AC power ${power} W.`));
+ return {story:summary(t('一笔日照缺失，影响两天温度','One gap, two days of lost temperatures'),
+ t('移除一笔白天的总辐照度，温度从这一刻起持续缺失，交流功率却仍有数值。拖动滑杆查看同一小时的两条输出。','Drop a single daytime irradiance value and temperature stays missing while AC power remains numeric. Move the slider to inspect both outputs.'),
+ totalLost+'<small>/ 72 h</small>',t('当前条件下缺少温度的小时数','hours missing temperature'),'PVLIB #3057',t('独立复验','Local replay')),
+ picture:view,controls,alt,notes:[
+ t('三个地点的第 25 小时都在白天。缺一笔后，后续 48 个温度值全部缺失，交流功率没有一个缺失值。','At all three sites, hour 25 was in daylight. One gap left 48 missing temperatures from that point onward, with no missing AC values.'),
+ t('把同一项设为零会让温度重新可算，但三地中有两地的累计电量高于完整输入。仅修改总辐照度，保留直射和散射分量。','Filling that field with zero restores numeric temperatures. At two sites the yield then exceeds the complete case. Direct and diffuse components are held fixed.'),
+ t('这是单轴跟踪和 Fuentes 温度模型的受控输入试验。模拟晴空，未接入真实电站。补零对照不构成修复建议。','This is a controlled clear-sky input test of single-axis tracking and Fuentes temperatures. There are no plant measurements. Zero filling is a control only.')],
+ method:t('根据 mohammedalghassab55 的报告设计。三个模拟地点全年各取逐小时数据，夜间仅将缺失的 poa_global 置零，再选日间峰值附近的 72 小时做对照。环境温度 30 °C，风速 2 m/s。采用 ModelChain.run_model_from_poa。Windows 与 Linux 的时间、掩码和四位小数量化结果相同。','Inspired by mohammedalghassab55. From a year of hourly data per site, set missing nighttime poa_global to zero, then take 72 hours around a daytime peak. Air temperature was 30 °C and wind speed 2 m/s. ModelChain.run_model_from_poa outputs agreed on Windows and Linux after quantization to four decimals.'),
+ table:sheet([t('小时','Hour'),'UTC',t('选定输入 W/m²','Input W/m²'),t('温度 °C','Temp. °C'),t('功率 W','AC W'),t('完整温度 °C','Reference °C'),t('完整功率 W','Reference W')],series.utc.map((ts,i)=>[i+1,station(ts),i===24&&s.solarMode!==0?s.solarMode===1?t('缺失','missing'):'0':val(series.poa[i],4),val(curr.t[i],4),val(curr.ac[i],4),val(series.cases.complete.t[i],4),val(series.cases.complete.ac[i],4)]),index),
+ source:'pvlib/pvlib-python #3057 · '+data.base.slice(0,12)+' · NumPy 2.2.6 · pandas 2.2.3'};
+}
+function arrow(){
+ const data=D.arrow,paired=!!s.track;
+ const py=s.platform?'3.10.12':'3.12.4';
+ const list=paired?data.paired.filter(x=>x.group===s.rg&&x.chunks===(s.chunk?157:1)).map(x=>({pyarrow:x.pyarrow,n:10000,mismatch_by_id:x.wrong,per_file:x.per_file})):
+ data.cases.filter(x=>x.python===py&&x.n===s.rows&&x.group===0);
+ const chosen=list[s.version]||list[0];
+ const count=chosen.mismatch_by_id,n=chosen.n;
+ const summaryTxt=t(`${chosen.pyarrow} 的 ${fmt(n)} 行里，${fmt(count)} 行列表内容不一致。`,
+ `PyArrow ${chosen.pyarrow}. ${fmt(count)} of ${fmt(n)} lists differ.`);
+ const name=t('回读不符','Mismatches');
+ const alt=list.map(row=>row.pyarrow+' · '+name+' '+fmt(row.mismatch_by_id)+' / '+fmt(row.n)).join('. ');
+ const grid=`<div class="readback">
+ <div class="parquet-row parquet-head"><span>PyArrow</span><span>${t('逐行按 ID 比较','Matched by ID')}</span><span>${name}</span></div>
+ ${list.map(q=>`<div class="parquet-row ${chosen===q?'chosen':''}"><span>${q.pyarrow}</span><div class="bar"><i style="width:${100*(1-q.mismatch_by_id/q.n)}%"></i><em></em></div><b>${fmt(q.mismatch_by_id)}</b></div>`).join('')}
+ <div class="parquet-legend"><span class="ok">${t('一致','Matched')}</span><span class="bad">${t('不一致','Different')}</span><span>${t('每条','Per bar')}　${fmt(n)}</span></div>
+ </div>`;
+ const view=header('PARQUET　/　7 '+t('分区','PARTS'),paired?t(`每文件 ${chosen.per_file} 个行组`,`${chosen.per_file} groups / file`):'PYTHON '+py)+
+ artwork(grid,alt)+info(`<b>${summaryTxt}</b> ${t('条形表示总量比例，不代表错误行在文件里的位置。','Bars show totals, not positions in the file.')}`);
+ const controls=`<h2>${t('一次只改一个条件','Change one condition')}</h2>`+
+ toggle('track',t('对照实验','Experiment'),[t('版本与行数','Versions'),t('输入分块','Chunking')],'wide')+
+ (paired?toggle('chunk',t('写入前的列表列','List column at write time'),[t('1 个块','1 chunk'),t('157 个块','157 chunks')])+toggle('rg',t('每个行组的目标行数','Target row group size'),[[0,t('默认','Default')],[64,'64']]):
+ toggle('rows',t('行数','Rows'),[[10000,'10,000'],[11000,'11,000']])+toggle('platform',t('Python 和 NumPy','Python and NumPy'),['3.12 / 2.2','3.10 / 1.26']))+
+ select('version',t('查看版本','Inspect version'),list.map(x=>x.pyarrow))+
+ unit(`<div class="value-line"><span>${t('逐值一致','Exact lists')}</span><span class="num">${fmt(n-count)}</span></div>`,t('所有行的 ID 和分区都正确。','Every row ID and partition matched.'));
+ const records=paired?data.paired:data.cases;
+ return {story:summary(t('行数没变，列表变了','Same row count, different lists'),
+ t('每行写入十万个整数，按七个分区存成 Parquet。行数与分区都对，按 ID 回读却发现内容有变。','Write lists of 100,000 integers to seven Parquet partitions. Read by ID and compare every value. Matching row and partition counts can hide changed contents.'),
+ fmt(count)+'<small>/ '+fmt(n)+'</small>',t('所选版本中内容不符的行','mismatched rows in the selected run'),'APACHE ARROW #45765',t('原实验已反馈','Original run reported')),
+ picture:view,controls,alt,notes:[
+ t('在 19.0.1 和 23.0.0 上，10,000 行中有 4,632 行不一致，11,000 行中有 5,632 行不一致。这些列表也没通过排列检查。','19.0.1 and 23.0.0 returned 4,632 differing lists at 10,000 rows and 5,632 at 11,000. Each also failed a permutation check.'),
+ t('追加的本地实验保持输入内容相同。在 19.0.1 上，把写入前的列表列拆成 157 块后，10,000 行都匹配，即使两种布局都固定为每文件 23 个行组。','A local follow-up held the input values fixed. On 19.0.1, 157 input chunks matched all 10,000 rows even when both layouts used exactly 23 row groups per file.'),
+ t('这是固定数据与执行参数的对照。24.0.0 和 26.0.1 在版本对照中未复现，不能据此断定根因或推及任意工作负载。','These are fixed inputs and settings. Versions 24.0.0 and 26.0.1 matched in the version sweep. This does not establish a cause or generalize to every workload.')],
+ method:t('复验 martinstuder 的分区案例。Linux x86-64，随机种子 45765，系统内存池，1 个 Arrow CPU 线程、8 个 I/O 线程。主实验使用 write_to_dataset 与 read_pandas，旧版使用 Python 3.10.12 / NumPy 1.26.4，其余使用 3.12.4 / 2.2.6。主实验后四行是单文件与七分区的独立对照。新增分块测试使用相同输入摘要，两种读法对同一批文件一致。','Replayed martinstuder’s partitioned case on Linux x86-64. Seed 45765, system pool, one Arrow CPU worker and eight I/O threads. Main path used write_to_dataset and read_pandas. The older stack used Python 3.10.12 with NumPy 1.26.4, the other 3.12.4 with 2.2.6. The last four version-table rows compare one file with seven partitions. Follow-up input digests matched. Two readers agreed on the same files.'),
+ table:paired?sheet(['PyArrow',t('输入块','Chunks'),t('目标行组','Group size'),t('每文件行组','Groups / file'),t('不符','Different')],records.map(r=>[r.pyarrow,r.chunks,r.group||t('默认','Default'),r.per_file,fmt(r.wrong)]),records.findIndex(r=>r.group===s.rg&&r.pyarrow===chosen.pyarrow&&r.chunks===(s.chunk?157:1))):
+ sheet(['PyArrow','Python','NumPy',t('行数','Rows'),t('分区数','Partitions'),t('目标行组','Group size'),t('不符','Different')],records.map(r=>[r.pyarrow,r.python,r.numpy,fmt(r.n),r.partitioned?7:0,r.group||t('默认','Default'),fmt(r.mismatch_by_id)]),records.indexOf(chosen)),
+ source:'apache/arrow #45765 · Linux x86-64 · int64 · seed 45765'};
+}
+function calendar(ymd,tag,kind){
+ const [y,m,d]=ymd.slice(0,10).split('-').map(Number);
+ const off=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7;
+ const n=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const labels=en?['M','T','W','T','F','S','S']:Array.from('一二三四五六日');
+ const size=off+n<=35?35:42;
+ return `<div class="cal ${kind}"><div class="cal-name">${tag}</div><div class="dateiso">${ymd.slice(0,10)}</div>
+ <div class="week">${labels.map(v=>'<span>'+v+'</span>').join('')}</div>
+ <div class="cal-days">${Array.from({length:size},(_,i)=>{
+ const a=i-off+1;return `<i class="${a===d?'selected':''}">${a<1||a>n?'':a}</i>`;}).join('')}</div></div>`;
+}
+function dates(){
+ const data=D.dates;
+ const groups=data.examples.filter(x=>x[0]===s.langId);
+ const used=groups.filter(x=>x[1]===s.style);
+ const [lang,style,iso,text,old]=used[s.day-1];
+ const picked=data.counts[lang];
+ const names={th:t('泰语','Thai'),mr:t('马拉地语','Marathi'),gu:t('古吉拉特语','Gujarati'),my:t('缅甸语','Burmese'),pa:t('旁遮普语','Punjabi'),'pa-Guru':t('旁遮普语 · 果鲁穆奇文','Punjabi · Gurmukhi'),si:t('僧伽罗语','Sinhala'),dyo:t('Jola-Fonyi','Jola-Fonyi')};
+ const forms={medium:t('中等','Medium'),long:t('长','Long'),full:t('完整','Full')};
+ const alt=t(`${names[lang]}输入 ${text}。原版解析到 ${old.slice(0,10)}，补丁恢复到 ${iso}。`,`${names[lang]} input ${text}. Original date ${old.slice(0,10)}. Patched date ${iso}.`);
+ const draw=`<div class="date-string" lang="${lang}">${esc(text)}</div><div class="cal-pair">${calendar(old,t('原版','Original'),'hot')}<div class="connector">→</div>${calendar(iso,t('补丁','Patch'),'mint')}</div>`;
+ const view=header('BABEL 2.17.0　/　2024',lang+' · '+style)+artwork(draw,alt)+info(`<b>${t('原始日期','Reference')}　${iso}</b>　${t('日历显示日期部分，原版完整时间见数据表。','Calendars show dates only. Full original timestamps are in the table.')}`);
+ const modes=Array.from(new Set(groups.map(v=>v[1]))).map(k=>[k,forms[k]]);
+ const controls=`<h2>${t('换一种月份写法','Change the spelling')}</h2>`+
+ select('langId',t('出现修正的语言标识','Language ID with fixes'),Object.keys(data.counts).map(k=>[k,names[k]+' · '+k]),'wide')+
+ (modes.length>1?toggle('style',t('格式','Format'),modes,'wide'):`<div class="part"><span class="cap">${t('有变化的格式','Changed format')}</span><span>${forms.medium}</span></div>`)+
+ slider('day',t('当月日期','Day of month'),used.length,alt)+
+ unit(t(`这个语言标识下修正了 ${picked.gain} 条`,`${picked.gain} corrected cases for this ID`),t(`全部 1,098 条里，正确数从 ${fmt(picked.old)} 变成 ${fmt(picked.new)}。`,`Correct results went from ${fmt(picked.old)} to ${fmt(picked.new)} across 1,098 cases.`));
+ return {story:summary(lang==='th'?t('三月，怎么读成了一月？','Why did March become January?'):t('月份藏在哪个符号里？','Which marks distinguish the month?'),
+ t('去掉附加符号后，两个不同的月份可能变成同一个词。保留原始写法，再用全年日期检验。','Removing marks can make two month names indistinguishable. Preserve the spelling that separates them and check a full year of dates.'),
+ '485',t('合成日期中由错转对的结果','generated results corrected'),'DATEPARSER #1708',t('已提 PR','PR submitted')),
+ picture:view,controls,alt,notes:[t('用 205 个语言标识、366 天和三种格式生成 225,090 条。原版正确 200,012 条，补丁正确 200,497 条。','205 language IDs, 366 days and three formats produced 225,090 cases. Correct results rose from 200,012 to 200,497.'),
+ t('485 条变化都恢复了预期日期，按语言标识与文本去重后为 333 对。页面只显示发生变化的组合。','All 485 changes restored the expected date, covering 333 distinct language-ID and text pairs. The controls show changed cases only.'),
+ t('已指定语言，结果不代表自动识别能力。仍有 24,502 条未解析和 91 条其他不匹配，部分输入的解析时间增加。','The language was specified. Automatic detection is outside this test. There were 24,502 unparsed cases and 91 other mismatches. Some inputs took longer.')],
+ method:t('依据 pyrelontech 报告的 #1706 和 codemaster844 对 #1675 的分析。用 Babel 2.17.0 生成文本，DateDataParser 以 2026-06-15 12:00 为固定相对时间基准。与 2024 年的原始日期零点逐条比较。整年语料在 Linux 运行，另在 Windows 和 Linux 运行了 27 项回归测试。','Based on #1706 by pyrelontech and the collision analysis by codemaster844 in #1675. Babel 2.17.0 generated text. DateDataParser used 2026-06-15 12:00 as its relative base. Each result was compared to the original 2024 date at midnight. The yearly corpus ran on Linux. A separate 27-test regression suite ran on Windows and Linux.'),
+ table:sheet([t('语言','ID'),t('格式','Format'),t('输入','Input'),t('原版时间','Original timestamp'),t('补丁时间','Patched timestamp')],used.map(x=>[x[0],x[1],x[3],x[4],x[2]+'T00:00:00']),s.day-1),
+ source:'scrapinghub/dateparser #1708 · '+data.base.slice(0,12)+' → '+data.candidate.slice(0,12)};
+}
+nav();
+render();
+})();</script>
+</body>
+</html>

@@ -521,7 +521,8 @@ const publicLinks=[
  ["Two merged Cookbook changes", "@URL@/tree/main/checks/cookbook-merged", "两份 Cookbook 合入复验"],
  ["Can a Python thread reply?", "3fs/fsync/index.html", "另一个线程能及时确认吗？"],
  ["Does the draft still get credit?", "checks/aime-tail/revision/index.html", "修订后草稿还能得分吗？"],
- ["Which inputs reach the last position?", "checks/ort-output/index.html", "最后一位从哪里来？"]
+ ["Which inputs reach the last position?", "checks/ort-output/index.html", "最后一位从哪里来？"],
+ ["Boundary Notes · six experiments", "checks/boundary-notes/index.html", "交界处 · 六组实测"]
 ];
 function publicWork(){
  const label=$('signals');

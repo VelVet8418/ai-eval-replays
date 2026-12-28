@@ -608,6 +608,11 @@ def main():
     check(b"1020 altered convolution" in command(folder, "test_records.py"), "ORT controls")
     check(b"204 displayed cases" in command(folder, "build.py", "--check"), "ORT view")
     print("ORT       Compared 204 outputs with direct sums on a fixed 1D grid.")
+    folder = "checks/boundary-notes"
+    check(b"1425 selectable states" in command(folder, "verify.py"), "six recorded experiments")
+    check(b"1429 altered records" in command(folder, "test_records.py"), "boundary controls")
+    check(b"matches a clean rebuild" in command(folder, "build.py", "--check"), "boundary page")
+    print("Boundary  Six experiments, 1425 selectable states and 1429 negative controls.")
     folder = "3fs/fsync"
     check(b"0/24 then 24/24" in command(folder, "verify.py"), "3FS peer acknowledgement")
     check(b"1008 altered fsync" in command(folder, "test_offline.py"), "3FS first controls")
