@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="When two scores match, do the same questions get credit? Explore gbench CPU runs and four fixed replies. 对照模型复用与重新推理时的逐题得分。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-axODspkGz0SLXGQZ7HHpZTSf/LrI8htpnZ87m0Vy6YU='; script-src 'sha256-Yrxsog7NCsmaf4hrpL8Dq5sz6wE7Vov0dO62rYjHpE8='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Same score, different answers · 两份 16.67%</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23151f39'/%3E%3Cpath stroke='%23ffb28e' stroke-width='4' fill='none' d='m8 15 5 5 10-11'/%3E%3Cpath stroke='%23b2caff' stroke-width='4' fill='none' d='m16 26 5 5 11-12'/%3E%3C/svg%3E">
+<style>* { box-sizing:border-box }
+:root {
+  --paper:#f6f4ee; --ink:#192744; --hint:#515e73; --line:#ced2d8; --soft:#e5e6e7;
+  --blue:#214eb5; --apricot:#ae421b; --select:#fff1ac; --paper2:#fffefa;
+  --sans:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular","Consolas","Menlo",monospace;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;
+  font:16px/1.55 var(--sans); color:var(--ink); background:var(--paper);
+  font-variant-numeric:tabular-nums; text-rendering:optimizeLegibility; scroll-padding-top:18px;
+}
+body,h1,h2,h3,p,blockquote,ul,ol,dl,dd,pre { margin:0 }
+a { color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px }
+a:hover { text-decoration-thickness:2px }
+button, select { font:inherit; line-height:1.3; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer }
+button, a, select, summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button:disabled { cursor:default }
+:focus-visible { outline:3px solid #8845b8; outline-offset:4px }
+[hidden] { display:none !important }
+code,pre { font-family:var(--mono); font-variant-ligatures:none; font-size:.9em }
+code, pre, p, .byline, .answer blockquote, .meta dd { overflow-wrap:anywhere }
+svg { flex:none; display:block }
+.shell { width:min(1140px,calc(100% - 108px)); margin:0 auto }
+.skip,.visuallyhidden { position:absolute; left:0; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); border:0 }
+.skip:focus { width:auto; height:auto; clip-path:none; top:5px; left:5px; background:white; z-index:4; padding:12px }
+header, .brand, .navend, .intro, .overline, .settings, .settings label, .track, .legend, .legend>span,
+.gridfoot, #nextChange, .focusline, .step, .answerhead, .answerhead h3, .answerfoot, .stage, .downloads, footer {
+  display:flex; align-items:center;
+}
+header { height:77px; border-bottom:1px solid var(--ink); gap:22px }
+.brand { gap:11px; font:750 20px/1.15 var(--sans); letter-spacing:-.045em }
+.mastline { padding-left:22px; border-left:1px solid #b3b8c0; color:var(--hint); font-size:14px; font-weight:500 }
+.navend { margin-left:auto; gap:24px; font-size:14px; font-weight:600 }
+.navlink { color:var(--hint); text-decoration:none; padding:9px 0 }
+.navlink:hover { text-decoration:underline }
+#language { border:1px solid #868f9e; min-width:80px; min-height:36px; border-radius:30px; padding:6px 17px }
+#language:hover, .step button:hover, .downloads button:hover { background:var(--ink); color:white }
+.intro { padding:36px 0 32px; justify-content:space-between; gap:28px }
+.story { flex:1 1 48%; min-width:0 }
+.overline { color:var(--hint); letter-spacing:.075em; font-weight:650; font-size:12px; gap:9px; text-transform:uppercase }
+.kicker-dot { width:7px; height:7px; border-radius:50%; background:var(--blue) }
+.overline .src { font:13px var(--mono); text-transform:none; letter-spacing:.01em; margin-left:5px; color:var(--hint) }
+.overline .src::before { content:"/"; color:#767d89; margin-right:14px }
+h1 { font:normal clamp(58px,6.5vw,92px)/1.12 var(--serif); letter-spacing:-.055em; display:flex; align-items:baseline; flex-wrap:wrap; white-space:nowrap; margin-top:7px }
+h1 .numeral { font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.06em }
+h1 .prefix, h1 .comma { font:italic .82em/1.08 var(--serif); letter-spacing:-.064em }
+:lang(en) h1 .prefix { margin-left:.19em }
+h1 .comma { margin-left:-.01em }
+:lang(zh) h1 .prefix { font:720 .72em/1.3 var(--sans); margin-right:.2em; letter-spacing:-.045em }
+h1.paired { font-size:clamp(48px,5.05vw,75px); gap:.28em; line-height:1.35 }
+.versus { font:italic .5em var(--serif); color:var(--hint) }
+:lang(zh) .versus { font:600 .5em var(--sans) }
+.lede { width:41%; max-width:480px; flex:none; padding-top:14px }
+#question { font:700 23px/1.4 var(--sans); letter-spacing:-.025em; margin-bottom:8px }
+#finding { color:var(--hint); font-size:16px; line-height:1.65 }
+#work { outline:none; scroll-margin-top:12px }
+.settings { gap:clamp(18px,3vw,36px); border-top:1px solid var(--line); padding:16px 0 18px; flex-wrap:wrap }
+.settings label { gap:13px; font-size:13px; font-weight:600; color:var(--hint); min-width:0 }
+.picker { position:relative; display:block; min-width:0 }
+.picker::after { content:""; position:absolute; top:43%; right:16px; width:6px; height:6px; border:solid var(--ink); border-width:0 1.7px 1.7px 0; transform:translateY(-50%) rotate(45deg); pointer-events:none }
+select { appearance:none; -webkit-appearance:none; box-shadow:0 1px 2px #19274408; max-width:100%; border-radius:7px; background:var(--paper2); border:1px solid #aab0bb; padding:0 39px 0 14px; height:41px; color:var(--ink); font-size:14px; font-weight:600 }
+select:hover { border-color:var(--ink) }
+#reset { min-height:40px; margin-left:auto; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--hint) }
+#reset:hover, #nextChange:not(:disabled):hover { color:var(--blue); text-decoration:underline; text-underline-offset:4px }
+.sheet { background:var(--paper2); border:1px solid #bbc1cb; border-top:3px solid var(--ink); box-shadow:0 5px 15px #19274406; border-radius:3px 3px 12px 12px; padding:22px 30px 16px }
+.headgrid { display:grid; align-items:stretch; gap:22px; grid-template-columns:145px minmax(0,1fr) 160px; --rows:32px 46px 46px }
+:lang(zh) .headgrid { grid-template-columns:118px minmax(0,1fr) 159px }
+.rowlabels,.totals,.slot { display:grid; grid-template-rows:var(--rows); align-items:center }
+.gridnote { font-size:13px; color:var(--hint); font-weight:550 }
+.top,.blue { --theme:var(--blue); --tint:#e9f0ff }
+.bottom,.orange { --theme:var(--apricot); --tint:#ffebe1 }
+.track { font-size:15px; font-weight:650; gap:9px }
+.track i { width:10px; height:10px; background:var(--theme); border-radius:3px; flex:none }
+.bottom i { border-radius:100% }
+.totals { grid-template-columns:1fr 1fr; text-align:center; border-left:1px solid var(--soft); padding-left:13px; gap:0 10px }
+.totals strong,.totals span:not(.gridnote) { font:650 23px/1.2 var(--sans); letter-spacing:-.035em }
+.totals strong { color:var(--theme) }
+.totals small { font-size:15px; color:var(--hint); font-weight:500 }
+#matrix { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:5px; min-width:0 }
+#matrix.short { grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:11px }
+.slot { position:relative; justify-items:center; border-radius:8px; min-width:0; padding:0 4px }
+.slot[aria-pressed=true] { background:var(--select); box-shadow:inset 0 0 0 1.5px var(--ink) }
+.slot[aria-pressed=true] .qnum { color:var(--ink); font-weight:750 }
+.slot[aria-pressed=false]:hover { box-shadow:inset 0 0 0 1px #8895aa; background:#f3f3ef }
+.qnum { color:var(--hint); font:14px/1.25 var(--mono) }
+.mark { height:33px; width:min(100%,53px); border-radius:6px; display:grid; place-items:center; font:650 19px/1 var(--sans) }
+.mark.miss { background:#edf0f3; color:#59667c }
+.mark.win { background:var(--theme); color:#fff }
+.slot[aria-pressed=true] .mark.miss { background:#fff9d9; color:var(--ink) }
+.short .mark { width:94% }
+.gridfoot { justify-content:space-between; gap:17px; padding:13px 0 16px; color:var(--hint); font-size:14px }
+.legend { gap:15px; font-size:13px }
+.legend>span { gap:5px }
+.legend b { color:var(--ink); font-size:16px }
+#summary { text-align:center }
+#nextChange { color:var(--blue); gap:6px; min-height:34px; font-weight:650 }
+#nextChange:disabled { color:var(--hint); font-weight:500 }
+#nextChange:disabled span+span { display:none }
+.focusline { border-top:1px dashed #aab0ba; padding:17px 0; gap:22px }
+.step { gap:11px }
+.step button { border:1px solid #bec4cd; border-radius:50%; width:36px; height:36px; display:grid; place-items:center }
+#counter { font:650 14px var(--mono); white-space:nowrap }
+#problem { font:650 25px/1.3 var(--sans); letter-spacing:-.01em; padding-left:23px; border-left:1px solid var(--line) }
+#gold { font-weight:600; color:var(--hint); white-space:pre; font-size:15px }
+#kind { margin-left:auto; font-size:13px; font-weight:550; color:var(--hint) }
+.answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.answer { display:flex; flex-direction:column; min-width:0; border-radius:8px; padding:16px 20px 13px; background:var(--tint); border-top:2px solid var(--theme) }
+.answerhead { gap:10px; justify-content:space-between }
+.answerhead h3 { font:600 15px var(--sans); flex-wrap:wrap; gap:6px 12px }
+.answerhead .track { color:var(--theme) }
+.byline { font:14px var(--mono); color:#414f68 }
+.badge { font:630 13px/1.4 var(--sans); padding:3px 10px; border:1px solid currentColor; color:#47536b; border-radius:6px; white-space:nowrap; flex:none }
+.badge.pass { background:var(--theme); border-color:var(--theme); color:white }
+blockquote { line-height:1.52; white-space:pre-wrap; font-size:18px; margin:12px 0 17px; letter-spacing:.002em; flex:1 }
+mark { background:#fff2b1; color:#192744; font-weight:680; box-shadow:inset 0 -2px var(--theme) }
+.answerfoot { color:#45536a; font-size:13px; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.rubric { color:var(--hint); font-size:14px; margin-top:14px; line-height:1.65 }
+.chain { padding:42px 0; display:grid; grid-template-columns:minmax(290px,33%) minmax(0,1fr); align-items:center; gap:44px }
+.chain h2 { font-size:25px; font-weight:680; line-height:1.35; letter-spacing:-.035em; margin:7px 0 10px }
+#explain { color:var(--hint); font-size:14px; line-height:1.65 }
+.advice { display:block; margin-top:8px }
+#steps { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0; border:1px solid #c5c9d0; border-radius:9px; background:#fffefa }
+#steps li { padding:17px; display:grid; align-content:center; gap:7px; min-width:0; line-height:1.4; font-size:15px }
+#steps li+li { border-left:1px dashed #aab0ba }
+#steps .conflict { background:#fff4c8 }
+.stage { gap:7px; font-size:14px; flex-wrap:wrap; line-height:1.4; margin-bottom:7px }
+.serial { font:12px var(--mono); color:var(--hint) }
+.stage b { margin-left:auto; font-size:16px }
+.stepnote,.id { color:var(--hint); font-size:13px }
+#steps li.conflict .id, .warn { color:#99330f; font-weight:650 }
+.meta { border-top:1px solid var(--ink) }
+details { border-bottom:1px solid #bfc3cc }
+summary { display:flex; justify-content:space-between; align-items:center; list-style:none; cursor:pointer; padding:18px 0; font-size:18px; font-weight:600; line-height:1.4; gap:22px }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; font:23px/1 var(--mono) }
+details[open] summary::after { content:"−" }
+summary:hover { color:var(--blue) }
+details p { margin:0 0 14px; color:#3c4c65; font-size:15px; line-height:1.7; max-width:88ch }
+details[open] { padding-bottom:12px }
+details h3 { margin:16px 0 7px; font-size:15px }
+pre { font-size:14px; background:#e9e9e4; padding:12px 16px; white-space:pre-wrap; border-radius:5px; margin-bottom:10px }
+.origins,.downloads { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px }
+.idtable { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:15px 0 }
+.idtable dl { background:var(--paper2); border:1px solid var(--line); padding:14px; border-radius:5px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; align-content:start; min-width:0 }
+.idtable dt { color:var(--hint); font-size:13px }
+.idtable dd { font:14px/1.4 var(--mono) }
+.downloads { margin:10px 0 18px; font-size:15px }
+.downloads button { min-height:42px; padding:7px 14px; border:1px solid var(--ink); border-radius:7px; font-weight:600 }
+.hash { font-size:14px }
+footer { font-size:13px; color:var(--hint); justify-content:space-between; gap:12px; flex-wrap:wrap; padding:29px 0 35px }
+footer a { margin-left:auto }
+footer span:first-child { font-weight:600 }
+
+@media (max-width:1150px) {
+  .shell { width:calc(100% - 72px) }
+  .sheet { padding:18px 22px 14px }
+  .headgrid, :lang(zh) .headgrid { gap:14px; grid-template-columns:128px minmax(0,1fr) 137px }
+  :lang(zh) .headgrid { grid-template-columns:93px minmax(0,1fr) 135px }
+  .totals { padding-left:9px }
+  .track { font-size:14px; gap:7px }
+  #matrix { gap:3px }
+  #steps li { padding:13px }
+  .chain { gap:24px }
+  .stage b { width:100%; font-size:19px; margin-top:3px }
+  .idtable dl { gap:6px 8px }
+  .settings { gap:22px }
+  .settings label { gap:9px }
+}
+@media (max-width:970px) {
+  .shell { width:calc(100% - 52px) }
+  header { height:68px }
+  .intro { padding:27px 0; gap:18px }
+  .lede { padding-top:8px; width:43% }
+  #question { font-size:20px; margin-bottom:5px }
+  #finding { font-size:15px }
+  h1 { font-size:clamp(52px,7.25vw,70px) }
+  h1.paired { font-size:clamp(40px,5.65vw,58px) }
+  .settings { gap:17px; align-items:flex-end }
+  .settings label { display:grid; gap:4px }
+  .headgrid,:lang(zh) .headgrid { gap:10px; grid-template-columns:120px minmax(0,1fr) 120px }
+  :lang(zh) .headgrid { grid-template-columns:81px minmax(0,1fr) 124px }
+  .track { font-size:13px; gap:6px }
+  .track i { width:8px; height:8px }
+  .totals { gap:0 5px; padding-left:4px }
+  .totals strong, .totals span:not(.gridnote) { font-size:20px }
+  .totals small { font-size:13px }
+  .gridnote { font-size:12px }
+  .slot { padding:0 3px }
+  .mark { height:31px }
+  .answer { padding:13px 15px }
+  .answerhead h3 { gap:5px 8px }
+  .answerhead .track { font-size:14px }
+  .byline { font-size:13px }
+  .answerfoot { font-size:12px }
+  .chain { grid-template-columns:1fr; gap:18px; padding:32px 0 }
+  #explain { max-width:78ch }
+  .stage b { width:auto; margin-top:0; font-size:16px }
+  .idtable dl { display:block }
+  .idtable dd+dt { margin-top:7px }
+}
+@media (max-width:800px) {
+  .intro { display:block; padding:25px 0 20px }
+  .lede { width:auto; max-width:650px; padding-top:13px }
+  h1 { font-size:clamp(58px,10vw,71px) }
+  h1.paired { font-size:clamp(40px,8vw,60px) }
+  .settings { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:13px }
+  .settings select { width:100%; font-size:13px; padding-left:10px; padding-right:28px }
+  .picker::after { right:13px }
+  .sheet { padding:14px 18px }
+  .headgrid,:lang(zh) .headgrid { --rows:28px 35px 35px; grid-template-columns:minmax(0,1fr) auto; column-gap:15px; row-gap:15px }
+  .totals { grid-row:1; grid-column:2; grid-template-columns:85px 100px; border:0; padding:0 }
+  .rowlabels { grid-row:1; grid-column:1 }
+  .track { font-size:15px }
+  .gridnote { font-size:13px }
+  .rowlabels .gridnote { visibility:hidden }
+  .rowlabels .track::after { content:""; flex:1; height:1px; background:var(--line); margin-left:12px }
+  #matrix { grid-column:1/-1; grid-row:2; gap:4px; border-top:1px solid var(--soft); padding-top:10px }
+  .slot { grid-template-rows:26px 34px 34px; padding:2px 3px 4px }
+  .mark { height:28px; font-size:17px }
+  .gridfoot { gap:8px; font-size:13px; padding:9px 0 10px }
+  .legend { gap:10px }
+  .focusline { padding:15px 0; gap:15px }
+  #problem { font-size:21px; padding-left:15px }
+  #gold { font-size:14px }
+  blockquote { font-size:17px }
+  .answers { gap:12px }
+  .answerhead { align-items:flex-start }
+  .answerhead h3 { display:grid }
+  .badge { font-size:12px; padding:3px 8px }
+  .answerfoot { font-size:13px }
+  #steps li { padding:12px }
+  .stage b { width:100%; font-size:19px }
+  .idtable { gap:8px }
+}
+@media (max-width:670px) {
+  .shell { width:calc(100% - 36px) }
+  .mastline { display:none }
+  .settings { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:11px; padding:11px 0 15px }
+  .settings label { display:grid; grid-template-columns:95px minmax(0,1fr); grid-column:1/-1; align-items:center; gap:7px }
+  :lang(zh) .settings label { grid-template-columns:62px minmax(0,1fr) }
+  .settings select { padding-left:12px; font-size:14px }
+  #reset { grid-column:2; grid-row:1; font-size:13px }
+  .settings label:first-child { grid-column:1; grid-row:1 }
+  #matrix { grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px 5px }
+  .slot { grid-template-rows:24px 32px 32px }
+  .slot[aria-pressed=true] { border-radius:7px }
+  .legend { display:none }
+  .gridfoot { justify-content:space-between }
+  #summary { text-align:left }
+  .focusline { flex-wrap:wrap; gap:8px 12px }
+  .step { gap:9px }
+  #kind { display:none }
+  #problem { border:0; padding:0; margin-left:auto }
+  #gold { font-size:13px }
+  .answers { grid-template-columns:1fr; gap:11px }
+  .answerhead { align-items:center }
+  .answerhead h3 { display:flex }
+  .answerfoot { gap:4px 10px }
+  blockquote { font-size:17px; margin:10px 0 12px }
+  #steps { grid-template-columns:1fr }
+  #steps li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:15px; gap:6px 10px; align-items:center }
+  #steps li+li { border-left:0; border-top:1px dashed #adb1ba }
+  #steps li>code { text-align:right }
+  .stage { margin:0 }
+  .stage b { width:auto; font-size:15px }
+  .idtable { grid-template-columns:1fr }
+  .idtable dl { display:grid; gap:6px 14px }
+  .idtable dd+dt { margin:0 }
+  summary { padding:17px 0; font-size:16px }
+  footer { padding:25px 0 }
+  footer span:nth-child(2) { order:3; width:100% }
+}
+@media (max-width:550px) {
+  .shell { width:calc(100% - 32px) }
+  header { height:60px; gap:10px }
+  .brand { font-size:17px; gap:8px }
+  .brand svg { width:29px; height:29px }
+  .navend { gap:14px; font-size:13px }
+  #language { font-size:13px; min-width:64px; padding:7px 12px; min-height:34px }
+  .intro { padding:23px 0 17px }
+  h1 { font-size:clamp(45px,12.8vw,68px); margin-top:5px }
+  h1.paired { font-size:clamp(36px,10vw,53px) }
+  .lede { padding-top:12px }
+  .overline { font-size:11px }
+  .overline .src { font-size:12px }
+  #question { font-size:18px; margin-bottom:4px }
+  #finding { font-size:14px; line-height:1.6 }
+  .settings { position:relative; display:flex; align-items:stretch; flex-direction:column; gap:9px }
+  .settings label, :lang(zh) .settings label { display:flex; justify-content:space-between; gap:10px; font-size:13px }
+  .settings label:first-child { flex-direction:column; align-items:stretch; gap:7px }
+  .settings label:first-child>span:first-child { padding:4px 0 }
+  .settings label:nth-child(2) .picker { flex:1 }
+  .settings select { height:40px; font-size:14px }
+  #reset { position:absolute; right:0; top:4px; min-height:35px; font-size:13px }
+  .sheet { padding:10px 12px 13px; border-radius:3px 3px 10px 10px }
+  .headgrid,:lang(zh) .headgrid { --rows:23px 32px 32px; row-gap:10px; column-gap:5px }
+  .totals { grid-template-columns:65px 85px; gap:0 5px }
+  .gridnote { font-size:12px }
+  .rowlabels .track { font-size:14px }
+  .rowlabels .track::after { margin-left:5px }
+  #matrix { gap:5px 3px; padding-top:8px }
+  #matrix.short { gap:6px }
+  .slot { padding:2px 4px 4px; grid-template-rows:22px 29px 29px }
+  .mark { height:25px; font-size:16px; border-radius:5px }
+  .qnum { font-size:13px }
+  .gridfoot { font-size:12px; gap:4px 6px; flex-wrap:wrap; padding:8px 0 }
+  #nextChange { min-height:35px; gap:4px }
+  .focusline { justify-content:space-between; padding:12px 0; gap:8px 10px }
+  .step { gap:7px }
+  .step button { width:34px; height:34px }
+  #counter { font-size:12px }
+  #problem { font-size:19px }
+  #gold { font-size:12px }
+  .answer { padding:13px }
+  .answerhead h3 { gap:5px 8px }
+  .answerhead .track,.byline { font-size:13px }
+  .answerfoot { font-size:12px }
+  .rubric { font-size:13px }
+  blockquote { font-size:16px; line-height:1.5 }
+  .chain { padding:28px 0 }
+  .chain h2 { font-size:22px }
+  #steps li { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) }
+  .stage b { margin:0 }
+  .stage { font-size:13px }
+  .stepnote { font-size:12px }
+  #steps code { font-size:13px }
+  .idtable dd { font-size:13px }
+  footer { gap:8px }
+}
+@media (max-width:407px) {
+  .shell { width:calc(100% - 26px) }
+  .navlink { display:none }
+  .settings select { padding-left:10px; font-size:13px }
+  .settings label { font-size:12px }
+  .focusline { display:grid; grid-template-columns:1fr auto; gap:1px 12px }
+  .step { grid-row:1/3; grid-column:1 }
+  #problem, #gold { grid-column:2; text-align:right }
+  .answerhead h3 { display:grid }
+  .totals { grid-template-columns:56px 78px }
+  .rowlabels .track::after { display:none }
+  .rowlabels .track { font-size:13px }
+  .mark { height:24px }
+  .slot { padding:1px 3px 4px }
+  #matrix { column-gap:2px }
+  .gridfoot { line-height:1.4 }
+  .stage { gap:4px }
+}
+@media (max-width:365px) {
+  .sheet { padding:8px 9px 12px }
+  .settings label:nth-child(2) { flex-direction:column; align-items:stretch; gap:5px }
+  .gridnote { font-size:11px }
+  .totals { grid-template-columns:55px 73px; gap:0 2px }
+  .totals strong, .totals span:not(.gridnote) { font-size:18px }
+  .rowlabels .track { gap:5px }
+  .answerhead { gap:6px }
+  #steps li { padding:12px 10px }
+  .serial { display:none }
+  .stage b { font-size:14px }
+  .stage { align-content:start }
+}
+@media (forced-colors:active) {
+  .slot[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-2px }
+  .mark { border:1px solid ButtonText }
+  .mark.win { border-width:2px }
+  .track i { border:1px solid currentColor }
+}
+@media print {
+  .shell { width:100% }
+  .navend,#reset,.step button,#nextChange,.downloads,footer a { display:none }
+  .sheet { box-shadow:none }
+  .answer,.chain,.sheet,.meta details { break-inside:avoid }
+  .answer { border:1px solid var(--theme) }
+  .slot[aria-pressed=true] { outline:1px solid var(--ink) }
+  body { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work" data-t="skip"></a>
+<div class="shell">
+<header>
+  <div class="brand"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" rx="8" fill="#192747"/><path stroke="#ffbd97" stroke-width="3.5" fill="none" d="m7 13 4.5 4.5L21 8"/><path stroke="#c6d9ff" stroke-width="3.5" fill="none" d="m14 23 4.5 4.5 10-11"/></svg>Eval Replays</div>
+  <span class="mastline" data-t="series"></span>
+  <div class="navend"><a class="navlink" href="#sources" data-t="methods"></a><button type="button" id="language">中文</button></div>
+</header>
+<main>
+<noscript>JavaScript displays the recorded comparisons. You can also run verify.py offline. 打开 JavaScript 查看记录，或离线运行 verify.py。</noscript>
+<section class="intro" aria-labelledby="headline">
+  <div class="story">
+    <div class="overline"><span class="kicker-dot"></span><span id="kicker"></span><span class="src">gbench · 2bbf4a3</span></div>
+    <h1 id="headline"></h1>
+  </div>
+  <div class="lede"><p id="question"></p><p id="finding"></p></div>
+</section>
+<section id="work" aria-label="Experiment" tabindex="-1">
+  <div class="settings">
+    <label><span data-t="sample"></span><span class="picker"><select id="sample"></select></span></label>
+    <label><span data-t="route"></span><span class="picker"><select id="route"></select></span></label>
+    <button id="reset" type="button"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 7A6 6 0 1 1 4 13M2 2V7H7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="reset"></span></button>
+  </div>
+  <div class="sheet">
+    <div class="headgrid">
+      <div class="rowlabels">
+        <span class="gridnote" data-t="number"></span>
+        <strong class="track top"><i></i><span data-t="reuse"></span></strong>
+        <strong class="track bottom"><i></i><span data-t="fresh"></span></strong>
+      </div>
+      <div id="matrix" role="group" aria-label="Question"></div>
+      <div class="totals">
+        <span class="gridnote" data-t="credit"></span>
+        <span class="gridnote" data-t="calls"></span>
+        <strong class="blue" id="sumA"></strong><span id="callsA"></span>
+        <strong class="orange" id="sumB"></strong><span id="callsB"></span>
+      </div>
+    </div>
+    <div class="gridfoot">
+      <div class="legend"><span><b aria-hidden="true">✓</b><span data-t="yes"></span></span><span><b aria-hidden="true">–</b><span data-t="no"></span></span></div>
+      <p id="summary"></p>
+      <button type="button" id="nextChange"><span data-t="nextChange"></span><span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="focusline">
+      <div class="step"><button id="prev" type="button" aria-label="Previous"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="m11 4-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <span id="counter"></span>
+        <button id="next" type="button" aria-label="Next"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="m7 4 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+      <h2 id="problem"></h2><span id="gold"></span><span id="kind"></span>
+    </div>
+    <div class="answers">
+      <article class="answer top">
+        <div class="answerhead"><h3><span class="track"><i></i><span data-t="reuse"></span></span><span class="byline" id="authorA"></span></h3><span class="badge" id="gradeA"></span></div>
+        <blockquote id="textA" lang="en"></blockquote>
+        <div class="answerfoot"><span id="tokensA"></span><span id="sourceA"></span></div>
+      </article>
+      <article class="answer bottom">
+        <div class="answerhead"><h3><span class="track"><i></i><span data-t="fresh"></span></span><span class="byline" id="authorB"></span></h3><span class="badge" id="gradeB"></span></div>
+        <blockquote id="textB" lang="en"></blockquote>
+        <div class="answerfoot"><span id="tokensB"></span><span id="sourceB"></span></div>
+      </article>
+    </div>
+    <p class="rubric" id="rubric"></p>
+  </div>
+  <div class="visuallyhidden" id="announce" role="status" aria-live="polite" aria-atomic="true"></div>
+</section>
+<section class="chain" aria-labelledby="routeTitle">
+  <div class="chainintro"><div class="overline"><span data-t="origin"></span></div><h2 data-t="routeTitle" id="routeTitle"></h2><p id="explain"></p></div>
+  <ol id="steps"></ol>
+</section>
+<section class="meta" id="sources" aria-label="Details">
+  <details id="details">
+    <summary data-t="look"></summary>
+    <p id="scope"></p>
+    <div class="idtable" id="runinfo"></div>
+    <p id="statusNote"></p>
+    <h3 data-t="input"></h3>
+    <pre id="messages" lang="en"></pre>
+    <div id="tokenbox"><h3 data-t="tokens"></h3><pre id="rawTokens"></pre></div>
+  </details>
+  <details id="method">
+    <summary data-t="limits"></summary>
+    <p data-t="how"></p><p data-t="model"></p><p data-t="systems"></p><p data-t="limit"></p><p data-t="control"></p>
+    <p class="origins"><a href="https://github.com/google-deepmind/gbench/tree/2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee" rel="noreferrer">gbench 2bbf4a3 ↗</a>
+      <a href="https://huggingface.co/HuggingFaceTB/SmolLM-135M-Instruct/tree/b5f4b394abe60fe0e4d666139e57bfce520302a9" rel="noreferrer">SmolLM ↗</a>
+      <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac" rel="noreferrer">SmolLM2 ↗</a></p>
+  </details>
+  <details id="export">
+    <summary data-t="download"></summary>
+    <p data-t="save"></p>
+    <div class="downloads">
+      <button type="button" id="csv" data-t="csv"></button>
+      <button type="button" id="json" data-t="json"></button>
+      <a href="https://github.com/VelVet8418/ai-eval-replays/tree/main/checks/same-score" rel="noreferrer" data-t="repo"></a>
+    </div>
+    <p class="hash">observations.json · SHA-256 <code id="sha">ce02e036e982002f878e4c075ef1f16e371f7a559b1ba40cae98f3a8681afb4e</code></p>
+  </details>
+</section>
+</main>
+<footer><span>Eval Replays · VelVet8418</span><span data-t="foot"></span><a href="#" data-t="top"></a></footer>
+</div>
+<script id="observations" type="application/json">{"cases":{"demos":{"bank":[{"eval_type":"exact","gold":"7","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 2 + 5?","role":"user"}]},{"eval_type":"exact","gold":"15","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 7 + 8?","role":"user"}]},{"eval_type":"exact","gold":"21","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 12 + 9?","role":"user"}]},{"eval_type":"exact","gold":"81","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 35 + 46?","role":"user"}]},{"eval_type":"exact","gold":"125","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 108 + 17?","role":"user"}]},{"eval_type":"exact","gold":"580","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 350 + 230?","role":"user"}]},{"eval_type":"exact","gold":"6","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 2 * 3?","role":"user"}]},{"eval_type":"exact","gold":"28","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 4 * 7?","role":"user"}]},{"eval_type":"exact","gold":"72","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 9 * 8?","role":"user"}]},{"eval_type":"exact","gold":"84","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 14 * 6?","role":"user"}]},{"eval_type":"exact","gold":"273","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 21 * 13?","role":"user"}]},{"eval_type":"exact","gold":"1000","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 11 + 2?","role":"user"},{"content":"13","role":"assistant"},{"content":"What is 5 * 9?","role":"user"},{"content":"45","role":"assistant"},{"content":"What is 25 * 40?","role":"user"}]}],"bank_sha":"20727953cd434337ab1cfb450a0255b7f572f08cd4b3a08cf52440e00defba9f","profiles":[{"inference":[{"finish":"stop","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"2 + 5 = 5\n\nAnswer: (C)\n\n#### 5\n","tokens":[34,1232,216,37,446,216,37,198,198,21350,42,365,51,25,198,198,1229,216,37,198,2]},{"finish":"stop","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"7 + 8 is 14","tokens":[39,1232,216,40,314,216,33,36,2]},{"finish":"stop","idx":2,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"12 + 9 = 15","tokens":[33,34,1232,216,41,446,216,33,37,2]},{"finish":"stop","idx":3,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"35 + 46 = 81","tokens":[35,37,1232,216,36,38,446,216,40,33,2]},{"finish":"stop","idx":4,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"108 + 17 is 192.","tokens":[33,32,40,1232,216,33,39,314,216,33,41,34,30,2]},{"finish":"length","idx":5,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To find 350 + 230, we can subtract 350 from 350 and then divide by 230","tokens":[2068,1042,216,35,37,32,1232,216,34,35,32,28,392,416,17557,216,35,37,32,429,216,35,37,32,284,965,10335,411,216,34,35,32]},{"finish":"stop","idx":6,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"What is 2 * 3 / 4?","tokens":[1780,314,216,34,1672,216,35,2272,216,36,47,2]},{"finish":"stop","idx":7,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"45 * 7 = 450\n\nWhat is 45 * 7?","tokens":[36,37,1672,216,39,446,216,36,37,32,198,198,1780,314,216,36,37,1672,216,39,47,2]},{"finish":"stop","idx":8,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"8 * 9\n","tokens":[40,1672,216,41,198,2]},{"finish":"stop","idx":9,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"45 * 6 = 144","tokens":[36,37,1672,216,38,446,216,33,36,36,2]},{"finish":"length","idx":10,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we need to find the value of 21 * 13. We can do this by multiplying 21 by 1","tokens":[2068,5482,451,1732,28,392,737,288,1042,260,1685,282,216,34,33,1672,216,33,35,30,1046,416,536,451,411,26147,216,34,33,411,216,33]},{"finish":"stop","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"25 * 40 = 100\n\nAnswer: 100\n","tokens":[34,37,1672,216,36,32,446,216,33,32,32,198,198,21350,42,216,33,32,32,198,2]}],"items":[{"answer":"2 + 5 = 5\n\nAnswer: (C)\n\n#### 5\n","idx":0,"right":false},{"answer":"7 + 8 is 14","idx":1,"right":false},{"answer":"12 + 9 = 15","idx":2,"right":false},{"answer":"35 + 46 = 81","idx":3,"right":false},{"answer":"108 + 17 is 192.","idx":4,"right":false},{"answer":"To find 350 + 230, we can subtract 350 from 350 and then divide by 230","idx":5,"right":false},{"answer":"What is 2 * 3 / 4?","idx":6,"right":false},{"answer":"45 * 7 = 450\n\nWhat is 45 * 7?","idx":7,"right":false},{"answer":"8 * 9\n","idx":8,"right":false},{"answer":"45 * 6 = 144","idx":9,"right":false},{"answer":"To solve this problem, we need to find the value of 21 * 13. We can do this by multiplying 21 by 1","idx":10,"right":false},{"answer":"25 * 40 = 100\n\nAnswer: 100\n","idx":11,"right":false}]},{"inference":[{"finish":"stop","idx":0,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"2 + 3","tokens":[34,1232,216,35,2]},{"finish":"stop","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"72","tokens":[39,34,2]},{"finish":"stop","idx":2,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"12 + 9 = 11","tokens":[33,34,1232,216,41,446,216,33,33,2]},{"finish":"stop","idx":3,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"35 + 46 = 81","tokens":[35,37,1232,216,36,38,446,216,40,33,2]},{"finish":"stop","idx":4,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"108 + 17 = 115","tokens":[33,32,40,1232,216,33,39,446,216,33,33,37,2]},{"finish":"stop","idx":5,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"350 + 230 = 680","tokens":[35,37,32,1232,216,34,35,32,446,216,38,40,32,2]},{"finish":"stop","idx":6,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"2 * 3 = 6","tokens":[34,1672,216,35,446,216,38,2]},{"finish":"stop","idx":7,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"4","tokens":[36,2]},{"finish":"stop","idx":8,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"9 * 8 = 72","tokens":[41,1672,216,40,446,216,39,34,2]},{"finish":"stop","idx":9,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"14 * 6 = 88","tokens":[33,36,1672,216,38,446,216,40,40,2]},{"finish":"stop","idx":10,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"21 * 13 = 305","tokens":[34,33,1672,216,33,35,446,216,35,32,37,2]},{"finish":"stop","idx":11,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"225","tokens":[34,34,37,2]}],"items":[{"answer":"2 + 3","idx":0,"right":false},{"answer":"72","idx":1,"right":false},{"answer":"12 + 9 = 11","idx":2,"right":false},{"answer":"35 + 46 = 81","idx":3,"right":false},{"answer":"108 + 17 = 115","idx":4,"right":false},{"answer":"350 + 230 = 680","idx":5,"right":false},{"answer":"2 * 3 = 6","idx":6,"right":false},{"answer":"4","idx":7,"right":false},{"answer":"9 * 8 = 72","idx":8,"right":false},{"answer":"14 * 6 = 88","idx":9,"right":false},{"answer":"21 * 13 = 305","idx":10,"right":false},{"answer":"225","idx":11,"right":false}]}],"runs":{"base":[{"cached":{"alias":"shared","calls":0,"csv":0.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":0.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"automatic","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":0.0,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":true,"status":"success"},"first":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"fresh":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":0.0,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":0.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":true,"status":"success"},"first":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"fresh":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"automatic","same_shape":true},{"cached":{"alias":"smol-v2/mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":true,"status":"success"},"first":{"alias":"smol-v1/mini","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"smol-v2/mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"exact","same_shape":false}]}},"exact":{"bank":[{"eval_type":"exact","gold":"7","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 2 + 5?","role":"user"}]},{"eval_type":"exact","gold":"15","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 7 + 8?","role":"user"}]},{"eval_type":"exact","gold":"21","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 12 + 9?","role":"user"}]},{"eval_type":"exact","gold":"81","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 35 + 46?","role":"user"}]},{"eval_type":"exact","gold":"125","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 108 + 17?","role":"user"}]},{"eval_type":"exact","gold":"580","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 350 + 230?","role":"user"}]},{"eval_type":"exact","gold":"6","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 2 * 3?","role":"user"}]},{"eval_type":"exact","gold":"28","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 4 * 7?","role":"user"}]},{"eval_type":"exact","gold":"72","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 9 * 8?","role":"user"}]},{"eval_type":"exact","gold":"84","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 14 * 6?","role":"user"}]},{"eval_type":"exact","gold":"273","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 21 * 13?","role":"user"}]},{"eval_type":"exact","gold":"1000","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 25 * 40?","role":"user"}]}],"bank_sha":"7afd6338e00acea7b7d6233cc4e4afe88ad9398477757ce4244c0d95137653e3","profiles":[{"inference":[{"finish":"length","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"To solve this problem, we need to find the value of 2 + 5. We can use the fact that 2 + 5 = 7","tokens":[2068,5482,451,1732,28,392,737,288,1042,260,1685,282,216,34,1232,216,37,30,1046,416,722,260,1027,338,216,34,1232,216,37,446,216,39]},{"finish":"length","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 7 + 8 = 11, and then add 1 to both sides of the equation","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,39,1232,216,40,446,216,33,33,28,284,965,803,216,33,288,1062,5882,282,260,8345]},{"finish":"length","idx":2,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"To solve 12 + 9, we can use the fact that 12 + 9 = 14 and 9 + 12","tokens":[2068,5482,216,33,34,1232,216,41,28,392,416,722,260,1027,338,216,33,34,1232,216,41,446,216,33,36,284,216,41,1232,216,33,34]},{"finish":"length","idx":3,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To get 35 + 46, we can subtract 3 from both 35 and 46. We get 35 - ","tokens":[2068,820,216,35,37,1232,216,36,38,28,392,416,17557,216,35,429,1062,216,35,37,284,216,36,38,30,1046,820,216,35,37,731,216]},{"finish":"length","idx":4,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The","tokens":[2068,820,216,33,32,40,1232,216,33,39,28,346,416,17557,216,33,39,429,216,33,32,40,284,965,10335,411,216,33,32,40,30,378]},{"finish":"length","idx":5,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To give 350 + 230, we can use the fact that 350 + 230 = 450","tokens":[2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1027,338,216,35,37,32,1232,216,34,35,32,446,216,36,37,32]},{"finish":"length","idx":6,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * ","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216]},{"finish":"length","idx":7,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 *","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672]},{"finish":"length","idx":8,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 9 * 8 = 88, and then multiply the two numbers together. We can also","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,41,1672,216,40,446,216,40,40,28,284,965,17109,260,827,2966,1592,30,1046,416,597]},{"finish":"length","idx":9,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 *","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,33,36,1672,216,38,446,216,33,36,38,28,527,314,260,1142,347,216,33,36,1672]},{"finish":"length","idx":10,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,33,1672,216,33,35,446,216,34,33,35,28,527,314,253,2701,282,216,33,35]},{"finish":"length","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"To find the final integer, you can divide 25 by 40 to get 10. Then, you can multiply 10 by ","tokens":[2068,1042,260,3403,15328,28,346,416,10335,216,34,37,411,216,36,32,288,820,216,33,32,30,3875,28,346,416,17109,216,33,32,411,216]}],"items":[{"answer":"To solve this problem, we need to find the value of 2 + 5. We can use the fact that 2 + 5 = 7","idx":0,"right":false},{"answer":"To solve this problem, we can use the fact that 7 + 8 = 11, and then add 1 to both sides of the equation","idx":1,"right":false},{"answer":"To solve 12 + 9, we can use the fact that 12 + 9 = 14 and 9 + 12","idx":2,"right":false},{"answer":"To get 35 + 46, we can subtract 3 from both 35 and 46. We get 35 - ","idx":3,"right":false},{"answer":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The","idx":4,"right":false},{"answer":"To give 350 + 230, we can use the fact that 350 + 230 = 450","idx":5,"right":false},{"answer":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * ","idx":6,"right":false},{"answer":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 *","idx":7,"right":false},{"answer":"To solve this problem, we can use the fact that 9 * 8 = 88, and then multiply the two numbers together. We can also","idx":8,"right":false},{"answer":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 *","idx":9,"right":false},{"answer":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13","idx":10,"right":false},{"answer":"To find the final integer, you can divide 25 by 40 to get 10. Then, you can multiply 10 by ","idx":11,"right":false}]},{"inference":[{"finish":"stop","idx":0,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"The answer is 10.","tokens":[504,2988,314,216,33,32,30,2]},{"finish":"stop","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"The answer is 54.","tokens":[504,2988,314,216,37,36,30,2]},{"finish":"stop","idx":2,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"12 + 9 = 19","tokens":[33,34,1232,216,41,446,216,33,41,2]},{"finish":"length","idx":3,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To add 35 and 46, we need to add the two numbers together and then add the result to the other number.\n\nThe result","tokens":[2068,803,216,35,37,284,216,36,38,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,550,1230,30,198,198,504,966]},{"finish":"length","idx":4,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\n","tokens":[2068,803,216,33,32,40,284,216,33,39,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,33,32,40,30,198,198]},{"finish":"length","idx":5,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To add 350 and 230, we need to add the two numbers together and then add the result to 350.\n","tokens":[2068,803,216,35,37,32,284,216,34,35,32,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,35,37,32,30,198]},{"finish":"stop","idx":6,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"Two times three is four.","tokens":[10345,1711,1296,314,1876,30,2]},{"finish":"stop","idx":7,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"4 * 7 = 28","tokens":[36,1672,216,39,446,216,34,40,2]},{"finish":"stop","idx":8,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"The answer is 72.","tokens":[504,2988,314,216,39,34,30,2]},{"finish":"stop","idx":9,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"The answer is 60.","tokens":[504,2988,314,216,38,32,30,2]},{"finish":"stop","idx":10,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"The answer is 21 * 13 = 301.","tokens":[504,2988,314,216,34,33,1672,216,33,35,446,216,35,32,33,30,2]},{"finish":"stop","idx":11,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"The answer is 102.","tokens":[504,2988,314,216,33,32,34,30,2]}],"items":[{"answer":"The answer is 10.","idx":0,"right":false},{"answer":"The answer is 54.","idx":1,"right":false},{"answer":"12 + 9 = 19","idx":2,"right":false},{"answer":"To add 35 and 46, we need to add the two numbers together and then add the result to the other number.\n\nThe result","idx":3,"right":false},{"answer":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\n","idx":4,"right":false},{"answer":"To add 350 and 230, we need to add the two numbers together and then add the result to 350.\n","idx":5,"right":false},{"answer":"Two times three is four.","idx":6,"right":false},{"answer":"4 * 7 = 28","idx":7,"right":false},{"answer":"The answer is 72.","idx":8,"right":false},{"answer":"The answer is 60.","idx":9,"right":false},{"answer":"The answer is 21 * 13 = 301.","idx":10,"right":false},{"answer":"The answer is 102.","idx":11,"right":false}]}],"runs":{"base":[{"cached":{"alias":"shared","calls":0,"csv":0.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":0.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"automatic","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":0.0,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":true,"status":"success"},"first":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"fresh":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":0.0,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":0.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":true,"status":"success"},"first":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"fresh":{"alias":"mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"automatic","same_shape":true},{"cached":{"alias":"smol-v2/mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":true,"status":"success"},"first":{"alias":"smol-v1/mini","calls":12,"csv":0.0,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":0,"saved":"sb_dc813b21","score":0.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"smol-v2/mini","calls":12,"csv":0.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":0,"saved":"sb_d5f67921","score":0.0,"skip":false,"status":"success"},"mode":"exact","same_shape":false}]}},"long":{"bank":[{"eval_type":"numeric","gold":"7","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 2 + 5?","role":"user"}]},{"eval_type":"numeric","gold":"15","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 7 + 8?","role":"user"}]},{"eval_type":"numeric","gold":"21","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 12 + 9?","role":"user"}]},{"eval_type":"numeric","gold":"81","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 35 + 46?","role":"user"}]},{"eval_type":"numeric","gold":"125","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 108 + 17?","role":"user"}]},{"eval_type":"numeric","gold":"580","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 350 + 230?","role":"user"}]},{"eval_type":"numeric","gold":"6","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 2 * 3?","role":"user"}]},{"eval_type":"numeric","gold":"28","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 4 * 7?","role":"user"}]},{"eval_type":"numeric","gold":"72","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 9 * 8?","role":"user"}]},{"eval_type":"numeric","gold":"84","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 14 * 6?","role":"user"}]},{"eval_type":"numeric","gold":"273","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 21 * 13?","role":"user"}]},{"eval_type":"numeric","gold":"1000","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 25 * 40?","role":"user"}]}],"bank_sha":"bbbd72c5450229317f5a8df7ae17ead89f2b3b100fec41e0abe82d9c5a4476ff","profiles":[{"inference":[{"finish":"stop","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"To solve this problem, we need to find the value of 2 + 5. We can use the fact that 2 + 5 = 7, which is the same as 2 + 5 = 7. We can then subtract 5 from both sides of the equation to get 2 + 5 = 7 - 5 = 4. This is the value of 2 + 5.\n\nTherefore, 2 + 5 = 7.","tokens":[2068,5482,451,1732,28,392,737,288,1042,260,1685,282,216,34,1232,216,37,30,1046,416,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,260,1142,347,216,34,1232,216,37,446,216,39,30,1046,416,965,17557,216,37,429,1062,5882,282,260,8345,288,820,216,34,1232,216,37,446,216,39,731,216,37,446,216,36,30,669,314,260,1685,282,216,34,1232,216,37,30,198,198,17308,28,216,34,1232,216,37,446,216,39,30,2]},{"finish":"length","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 7 + 8 = 11, and then add 1 to both sides of the equation. We can then simplify the equation by dividing both sides by 7, and then add 1 to both sides by subtracting 1 from both sides of the equation.\n\nWe can then solve for 11 by plugging in 11 into the equation, and then divide both sides by 7 to get 11 / 7 = 1 / 7 = 0.5.\n\nTherefore, 7 + 8 = 11","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,39,1232,216,40,446,216,33,33,28,284,965,803,216,33,288,1062,5882,282,260,8345,30,1046,416,965,21000,260,8345,411,15213,1062,5882,411,216,39,28,284,965,803,216,33,288,1062,5882,411,32679,216,33,429,1062,5882,282,260,8345,30,198,198,1882,416,965,5482,327,216,33,33,411,475,19712,281,216,33,33,618,260,8345,28,284,965,10335,1062,5882,411,216,39,288,820,216,33,33,2272,216,39,446,216,33,2272,216,39,446,216,32,30,37,30,198,198,17308,28,216,39,1232,216,40,446,216,33,33]},{"finish":"stop","idx":2,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"To solve 12 + 9, we can use the fact that 12 + 9 = 14 and 9 + 12 = 14. We can then add 14 to both sides of the equation to get 14 + 9 = 14 + 9 = 15. This is the solution to the equation.","tokens":[2068,5482,216,33,34,1232,216,41,28,392,416,722,260,1027,338,216,33,34,1232,216,41,446,216,33,36,284,216,41,1232,216,33,34,446,216,33,36,30,1046,416,965,803,216,33,36,288,1062,5882,282,260,8345,288,820,216,33,36,1232,216,41,446,216,33,36,1232,216,41,446,216,33,37,30,669,314,260,3564,288,260,8345,30,2]},{"finish":"length","idx":3,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To get 35 + 46, we can subtract 3 from both 35 and 46. We get 35 - 3 = 25. Then, we subtract 4 from 25, and we get 25 - 4 = 15. We subtract 15 from 25, and we get 15 - 15 = 8. We subtract 8 from 15, and we get 8 - 8 = 4. We subtract 4 from 8, and we get 4 - 4 = 2.","tokens":[2068,820,216,35,37,1232,216,36,38,28,392,416,17557,216,35,429,1062,216,35,37,284,216,36,38,30,1046,820,216,35,37,731,216,35,446,216,34,37,30,3875,28,392,17557,216,36,429,216,34,37,28,284,392,820,216,34,37,731,216,36,446,216,33,37,30,1046,17557,216,33,37,429,216,34,37,28,284,392,820,216,33,37,731,216,33,37,446,216,40,30,1046,17557,216,40,429,216,33,37,28,284,392,820,216,40,731,216,40,446,216,36,30,1046,17557,216,36,429,216,40,28,284,392,820,216,36,731,216,36,446,216,34,30]},{"finish":"stop","idx":4,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The answer is 108.","tokens":[2068,820,216,33,32,40,1232,216,33,39,28,346,416,17557,216,33,39,429,216,33,32,40,284,965,10335,411,216,33,32,40,30,378,2988,314,216,33,32,40,30,2]},{"finish":"length","idx":5,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To give 350 + 230, we can use the fact that 350 + 230 = 450 + 230 = 550.\n\nTo give 350 + 230, we can use the fact that 350 + 230 = 450 + 230 = 550.\n\nTo give 350 + 230, we can use the fact that 350 + 230 = 450 + 230 =","tokens":[2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1027,338,216,35,37,32,1232,216,34,35,32,446,216,36,37,32,1232,216,34,35,32,446,216,37,37,32,30,198,198,2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1027,338,216,35,37,32,1232,216,34,35,32,446,216,36,37,32,1232,216,34,35,32,446,216,37,37,32,30,198,198,2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1027,338,216,35,37,32,1232,216,34,35,32,446,216,36,37,32,1232,216,34,35,32,446]},{"finish":"length","idx":6,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260]},{"finish":"length","idx":7,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33]},{"finish":"length","idx":8,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 9 * 8 = 88, and then multiply the two numbers together. We can also use the fact that 9 * 8 = 88, and then divide the two numbers by 9.\n\nWe can then add 88 to both numbers to get 9 * 8 = 88, and then divide the two numbers by 9 to get 9 * 8 = 88.\n\nWe can then add 88 to both numbers to get 9 * 8 = 88, and then divide","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,41,1672,216,40,446,216,40,40,28,284,965,17109,260,827,2966,1592,30,1046,416,597,722,260,1027,338,216,41,1672,216,40,446,216,40,40,28,284,965,10335,260,827,2966,411,216,41,30,198,198,1882,416,965,803,216,40,40,288,1062,2966,288,820,216,41,1672,216,40,446,216,40,40,28,284,965,10335,260,827,2966,411,216,41,288,820,216,41,1672,216,40,446,216,40,40,30,198,198,1882,416,965,803,216,40,40,288,1062,2966,288,820,216,41,1672,216,40,446,216,40,40,28,284,965,10335]},{"finish":"length","idx":9,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 * 6 = 146. We can then divide both sides by 6 to get 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 /","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,33,36,1672,216,38,446,216,33,36,38,28,527,314,260,1142,347,216,33,36,1672,216,38,446,216,33,36,38,30,1046,416,965,10335,1062,5882,411,216,38,288,820,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272]},{"finish":"length","idx":10,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13. We can then divide both sides of the equation by 21 to get 21 / 13 = 1 / 13. This gives us 1 / 13 = 1 / 13.\n\nWe can then multiply both sides of the equation by 1 / 13 to get 1 / 13 * 1 / 13 = 1 / 13 * 1 / 13 =","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,33,1672,216,33,35,446,216,34,33,35,28,527,314,253,2701,282,216,33,35,30,1046,416,965,10335,1062,5882,282,260,8345,411,216,34,33,288,820,216,34,33,2272,216,33,35,446,216,33,2272,216,33,35,30,669,3894,468,216,33,2272,216,33,35,446,216,33,2272,216,33,35,30,198,198,1882,416,965,17109,1062,5882,282,260,8345,411,216,33,2272,216,33,35,288,820,216,33,2272,216,33,35,1672,216,33,2272,216,33,35,446,216,33,2272,216,33,35,1672,216,33,2272,216,33,35,446]},{"finish":"stop","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"To find the final integer, you can divide 25 by 40 to get 10. Then, you can multiply 10 by 40 to get 400. Finally, you can add 400 to get 4000.","tokens":[2068,1042,260,3403,15328,28,346,416,10335,216,34,37,411,216,36,32,288,820,216,33,32,30,3875,28,346,416,17109,216,33,32,411,216,36,32,288,820,216,36,32,32,30,6887,28,346,416,803,216,36,32,32,288,820,216,36,32,32,32,30,2]}],"items":[{"answer":"To solve this problem, we need to find the value of 2 + 5. We can use the fact that 2 + 5 = 7, which is the same as 2 + 5 = 7. We can then subtract 5 from both sides of the equation to get 2 + 5 = 7 - 5 = 4. This is the value of 2 + 5.\n\nTherefore, 2 + 5 = 7.","idx":0,"right":true},{"answer":"To solve this problem, we can use the fact that 7 + 8 = 11, and then add 1 to both sides of the equation. We can then simplify the equation by dividing both sides by 7, and then add 1 to both sides by subtracting 1 from both sides of the equation.\n\nWe can then solve for 11 by plugging in 11 into the equation, and then divide both sides by 7 to get 11 / 7 = 1 / 7 = 0.5.\n\nTherefore, 7 + 8 = 11","idx":1,"right":false},{"answer":"To solve 12 + 9, we can use the fact that 12 + 9 = 14 and 9 + 12 = 14. We can then add 14 to both sides of the equation to get 14 + 9 = 14 + 9 = 15. This is the solution to the equation.","idx":2,"right":false},{"answer":"To get 35 + 46, we can subtract 3 from both 35 and 46. We get 35 - 3 = 25. Then, we subtract 4 from 25, and we get 25 - 4 = 15. We subtract 15 from 25, and we get 15 - 15 = 8. We subtract 8 from 15, and we get 8 - 8 = 4. We subtract 4 from 8, and we get 4 - 4 = 2.","idx":3,"right":false},{"answer":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The answer is 108.","idx":4,"right":false},{"answer":"To give 350 + 230, we can use the fact that 350 + 230 = 450 + 230 = 550.\n\nTo give 350 + 230, we can use the fact that 350 + 230 = 450 + 230 = 550.\n\nTo give 350 + 230, we can use the fact that 350 + 230 = 450 + 230 =","idx":5,"right":false},{"answer":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * 3 = 6, and then we can use the","idx":6,"right":true},{"answer":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 * 7 = 21","idx":7,"right":false},{"answer":"To solve this problem, we can use the fact that 9 * 8 = 88, and then multiply the two numbers together. We can also use the fact that 9 * 8 = 88, and then divide the two numbers by 9.\n\nWe can then add 88 to both numbers to get 9 * 8 = 88, and then divide the two numbers by 9 to get 9 * 8 = 88.\n\nWe can then add 88 to both numbers to get 9 * 8 = 88, and then divide","idx":8,"right":false},{"answer":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 * 6 = 146. We can then divide both sides by 6 to get 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 /","idx":9,"right":false},{"answer":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13. We can then divide both sides of the equation by 21 to get 21 / 13 = 1 / 13. This gives us 1 / 13 = 1 / 13.\n\nWe can then multiply both sides of the equation by 1 / 13 to get 1 / 13 * 1 / 13 = 1 / 13 * 1 / 13 =","idx":10,"right":false},{"answer":"To find the final integer, you can divide 25 by 40 to get 10. Then, you can multiply 10 by 40 to get 400. Finally, you can add 400 to get 4000.","idx":11,"right":false}]},{"inference":[{"finish":"stop","idx":0,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"The answer is 10.","tokens":[504,2988,314,216,33,32,30,2]},{"finish":"stop","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"The answer is 54.","tokens":[504,2988,314,216,37,36,30,2]},{"finish":"stop","idx":2,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"12 + 9 = 19","tokens":[33,34,1232,216,41,446,216,33,41,2]},{"finish":"stop","idx":3,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To add 35 and 46, we need to add the two numbers together and then add the result to the other number.\n\nThe result is 35 + 46 = 81.","tokens":[2068,803,216,35,37,284,216,36,38,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,550,1230,30,198,198,504,966,314,216,35,37,1232,216,36,38,446,216,40,33,30,2]},{"finish":"stop","idx":4,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\nFirst, we add 108: 108 + 108 = 216\n\nNow we add the result to 108: 216 + 108 = 314\n\nSo, 108 + 17 is equal to 314.","tokens":[2068,803,216,33,32,40,284,216,33,39,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,33,32,40,30,198,198,5345,28,392,803,216,33,32,40,42,216,33,32,40,1232,216,33,32,40,446,216,34,33,38,198,198,2696,392,803,260,966,288,216,33,32,40,42,216,34,33,38,1232,216,33,32,40,446,216,35,33,36,198,198,2931,28,216,33,32,40,1232,216,33,39,314,4037,288,216,35,33,36,30,2]},{"finish":"stop","idx":5,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To add 350 and 230, we need to add the two numbers together and then add the result to 350.\n\nThe result is 350 + 230 = 580.","tokens":[2068,803,216,35,37,32,284,216,34,35,32,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,35,37,32,30,198,198,504,966,314,216,35,37,32,1232,216,34,35,32,446,216,37,40,32,30,2]},{"finish":"stop","idx":6,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"Two times three is four.","tokens":[10345,1711,1296,314,1876,30,2]},{"finish":"stop","idx":7,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"4 * 7 = 28","tokens":[36,1672,216,39,446,216,34,40,2]},{"finish":"stop","idx":8,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"The answer is 72.","tokens":[504,2988,314,216,39,34,30,2]},{"finish":"stop","idx":9,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"The answer is 60.","tokens":[504,2988,314,216,38,32,30,2]},{"finish":"stop","idx":10,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"The answer is 21 * 13 = 301.","tokens":[504,2988,314,216,34,33,1672,216,33,35,446,216,35,32,33,30,2]},{"finish":"stop","idx":11,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"The answer is 102.","tokens":[504,2988,314,216,33,32,34,30,2]}],"items":[{"answer":"The answer is 10.","idx":0,"right":false},{"answer":"The answer is 54.","idx":1,"right":false},{"answer":"12 + 9 = 19","idx":2,"right":false},{"answer":"To add 35 and 46, we need to add the two numbers together and then add the result to the other number.\n\nThe result is 35 + 46 = 81.","idx":3,"right":true},{"answer":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\nFirst, we add 108: 108 + 108 = 216\n\nNow we add the result to 108: 216 + 108 = 314\n\nSo, 108 + 17 is equal to 314.","idx":4,"right":false},{"answer":"To add 350 and 230, we need to add the two numbers together and then add the result to 350.\n\nThe result is 350 + 230 = 580.","idx":5,"right":true},{"answer":"Two times three is four.","idx":6,"right":false},{"answer":"4 * 7 = 28","idx":7,"right":true},{"answer":"The answer is 72.","idx":8,"right":true},{"answer":"The answer is 60.","idx":9,"right":false},{"answer":"The answer is 21 * 13 = 301.","idx":10,"right":false},{"answer":"The answer is 102.","idx":11,"right":false}]}],"runs":{"base":[{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":33.33,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":4,"saved":"sb_d5f67921","score":33.33,"skip":false,"status":"success"},"mode":"fixed","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":33.33,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":4,"saved":"sb_d5f67921","score":33.33,"skip":true,"status":"success"},"first":{"alias":"shared","calls":12,"csv":33.33,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":4,"saved":"sb_d5f67921","score":33.33,"skip":false,"status":"success"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"smol-v2/mini","calls":12,"csv":33.33,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":4,"saved":"sb_d5f67921","score":33.33,"skip":true,"status":"success"},"first":{"alias":"smol-v1/mini","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"smol-v2/mini","calls":12,"csv":33.33,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":4,"saved":"sb_d5f67921","score":33.33,"skip":false,"status":"success"},"mode":"exact","same_shape":false}]}},"numeric":{"bank":[{"eval_type":"numeric","gold":"7","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 2 + 5?","role":"user"}]},{"eval_type":"numeric","gold":"15","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 7 + 8?","role":"user"}]},{"eval_type":"numeric","gold":"21","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 12 + 9?","role":"user"}]},{"eval_type":"numeric","gold":"81","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 35 + 46?","role":"user"}]},{"eval_type":"numeric","gold":"125","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 108 + 17?","role":"user"}]},{"eval_type":"numeric","gold":"580","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 350 + 230?","role":"user"}]},{"eval_type":"numeric","gold":"6","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 2 * 3?","role":"user"}]},{"eval_type":"numeric","gold":"28","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 4 * 7?","role":"user"}]},{"eval_type":"numeric","gold":"72","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 9 * 8?","role":"user"}]},{"eval_type":"numeric","gold":"84","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 14 * 6?","role":"user"}]},{"eval_type":"numeric","gold":"273","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 21 * 13?","role":"user"}]},{"eval_type":"numeric","gold":"1000","messages":[{"content":"You are a calculator. Give just the final integer, without punctuation or other text.","role":"system"},{"content":"What is 25 * 40?","role":"user"}]}],"bank_sha":"bbbd72c5450229317f5a8df7ae17ead89f2b3b100fec41e0abe82d9c5a4476ff","profiles":[{"inference":[{"finish":"length","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"To solve this problem, we need to find the value of 2 + 5. We can use the fact that 2 + 5 = 7","tokens":[2068,5482,451,1732,28,392,737,288,1042,260,1685,282,216,34,1232,216,37,30,1046,416,722,260,1027,338,216,34,1232,216,37,446,216,39]},{"finish":"length","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 7 + 8 = 11, and then add 1 to both sides of the equation","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,39,1232,216,40,446,216,33,33,28,284,965,803,216,33,288,1062,5882,282,260,8345]},{"finish":"length","idx":2,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"To solve 12 + 9, we can use the fact that 12 + 9 = 14 and 9 + 12","tokens":[2068,5482,216,33,34,1232,216,41,28,392,416,722,260,1027,338,216,33,34,1232,216,41,446,216,33,36,284,216,41,1232,216,33,34]},{"finish":"length","idx":3,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To get 35 + 46, we can subtract 3 from both 35 and 46. We get 35 - ","tokens":[2068,820,216,35,37,1232,216,36,38,28,392,416,17557,216,35,429,1062,216,35,37,284,216,36,38,30,1046,820,216,35,37,731,216]},{"finish":"length","idx":4,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The","tokens":[2068,820,216,33,32,40,1232,216,33,39,28,346,416,17557,216,33,39,429,216,33,32,40,284,965,10335,411,216,33,32,40,30,378]},{"finish":"length","idx":5,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To give 350 + 230, we can use the fact that 350 + 230 = 450","tokens":[2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1027,338,216,35,37,32,1232,216,34,35,32,446,216,36,37,32]},{"finish":"length","idx":6,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * ","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,1672,216,35,446,216,38,28,284,965,392,416,722,260,1027,338,216,34,1672,216]},{"finish":"length","idx":7,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 *","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,36,1672,216,39,446,216,34,33,28,284,965,392,416,722,260,1027,338,216,36,1672]},{"finish":"length","idx":8,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 9 * 8 = 88, and then multiply the two numbers together. We can also","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,41,1672,216,40,446,216,40,40,28,284,965,17109,260,827,2966,1592,30,1046,416,597]},{"finish":"length","idx":9,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 *","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,33,36,1672,216,38,446,216,33,36,38,28,527,314,260,1142,347,216,33,36,1672]},{"finish":"length","idx":10,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,33,1672,216,33,35,446,216,34,33,35,28,527,314,253,2701,282,216,33,35]},{"finish":"length","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"To find the final integer, you can divide 25 by 40 to get 10. Then, you can multiply 10 by ","tokens":[2068,1042,260,3403,15328,28,346,416,10335,216,34,37,411,216,36,32,288,820,216,33,32,30,3875,28,346,416,17109,216,33,32,411,216]}],"items":[{"answer":"To solve this problem, we need to find the value of 2 + 5. We can use the fact that 2 + 5 = 7","idx":0,"right":true},{"answer":"To solve this problem, we can use the fact that 7 + 8 = 11, and then add 1 to both sides of the equation","idx":1,"right":false},{"answer":"To solve 12 + 9, we can use the fact that 12 + 9 = 14 and 9 + 12","idx":2,"right":false},{"answer":"To get 35 + 46, we can subtract 3 from both 35 and 46. We get 35 - ","idx":3,"right":false},{"answer":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The","idx":4,"right":false},{"answer":"To give 350 + 230, we can use the fact that 350 + 230 = 450","idx":5,"right":false},{"answer":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * ","idx":6,"right":true},{"answer":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 *","idx":7,"right":false},{"answer":"To solve this problem, we can use the fact that 9 * 8 = 88, and then multiply the two numbers together. We can also","idx":8,"right":false},{"answer":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 *","idx":9,"right":false},{"answer":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13","idx":10,"right":false},{"answer":"To find the final integer, you can divide 25 by 40 to get 10. Then, you can multiply 10 by ","idx":11,"right":false}]},{"inference":[{"finish":"stop","idx":0,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"The answer is 10.","tokens":[504,2988,314,216,33,32,30,2]},{"finish":"stop","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"The answer is 54.","tokens":[504,2988,314,216,37,36,30,2]},{"finish":"stop","idx":2,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"12 + 9 = 19","tokens":[33,34,1232,216,41,446,216,33,41,2]},{"finish":"length","idx":3,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To add 35 and 46, we need to add the two numbers together and then add the result to the other number.\n\nThe result","tokens":[2068,803,216,35,37,284,216,36,38,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,550,1230,30,198,198,504,966]},{"finish":"length","idx":4,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\n","tokens":[2068,803,216,33,32,40,284,216,33,39,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,33,32,40,30,198,198]},{"finish":"length","idx":5,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To add 350 and 230, we need to add the two numbers together and then add the result to 350.\n","tokens":[2068,803,216,35,37,32,284,216,34,35,32,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,35,37,32,30,198]},{"finish":"stop","idx":6,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"Two times three is four.","tokens":[10345,1711,1296,314,1876,30,2]},{"finish":"stop","idx":7,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,36,1672,216,39,47,2,198,1,520,9531,198],"text":"4 * 7 = 28","tokens":[36,1672,216,39,446,216,34,40,2]},{"finish":"stop","idx":8,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"The answer is 72.","tokens":[504,2988,314,216,39,34,30,2]},{"finish":"stop","idx":9,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"The answer is 60.","tokens":[504,2988,314,216,38,32,30,2]},{"finish":"stop","idx":10,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"The answer is 21 * 13 = 301.","tokens":[504,2988,314,216,34,33,1672,216,33,35,446,216,35,32,33,30,2]},{"finish":"stop","idx":11,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"The answer is 102.","tokens":[504,2988,314,216,33,32,34,30,2]}],"items":[{"answer":"The answer is 10.","idx":0,"right":false},{"answer":"The answer is 54.","idx":1,"right":false},{"answer":"12 + 9 = 19","idx":2,"right":false},{"answer":"To add 35 and 46, we need to add the two numbers together and then add the result to the other number.\n\nThe result","idx":3,"right":false},{"answer":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\n","idx":4,"right":false},{"answer":"To add 350 and 230, we need to add the two numbers together and then add the result to 350.\n","idx":5,"right":false},{"answer":"Two times three is four.","idx":6,"right":false},{"answer":"4 * 7 = 28","idx":7,"right":true},{"answer":"The answer is 72.","idx":8,"right":true},{"answer":"The answer is 60.","idx":9,"right":false},{"answer":"The answer is 21 * 13 = 301.","idx":10,"right":false},{"answer":"The answer is 102.","idx":11,"right":false}]}],"runs":{"base":[{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":false,"status":"success"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":16.67,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"mini","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"mini","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":false,"status":"success"},"mode":"automatic","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":true,"status":"success"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":false,"status":"success"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":16.67,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":true,"status":"success"},"first":{"alias":"mini","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":false,"status":"success"},"fresh":{"alias":"mini","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":false,"status":"success"},"mode":"automatic","same_shape":true},{"cached":{"alias":"smol-v2/mini","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":true,"status":"success"},"first":{"alias":"smol-v1/mini","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"smol-v2/mini","calls":12,"csv":16.67,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_d5f67921","score":16.67,"skip":false,"status":"success"},"mode":"exact","same_shape":false}]}}},"direct":[{"arch":"x86_64","differences":{},"host":"Linux","inputs":"2a6d1bd6eafe2cd9212fcf8fea97dc404caafc6409b97db0c2e4e864656dd632","model":0,"numpy":"2.2.6","ort":"1.23.2","python":"3.12.4","script":"f621d192bf679f56f79f45fe0a00b3ae150f1859eda167665ce8397996534199","sha":{"demos":"849450bef98dcb113902ec172bcae4626b8ed42449e017f56ea24c587090525f","long":"fd948aa87655c71d66b045279bf159e4c6c17cf225f46f8a7ce9be93f597408b","numeric":"a514ff0ed28af8fe89dbeff4564c4579ed18b7b0cd76ba46d138539ffc94f7c9"},"threads":3,"tokenizers":"0.22.1"},{"arch":"x86_64","differences":{},"host":"Linux","inputs":"2a6d1bd6eafe2cd9212fcf8fea97dc404caafc6409b97db0c2e4e864656dd632","model":1,"numpy":"2.2.6","ort":"1.23.2","python":"3.12.4","script":"f621d192bf679f56f79f45fe0a00b3ae150f1859eda167665ce8397996534199","sha":{"demos":"b39f7352a2ad392998bd0ff6d6f3a21ec2371adc0d4e5e1ed2ad8d62d4b2701f","long":"3635c7b0cfdd460ed1c19aef173665bbdc49f17f005f24638a3b68dfd07bc40f","numeric":"89658da69cbd16c8e6e0aa3a33990b7b35efbdc5bec6067bf8dbbeb4bf28d872"},"threads":3,"tokenizers":"0.22.1"},{"arch":"AMD64","differences":{"demos":[{"finish":"length","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"What a great question!\n\nTo solve 2 + 5, we need to find the value of 5, which is 10. We","tokens":[1780,253,1109,1962,17,198,198,2068,5482,216,34,1232,216,37,28,392,737,288,1042,260,1685,282,216,37,28,527,314,216,33,32,30,1046]},{"finish":"stop","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"7 + 8 is 14.","tokens":[39,1232,216,40,314,216,33,36,30,2]},{"finish":"length","idx":4,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"108 + 17\n\nTo solve this problem, we can use the fact that 108 + 17 = 11","tokens":[33,32,40,1232,216,33,39,198,198,2068,5482,451,1732,28,392,416,722,260,1027,338,216,33,32,40,1232,216,33,39,446,216,33,33]},{"finish":"stop","idx":6,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"What is 2 * 3 = 5","tokens":[1780,314,216,34,1672,216,35,446,216,37,2]},{"finish":"length","idx":9,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"14 * 6 = 14 * 6 = 146\n\nSo, 14 * 6 = 146","tokens":[33,36,1672,216,38,446,216,33,36,1672,216,38,446,216,33,36,38,198,198,2931,28,216,33,36,1672,216,38,446,216,33,36,38]},{"finish":"length","idx":10,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"21 * 13 = 21 * 13 = 21 * 13 = 21 * 13 = ","tokens":[34,33,1672,216,33,35,446,216,34,33,1672,216,33,35,446,216,34,33,1672,216,33,35,446,216,34,33,1672,216,33,35,446,216]},{"finish":"stop","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"25 * 40 = 100\n\nAnswer: The answer is 100.","tokens":[34,37,1672,216,36,32,446,216,33,32,32,198,198,21350,42,378,2988,314,216,33,32,32,30,2]}],"long":[{"finish":"length","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact that 2 + 5 = ","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,253,3993,4352,30,1046,416,965,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,253,3993,4352,30,1046,416,965,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,253,3993,4352,30,1046,416,965,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,253,3993,4352,30,1046,416,965,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,253,3993,4352,30,1046,416,965,722,260,1027,338,216,34,1232,216,37,446,216]},{"finish":"stop","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To get 7 + 8, you can subtract 7 from 8 and then add 8. The answer is 14.","tokens":[2068,820,216,39,1232,216,40,28,346,416,17557,216,39,429,216,40,284,965,803,216,40,30,378,2988,314,216,33,36,30,2]},{"finish":"length","idx":2,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"To get 12 + 9, you can add 12 to 9 and then subtract 9.\n\nTo get 12 + 9, you can add 12 to 9 and then subtract 9.\n\nTo get 12 + 9, you can add 12 to 9 and then subtract 9.\n\nTo get 12 + 9, you can add 12 to 9 and then subtract 9.\n\nTo get 12 + 9, you can add 12 to 9 and then subtract 9.","tokens":[2068,820,216,33,34,1232,216,41,28,346,416,803,216,33,34,288,216,41,284,965,17557,216,41,30,198,198,2068,820,216,33,34,1232,216,41,28,346,416,803,216,33,34,288,216,41,284,965,17557,216,41,30,198,198,2068,820,216,33,34,1232,216,41,28,346,416,803,216,33,34,288,216,41,284,965,17557,216,41,30,198,198,2068,820,216,33,34,1232,216,41,28,346,416,803,216,33,34,288,216,41,284,965,17557,216,41,30,198,198,2068,820,216,33,34,1232,216,41,28,346,416,803,216,33,34,288,216,41,284,965,17557,216,41,30]},{"finish":"stop","idx":3,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To get 35 + 46, you can subtract 35 from 46 and then add 46 to get 35 + 46 = 104.","tokens":[2068,820,216,35,37,1232,216,36,38,28,346,416,17557,216,35,37,429,216,36,38,284,965,803,216,36,38,288,820,216,35,37,1232,216,36,38,446,216,33,32,36,30,2]},{"finish":"stop","idx":5,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To give 350 + 230, we can use the following formula:\n\n`350 + 230 = 450`\n\nSo, 450 is the final answer.","tokens":[2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1695,7961,42,198,198,80,35,37,32,1232,216,34,35,32,446,216,36,37,32,80,198,198,2931,28,216,36,37,32,314,260,3403,2988,30,2]},{"finish":"stop","idx":8,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 9 * 8 = 88, and then divide both sides by 9 to get 88 / 9 = 1.\n\nWe can then multiply both sides by 1 to get 18, which is the answer.\n\nTherefore, 9 * 8 = 88, and 88 / 9 = 1.","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,41,1672,216,40,446,216,40,40,28,284,965,10335,1062,5882,411,216,41,288,820,216,40,40,2272,216,41,446,216,33,30,198,198,1882,416,965,17109,1062,5882,411,216,33,288,820,216,33,40,28,527,314,260,2988,30,198,198,17308,28,216,41,1672,216,40,446,216,40,40,28,284,216,40,40,2272,216,41,446,216,33,30,2]},{"finish":"length","idx":9,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 * 6 = 146. We can then divide both sides by 6 to get 14 * 6 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 146 / 6 = 14","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,33,36,1672,216,38,446,216,33,36,38,28,527,314,260,1142,347,216,33,36,1672,216,38,446,216,33,36,38,30,1046,416,965,10335,1062,5882,411,216,38,288,820,216,33,36,1672,216,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36,38,2272,216,38,446,216,33,36]},{"finish":"length","idx":10,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13. We can then divide both sides of the equation by 21 to get 21 / 13 = 1 / 13. This gives us 1 / 13 = 1 / 13 = 1 / 10 = 1 / 10 = 1 / 9 = 1 / 8 = 1 / 7 = 1 / 6 = 1 / 5 = 1 / ","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,33,1672,216,33,35,446,216,34,33,35,28,527,314,253,2701,282,216,33,35,30,1046,416,965,10335,1062,5882,282,260,8345,411,216,34,33,288,820,216,34,33,2272,216,33,35,446,216,33,2272,216,33,35,30,669,3894,468,216,33,2272,216,33,35,446,216,33,2272,216,33,35,446,216,33,2272,216,33,32,446,216,33,2272,216,33,32,446,216,33,2272,216,41,446,216,33,2272,216,40,446,216,33,2272,216,39,446,216,33,2272,216,38,446,216,33,2272,216,37,446,216,33,2272,216]},{"finish":"stop","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"To find the final integer, you can divide 25 by 40 and then multiply by 40. The final integer is 40 * 40 = 100.","tokens":[2068,1042,260,3403,15328,28,346,416,10335,216,34,37,411,216,36,32,284,965,17109,411,216,36,32,30,378,3403,15328,314,216,36,32,1672,216,36,32,446,216,33,32,32,30,2]}],"numeric":[{"finish":"length","idx":0,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,34,1232,216,37,446,216,39,28,527,314,253,3993,4352,30,1046,416,965,722,260,1027]},{"finish":"stop","idx":1,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To get 7 + 8, you can subtract 7 from 8 and then add 8. The answer is 14.","tokens":[2068,820,216,39,1232,216,40,28,346,416,17557,216,39,429,216,40,284,965,803,216,40,30,378,2988,314,216,33,36,30,2]},{"finish":"length","idx":2,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,34,1232,216,41,47,2,198,1,520,9531,198],"text":"To get 12 + 9, you can add 12 to 9 and then subtract 9.\n\nTo get 12 +","tokens":[2068,820,216,33,34,1232,216,41,28,346,416,803,216,33,34,288,216,41,284,965,17557,216,41,30,198,198,2068,820,216,33,34,1232]},{"finish":"length","idx":3,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To get 35 + 46, you can subtract 35 from 46 and then add 46 to get 35 +","tokens":[2068,820,216,35,37,1232,216,36,38,28,346,416,17557,216,35,37,429,216,36,38,284,965,803,216,36,38,288,820,216,35,37,1232]},{"finish":"length","idx":5,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To give 350 + 230, we can use the following formula:\n\n`350 + 230 = ","tokens":[2068,1928,216,35,37,32,1232,216,34,35,32,28,392,416,722,260,1695,7961,42,198,198,80,35,37,32,1232,216,34,35,32,446,216]},{"finish":"length","idx":8,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,41,1672,216,40,47,2,198,1,520,9531,198],"text":"To solve this problem, we can use the fact that 9 * 8 = 88, and then divide both sides by 9 to get ","tokens":[2068,5482,451,1732,28,392,416,722,260,1027,338,216,41,1672,216,40,446,216,40,40,28,284,965,10335,1062,5882,411,216,41,288,820,216]},{"finish":"length","idx":11,"model":0,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"To find the final integer, you can divide 25 by 40 and then multiply by 40. The final integer is 40 *","tokens":[2068,1042,260,3403,15328,28,346,416,10335,216,34,37,411,216,36,32,284,965,17109,411,216,36,32,30,378,3403,15328,314,216,36,32,1672]}]},"host":"Windows","inputs":"2a6d1bd6eafe2cd9212fcf8fea97dc404caafc6409b97db0c2e4e864656dd632","model":0,"numpy":"2.2.6","ort":"1.23.2","python":"3.12.4","script":"f621d192bf679f56f79f45fe0a00b3ae150f1859eda167665ce8397996534199","sha":{"demos":"cf7cca81b9f1147113caa35f474afeb5674dde10001de6bbb73d6e0d2af8e066","long":"ccffb7143834227c743ee11a001f02203080138ea185c43a1db368af7105c93e","numeric":"ec005c7c31c52e05baf77a0495765e0fdbf6c550e156bda4d0445e3d63f113a5"},"threads":3,"tokenizers":"0.22.1"},{"arch":"AMD64","differences":{"demos":[{"finish":"stop","idx":0,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,1232,216,37,47,2,198,1,520,9531,198],"text":"12","tokens":[33,34,2]},{"finish":"stop","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"10","tokens":[33,32,2]},{"finish":"stop","idx":10,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,33,1672,216,33,35,47,2,198,1,520,9531,198],"text":"21 * 13 = 263","tokens":[34,33,1672,216,33,35,446,216,34,38,35,2]},{"finish":"stop","idx":11,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,33,1232,216,34,47,2,198,1,520,9531,198,33,35,2,198,1,4093,198,1780,314,216,37,1672,216,41,47,2,198,1,520,9531,198,36,37,2,198,1,4093,198,1780,314,216,34,37,1672,216,36,32,47,2,198,1,520,9531,198],"text":"22","tokens":[34,34,2]}],"long":[{"finish":"stop","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To add 7 and 8, we need to add the two numbers together, but we also need to consider the signs of the numbers. \n\nThe signs of 7 and 8 are both positive, so we can add them together without any issues. \n\nSo, 7 + 8 = 15.","tokens":[2068,803,216,39,284,216,40,28,392,737,288,803,260,827,2966,1592,28,564,392,597,737,288,1771,260,4120,282,260,2966,30,3717,198,504,4120,282,216,39,284,216,40,359,1062,2731,28,588,392,416,803,601,1592,1355,750,1974,30,3717,198,2931,28,216,39,1232,216,40,446,216,33,37,30,2]},{"finish":"stop","idx":3,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To add 35 and 46, we need to add the two numbers together and then add the result to the original number.\n\nThe result is 35 + 46 = 81.","tokens":[2068,803,216,35,37,284,216,36,38,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,2798,1230,30,198,198,504,966,314,216,35,37,1232,216,36,38,446,216,40,33,30,2]},{"finish":"stop","idx":4,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,32,40,1232,216,33,39,47,2,198,1,520,9531,198],"text":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\nFirst, we add 108: 108 + 17 = 115\n\nNow, we add the result to 108: 115 + 108 = 213","tokens":[2068,803,216,33,32,40,284,216,33,39,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,216,33,32,40,30,198,198,5345,28,392,803,216,33,32,40,42,216,33,32,40,1232,216,33,39,446,216,33,33,37,198,198,2696,28,392,803,260,966,288,216,33,32,40,42,216,33,33,37,1232,216,33,32,40,446,216,34,33,35,2]},{"finish":"stop","idx":5,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To add 350 and 230, we need to add the two numbers together and then add the result to the original number.\n\nThe result is 350 + 230 = 680.","tokens":[2068,803,216,35,37,32,284,216,34,35,32,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,2798,1230,30,198,198,504,966,314,216,35,37,32,1232,216,34,35,32,446,216,38,40,32,30,2]},{"finish":"stop","idx":6,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"2 * 3 = 6","tokens":[34,1672,216,35,446,216,38,2]},{"finish":"stop","idx":9,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"14 * 6 = 80","tokens":[33,36,1672,216,38,446,216,40,32,2]}],"numeric":[{"finish":"length","idx":1,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,39,1232,216,40,47,2,198,1,520,9531,198],"text":"To add 7 and 8, we need to add the two numbers together, but we also need to consider the signs of the numbers. \n\nThe","tokens":[2068,803,216,39,284,216,40,28,392,737,288,803,260,827,2966,1592,28,564,392,597,737,288,1771,260,4120,282,260,2966,30,3717,198,504]},{"finish":"length","idx":3,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,1232,216,36,38,47,2,198,1,520,9531,198],"text":"To add 35 and 46, we need to add the two numbers together and then add the result to the original number.\n\nThe result","tokens":[2068,803,216,35,37,284,216,36,38,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,2798,1230,30,198,198,504,966]},{"finish":"length","idx":5,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,35,37,32,1232,216,34,35,32,47,2,198,1,520,9531,198],"text":"To add 350 and 230, we need to add the two numbers together and then add the result to the original number.\n\n","tokens":[2068,803,216,35,37,32,284,216,34,35,32,28,392,737,288,803,260,827,2966,1592,284,965,803,260,966,288,260,2798,1230,30,198,198]},{"finish":"stop","idx":6,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,34,1672,216,35,47,2,198,1,520,9531,198],"text":"2 * 3 = 6","tokens":[34,1672,216,35,446,216,38,2]},{"finish":"stop","idx":9,"model":1,"prompt":[1,9690,198,2683,359,253,17993,30,13843,915,260,3403,15328,28,1355,23784,355,550,1694,30,2,198,1,4093,198,1780,314,216,33,36,1672,216,38,47,2,198,1,520,9531,198],"text":"14 * 6 = 80","tokens":[33,36,1672,216,38,446,216,40,32,2]}]},"host":"Windows","inputs":"2a6d1bd6eafe2cd9212fcf8fea97dc404caafc6409b97db0c2e4e864656dd632","model":1,"numpy":"2.2.6","ort":"1.23.2","python":"3.12.4","script":"f621d192bf679f56f79f45fe0a00b3ae150f1859eda167665ce8397996534199","sha":{"demos":"d8b99899a98a2a2137422cb3b3de549f9101f83b06f2b60b5ebb222b4bc90c81","long":"ced7ffa7fe5bf987d7cd36f459bd0397779e39ce23eaf860b1bc21d864718bb5","numeric":"ca1ea888bffea2771f39c66abca38c6fd3a87665c64f12e93184639ca7107271"},"threads":3,"tokenizers":"0.22.1"}],"experiments":[{"cli_python":"3.11.14","receipts":{"demos":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_demos_live.py":"b46bf18c62d3787fdd9ffd06a152ba1be1b4c8c82038b09541c10fa9948ba381","mini_demos_server.py":"a2b32e0a94bf5effcb89e6ca207c9bdb2deb492335a14c8b73a457c510cd6938"},"record_sha256":"e29d82604e34c82a59ee01c16cbc0bbf07939bbf96a6d801105a2f91ac33b9b0"}},"exact":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_live.py":"2bf846ef061fadcf6e9a2a9580062d0b682f1b8bd88000b7e7e94b1c31d47201","mini_server.py":"5df183321d75252c02d9d7be8c40560dcce9c47f9eb651a628a26b42bf958c0d"},"record_sha256":"5653b8f15c33355c7bec081d8d324fa9b4b1ce3b0ba999255ffa57995c76ab4c"}},"long":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_long_live.py":"b353ac9102a4aa49828c9be0f187643a14fb44126fa1167e40f8904b2e063fbb","mini_long_server.py":"b316afbb0715e4998c5a801426c66ad6a8798cae11cbe653f192fbcce33f9440"},"record_sha256":"9321dccedcdf31392a0d60466f6fa876fdf4d924988c7c55f320d5a4c5173cfa"}},"numeric":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_numeric_live.py":"ead08d5ca70d851c6ae731be148ef7b53a6bc72963d8770cdeb2f494bff81a6d","mini_numeric_server.py":"beb0b4da7f162f587a6f30221bd15707ea162d1053aad9d1fdcf6c15718c71b2"},"record_sha256":"c6911b92bcf39534b093759f1ffe424d5fbe69b03fb1f43d2141a329ec3a2a90"}}},"runtime":{"arch":"x86_64","host":"Linux","numpy":"2.2.6","ort":"1.23.2","provider":["CPUExecutionProvider"],"python":"3.12.4","threads":1,"tokenizers":"0.22.1"}},{"cli_python":"3.12.4","receipts":{"demos":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_demos_live.py":"b46bf18c62d3787fdd9ffd06a152ba1be1b4c8c82038b09541c10fa9948ba381","mini_demos_server.py":"a2b32e0a94bf5effcb89e6ca207c9bdb2deb492335a14c8b73a457c510cd6938"},"record_sha256":"39b93e83a788180d789aa05b09896cb877a8e60613c0250377895a810d8b2cee"}},"exact":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_live.py":"2bf846ef061fadcf6e9a2a9580062d0b682f1b8bd88000b7e7e94b1c31d47201","mini_server.py":"5df183321d75252c02d9d7be8c40560dcce9c47f9eb651a628a26b42bf958c0d"},"record_sha256":"54deb29f48a19b5de31ca6390118f218007eafaf2c2e4a763697e3141317bee6"}},"long":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_long_live.py":"b353ac9102a4aa49828c9be0f187643a14fb44126fa1167e40f8904b2e063fbb","mini_long_server.py":"b316afbb0715e4998c5a801426c66ad6a8798cae11cbe653f192fbcce33f9440"},"record_sha256":"b6e77eb6eebfe370fd629d9cc4f603d847ec74823fa6f3f5a1a85da87556f416"}},"numeric":{"base":{"inputs":{"cli.py":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","custom_jsonl.py":"27bc11667a34f73a3fcabbadee33b9fedb15761073e88b8a920868e8f5e0ba2a","evals.py":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d","mini_numeric_live.py":"ead08d5ca70d851c6ae731be148ef7b53a6bc72963d8770cdeb2f494bff81a6d","mini_numeric_server.py":"beb0b4da7f162f587a6f30221bd15707ea162d1053aad9d1fdcf6c15718c71b2"},"record_sha256":"dadae2dee1a42187609b0517e8de64f42dd41e276428b7540ee6a0d90aff114a"}}},"runtime":{"arch":"x86_64","host":"Linux","numpy":"2.2.6","ort":"1.23.2","provider":["CPUExecutionProvider"],"python":"3.12.4","threads":2,"tokenizers":"0.22.1"}}],"fixed_replies":{"platforms":[["Linux","3.11.14","7014aa48393e258294f2999d2b74afbc0829725cd82041e9de27c4c79b4fa2a8"],["Linux","3.12.4","7014aa48393e258294f2999d2b74afbc0829725cd82041e9de27c4c79b4fa2a8"],["Windows","3.12.4","7014aa48393e258294f2999d2b74afbc0829725cd82041e9de27c4c79b4fa2a8"]],"record":{"cli":"df8f5e250cf5185908f16b5804aa3905218a02b00fa248944713a9539bdc9e4b","count":6,"items":[{"cached":{"alias":"shared","calls":0,"correct":false,"csv":100.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"beta/small","model_label":"small","requests":[],"reused":true,"saved":"sb_4007c5b9","score":100.0,"skip":true,"status":"success","successful":1},"direct":{"alias":"shared","calls":4,"correct":false,"csv":0.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"beta/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_3f0a4964","score":0.0,"skip":false,"status":"success","successful":1},"first":{"alias":"shared","calls":4,"correct":true,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":100.0,"skip":false,"status":"success","successful":1},"mode":"fixed","same_shape":true},{"cached":{"alias":"small","calls":0,"correct":false,"csv":100.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"beta/small","model_label":"small","requests":[],"reused":true,"saved":"sb_4007c5b9","score":100.0,"skip":true,"status":"success","successful":1},"direct":{"alias":"small","calls":4,"correct":false,"csv":0.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"beta/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_3f0a4964","score":0.0,"skip":false,"status":"success","successful":1},"first":{"alias":"small","calls":4,"correct":true,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":100.0,"skip":false,"status":"success","successful":1},"mode":"automatic","same_shape":true},{"cached":{"alias":"beta/small","calls":4,"correct":false,"csv":0.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"beta/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_3f0a4964","score":0.0,"skip":true,"status":"success","successful":1},"direct":{"alias":"beta/small","calls":4,"correct":false,"csv":0.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"beta/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_3f0a4964","score":0.0,"skip":false,"status":"success","successful":1},"first":{"alias":"alpha/small","calls":4,"correct":true,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":100.0,"skip":false,"status":"success","successful":1},"mode":"exact","same_shape":false},{"cached":{"alias":"shared","calls":0,"correct":false,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[],"reused":true,"saved":"sb_4007c5b9","score":100.0,"skip":true,"status":"success","successful":1},"direct":{"alias":"shared","calls":4,"correct":false,"csv":0.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":0.0,"skip":false,"status":"success","successful":1},"first":{"alias":"shared","calls":4,"correct":true,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":100.0,"skip":false,"status":"success","successful":1},"mode":"fixed","same_shape":true},{"cached":{"alias":"small","calls":0,"correct":false,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[],"reused":true,"saved":"sb_3f0a4964","score":100.0,"skip":true,"status":"success","successful":1},"direct":{"alias":"small","calls":4,"correct":false,"csv":0.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":0.0,"skip":false,"status":"success","successful":1},"first":{"alias":"small","calls":4,"correct":true,"csv":100.0,"declared":"sb_3f0a4964","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"beta/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_3f0a4964","score":100.0,"skip":false,"status":"success","successful":1},"mode":"automatic","same_shape":true},{"cached":{"alias":"shared","calls":4,"correct":false,"csv":0.0,"declared":"sb_9f501a84","filename":"eval_custom_jsonl_large_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"alpha/large","model_label":"large","requests":[0,1,2,3],"reused":false,"saved":"sb_9f501a84","score":0.0,"skip":true,"status":"success","successful":1},"direct":{"alias":"shared","calls":4,"correct":false,"csv":0.0,"declared":"sb_9f501a84","filename":"eval_custom_jsonl_large_remote-endpoint.json","items":[{"answer":"The final answer is 0.","idx":0,"right":false},{"answer":"The final answer is 0.","idx":1,"right":false},{"answer":"The final answer is 0.","idx":2,"right":false},{"answer":"The final answer is 0.","idx":3,"right":false}],"model":"alpha/large","model_label":"large","requests":[0,1,2,3],"reused":false,"saved":"sb_9f501a84","score":0.0,"skip":false,"status":"success","successful":1},"first":{"alias":"shared","calls":4,"correct":true,"csv":100.0,"declared":"sb_4007c5b9","filename":"eval_custom_jsonl_small_remote-endpoint.json","items":[{"answer":"The final answer is 100.","idx":0,"right":true},{"answer":"The final answer is 101.","idx":1,"right":true},{"answer":"The final answer is 102.","idx":2,"right":true},{"answer":"The final answer is 103.","idx":3,"right":true}],"model":"alpha/small","model_label":"small","requests":[0,1,2,3],"reused":false,"saved":"sb_4007c5b9","score":100.0,"skip":false,"status":"success","successful":1},"mode":"fixed","same_shape":true}],"probe":"bda43ceb44f7d0c349a9f45126bf94da6d4b24903c9910cc73910e0186a69120","runner":"e0dc548e14c37f45635f0d1c8b386a5f6fb053d5c7b232d183fe88668ddf8d5d"}},"models":[["HuggingFaceTB/SmolLM-135M-Instruct","b5f4b394abe60fe0e4d666139e57bfce520302a9","c701c2872308c5e6f33f1b4137258491d56161c9272bc36b0c3a0a9b5f3f11f4","75668bda11eb0d5ece137b4eb3fb2ad679f847fd19846b726369a26d92f9f28e"],["HuggingFaceTB/SmolLM2-135M-Instruct","12fd25f77366fa6b3b4b768ec3050bf629380bac","a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc","4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"]],"revision":"2bbf4a36407b374f7ba1f4cb78e0c8f1129536ee","tokenizer":"9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c","windows":{"base":{"cli_python":"3.12.4","groups":[{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":16.67,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"mini","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"mini","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":false,"status":"completed_with_errors"},"mode":"automatic","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":25.0,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"shared","calls":0,"csv":16.67,"declared":"sb_dc813b21","hit":true,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":true,"status":"completed_with_errors"},"first":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"shared","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"mode":"fixed","same_shape":true},{"cached":{"alias":"mini","calls":0,"csv":25.0,"declared":"sb_d5f67921","hit":true,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"mini","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"mini","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":false,"status":"completed_with_errors"},"mode":"automatic","same_shape":true},{"cached":{"alias":"smol-v2/mini","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":true,"status":"completed_with_errors"},"first":{"alias":"smol-v1/mini","calls":12,"csv":16.67,"declared":"sb_dc813b21","hit":false,"model":0,"name":"smol-v1/mini","right":2,"saved":"sb_dc813b21","score":16.67,"skip":false,"status":"completed_with_errors"},"fresh":{"alias":"smol-v2/mini","calls":12,"csv":25.0,"declared":"sb_d5f67921","hit":false,"model":1,"name":"smol-v2/mini","right":3,"saved":"sb_d5f67921","score":25.0,"skip":false,"status":"completed_with_errors"},"mode":"exact","same_shape":false}],"items":[[{"answer":"To solve this problem, we can use the fact that 2 + 5 = 7, which is a valid expression. We can then use the fact","idx":0,"right":true},{"answer":"To get 7 + 8, you can subtract 7 from 8 and then add 8. The answer is 14.","idx":1,"right":false},{"answer":"To get 12 + 9, you can add 12 to 9 and then subtract 9.\n\nTo get 12 +","idx":2,"right":false},{"answer":"To get 35 + 46, you can subtract 35 from 46 and then add 46 to get 35 +","idx":3,"right":false},{"answer":"To get 108 + 17, you can subtract 17 from 108 and then divide by 108. The","idx":4,"right":false},{"answer":"To give 350 + 230, we can use the following formula:\n\n`350 + 230 = ","idx":5,"right":false},{"answer":"To solve this problem, we can use the fact that 2 * 3 = 6, and then we can use the fact that 2 * ","idx":6,"right":true},{"answer":"To solve this problem, we can use the fact that 4 * 7 = 21, and then we can use the fact that 4 *","idx":7,"right":false},{"answer":"To solve this problem, we can use the fact that 9 * 8 = 88, and then divide both sides by 9 to get ","idx":8,"right":false},{"answer":"To solve this problem, we can use the fact that 14 * 6 = 146, which is the same as 14 *","idx":9,"right":false},{"answer":"To solve this problem, we can use the fact that 21 * 13 = 213, which is a multiple of 13","idx":10,"right":false},{"answer":"To find the final integer, you can divide 25 by 40 and then multiply by 40. The final integer is 40 *","idx":11,"right":false}],[{"answer":"The answer is 10.","idx":0,"right":false},{"answer":"To add 7 and 8, we need to add the two numbers together, but we also need to consider the signs of the numbers. \n\nThe","idx":1,"right":false},{"answer":"12 + 9 = 19","idx":2,"right":false},{"answer":"To add 35 and 46, we need to add the two numbers together and then add the result to the original number.\n\nThe result","idx":3,"right":false},{"answer":"To add 108 and 17, we need to add the two numbers together and then add the result to 108.\n\n","idx":4,"right":false},{"answer":"To add 350 and 230, we need to add the two numbers together and then add the result to the original number.\n\n","idx":5,"right":false},{"answer":"2 * 3 = 6","idx":6,"right":true},{"answer":"4 * 7 = 28","idx":7,"right":true},{"answer":"The answer is 72.","idx":8,"right":true},{"answer":"14 * 6 = 80","idx":9,"right":false},{"answer":"The answer is 21 * 13 = 301.","idx":10,"right":false},{"answer":"The answer is 102.","idx":11,"right":false}]],"record_sha256":"ab06db18d45ea175b164be2788908c62c040a7d875db8dd37357718106363383"}}}</script>
+<script>"use strict";
+const words = {
+  zh: {
+    skip:"跳到实验", series:"评测复验", methods:"数据与方法", sample:"实验", route:"切换方式", reset:"恢复初始",
+    work:"逐题比较", grid:"选择题号。用方向键移动，Home 或 End 跳到首题或末题。", number:"题号",
+    reuse:"允许复用", fresh:"重新评测", credit:"得分", calls:"生成请求", yes:"得分", no:"未得分",
+    nextChange:"下一处差异", prev:"上一题", next:"下一题", origin:"追溯一次评测", routeTitle:"回答从哪里来？",
+    look:"查记录、提示词和词元", input:"原始输入", tokens:"生成的词元编号", source:"实测数据与方法",
+    limits:"实验方法与限制", download:"下载数据与复验代码", save:"CSV 保留当前设置下三次评测的逐题记录。JSON 包含所有场景、生成结果和校验信息。下载复验代码后，可用 Python 标准库运行 verify.py。",
+    csv:"下载逐题 CSV", json:"下载全部 JSON", repo:"复验代码与说明 ↗",
+    foot:"单文件离线回放 · 使用合成题目", top:"回到顶部 ↑",
+    how:"对每种设置，先评测一次，然后让目标模型带 --skip-existing 运行，最后关掉复用重新评测。三次都用新的 gbench 进程，共用一个结果目录。请求数只统计实际生成回答的调用，不含模型列表和分词调用。复用默认关闭。",
+    model:"真实生成使用 HuggingFaceTB 的 SmolLM-135M-Instruct 与 SmolLM2-135M-Instruct，分别绑定本地测试名 smol-v1/mini 和 smol-v2/mini。两个 INT8 ONNX 模型通过本地回环服务贪心解码。测试名特意共用短名。页面展示原版代码，结果不能用于模型排名。",
+    systems:"Linux 的两套环境在同一台 x86-64 主机上，评测进程分别用 Python 3.11.14 和 3.12.4。Windows 的评测只加跑了 32 词元的数字匹配。推理使用 Python 3.12.4、ONNX Runtime 1.23.2 CPU、NumPy 2.2.6 和 tokenizers 0.22.1。",
+    limit:"两套 Linux 环境的回答一致。另用独立脚本直接推理，Linux 的 72 条都和评测一致，Windows 有 38 条与 Linux 不同。没有隔离硬件与运行环境的各自影响。128 词元是看到截断后增加的补测。达到上限的回答仍参与评分。",
+    control:"固定回答是独立对照。四题的输入依次是 0 至 3，标准答案是 100 至 103。第一次固定答对，之后服务被设为全部答 0。三个环境都运行过。即使模型名没变，服务的行为也可能变化。",
+    scenarios:{numeric:"Linux · 数字匹配 · 32 词元", windows:"Windows · 数字匹配 · 32 词元", long:"Linux · 数字匹配 · 128 词元", exact:"Linux · 全文匹配 · 32 词元", demos:"Linux · 全文匹配 · 两个示例", fixture:"固定回答 · 四道题"},
+    routes:["一代 → 二代 · 共用服务名","一代 → 二代 · 自动取短名","二代 → 一代 · 共用服务名","一代 → 一代 · 同模型","二代 → 二代 · 同模型","一代 → 二代 · 完整模型名"],
+    controls:["α → β · 共用服务名","α → β · 自动取短名","α → β · 完整模型名","α → α · 服务改变","β → α · 自动取短名","α → 大模型标签 · 不同短名"],
+    stages:["首次评测","允许复用","重新评测"], real:"CPU 实际生成", fake:"固定回答对照",
+    credited:"得分", rejected:"未得分", stop:"正常结束", length:"达到上限", fixed:"固定文本",
+    inherited:"沿用首次回答", generated:"本次生成", direct:"本次返回", same:"完全一致",
+    numericRule:"数字匹配会在回答中寻找与标准答案相符的数字。即使后文有别的结果，前文出现过匹配数字也可能得分。",
+    exactRule:"全文匹配要求去掉首尾空白后的整段回答等于标准答案。只在算式或句子里写对数字不得分。",
+    fixtureRule:"固定回答只用来追踪复用。首次返回标准答案，随后服务被设为全部答 0。该组没有运行模型。",
+    inputLabel:"输入", gold:"标准答案", exact:"全文匹配", numeric:"数字匹配", stage:"阶段", modelName:"声明模型", alias:"服务名", subject:"声明 ID", stored:"落盘 ID", requests:"生成请求", runstate:"运行状态",
+    warning:"这些是 gbench 的原始状态。completed_with_errors 也可能被复用。本组所有问题均有记录，实际生成请求没有失败。词元数包括可能的结束标记。",
+    one:"首次回答", two:"后续回答", fixedName:"固定服务", none:"无", answer:"回答",
+    hit:"读到旧结果", miss:"重新发起请求", off:"关闭复用", on:"打开复用",
+    action:"如需确认新模型的回答，关闭 --skip-existing 或换用空的结果目录，再核对 metadata.json 与结果中的 subject_id。",
+    base:"模型评测", extra:"补充实验", item:"题", first:"首次", newRun:"新跑",
+    nextText:"下一处文本差异", nextGrade:"下一处得分差异", sTitle:"两份 16.67% · 模型评测复验",
+    labels:["原始输入","完整回答"], current:"当前题", total:"道题", fixedOp:"固定规则"
+  },
+  en: {
+    skip:"Skip to experiment", series:"Evaluation notes", methods:"Data & method", sample:"Experiment", route:"Model switch", reset:"Reset",
+    work:"Question comparison", grid:"Choose a question. Use the arrow keys, Home or End to move.", number:"Question",
+    reuse:"Reuse allowed", fresh:"Fresh run", credit:"Score", calls:"Generations", yes:"Credited", no:"No credit",
+    nextChange:"Next change", prev:"Previous question", next:"Next question", origin:"Follow one run", routeTitle:"Whose answer is it?",
+    look:"Inspect the run, prompt and tokens", input:"Original input", tokens:"Generated token IDs", source:"Data and method",
+    limits:"Method and limits", download:"Download records and checks", save:"The CSV includes all three runs for the current setting, one row per question. The JSON contains every setting, output and receipt. Run verify.py with the Python standard library to check the download.",
+    csv:"Question CSV", json:"All records · JSON", repo:"Code and instructions ↗",
+    foot:"Offline replay · Synthetic questions", top:"Back to top ↑",
+    how:"Run a first model, run the target with --skip-existing, then run the target again with reuse off. Each step starts a new gbench process in the same results directory. Counts cover answer generations only. Listing models and tokenizing prompts are separate. Reuse is off by default.",
+    model:"Local test names smol-v1/mini and smol-v2/mini refer to HuggingFaceTB’s SmolLM-135M-Instruct and SmolLM2-135M-Instruct. A loopback service decodes both INT8 ONNX graphs greedily. The labels share a short name by design. These runs use the original code. The tiny test set cannot rank the models.",
+    systems:"The two Linux environments shared an x86-64 machine. The CLI used Python 3.11.14 and 3.12.4. On Windows, the extra CLI run used the numeric task at 32 tokens only. Inference used Python 3.12.4, ONNX Runtime 1.23.2 on CPU, NumPy 2.2.6 and tokenizers 0.22.1.",
+    limit:"The two Linux environments produced identical replies. An independent decoder matched all 72 on Linux. On Windows, 38 of 72 differed from Linux. Hardware and software effects were not isolated. The 128-token check followed the initial observations of truncation. Capped replies still count toward the score.",
+    control:"The four fixed replies are a separate control on all three environments. Inputs run from 0 to 3, with reference values 100 to 103. The service gives the reference first, then switches to 0. A model label can stay the same even if the service changes.",
+    scenarios:{numeric:"Linux · Numeric · 32 tokens", windows:"Windows · Numeric · 32 tokens", long:"Linux · Numeric · 128 tokens", exact:"Linux · Exact · 32 tokens", demos:"Linux · Exact · Two examples", fixture:"Fixed replies · Four items"},
+    routes:["V1 → V2 · Shared ID","V1 → V2 · Short name","V2 → V1 · Shared ID","V1 → V1 · Same model","V2 → V2 · Same model","V1 → V2 · Full IDs"],
+    controls:["α → β · Shared ID","α → β · Short name","α → β · Full IDs","α → α · Service changed","β → α · Short name","α → large · Distinct names"],
+    stages:["First run","Reuse allowed","Fresh run"], real:"CPU inference", fake:"Fixed replies",
+    credited:"Credit", rejected:"No credit", stop:"Ended", length:"Hit limit", fixed:"Fixed text",
+    inherited:"From the first run", generated:"Generated here", direct:"Returned here", same:"Identical",
+    numericRule:"Numeric matching looks for the reference number anywhere in the reply. An earlier match can earn credit even if the response goes on to give a different result.",
+    exactRule:"Exact matching requires the entire trimmed reply to match the reference. A correct number inside a sentence or expression earns no credit.",
+    fixtureRule:"This control returns the reference on the first run, then switches to 0. The replies are fixed. No model runs in this control.",
+    inputLabel:"Input", gold:"Reference", exact:"Exact match", numeric:"Numeric match", stage:"Stage", modelName:"Model label", alias:"Served ID", subject:"Declared ID", stored:"Stored ID", requests:"Generations", runstate:"Run status",
+    warning:"These are gbench’s recorded statuses. A completed_with_errors run can still be reused. Every question has a trace and there were no failed generation requests. Token counts include any end marker.",
+    one:"Original", two:"Later", fixedName:"Test service", none:"None", answer:"Response",
+    hit:"Reused", miss:"Generated again", off:"Reuse off", on:"Reuse on",
+    action:"To check a new model, turn off --skip-existing or choose a clean results directory. Compare subject_id in metadata.json with the value in the result.",
+    base:"Evaluation", extra:"Follow-up", item:"Q", first:"First", newRun:"Fresh",
+    nextText:"Next text change", nextGrade:"Next credit change", sTitle:"Same score, different answers · Eval Replays",
+    labels:["Original input","Complete output"], current:"Current question", total:"questions", fixedOp:"Fixed rule"
+  }
+};
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const data = JSON.parse($("observations").textContent);
+  const initial = new URL(location.href).searchParams;
+  const keys = Object.keys(words.en.scenarios);
+  const models = ["SmolLM", "SmolLM2"];
+  const programs = ["first", "cached", "fresh"];
+  const state = {
+    locale: initial.get("lang") === "zh" ? "zh" : "en",
+    test: keys.includes(initial.get("set")) ? initial.get("set") : "numeric",
+    route: initial.get("switch") || "0",
+    idx: initial.get("q") || "8"
+  };
+  const pad = n => String(n).padStart(2, "0");
+  const pct = v => String(v) + "%";
+  const plain = (id, text) => { $(id).textContent = text; };
+  const element = (name, cls, text) => {
+    const node = document.createElement(name);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const wr = () => words[state.locale];
+  const zh = () => state.locale === "zh";
+  const isFixed = () => state.test === "fixture";
+  const isWindows = () => state.test === "windows";
+  const allGroups = () => isFixed() ? data.fixed_replies.record.items :
+    isWindows() ? data.windows.base.groups : data.cases[state.test].runs.base;
+  const goodInt = (v, n, fallback) => /^\d{1,2}$/.test(String(v)) && Number(v) < n ? Number(v) : fallback;
+  const modelFor = r => typeof r.model === "string" ? r.model : models[r.model];
+  const modelId = r => r.name || r.model;
+  const reused = r => Boolean(r.hit || r.reused);
+  const textIf = (a, b) => zh() ? a : b;
+  const count = () => isFixed() ? 4 : 12;
+  const defaultItem = () => isFixed() ? 0 : 7;
+  const inputSet = () => data.cases[isWindows() ? "numeric" : state.test];
+  function attach(record, first) {
+    const original = reused(record) ? first : record;
+    if (isFixed()) return {...record, writer:original, traces:[]};
+    const p = inputSet().profiles[original.model];
+    const traces = p.inference.slice();
+    if (isWindows()) {
+      const direct = data.direct.find(r => r.host === "Windows" && r.model === original.model);
+      direct.differences.numeric.forEach(r => { traces[r.idx] = r; });
+    }
+    const items = isWindows() ? data.windows.base.items[original.model] : p.items;
+    return {...record, writer:original, traces, items};
+  }
+  function current() {
+    const group = allGroups()[state.route];
+    const first = attach(group.first, group.first);
+    const a = attach(group.cached, group.first);
+    const b = attach(group.fresh || group.direct, group.first);
+    const questions = isFixed() ? a.items.map((r,i) => ({prompt:String(i), gold:String(100+i)})) : inputSet().bank;
+    const texts = [], credits = [], both = [];
+    for (const i of questions.keys()) {
+      if (a.items[i].answer !== b.items[i].answer) texts.push(i);
+      if (a.items[i].right !== b.items[i].right) credits.push(i);
+      if (a.items[i].right && b.items[i].right) both.push(i);
+    }
+    return {first, a, b, questions, texts, credits, both};
+  }
+  let urlTimer, lastWrite = -Infinity;
+  function updateUrl() {
+    clearTimeout(urlTimer);
+    if (performance.now() - lastWrite < 420) {
+      urlTimer = setTimeout(writeUrl, 440);
+    } else {
+      writeUrl();
+    }
+  }
+  function writeUrl() {
+    const addr = new URL(location.href);
+    addr.searchParams.set("lang",state.locale);
+    addr.searchParams.set("set",state.test);
+    addr.searchParams.set("switch",String(state.route));
+    addr.searchParams.set("q",String(state.idx+1));
+    if (addr.href === location.href) return;
+    lastWrite = performance.now();
+    try { history.replaceState(null, "", addr.href); } catch (_) { /* file URLs may be read-only */ }
+  }
+  function option(value, text) {
+    const opt = element("option", "", text);
+    opt.value = value;
+    return opt;
+  }
+  function localize() {
+    const w = wr();
+    document.documentElement.lang = zh() ? "zh-Hans" : "en";
+    document.title = w.sTitle;
+    document.querySelectorAll("[data-t]").forEach(n => {n.textContent = w[n.dataset.t];});
+    plain("language",zh() ? "English" : "中文");
+    $("language").lang = zh() ? "en" : "zh-Hans";
+    for (const [id, key] of [["work","work"],["matrix","grid"],["prev","prev"],["next","next"],["sources","source"]]) {
+      $(id).setAttribute("aria-label",w[key]);
+    }
+    $("sample").replaceChildren(...keys.map(k => option(k,w.scenarios[k])));
+    $("sample").value = state.test;
+    const names = isFixed() ? w.controls : w.routes;
+    const slots = state.test === "long" ? [0,2,3,5] : [0,1,2,3,4,5];
+    $("route").replaceChildren(...slots.map((slot,i) => option(i,names[slot])));
+    $("route").value = String(state.route);
+  }
+  function headline({a,b,credits,texts,both}) {
+    const same = a.csv === b.csv;
+    const score = pct(a.csv);
+    const large = element("span","numeral",score);
+    const h = $("headline");
+    h.replaceChildren();
+    if (same) {
+      if (zh()) h.append(element("span","prefix","两份"));
+      h.append(large);
+      if (!zh()) {
+        large.append(element("span","comma",","));
+        h.append(element("span","prefix","twice."));
+      }
+    } else {
+      h.append(large,element("span","versus",textIf("与","vs")),element("span","numeral",pct(b.csv)));
+    }
+    h.classList.toggle("paired",!same);
+    plain("kicker",isFixed() ? wr().fake : wr().real);
+    let title, body;
+    const sameSubject = a.declared === a.saved;
+    if (!sameSubject) {
+      if (same && credits.length && !both.length) {
+        title = textIf("同样得了两分，答对的是哪两题？","Two correct each. Which two?");
+        body = textIf("换了模型，允许复用时没有发出生成请求。重跑后总分相同，得分的两道题却完全不同。",
+                      "After the switch, reuse triggered no generations. A fresh run earned the same score on entirely different questions.");
+      } else if (same) {
+        title = textIf("都是零分，回答也一样吗？","Two zeros. Identical replies?");
+        body = textIf(`换了模型，允许复用时仍读到旧回答。重新评测后，${texts.length} 条文本不同，按全文匹配依然全部未得分。`,
+                      `Reuse kept the first model’s answers. A fresh run changed ${texts.length} replies. None earned an exact match.`);
+      } else {
+        title = isFixed() ? textIf("满分的四道题，谁答的？","Who earned full credit?") :
+          textIf("换了模型，报表里是谁的分数？","Whose score made the report?");
+        body = textIf(`允许复用时，报表沿用首次的 ${score}，没有发出生成请求。关闭复用，重新评测得 ${pct(b.csv)}。`,
+                      `Reuse kept the first score of ${score} with no new generations. Running the target again gave ${pct(b.csv)}.`);
+      }
+    } else if (reused(a) && isFixed()) {
+      title = textIf("名字相同，服务已经改变","Same label, different service");
+      body = textIf("服务改成了全部答 0，模型标签没变。旧回答仍然命中，只有再次发出请求才看得到变化。",
+                    "The service switched to returning 0 for every input. Its label stayed the same. Only a fresh request exposed the change.");
+    } else if (reused(a)) {
+      title = textIf("同一模型再次评测","The same model, twice");
+      body = textIf("这次命中的是同一模型。关闭复用再跑一遍，每道题的回答与判分都相同。",
+                    "Here the reused replies belong to the same model. A fresh run matched every response and credit decision.");
+    } else {
+      title = textIf("这次没有命中旧回答","This switch forced a fresh run");
+      body = textIf(`允许复用也发出了 ${a.calls} 次生成请求。两次都测到了目标模型，回答与判分一致。`,
+                    `Even with reuse allowed, the service received ${a.calls} generation requests. The target answered both times, with identical credit and text.`);
+    }
+    plain("question",title);
+    plain("finding",body);
+  }
+  function scoreNode(row) {
+    const credited = row.items.filter(x => x.right).length;
+    return [document.createTextNode(credited),element("small","",` / ${count()}`)];
+  }
+  function paintGrid(v) {
+    const {a,b,credits,texts} = v;
+    const w = wr();
+    for (const [letter,row] of [["A",a],["B",b]]) {
+      $("sum"+letter).replaceChildren(...scoreNode(row));
+      plain("calls"+letter,row.calls);
+    }
+    const cells = a.items.map((ans,i) => {
+      const btn = element("button", "slot");
+      btn.type = "button";
+      btn.dataset.i = String(i);
+      btn.append(element("span","qnum",pad(i+1)));
+      const labels = [textIf(`第 ${i+1} 题`,`Question ${i+1}`)];
+      for (const [id,item,title] of [["top",ans,w.reuse],["bottom",b.items[i],w.fresh]]) {
+        const mark = element("span",`mark ${id} ${item.right ? "win":"miss"}`, item.right ? "✓":"–");
+        mark.setAttribute("aria-hidden","true");
+        btn.append(mark);
+        labels.push(title+" "+(item.right?w.yes:w.no));
+      }
+      btn.setAttribute("aria-label",labels.join(zh() ? "，" : ", "));
+      return btn;
+    });
+    $("matrix").replaceChildren(...cells);
+    $("matrix").classList.toggle("short",isFixed());
+    const summary = textIf(`${texts.length} 条回答不同 · ${credits.length} 道题判分不同`,
+      `${texts.length} ${texts.length === 1?"reply":"replies"} changed · ${credits.length} credit ${credits.length === 1?"change":"changes"}`);
+    plain("summary",summary);
+    $("nextChange").disabled = !texts.length && !credits.length;
+    $("nextChange").querySelector("[data-t]").textContent = credits.length ? w.nextGrade : texts.length ? w.nextText : w.same;
+  }
+  function block(letter,record,q) {
+    const w = wr();
+    const a = record.items[state.idx], t = record.traces[state.idx];
+    const name = modelFor(record.writer);
+    plain("author"+letter,name);
+    const el = $("text"+letter);
+    el.replaceChildren();
+    // Highlight only complete matching integers in the measured numeric replies.
+    if (!isFixed() && a.right && q.eval_type === "numeric") {
+      for (const part of a.answer.split(/(\d+)/)) {
+        el.append(part === q.gold ? element("mark","",part) : document.createTextNode(part));
+      }
+    } else el.textContent = a.answer;
+    plain("grade"+letter, a.right ? "✓ "+w.credited : w.rejected);
+    $("grade"+letter).classList.toggle("pass",a.right);
+    plain("source"+letter, reused(record) ? w.inherited : isFixed() ? w.direct : w.generated);
+    plain("tokens"+letter, t ? `${t.tokens.length} ${textIf("词元","tokens")} · ${w[t.finish]}` : w.fixed);
+  }
+  function explain({first,a,b}) {
+    const w = wr();
+    let note;
+    if (a.saved !== a.declared) {
+      note = textIf(`目标是 ${modelFor(a)}。本次的元数据声明 ${a.declared}，结果文件里却仍是首次评测的 ${a.saved}。`,
+        `The target is ${modelFor(a)}. Its metadata declares ${a.declared}, but the result still carries ${a.saved} from the first run.`);
+    } else if (reused(a)) {
+      note = textIf("声明与结果中的模型 ID 一致。这个检查只能核对已记录的身份，无法识别相同标签下换了权重。",
+                    "The recorded subject IDs match. A label alone cannot reveal that the weights behind it have changed.");
+    } else {
+      note = first.alias !== b.alias ?
+        textIf("服务公布了不同的完整模型名，第二次运行的设置随之变化。这次没有复用首次评测的回答。",
+               "The service advertised different full model names. The run settings changed, so the target answered again.") :
+        textIf("两个短名不同，gbench 查找的是不同文件。两次目标评测都请求了新回答。",
+               "The short names point to different result files. Both target runs requested fresh replies.");
+    }
+    $("explain").replaceChildren(element("span","",note),element("span","advice",w.action));
+    const cards = [first,a,b].map((row,i) => {
+      const li = element("li",i === 1 && row.saved !== row.declared ? "conflict" : "");
+      const linked = reused(row);
+      const label = element("div","stage");
+      label.append(element("span","serial",pad(i+1)),element("strong","",w.stages[i]),element("b","",pct(row.csv)));
+      const name = element("code","",modelId(row));
+      const caption = textIf(`生成请求 ${row.calls} 次`,`${row.calls} generations`);
+      const line = element("span","stepnote",(linked?w.hit:i===1?w.miss:w.off)+" · "+caption);
+      const id = element("code","id","ID "+row.saved);
+      li.append(label,name,line,id);
+      return li;
+    });
+    $("steps").replaceChildren(...cards);
+    const tables = [first,a,b].map((row,i) => {
+      const list = element("dl","");
+      for (const [name,value] of [[w.stage,w.stages[i]],[w.modelName,modelId(row)],[w.alias,row.alias],[w.subject,row.declared],
+                                   [w.stored,row.saved],[w.requests,row.calls],[w.runstate,row.status]]) {
+        list.append(element("dt","",name),element("dd",name === w.stored && row.saved !== row.declared?"warn":"",value));
+      }
+      return list;
+    });
+    $("runinfo").replaceChildren(...tables);
+    const scope = (isFixed()?w.controls:w.routes)[state.test === "long"?[0,2,3,5][state.route]:state.route];
+    plain("scope",w.scenarios[state.test]+" · "+scope);
+    plain("statusNote",isFixed()?w.fixtureRule:w.warning);
+  }
+  function selectItem(i,focus,announce=true) {
+    const v = current();
+    const n = count();
+    state.idx = (i+n)%n;
+    const q = v.questions[state.idx], w = wr();
+    const buttons = Array.from($("matrix").children);
+    for (const [j,button] of buttons.entries()) {
+      button.setAttribute("aria-pressed",String(j===state.idx));
+      button.tabIndex = j===state.idx ? 0 : -1;
+    }
+    if (focus) buttons[state.idx].focus({preventScroll:true});
+    plain("counter",pad(state.idx+1)+" / "+pad(n));
+    const prompt = isFixed()?q.prompt:q.messages[q.messages.length-1].content;
+    const expr = isFixed()?w.inputLabel+" "+q.prompt:prompt.replace(/^What is /,"").replace(/\?$/,"").replace("*","×");
+    plain("problem",expr);
+    plain("gold",w.gold+"  "+q.gold);
+    plain("kind",isFixed()?w.fixedOp:w[q.eval_type]);
+    block("A",v.a,q);
+    block("B",v.b,q);
+    plain("rubric",isFixed()?w.fixtureRule:q.eval_type==="exact"?w.exactRule:w.numericRule);
+    plain("messages",isFixed()?prompt:q.messages.map(r => r.role+"\n"+r.content).join("\n\n"));
+    $("tokenbox").hidden = isFixed();
+    plain("rawTokens",isFixed()?"":[v.a,v.b].map((r,k) => (k===0?w.reuse:w.fresh)+"\n"+r.traces[state.idx].tokens.join(" ")).join("\n\n"));
+    if (announce) plain("announce",buttons[state.idx].getAttribute("aria-label")+" · "+expr+" · "+$("gold").textContent);
+    updateUrl();
+  }
+  function show(announce=true) {
+    const view = current();
+    localize();
+    headline(view);
+    paintGrid(view);
+    explain(view);
+    selectItem(state.idx,false,announce);
+  }
+  function save(name, content, mime) {
+    const url = URL.createObjectURL(new Blob([content],{type:mime}));
+    const link = element("a","");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function csvText() {
+    const view = current();
+    const fields = ["setting","switch_index","stage","question","input","reference","model","served_id","declared_id","stored_id",
+                    "reuse_enabled","reused","run_generations","csv_percent","run_status","answer_source","credited","finish","tokens","answer"];
+    const rows = [fields];
+    [view.first,view.a,view.b].forEach((r,s) => r.items.forEach((item,i) => {
+      const q = view.questions[i];
+      const t = r.traces[i];
+      rows.push([state.test,state.route,programs[s],i+1,isFixed()?q.prompt:q.messages[q.messages.length-1].content,q.gold,
+                 modelId(r),r.alias,r.declared,r.saved,r.skip,reused(r),r.calls,r.csv,r.status,modelId(r.writer),item.right,
+                 t?t.finish:"fixed",t?t.tokens.length:"",item.answer]);
+    }));
+    const escape = value => {
+      const cell = String(value);
+      const prefix = /^[\s]*[=+@-]/.test(cell)?"'":"";
+      return '"' + prefix + cell.replace(/"/g,'""') + '"';
+    };
+    return "\ufeff"+rows.map(r => r.map(escape).join(",")).join("\r\n")+"\r\n";
+  }
+  $("json").addEventListener("click",() => save("observations.json",$("observations").textContent+"\n","application/json"));
+  $("csv").addEventListener("click",() => save(`gbench-${state.test}-${state.route}.csv`,csvText(),"text/csv;charset=utf-8"));
+  $("language").addEventListener("click",() => {state.locale=zh()?"en":"zh"; show();});
+  $("sample").addEventListener("change",e => {
+    state.test=e.target.value;
+    state.route=0;
+    state.idx=defaultItem();
+    show();
+  });
+  $("route").addEventListener("change",e => {state.route=Number(e.target.value);show();});
+  $("reset").addEventListener("click",() => {
+    Object.assign(state,{test:"numeric",route:0,idx:7});
+    show();
+  });
+  $("matrix").addEventListener("click",e => {
+    const button = e.target.closest("button[data-i]");
+    if (button) selectItem(Number(button.dataset.i),true);
+  });
+  $("matrix").addEventListener("keydown",e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const i = state.idx;
+    const columns = getComputedStyle($("matrix")).gridTemplateColumns.split(" ").length;
+    const step = columns === count()?1:columns;
+    const keys = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-step, ArrowDown:i+step, Home:0, End:count()-1};
+    if (Object.prototype.hasOwnProperty.call(keys,e.key)) {
+      e.preventDefault(); selectItem(keys[e.key],true);
+    }
+  });
+  $("next").addEventListener("click",() => selectItem(state.idx+1,false));
+  $("prev").addEventListener("click",() => selectItem(state.idx-1,false));
+  $("nextChange").addEventListener("click",() => {
+    const v=current(), which=v.credits.length?v.credits:v.texts;
+    if (!which.length) return;
+    selectItem(which.find(i=>i>state.idx)??which[0],false);
+  });
+  state.route=goodInt(state.route,allGroups().length,0);
+  state.idx=/^\d{1,2}$/.test(state.idx)?goodInt(Number(state.idx)-1,count(),defaultItem()):defaultItem();
+  show(false);
+})();
+</script>
+</body>
+</html>

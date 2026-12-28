@@ -608,6 +608,11 @@ def main():
     check(b"1020 altered convolution" in command(folder, "test_records.py"), "ORT controls")
     check(b"204 displayed cases" in command(folder, "build.py", "--check"), "ORT view")
     print("ORT       Compared 204 outputs with direct sums on a fixed 1D grid.")
+    folder = "checks/same-score"
+    check(b"150 model CLI runs, 1308 generations" in command(folder, "verify.py"), "CPU receipts")
+    check(b"Rejected 883 individually modified" in command(folder, "test_records.py"), "CPU controls")
+    check(b"Offline replay" in command(folder, "build.py", "--check"), "CPU page")
+    print("Same score   150 model runs, 54 fixed-reply runs, 144 direct checks and 883 negative controls.")
     folder = "checks/same-forty"
     check(b"2,330 paired settings" in command(folder, "verify.py"), "paired comparisons")
     check(b"9300 altered observations and 23" in command(folder, "test_records.py"), "paired controls")

@@ -8,6 +8,7 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| Can two equal scores hide different model replies? | `python -I -B -S -X utf8 checks/same-score/verify.py` | [CPU inference](checks/same-score/), with fixed-reply controls and per-question records. |
 | Can a missing score change the verdict on a complete group? | `python -I -B -S -X utf8 checks/same-forty/verify.py` | [2,330 settings](checks/same-forty/), with 198 changes under a locally proposed rule. |
 | Does a draft still score after the author’s edit? | `python -I -B -S -X utf8 checks/aime-tail/revision/check.py` | [432 draft credits removed](checks/aime-tail/revision/), with 1,296 controls unchanged. |
 | Can an extra output position receive input? | `python -I -B -S -X utf8 checks/ort-output/verify.py` | [204 one-dimensional models](checks/ort-output/) checked offline without a runtime installation. |
@@ -66,6 +67,8 @@ A Codex agent tried four studies in a separate Windows copy under a path with sp
 A second exercise found four altered records that passed individual checks. Two altered timing traces and a swap of two response times could preserve summary checks. The standalone verifiers now also check the full decompressed data. The doctor checker also distinguishes JSON `false` from integer `0`. The [Qlib native recipe](checks/qlib/native/#reproduce) now stops on a failed replay. Eight simulated shell outcomes covered success and failures during installation, patching, replay or pytest. This shell check tests error handling only.
 
 ## 中文使用说明
+
+[两份 16.67%](checks/same-score/#中文说明)展示真实 CPU 推理和四题固定回答。打开 `checks/same-score/index.html`，或在仓库根目录运行 `python -I -B -S -X utf8 checks/same-score/verify.py` 核对逐题记录。
 
 [同样的 40 题](checks/same-forty/#中文说明)可直接在浏览器打开 `checks/same-forty/index.html`。在仓库根目录运行 `python -I -B -S -X utf8 checks/same-forty/verify.py`，能重算 2,330 组比较结果。
 

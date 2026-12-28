@@ -4,6 +4,10 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
+**Same score, different answers** · [Try question 8](https://velvet8418.github.io/ai-eval-replays/checks/same-score/?lang=en&set=numeric&switch=0&q=8) · [Single-file download](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-score/index.html) · [Evidence and checks](checks/same-score/)
+
+Two reports give 2/12. One credits questions 1 and 7. The other credits 8 and 9. Inspect the actual CPU replies, count the generations and follow the model IDs through an opt-in gbench reuse check.
+
 **Same 40 questions** · [Try the comparison](https://velvet8418.github.io/ai-eval-replays/checks/same-forty/?lang=en&case=6.12.6.0) · [Single-file download](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-forty/index.html) · [Evidence and checks](checks/same-forty/)
 
 A scored 34 out of 40, B scored 40. Change one unscored reply in a second group to an actual error. Neither group's primary scores move. Watch what happens to the verdict across 2,330 recorded comparisons with a local candidate.
@@ -148,6 +152,10 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+**两份 16.67%**　[从第 8 题开始](https://velvet8418.github.io/ai-eval-replays/checks/same-score/?lang=zh&set=numeric&switch=0&q=8)　[下载单文件](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-score/index.html)　[实测与离线核验](checks/same-score/#中文说明)
+
+换了模型，两份报表都是 2/12，得分题却从 1、7 换成了 8、9。对照每题原文、生成请求数和实际记录的模型标识，再试试 Windows 和更长回答。
 
 **同样的 40 题**　[试试第七道错答](https://velvet8418.github.io/ai-eval-replays/checks/same-forty/?lang=zh&case=6.12.6.0)　[下载单文件](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-forty/index.html)　[来源与离线核验](checks/same-forty/#中文说明)
 
