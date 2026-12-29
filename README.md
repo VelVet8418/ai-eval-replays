@@ -4,6 +4,10 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
+**Energy measurements** · [Explore 8,760 hours of simulated shading (中文)](https://velvet8418.github.io/ai-eval-replays/checks/energy/) · [Three reproducible checks](checks/energy/)
+
+Why would an east wall read the roof’s sunlight? Follow a misplaced CSV label, compare a heat pump with zero and blank availability, and replay the same wind-turbine fit across platforms.
+
 **Same score, different answers** · [Try question 8](https://velvet8418.github.io/ai-eval-replays/checks/same-score/?lang=en&set=numeric&switch=0&q=8) · [Single-file download](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-score/index.html) · [Evidence and checks](checks/same-score/)
 
 Two reports give 2/12. One credits questions 1 and 7. The other credits 8 and 9. Inspect the actual CPU replies, count the generations and follow the model IDs through an opt-in gbench reuse check.
@@ -152,6 +156,10 @@ The root check also reconstructs the [3FS classification](3fs/intersections/), t
 **Scope** · 24 December 2026. These are independent, AI-assisted engineering studies. The diagnostics target specific branches. The MLE-Bench analysis uses public grading reports. The [reading](mle/assembly/reading/) and [format](checks/answers/) experiments use synthetic prompts and record finite outcomes. Each scenario counts once across hosts. The results do not estimate incident rates, rank models or measure GPU speed. The two DeepSpec links point to existing contributions. Submitted proposals, observations on other authors' changes and local controls are identified separately. No upstream endorsement is implied.
 
 ## 中文摘要
+
+**能源模拟复验**　[墙面读到了屋顶的日照](https://velvet8418.github.io/ai-eval-replays/checks/energy/)　[热泵、遮阳和风电偏航的实测与核验](checks/energy/#中文说明)
+
+重名表头让东墙用上屋顶的受光比例，模拟室温最大相差 1.42 °C。逐时图可切换表头和程序版本，另附热泵零可用性与跨平台偏航拟合记录。
 
 **两份 16.67%**　[从第 8 题开始](https://velvet8418.github.io/ai-eval-replays/checks/same-score/?lang=zh&set=numeric&switch=0&q=8)　[下载单文件](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/checks/same-score/index.html)　[实测与离线核验](checks/same-score/#中文说明)
 

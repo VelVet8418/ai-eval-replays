@@ -8,6 +8,7 @@ First run `python --version`. The repository requires Python 3.11 or newer. A fr
 
 | Question | Command from the repository root | What to look for |
 |---|---|---|
+| Can a CSV label change simulated temperature? | `python -I -B -S -X utf8 checks/energy/verify.py` | [Energy](checks/energy/) covers shading, heat pump availability and static yaw fits. |
 | Can two equal scores hide different model replies? | `python -I -B -S -X utf8 checks/same-score/verify.py` | [CPU inference](checks/same-score/), with fixed-reply controls and per-question records. |
 | Can a missing score change the verdict on a complete group? | `python -I -B -S -X utf8 checks/same-forty/verify.py` | [2,330 settings](checks/same-forty/), with 198 changes under a locally proposed rule. |
 | Does a draft still score after the author’s edit? | `python -I -B -S -X utf8 checks/aime-tail/revision/check.py` | [432 draft credits removed](checks/aime-tail/revision/), with 1,296 controls unchanged. |
@@ -67,6 +68,8 @@ A Codex agent tried four studies in a separate Windows copy under a path with sp
 A second exercise found four altered records that passed individual checks. Two altered timing traces and a swap of two response times could preserve summary checks. The standalone verifiers now also check the full decompressed data. The doctor checker also distinguishes JSON `false` from integer `0`. The [Qlib native recipe](checks/qlib/native/#reproduce) now stops on a failed replay. Eight simulated shell outcomes covered success and failures during installation, patching, replay or pytest. This shell check tests error handling only.
 
 ## 中文使用说明
+
+[能源复验](checks/energy/#中文说明)提供全年遮阳逐时图、热泵日程和风机偏航数据。运行 `python -I -B -S -X utf8 checks/energy/verify.py` 可离线复算。
 
 [两份 16.67%](checks/same-score/#中文说明)展示真实 CPU 推理和四题固定回答。打开 `checks/same-score/index.html`，或在仓库根目录运行 `python -I -B -S -X utf8 checks/same-score/verify.py` 核对逐题记录。
 
