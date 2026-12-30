@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="heading detail">
+<title id="heading">Hot-water properties lower the heating design size</title><desc id="detail">Rated heating capacity at three design temperature differences. At 11 kelvins the original gives 230.86 kW, and the patch gives 226.31 kW.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.00" y="0.00" width="1120.00" height="680.00" rx="0" fill="#ffffff"/>
+<rect x="0.00" y="0.00" width="1120.00" height="8.00" rx="0" fill="#00695c"/>
+<text x="46.00" y="48.00" font-size="16" fill="#00695c" font-weight="700" text-anchor="start">ENERGYPLUS   /   #12080</text>
+<text x="1073.00" y="48.00" font-size="15" fill="#456174" font-weight="600" text-anchor="end">DESIGN DAYS     •     LINUX CPU     /     02713f12f9d1</text>
+<text x="46.00" y="98.00" font-size="35" fill="#152e40" font-weight="700" text-anchor="start">Hot-water properties lower the heating design size</text>
+<text x="46.00" y="133.00" font-size="20" fill="#456174" font-weight="400" text-anchor="start">The stock heating example sizes at 226.31 kW, down 4.55 kW. Design water flow stays at 5 L/s.</text>
+<path d="M 46.00 157.00 L 1074.00 157.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="46.00" y="196.00" font-size="19" fill="#152e40" font-weight="700" text-anchor="start">Heating capacity  /  kW</text>
+<path d="M 346.00 190.00 L 386.00 190.00" fill="none" stroke="#a73d23" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="361.00" y="185.00" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<text x="397.00" y="196.00" font-size="17" fill="#a73d23" font-weight="700" text-anchor="start">Original</text>
+<path d="M 500.00 190.00 L 542.00 190.00" fill="none" stroke="#00695c" stroke-width="3"/>
+<circle cx="521.00" cy="190.00" r="5" fill="#00695c"/>
+<text x="554.00" y="196.00" font-size="17" fill="#00695c" font-weight="700" text-anchor="start">Patched</text>
+<path d="M 105.00 532.00 L 636.00 532.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="90.00" y="538.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">150</text>
+<path d="M 105.00 472.90 L 636.00 472.90" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="90.00" y="478.90" font-size="16" fill="#456174" font-weight="400" text-anchor="end">180</text>
+<path d="M 105.00 413.80 L 636.00 413.80" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="90.00" y="419.80" font-size="16" fill="#456174" font-weight="400" text-anchor="end">210</text>
+<path d="M 105.00 354.70 L 636.00 354.70" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="90.00" y="360.70" font-size="16" fill="#456174" font-weight="400" text-anchor="end">240</text>
+<path d="M 105.00 295.60 L 636.00 295.60" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="90.00" y="301.60" font-size="16" fill="#456174" font-weight="400" text-anchor="end">270</text>
+<path d="M 105.00 236.50 L 636.00 236.50" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="90.00" y="242.50" font-size="16" fill="#456174" font-weight="400" text-anchor="end">300</text>
+<text x="133.00" y="559.00" font-size="17" fill="#152e40" font-weight="500" text-anchor="middle">8</text>
+<text x="370.00" y="559.00" font-size="17" fill="#152e40" font-weight="500" text-anchor="middle">11</text>
+<text x="607.00" y="559.00" font-size="17" fill="#152e40" font-weight="500" text-anchor="middle">14</text>
+<text x="370.00" y="588.00" font-size="17" fill="#456174" font-weight="500" text-anchor="middle">Design temperature difference  /  K</text>
+<path d="M 133.00 496.74 L 370.00 372.70" fill="none" stroke="#a73d23" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M 370.00 372.70 L 607.00 248.66" fill="none" stroke="#a73d23" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="128.00" y="491.74" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<rect x="365.00" y="367.70" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<text x="350.00" y="357.70" font-size="19" fill="#a73d23" font-weight="700" text-anchor="middle">230.86</text>
+<rect x="602.00" y="243.66" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<path d="M 133.00 503.26 L 370.00 381.67" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 370.00 381.67 L 607.00 260.08" fill="none" stroke="#00695c" stroke-width="3"/>
+<circle cx="133.00" cy="503.26" r="5" fill="#00695c"/>
+<circle cx="370.00" cy="381.67" r="5" fill="#00695c"/>
+<text x="390.00" y="408.67" font-size="19" fill="#00695c" font-weight="700" text-anchor="middle">226.31</text>
+<circle cx="607.00" cy="260.08" r="5" fill="#00695c"/>
+<rect x="684.00" y="183.00" width="390.00" height="404.00" rx="14" fill="#edf5f3"/>
+<text x="710.00" y="223.00" font-size="16" fill="#00695c" font-weight="700" text-anchor="start">STOCK EXAMPLE    /    11 K</text>
+<text x="710.00" y="294.00" font-size="54" fill="#00695c" font-weight="700" text-anchor="start">−1.97%</text>
+<text x="710.00" y="329.00" font-size="19" fill="#152e40" font-weight="600" text-anchor="start">Rated heating capacity</text>
+<path d="M 710.00 357.00 L 1046.00 357.00" fill="none" stroke="#b6d0c9" stroke-width="1"/>
+<text x="710.00" y="393.00" font-size="18" fill="#456174" font-weight="500" text-anchor="start">Rated airflow, m³/s</text>
+<text x="710.00" y="430.00" font-size="25" fill="#152e40" font-weight="700" text-anchor="start">25.0717  →  24.5771</text>
+<text x="710.00" y="481.00" font-size="17" fill="#456174" font-weight="400" text-anchor="start">Water properties evaluated at</text>
+<text x="710.00" y="518.00" font-size="24" fill="#152e40" font-weight="700" text-anchor="start">5.05 °C  →  60 °C</text>
+<text x="710.00" y="562.00" font-size="17" fill="#456174" font-weight="400" text-anchor="start">The design flow is unchanged.</text>
+<path d="M 46.00 609.00 L 1074.00 609.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="46.00" y="640.00" font-size="16" fill="#456174" font-weight="400" text-anchor="start">Heating-only example, sizing factor 1.0. Five cooling controls and two user-set heating capacities were unchanged.</text>
+<text x="46.00" y="663.00" font-size="14" fill="#456174" font-weight="400" text-anchor="start">Reproduction and figures assisted by OpenAI Codex. All cases use public EnergyPlus examples.</text>
+</g></svg>

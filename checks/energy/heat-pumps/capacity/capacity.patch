@@ -1,0 +1,45 @@
+diff --git a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+--- a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
++++ b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+@@ -4831,7 +4831,13 @@
+         this->resetReportingVariables();
+         return;
+     }
+-    Real64 availableCapacityBeforeMultiplier = availableCapacity / this->heatPumpMultiplier;
++    Real64 const availableCapacityBeforeMultiplier = availableCapacity / this->heatPumpMultiplier;
++    if (!this->OperationModeEMSOverrideOn && this->operatingModeControlMethod == OperatingModeControlMethod::ScheduledModes &&
++        this->operatingMode < this->heatPumpMultiplier && availableCapacityBeforeMultiplier > 0.0) {
++        // Only the scheduled units can meet the load. Keep the per-unit capacity for the power calculation.
++        availableCapacity = availableCapacityBeforeMultiplier * this->operatingMode;
++        localPartLoadRatio = std::clamp(std::abs(currentLoad) / availableCapacity, 0.0, 1.0);
++    }
+     this->setPartLoadAndCyclingRatio(state, localPartLoadRatio);
+ 
+     // evaluate the actual current operating load side heat transfer rate
+diff --git a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+--- a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
++++ b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+@@ -5989,6 +5989,23 @@
+     EXPECT_NEAR(thisCoolingAWHP->loadSideOutletTemp, thisCoolingPLHP->loadSideOutletTemp, 0.1);
+     // this value is from the Test_DoPhysics with WaterSource changed to AirSource
+     EXPECT_NEAR(thisCoolingAWHP->sourceSideOutletTemp, thisCoolingPLHP->sourceSideOutletTemp, 0.1);
++    // Two installed 20 kW units, with the schedule first allowing one and then both.
++    Sched::ScheduleConstant modes;
++    thisCoolingAWHP->operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::ScheduledModes;
++    thisCoolingAWHP->operationModeControlSche = &modes;
++    thisCoolingAWHP->heatPumpMultiplier = 2;
++    thisCoolingAWHP->referenceCapacity = 40000.0;
++    thisCoolingAWHP->loadSideMassFlowRate = 2.0;
++    modes.currentVal = -1.0;
++    thisCoolingAWHP->doPhysics(*state, -30000.0);
++    EXPECT_EQ(1, thisCoolingAWHP->operatingMode);
++    EXPECT_NEAR(20000.0, thisCoolingAWHP->loadSideHeatTransfer, 0.001);
++    EXPECT_DOUBLE_EQ(1.0, thisCoolingAWHP->partLoadRatio);
++    modes.currentVal = -2.0;
++    thisCoolingAWHP->doPhysics(*state, -30000.0);
++    EXPECT_EQ(2, thisCoolingAWHP->operatingMode);
++    EXPECT_NEAR(30000.0, thisCoolingAWHP->loadSideHeatTransfer, 0.001);
++    EXPECT_DOUBLE_EQ(0.75, thisCoolingAWHP->partLoadRatio);
+     // fixme: add cases with 2 or more speed levels
+ }
+ 

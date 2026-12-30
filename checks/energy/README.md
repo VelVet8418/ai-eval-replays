@@ -1,5 +1,7 @@
 # Three checks on energy simulations
 
+**Follow-up** · [Five heat pump experiments with C++ tests, figures and independent replay instructions](heat-pumps/)
+
 [Explore the hourly shading data in Chinese](https://velvet8418.github.io/ai-eval-replays/checks/energy/) · [中文说明](#中文说明)
 
 Run `python -I -B -S -X utf8 verify.py` in this directory with Python 3.11 or later. This offline check reads the three compact records and the chart. It recalculates the comparisons without rerunning a simulator. To repeat a simulation, use the optional probes below with your own installation. All proposed changes are local experiments.
@@ -24,7 +26,7 @@ python annual_shading.py --exe /opt/EnergyPlus/energyplus
 
 I reproduced [mitchute’s report](https://github.com/NatLabRockies/EnergyPlus/issues/12024) on the two releases and the unmodified development build above. Across the two Chicago design days of the bundled dual-mode air-to-water heat pump example, SQLite reported zero availability in all 288 ten-minute intervals. The unit still delivered **685.727750 kWh of heat** over 144 intervals and **6,828.004304 kWh of cooling** over the other 144. Each thermal series matched its blank-field control to the millijoule. Morning-only schedules left 72 active intervals per mode outside the allowed period.
 
-[heatpump.json](heatpump.json) retains 77 inputs per environment with 225 complete runs and six warmup exits overall. In a separate test, a *mode control* schedule of zero or −2 caused overheating during summer warmup with the prescribed loads. With loads scaled to 5% and both loop volumes raised from 1 to 15 m³, the same two settings resulted in zero output. Changing only availability still had no effect. There were no simultaneous heating and cooling loads or EMS overrides. No heat pump fix was tested.
+[heatpump.json](heatpump.json) retains 77 inputs per environment with 225 complete runs and six warmup exits overall. In a separate test, a *mode control* schedule of zero or −2 caused overheating during summer warmup with the prescribed loads. With loads scaled to 5% and both loop volumes raised from 1 to 15 m³, the same two settings resulted in zero output. Changing only availability still had no effect. There were no simultaneous heating and cooling loads or EMS overrides. This initial comparison only used unmodified builds. See the [later availability experiment](heat-pumps/availability/) for the candidate and warmup exits.
 
 For the heating-only example on 26.2.0, 74 electrical readings were negative with both blank and zero availability. The development build had none. The records preserve the signs. Activity here uses positive load-side thermal energy.
 

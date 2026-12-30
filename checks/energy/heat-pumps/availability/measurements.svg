@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="heading detail">
+<title id="heading">A ten-minute stop now interrupts heat transfer</title><desc id="detail">The heating and cooling sides stop for ten minutes. Heating resumes at its earlier level. Cooling briefly rebounds to 81.16 kWh in the next interval.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.00" y="0.00" width="1120.00" height="680.00" rx="0" fill="#ffffff"/>
+<rect x="0.00" y="0.00" width="1120.00" height="8.00" rx="0" fill="#00695c"/>
+<text x="46.00" y="48.00" font-size="16" fill="#00695c" font-weight="700" text-anchor="start">ENERGYPLUS   /   #12024</text>
+<text x="1073.00" y="48.00" font-size="15" fill="#456174" font-weight="600" text-anchor="end">DESIGN DAYS     •     LINUX CPU     /     02713f12f9d1</text>
+<text x="46.00" y="98.00" font-size="35" fill="#152e40" font-weight="700" text-anchor="start">A ten-minute stop now interrupts heat transfer</text>
+<text x="46.00" y="133.00" font-size="20" fill="#456174" font-weight="400" text-anchor="start">One paired example, two design days. The shaded interval is the only scheduled stop in each panel.</text>
+<path d="M 46.00 157.00 L 1074.00 157.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<path d="M 775.00 195.00 L 815.00 195.00" fill="none" stroke="#a73d23" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="790.00" y="190.00" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<text x="826.00" y="201.00" font-size="17" fill="#a73d23" font-weight="700" text-anchor="start">Original</text>
+<path d="M 929.00 195.00 L 971.00 195.00" fill="none" stroke="#00695c" stroke-width="3"/>
+<circle cx="950.00" cy="195.00" r="5" fill="#00695c"/>
+<text x="983.00" y="201.00" font-size="17" fill="#00695c" font-weight="700" text-anchor="start">Patched</text>
+<text x="46.00" y="201.00" font-size="19" fill="#152e40" font-weight="700" text-anchor="start">Load-side thermal energy per ten minutes  /  kWh</text>
+<text x="66.00" y="250.00" font-size="21" fill="#152e40" font-weight="700" text-anchor="start">Heating  /  winter</text>
+<text x="536.00" y="250.00" font-size="17" fill="#456174" font-weight="500" text-anchor="end">03:50–04:00</text>
+<rect x="294.00" y="272.00" width="48.00" height="214.00" rx="0" fill="#f8e9ce"/>
+<path d="M 100.00 486.00 L 536.00 486.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="88.00" y="492.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">0</text>
+<path d="M 100.00 435.50 L 536.00 435.50" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="88.00" y="441.50" font-size="16" fill="#456174" font-weight="400" text-anchor="end">2</text>
+<path d="M 100.00 385.00 L 536.00 385.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="88.00" y="391.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">4</text>
+<path d="M 100.00 334.50 L 536.00 334.50" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="88.00" y="340.50" font-size="16" fill="#456174" font-weight="400" text-anchor="end">6</text>
+<path d="M 100.00 284.00 L 536.00 284.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="88.00" y="290.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">8</text>
+<path d="M 118.00 309.18 L 168.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 168.00 309.18 L 218.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 218.00 309.18 L 268.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 268.00 309.18 L 318.00 486.00" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 318.00 486.00 L 368.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 368.00 309.18 L 418.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 418.00 309.18 L 468.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 468.00 309.18 L 518.00 309.18" fill="none" stroke="#00695c" stroke-width="3"/>
+<circle cx="118.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="168.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="218.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="268.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="318.00" cy="486.00" r="5" fill="#00695c"/>
+<circle cx="368.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="418.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="468.00" cy="309.18" r="5" fill="#00695c"/>
+<circle cx="518.00" cy="309.18" r="5" fill="#00695c"/>
+<text x="373.00" y="294.18" font-size="17" fill="#00695c" font-weight="700" text-anchor="middle">7.00</text>
+<path d="M 118.00 309.18 L 168.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 168.00 309.18 L 218.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 218.00 309.18 L 268.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 268.00 309.18 L 318.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 318.00 309.18 L 368.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 368.00 309.18 L 418.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 418.00 309.18 L 468.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 468.00 309.18 L 518.00 309.18" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="313.00" y="304.18" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<text x="318.00" y="455.00" font-size="16" fill="#00695c" font-weight="700" text-anchor="middle">0</text>
+<text x="118.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">03:20</text>
+<text x="218.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">03:40</text>
+<text x="318.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">04:00</text>
+<text x="418.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">04:20</text>
+<text x="518.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">04:40</text>
+<text x="316.00" y="544.00" font-size="16" fill="#456174" font-weight="400" text-anchor="middle">Interval end  /  local time</text>
+<text x="590.00" y="250.00" font-size="21" fill="#152e40" font-weight="700" text-anchor="start">Cooling  /  summer</text>
+<text x="1060.00" y="250.00" font-size="17" fill="#456174" font-weight="500" text-anchor="end">18:20–18:30</text>
+<rect x="818.00" y="272.00" width="48.00" height="214.00" rx="0" fill="#f8e9ce"/>
+<path d="M 624.00 486.00 L 1060.00 486.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="612.00" y="492.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">0</text>
+<path d="M 624.00 435.50 L 1060.00 435.50" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="612.00" y="441.50" font-size="16" fill="#456174" font-weight="400" text-anchor="end">25</text>
+<path d="M 624.00 385.00 L 1060.00 385.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="612.00" y="391.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">50</text>
+<path d="M 624.00 334.50 L 1060.00 334.50" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="612.00" y="340.50" font-size="16" fill="#456174" font-weight="400" text-anchor="end">75</text>
+<path d="M 624.00 284.00 L 1060.00 284.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="612.00" y="290.00" font-size="16" fill="#456174" font-weight="400" text-anchor="end">100</text>
+<path d="M 642.00 401.85 L 692.00 401.85" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 692.00 401.85 L 742.00 401.85" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 742.00 401.85 L 792.00 401.85" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 792.00 401.85 L 842.00 486.00" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 842.00 486.00 L 892.00 322.06" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 892.00 322.06 L 942.00 400.11" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 942.00 400.11 L 992.00 401.85" fill="none" stroke="#00695c" stroke-width="3"/>
+<path d="M 992.00 401.85 L 1042.00 401.85" fill="none" stroke="#00695c" stroke-width="3"/>
+<circle cx="642.00" cy="401.85" r="5" fill="#00695c"/>
+<circle cx="692.00" cy="401.85" r="5" fill="#00695c"/>
+<circle cx="742.00" cy="401.85" r="5" fill="#00695c"/>
+<circle cx="792.00" cy="401.85" r="5" fill="#00695c"/>
+<circle cx="842.00" cy="486.00" r="5" fill="#00695c"/>
+<circle cx="892.00" cy="322.06" r="5" fill="#00695c"/>
+<circle cx="942.00" cy="400.11" r="5" fill="#00695c"/>
+<circle cx="992.00" cy="401.85" r="5" fill="#00695c"/>
+<circle cx="1042.00" cy="401.85" r="5" fill="#00695c"/>
+<text x="897.00" y="307.06" font-size="17" fill="#00695c" font-weight="700" text-anchor="middle">81.16</text>
+<path d="M 642.00 401.85 L 692.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 692.00 401.85 L 742.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 742.00 401.85 L 792.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 792.00 401.85 L 842.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 842.00 401.85 L 892.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 892.00 401.85 L 942.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 942.00 401.85 L 992.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M 992.00 401.85 L 1042.00 401.85" fill="none" stroke="#a73d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="837.00" y="396.85" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<rect x="887.00" y="396.85" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<rect x="937.00" y="396.85" width="10.00" height="10.00" rx="0" fill="#a73d23"/>
+<text x="842.00" y="455.00" font-size="16" fill="#00695c" font-weight="700" text-anchor="middle">0</text>
+<text x="642.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">17:50</text>
+<text x="742.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">18:10</text>
+<text x="842.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">18:30</text>
+<text x="942.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">18:50</text>
+<text x="1042.00" y="514.00" font-size="15" fill="#456174" font-weight="400" text-anchor="middle">19:10</text>
+<text x="840.00" y="544.00" font-size="16" fill="#456174" font-weight="400" text-anchor="middle">Interval end  /  local time</text>
+<text x="46.00" y="586.00" font-size="18" fill="#152e40" font-weight="500" text-anchor="start">The cooling rebound matters. A pause in output does not imply an equal reduction in daily energy.</text>
+<path d="M 46.00 609.00 L 1074.00 609.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="46.00" y="640.00" font-size="16" fill="#456174" font-weight="400" text-anchor="start">Unscaled loads and original loop volumes. Output resumed in the next interval after all 64 stops across 51 case pairs.</text>
+<text x="46.00" y="663.00" font-size="14" fill="#456174" font-weight="400" text-anchor="start">Reproduction and figures assisted by OpenAI Codex. All cases use public EnergyPlus examples.</text>
+</g></svg>

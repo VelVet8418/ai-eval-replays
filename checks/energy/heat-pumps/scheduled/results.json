@@ -1,0 +1,219 @@
+{
+  "audits": {
+    "base": {
+      "agreed_slots": 4044,
+      "agreed_wrong": 1878,
+      "idle_nonzero_count": 1581,
+      "slots": 13824,
+      "wrong_count": 8313,
+      "wrong_off": 1581,
+      "wrong_on": 5187,
+      "zero_active": 942,
+      "zero_electric": 942,
+      "zero_slots": 1884
+    },
+    "linux": {
+      "agreed_slots": 4044,
+      "agreed_wrong": 1878,
+      "idle_nonzero_count": 1581,
+      "slots": 13824,
+      "wrong_count": 8313,
+      "wrong_off": 1581,
+      "wrong_on": 5187,
+      "zero_active": 942,
+      "zero_electric": 942,
+      "zero_slots": 1884
+    },
+    "signfix": {
+      "agreed_slots": 4044,
+      "agreed_wrong": 0,
+      "idle_nonzero_count": 0,
+      "slots": 13824,
+      "wrong_count": 0,
+      "wrong_off": 0,
+      "wrong_on": 0,
+      "zero_active": 0,
+      "zero_electric": 0,
+      "zero_slots": 1884
+    },
+    "signmix": {
+      "agreed_slots": 4044,
+      "agreed_wrong": 0,
+      "idle_nonzero_count": 0,
+      "slots": 13824,
+      "wrong_count": 0,
+      "wrong_off": 0,
+      "wrong_on": 0,
+      "zero_active": 0,
+      "zero_electric": 0,
+      "zero_slots": 1884
+    },
+    "windows": {
+      "agreed_slots": 4044,
+      "agreed_wrong": 1878,
+      "idle_nonzero_count": 1581,
+      "slots": 13824,
+      "wrong_count": 8313,
+      "wrong_off": 1581,
+      "wrong_on": 5187,
+      "zero_active": 942,
+      "zero_electric": 942,
+      "zero_slots": 1884
+    }
+  },
+  "brief": {
+    "base": {
+      "attempted": 21,
+      "completed": 15,
+      "negative_electric": 0,
+      "restarts": 0,
+      "warmup_cold": 0,
+      "warmup_hot": 6
+    },
+    "linux": {
+      "attempted": 21,
+      "completed": 15,
+      "negative_electric": 518,
+      "restarts": 0,
+      "warmup_cold": 0,
+      "warmup_hot": 6
+    },
+    "signfix": {
+      "attempted": 21,
+      "completed": 21,
+      "negative_electric": 0,
+      "restarts": 20,
+      "warmup_cold": 0,
+      "warmup_hot": 0
+    },
+    "signmix": {
+      "attempted": 21,
+      "completed": 21,
+      "negative_electric": 0,
+      "restarts": 20,
+      "warmup_cold": 0,
+      "warmup_hot": 0
+    },
+    "windows": {
+      "attempted": 21,
+      "completed": 15,
+      "negative_electric": 518,
+      "restarts": 0,
+      "warmup_cold": 0,
+      "warmup_hot": 6
+    }
+  },
+  "combined_availability_and_modes": {
+    "base": {
+      "active_allowed": 4303,
+      "slots": 17280,
+      "wrong_off": 1507,
+      "wrong_on": 7577
+    },
+    "gatefix": {
+      "active_allowed": 4303,
+      "slots": 17280,
+      "wrong_off": 1507,
+      "wrong_on": 2807
+    },
+    "signfix": {
+      "active_allowed": 5810,
+      "slots": 17280,
+      "wrong_off": 0,
+      "wrong_on": 3890
+    },
+    "signmix": {
+      "active_allowed": 5810,
+      "slots": 17280,
+      "wrong_off": 0,
+      "wrong_on": 0
+    }
+  },
+  "examples_active_bins": {
+    "base-both--2": {
+      "cooling": 0,
+      "heating": 0
+    },
+    "base-both-2": {
+      "cooling": 144,
+      "heating": 144
+    },
+    "base-cooling-0": {
+      "cooling": 144
+    },
+    "base-heating-0": {
+      "heating": 144
+    },
+    "signfix-both--2": {
+      "cooling": 144,
+      "heating": 0
+    },
+    "signfix-both-2": {
+      "cooling": 0,
+      "heating": 144
+    },
+    "signfix-cooling-0": {
+      "cooling": 0
+    },
+    "signfix-heating-0": {
+      "heating": 0
+    }
+  },
+  "full_day": {
+    "base": {
+      "attempted": 9,
+      "completed": 7,
+      "negative_electric": 0,
+      "restarts": 0,
+      "warmup_cold": 0,
+      "warmup_hot": 2
+    },
+    "linux": {
+      "attempted": 9,
+      "completed": 7,
+      "negative_electric": 222,
+      "restarts": 0,
+      "warmup_cold": 0,
+      "warmup_hot": 2
+    },
+    "signfix": {
+      "attempted": 9,
+      "completed": 2,
+      "negative_electric": 0,
+      "restarts": 0,
+      "warmup_cold": 3,
+      "warmup_hot": 4
+    },
+    "signmix": {
+      "attempted": 9,
+      "completed": 2,
+      "negative_electric": 0,
+      "restarts": 0,
+      "warmup_cold": 3,
+      "warmup_hot": 4
+    },
+    "windows": {
+      "attempted": 9,
+      "completed": 7,
+      "negative_electric": 222,
+      "restarts": 0,
+      "warmup_cold": 0,
+      "warmup_hot": 2
+    }
+  },
+  "inventory": {
+    "completed": 922,
+    "runs": 22,
+    "simulator_invocations": 960,
+    "unique_inputs": 273
+  },
+  "unit": {
+    "focused": 14,
+    "original": 2643,
+    "passed": 2644,
+    "regression_failures": 2,
+    "seed": 30061,
+    "shuffled": 90,
+    "with_availability": 2645
+  }
+}

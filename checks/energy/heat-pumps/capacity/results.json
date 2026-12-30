@@ -1,0 +1,128 @@
+{
+  "brief": {
+    "capfix": {
+      "completed": 19,
+      "restarts": 16,
+      "warmup_cold": 2,
+      "warmup_hot": 0
+    },
+    "signfix": {
+      "completed": 21,
+      "restarts": 20,
+      "warmup_cold": 0,
+      "warmup_hot": 0
+    }
+  },
+  "diagnostic": {
+    "capfix": {
+      "1x40000_cold": 6,
+      "1x80000_completed": 6,
+      "2x40000_completed": 6,
+      "2x80000_completed": 6
+    },
+    "signfix": {
+      "1x40000_completed": 6,
+      "1x80000_completed": 6,
+      "2x40000_completed": 6,
+      "2x80000_completed": 6
+    }
+  },
+  "example": {
+    "base-cooling": {
+      "max_mean_W": 20517.21139,
+      "nameplate_W": 16000,
+      "over": 48
+    },
+    "base-heating": {
+      "max_mean_W": 3080.66507,
+      "nameplate_W": 2400,
+      "over": 23
+    },
+    "capfix-cooling": {
+      "max_mean_W": 16000.0,
+      "nameplate_W": 16000,
+      "over": 0
+    },
+    "capfix-heating": {
+      "max_mean_W": 2400.0,
+      "nameplate_W": 2400,
+      "over": 0
+    },
+    "signfix-cooling": {
+      "max_mean_W": 20517.21139,
+      "nameplate_W": 16000,
+      "over": 48
+    },
+    "signfix-heating": {
+      "max_mean_W": 3080.66507,
+      "nameplate_W": 2400,
+      "over": 23
+    }
+  },
+  "full_day": {
+    "capfix": {
+      "completed": 2,
+      "warmup_cold": 3,
+      "warmup_hot": 4
+    },
+    "signfix": {
+      "completed": 2,
+      "warmup_cold": 3,
+      "warmup_hot": 4
+    }
+  },
+  "inventory": {
+    "completed": 794,
+    "runs": 21,
+    "simulator_invocations": 822,
+    "unique_inputs": 286
+  },
+  "limits": {
+    "base": {
+      "above_command": 378,
+      "above_reported": 1198,
+      "load_controls": 18,
+      "slots": 13824,
+      "wrong_off": 3456
+    },
+    "capfix": {
+      "above_command": 0,
+      "above_reported": 0,
+      "load_controls": 18,
+      "slots": 13824,
+      "wrong_off": 0
+    },
+    "signfix": {
+      "above_command": 572,
+      "above_reported": 572,
+      "load_controls": 18,
+      "slots": 13824,
+      "wrong_off": 0
+    }
+  },
+  "overrun_groups": {
+    "base": {
+      "all": 276,
+      "cooling": 744,
+      "design": 276,
+      "flip": 280,
+      "heating": 454,
+      "one": 366
+    },
+    "capfix": {},
+    "signfix": {
+      "cooling": 384,
+      "flip": 16,
+      "heating": 188,
+      "one": 556
+    }
+  },
+  "unit": {
+    "focused": 14,
+    "original": 2644,
+    "passed": 2644,
+    "regression_failures": 1,
+    "seed": 30062,
+    "shuffled": 90
+  }
+}

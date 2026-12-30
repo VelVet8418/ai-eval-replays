@@ -1,0 +1,44 @@
+{
+  "author": "Tokarzewski",
+  "capacity_reduction_pct": 1.972836,
+  "counts": {
+    "cooling_controls": 5,
+    "hard_heat_controls": 2,
+    "heating_changed": 20,
+    "limited_flow_cases": 6,
+    "runs": 108,
+    "unchanged_fields": 41
+  },
+  "issue": 12080,
+  "limits": "Design days only. Windows and Linux 26.2 are release controls. Both develop builds are Linux CPU.",
+  "original": {
+    "airflow_m3_s": 25.07173699809283,
+    "capacity_W": 230862.59961270005,
+    "printed": {
+      "Design Size Rated Air Volume Flow Rate in Heating Mode [m3/s]": "25.0717",
+      "Design Size Rated Heating Capacity [W]": "230863",
+      "Design Size Rated Water Volume Flow Rate in Heating Mode [m3/s]": "0.005"
+    }
+  },
+  "per_runtime_cases": 24,
+  "proposed": {
+    "airflow_m3_s": 24.577112838490628,
+    "capacity_W": 226308.06,
+    "printed": {
+      "Design Size Rated Air Volume Flow Rate in Heating Mode [m3/s]": "24.5771",
+      "Design Size Rated Heating Capacity [W]": "226308",
+      "Design Size Rated Water Volume Flow Rate in Heating Mode [m3/s]": "0.005"
+    }
+  },
+  "revision": "02713f12f9d19c8176761306646fe0014478b10d",
+  "unit": {
+    "base_passed": 2643,
+    "focused_passed": 1,
+    "full_passed": 2643,
+    "heat_pump_passed": 34,
+    "regression_failures": 1,
+    "seed": 12080,
+    "shuffled_passed": 89
+  },
+  "warnings_26_2_per_os_in_autoboth": 15
+}

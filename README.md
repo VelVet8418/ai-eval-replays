@@ -4,7 +4,7 @@ When can an automated run look successful while its result is missing or incompl
 
 [Open the bilingual explorer](https://velvet8418.github.io/ai-eval-replays/) · [Download the offline explorer](https://github.com/VelVet8418/ai-eval-replays/raw/refs/heads/main/index.html) · [Run the checks](#check-the-records) · [中文摘要](#中文摘要) · [Patch manifest](patches.json) · [Sources and changes](NOTICE.md)
 
-**Energy measurements** · [Explore 8,760 hours of simulated shading (中文)](https://velvet8418.github.io/ai-eval-replays/checks/energy/) · [Three reproducible checks](checks/energy/)
+**Energy measurements** · [Explore 8,760 hours of simulated shading (中文)](https://velvet8418.github.io/ai-eval-replays/checks/energy/) · [Three reproducible checks](checks/energy/) · [Heat pump sizing and control tests](checks/energy/heat-pumps/)
 
 Why would an east wall read the roof’s sunlight? Follow a misplaced CSV label, compare a heat pump with zero and blank availability, and replay the same wind-turbine fit across platforms.
 

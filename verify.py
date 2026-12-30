@@ -612,6 +612,9 @@ def main():
     check(b"280 crossed yaw fits, 51 shading pairs per build, 231 heat pump runs" in command(folder, "verify.py"),
           "energy measurements")
     print("Energy    Checked paired wind fits, hourly shading and heat pump availability.")
+    check(b"PASS | 5 heat pump studies" in command("checks/energy/heat-pumps", "verify.py"),
+          "heat pump study controls")
+    print("Heat pump    Verified five studies and matched shared sources and controls.")
     folder = "checks/same-score"
     check(b"150 model CLI runs, 1308 generations" in command(folder, "verify.py"), "CPU receipts")
     check(b"Rejected 883 individually modified" in command(folder, "test_records.py"), "CPU controls")

@@ -1,0 +1,82 @@
+diff --git a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+--- a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
++++ b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+@@ -709,8 +709,19 @@
+     this->loadSideOutletTemp = this->calcLoadOutletTemp(this->loadSideInletTemp, this->loadSideHeatTransfer / loadMCp);
+ }
+ 
++// Both modes register the same object-level actuator. Either loop can be initialized first.
++static bool emsModeOff(HeatPumpAirToWater const &hp)
++{
++    if (hp.operatingModeControlMethod != HeatPumpAirToWater::OperatingModeControlMethod::EMSControlled) {
++        return false;
++    }
++    auto const off = [](HeatPumpAirToWater const &coil) { return coil.OperationModeEMSOverrideOn && coil.OperationModeEMSOverrideValue == 0; };
++    return off(hp) || (hp.companionAWHPCoil != nullptr && off(*hp.companionAWHPCoil));
++}
++
+ void HeatPumpAirToWater::setOperatingFlowRatesASHP(EnergyPlusData &state, bool FirstHVACIteration, Real64 const currentLoad)
+ {
++    this->running = this->running && !emsModeOff(*this);
+     // the base class handles the off, out of range and no load cases, and requests the rated flow otherwise
+     EIRPlantLoopHeatPump::setOperatingFlowRatesASHP(state, FirstHVACIteration, currentLoad);
+     if (!this->running || FirstHVACIteration || this->flowMode != DataPlant::FlowMode::LeavingSetpointModulated) {
+@@ -4630,6 +4641,11 @@
+ 
+ void HeatPumpAirToWater::calcOpMode(EnergyPlus::EnergyPlusData &state, Real64 currentLoad, OperatingModeControlOptionMultipleUnit modeCalcMethod)
+ {
++    if (emsModeOff(*this)) {
++        this->operatingMode = 0;
++        return;
++    }
++
+     if (this->companionAWHPCoil == nullptr) {
+         this->operatingMode = 1;
+         if (this->OperationModeEMSOverrideOn) {
+diff --git a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+--- a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
++++ b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+@@ -1194,6 +1194,18 @@
+     state->dataLoopNodes->Node(thisAWHPCooling->loadSideNodes.outlet).TempSetPointHi = 15;
+     checkLockedFlow(*thisAWHPCooling, -2000, 15, 0.25);
+     checkLockedFlow(*thisAWHPCooling, -2000, 14, 0.25);
++
++    // Water is still flowing and the setpoints call for heating and cooling.
++    thisAWHPHeating->operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::EMSControlled;
++    thisAWHPCooling->operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::EMSControlled;
++    thisAWHPHeating->OperationModeEMSOverrideValue = 0;
++    thisAWHPCooling->OperationModeEMSOverrideValue = 0;
++    for (bool const heatingFirst : {true, false}) {
++        thisAWHPHeating->OperationModeEMSOverrideOn = heatingFirst;
++        thisAWHPCooling->OperationModeEMSOverrideOn = !heatingFirst;
++        checkLockedFlow(*thisAWHPHeating, 400, 40, 0.05);
++        checkLockedFlow(*thisAWHPCooling, -2000, 17, 0.25);
++    }
+ }
+ 
+ TEST_F(EnergyPlusFixture, processInputForEIRPLHP_AWHP)
+@@ -2110,6 +2122,24 @@
+     thisAWHP.calcOpMode(*state, currentLoad, HeatPumpAirToWater::OperatingModeControlOptionMultipleUnit::Balanced);
+     EXPECT_EQ(thisAWHP.operatingMode, 3);
+     EXPECT_EQ(companionAWHP.operatingMode, 3);
++
++    // A zero command must clear the previous timestep's result, including on the other loop.
++    thisAWHP.operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::EMSControlled;
++    companionAWHP.operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::EMSControlled;
++    thisAWHP.OperationModeEMSOverrideOn = true;
++    thisAWHP.OperationModeEMSOverrideValue = 1;
++    auto const singleMode = HeatPumpAirToWater::OperatingModeControlOptionMultipleUnit::SingleMode;
++    thisAWHP.calcOpMode(*state, -300.0, singleMode);
++    EXPECT_EQ(1, thisAWHP.operatingMode);
++    thisAWHP.OperationModeEMSOverrideValue = 0;
++    thisAWHP.calcOpMode(*state, -300.0, singleMode);
++    EXPECT_EQ(0, thisAWHP.operatingMode);
++    companionAWHP.calcOpMode(*state, 400.0, singleMode);
++    EXPECT_EQ(0, companionAWHP.operatingMode);
++    thisAWHP.OperationModeEMSOverrideOn = false;
++    companionPLHPPlantLoadSideComp.MyLoad = 0.0;
++    thisAWHP.calcOpMode(*state, -300.0, singleMode);
++    EXPECT_EQ(3, thisAWHP.operatingMode);
+ }
+ 
+ TEST_F(EnergyPlusFixture, calcOpMode_AWHP_CompanionCapacityCurve)

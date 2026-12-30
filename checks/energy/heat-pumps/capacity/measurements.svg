@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="heading detail">
+<title id="heading">Output can exceed the capacity of one unit</title><desc id="detail">A 2.4 kW unit delivered up to 3.081 kW and a 16 kW unit delivered up to 20.517 kW. Both peaks fell to the rating.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.00" y="0.00" width="1120.00" height="680.00" rx="0" fill="#ffffff"/>
+<rect x="0.00" y="0.00" width="1120.00" height="8.00" rx="0" fill="#00695c"/>
+<text x="46.00" y="48.00" font-size="16" fill="#00695c" font-weight="700" text-anchor="start">ENERGYPLUS   /   SCHEDULED CAPACITY</text>
+<text x="1073.00" y="48.00" font-size="15" fill="#456174" font-weight="600" text-anchor="end">DESIGN DAYS     •     LINUX CPU     /     02713f12f9d1</text>
+<text x="46.00" y="98.00" font-size="35" fill="#152e40" font-weight="700" text-anchor="start">Output can exceed the capacity of one unit</text>
+<text x="46.00" y="133.00" font-size="20" fill="#456174" font-weight="400" text-anchor="start">Two units installed, one scheduled. Each bar gives the highest ten-minute mean as a fraction of one unit.</text>
+<path d="M 46.00 157.00 L 1074.00 157.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="46.00" y="205.00" font-size="21" fill="#152e40" font-weight="700" text-anchor="start">Heating   /   2.4 kW per unit</text>
+<text x="46.00" y="252.00" font-size="18" fill="#a73d23" font-weight="700" text-anchor="start">Direction only</text>
+<rect x="212.00" y="236.00" width="625.00" height="19.00" rx="3" fill="#edf1f3"/>
+<rect x="212.00" y="236.00" width="573.04" height="19.00" rx="3" fill="#a73d23"/>
+<text x="855.00" y="252.00" font-size="18" fill="#a73d23" font-weight="700" text-anchor="start">3.081 kW   (128.4%)</text>
+<text x="46.00" y="297.00" font-size="18" fill="#00695c" font-weight="700" text-anchor="start">With limit</text>
+<rect x="212.00" y="281.00" width="625.00" height="19.00" rx="3" fill="#edf1f3"/>
+<rect x="212.00" y="281.00" width="446.43" height="19.00" rx="3" fill="#00695c"/>
+<text x="855.00" y="297.00" font-size="18" fill="#00695c" font-weight="700" text-anchor="start">2.400 kW   (100.0%)</text>
+<path d="M 658.43 224.00 L 658.43 310.00" fill="none" stroke="#152e40" stroke-width="1.7" stroke-dasharray="4 3"/>
+<text x="658.43" y="206.00" font-size="15" fill="#456174" font-weight="600" text-anchor="middle">100%</text>
+<text x="46.00" y="381.00" font-size="21" fill="#152e40" font-weight="700" text-anchor="start">Cooling   /   16 kW per unit</text>
+<text x="46.00" y="428.00" font-size="18" fill="#a73d23" font-weight="700" text-anchor="start">Direction only</text>
+<rect x="212.00" y="412.00" width="625.00" height="19.00" rx="3" fill="#edf1f3"/>
+<rect x="212.00" y="412.00" width="572.47" height="19.00" rx="3" fill="#a73d23"/>
+<text x="855.00" y="428.00" font-size="18" fill="#a73d23" font-weight="700" text-anchor="start">20.517 kW   (128.2%)</text>
+<text x="46.00" y="473.00" font-size="18" fill="#00695c" font-weight="700" text-anchor="start">With limit</text>
+<rect x="212.00" y="457.00" width="625.00" height="19.00" rx="3" fill="#edf1f3"/>
+<rect x="212.00" y="457.00" width="446.43" height="19.00" rx="3" fill="#00695c"/>
+<text x="855.00" y="473.00" font-size="18" fill="#00695c" font-weight="700" text-anchor="start">16.000 kW   (100.0%)</text>
+<path d="M 658.43 400.00 L 658.43 486.00" fill="none" stroke="#152e40" stroke-width="1.7" stroke-dasharray="4 3"/>
+<text x="658.43" y="382.00" font-size="15" fill="#456174" font-weight="600" text-anchor="middle">100%</text>
+<path d="M 46.00 532.00 L 1074.00 532.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="46.00" y="572.00" font-size="18" fill="#152e40" font-weight="500" text-anchor="start">In the full matrix, 188 heating and 384 cooling intervals exceeded the limit before the capacity edit.</text>
+<path d="M 46.00 609.00 L 1074.00 609.00" fill="none" stroke="#dce5eb" stroke-width="1"/>
+<text x="46.00" y="640.00" font-size="16" fill="#456174" font-weight="400" text-anchor="start">Single-sided examples with a capacity modifier of 1. Both builds include the signed schedule experiment.</text>
+<text x="46.00" y="663.00" font-size="14" fill="#456174" font-weight="400" text-anchor="start">Reproduction and figures assisted by OpenAI Codex. All cases use public EnergyPlus examples.</text>
+</g></svg>

@@ -1,0 +1,106 @@
+{
+  "author": "mitchute",
+  "buffered": {
+    "original": {
+      "active": 24192,
+      "attempted": 123,
+      "available_active": 14544,
+      "cold": 0,
+      "completed": 123,
+      "cool_when_off": 4824,
+      "electric_when_off": 9648,
+      "heat_when_off": 4824,
+      "hot": 0,
+      "returns": 0,
+      "with_warnings": 0
+    },
+    "paired_blank_kWh": {
+      "cooling": 341.953227,
+      "heating": 33.890188
+    },
+    "proposed": {
+      "active": 14544,
+      "attempted": 123,
+      "available_active": 14544,
+      "cold": 0,
+      "completed": 123,
+      "cool_when_off": 0,
+      "electric_when_off": 0,
+      "heat_when_off": 0,
+      "hot": 0,
+      "returns": 0,
+      "with_warnings": 0
+    },
+    "unchanged_nonzero_or_blank": 36
+  },
+  "issue": 12024,
+  "limits": "Linux CPU design days. Negative mode control is already inactive in this fixture. No EMS program or annual load run.",
+  "native": {
+    "original": {
+      "active": 4320,
+      "attempted": 21,
+      "available_active": 3024,
+      "cold": 0,
+      "completed": 21,
+      "cool_when_off": 648,
+      "electric_when_off": 1296,
+      "heat_when_off": 648,
+      "hot": 0,
+      "returns": 0,
+      "with_warnings": 0
+    },
+    "proposed": {
+      "active": 2448,
+      "attempted": 21,
+      "available_active": 2448,
+      "cold": 2,
+      "completed": 14,
+      "cool_when_off": 0,
+      "electric_when_off": 0,
+      "heat_when_off": 0,
+      "hot": 5,
+      "returns": 0,
+      "with_warnings": 2
+    },
+    "unchanged_nonzero_or_blank": 12
+  },
+  "pulse": {
+    "original": {
+      "active": 13824,
+      "attempted": 51,
+      "available_active": 13760,
+      "cold": 0,
+      "completed": 51,
+      "cool_when_off": 32,
+      "electric_when_off": 64,
+      "heat_when_off": 32,
+      "hot": 0,
+      "returns": 0,
+      "with_warnings": 0
+    },
+    "proposed": {
+      "active": 13760,
+      "attempted": 51,
+      "available_active": 13760,
+      "cold": 0,
+      "completed": 51,
+      "cool_when_off": 0,
+      "electric_when_off": 0,
+      "heat_when_off": 0,
+      "hot": 0,
+      "returns": 64,
+      "with_warnings": 0
+    },
+    "unchanged_nonzero_or_blank": 7
+  },
+  "revision": "02713f12f9d19c8176761306646fe0014478b10d",
+  "unit": {
+    "base_passed": 2643,
+    "focused_passed": 14,
+    "full_passed": 2644,
+    "heat_pump_passed": 35,
+    "regression_failures": 2,
+    "seed": 12024,
+    "shuffled_passed": 90
+  }
+}

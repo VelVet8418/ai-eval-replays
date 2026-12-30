@@ -1,0 +1,168 @@
+{
+  "expanded": {
+    "base": {
+      "active_allowed": 10420,
+      "slots": 17280,
+      "zero_active": 1090,
+      "zero_electric": 1090,
+      "zero_slots": 3620
+    },
+    "offfix2": {
+      "active_allowed": 10420,
+      "slots": 17280,
+      "zero_active": 0,
+      "zero_electric": 0,
+      "zero_slots": 3620
+    }
+  },
+  "inventory": {
+    "completed": 720,
+    "runs": 22,
+    "simulator_invocations": 748,
+    "unique_inputs": 252
+  },
+  "ordered": {
+    "base": {
+      "active_allowed": 6328,
+      "positive_count_disagreements": 1008,
+      "restarts": 0,
+      "slots": 9216,
+      "zero_active": 2312,
+      "zero_electric": 2312,
+      "zero_slots": 2888
+    },
+    "linux": {
+      "active_allowed": 6328,
+      "positive_count_disagreements": 1008,
+      "restarts": 0,
+      "slots": 9216,
+      "zero_active": 2312,
+      "zero_electric": 2312,
+      "zero_slots": 2888
+    },
+    "offfix2": {
+      "active_allowed": 6328,
+      "positive_count_disagreements": 1014,
+      "restarts": 8,
+      "slots": 9216,
+      "zero_active": 0,
+      "zero_electric": 0,
+      "zero_slots": 2888
+    },
+    "windows": {
+      "active_allowed": 6328,
+      "positive_count_disagreements": 1008,
+      "restarts": 0,
+      "slots": 9216,
+      "zero_active": 2312,
+      "zero_electric": 2312,
+      "zero_slots": 2888
+    }
+  },
+  "supplementary": {
+    "base": {
+      "negative_electric": 0,
+      "negative_units": 0,
+      "positive_without_output": 360,
+      "zero_active": 218
+    },
+    "linux": {
+      "negative_electric": 3,
+      "negative_units": 4,
+      "positive_without_output": 715,
+      "zero_active": 218
+    },
+    "offfix2": {
+      "negative_electric": 0,
+      "negative_units": 0,
+      "positive_without_output": 360,
+      "zero_active": 0
+    },
+    "windows": {
+      "negative_electric": 3,
+      "negative_units": 4,
+      "positive_without_output": 715,
+      "zero_active": 218
+    }
+  },
+  "typed_names_rejected": {
+    "base": 4,
+    "linux": 4,
+    "offfix2": 4,
+    "windows": 4
+  },
+  "unit": {
+    "focused": 13,
+    "original": 2643,
+    "passed": 2643,
+    "regression_failures": 2,
+    "seed": 30063,
+    "shuffled": 89
+  },
+  "zero_case_heating_cooling": {
+    "base-both": [
+      144,
+      0
+    ],
+    "base-original": [
+      0,
+      144
+    ],
+    "base-renamed": [
+      0,
+      144
+    ],
+    "base-swapped": [
+      144,
+      0
+    ],
+    "linux-both": [
+      144,
+      0
+    ],
+    "linux-original": [
+      0,
+      144
+    ],
+    "linux-renamed": [
+      0,
+      144
+    ],
+    "linux-swapped": [
+      144,
+      0
+    ],
+    "offfix2-both": [
+      0,
+      0
+    ],
+    "offfix2-original": [
+      0,
+      0
+    ],
+    "offfix2-renamed": [
+      0,
+      0
+    ],
+    "offfix2-swapped": [
+      0,
+      0
+    ],
+    "windows-both": [
+      144,
+      0
+    ],
+    "windows-original": [
+      0,
+      144
+    ],
+    "windows-renamed": [
+      0,
+      144
+    ],
+    "windows-swapped": [
+      144,
+      0
+    ]
+  }
+}

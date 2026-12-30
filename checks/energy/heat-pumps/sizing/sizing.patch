@@ -1,0 +1,31 @@
+diff --git a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+--- a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
++++ b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+@@ -1358,8 +1358,9 @@
+     std::string designCapacityKW = std::format("Design Size {} [W]", capacityKW);
+     std::string userFlowKW = std::format("User-Specified {} [m3/s]", flowRateKW);
+     std::string designFlowKW = std::format("Design Size {} [m3/s]", flowRateKW);
+-    Real64 loadSideInitTemp =
+-        (this->EIRHPType == DataPlant::PlantEquipmentType::HeatPumpEIRHeating) ? Constant::HWInitConvTemp : Constant::CWInitConvTemp;
++    bool const isHeating = this->EIRHPType == DataPlant::PlantEquipmentType::HeatPumpEIRHeating ||
++                           this->EIRHPType == DataPlant::PlantEquipmentType::HeatPumpAirToWaterHeating;
++    Real64 const loadSideInitTemp = isHeating ? Constant::HWInitConvTemp : Constant::CWInitConvTemp;
+     // I guess I can assume the plant fluids are the same for HW and CW. So only the sizing type is an issue on which to use.
+ 
+     Real64 rho = this->loadSidePlantLoc.loop->glycol->getDensity(state, loadSideInitTemp, "EIRPlantLoopHeatPump::sizeLoadSide()");
+diff --git a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+--- a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
++++ b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+@@ -865,7 +865,11 @@
+     thisAWHPHeating->onInitLoopEquip(*state, myLoadLocation);
+ 
+     Real64 const sizedCapacity = thisAWHPHeating->referenceCapacity;
+-    EXPECT_GT(sizedCapacity, 0.0);
++    auto const &sizing = state->dataSize->PlantSizData(1);
++    auto *water = state->dataPlnt->PlantLoop(1).glycol;
++    Real64 const rho = water->getDensity(*state, Constant::HWInitConvTemp, "HeatingSimulate_AirSource_AWHP_AutosizedCapacity");
++    Real64 const cp = water->getSpecificHeat(*state, Constant::HWInitConvTemp, "HeatingSimulate_AirSource_AWHP_AutosizedCapacity");
++    EXPECT_NEAR(rho * cp * sizing.DeltaT * sizing.DesVolFlowRate, sizedCapacity, 0.001);
+     EXPECT_NEAR(sizedCapacity / 2.0, thisAWHPHeating->referenceCapacityOneUnit, 0.001);
+     EXPECT_NEAR(sizedCapacity / 2.0, thisAWHPHeating->ratedCapacity[1], 0.001);
+     EXPECT_NEAR(500.0, thisAWHPHeating->ratedCapacity[0], 0.001);

@@ -1,0 +1,87 @@
+diff --git a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+--- a/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
++++ b/src/EnergyPlus/PlantLoopHeatPumpEIR.cc
+@@ -4630,6 +4630,14 @@
+ 
+ void HeatPumpAirToWater::calcOpMode(EnergyPlus::EnergyPlusData &state, Real64 currentLoad, OperatingModeControlOptionMultipleUnit modeCalcMethod)
+ {
++    if (!this->OperationModeEMSOverrideOn && this->operatingModeControlMethod == OperatingModeControlMethod::ScheduledModes) {
++        // The schedule requests heating units with positive values and cooling units with negative values.
++        Real64 const requested = this->operationModeControlSche->getCurrentVal();
++        bool const heating = this->EIRHPType == DataPlant::PlantEquipmentType::HeatPumpAirToWaterHeating;
++        this->operatingMode = static_cast<int>(std::clamp(heating ? requested : -requested, 0.0, static_cast<Real64>(this->heatPumpMultiplier)));
++        return;
++    }
++
+     if (this->companionAWHPCoil == nullptr) {
+         this->operatingMode = 1;
+         if (this->OperationModeEMSOverrideOn) {
+@@ -4666,15 +4674,6 @@
+             if (this->OperationModeEMSOverrideValue > 0) {
+                 this->operatingMode = min(this->heatPumpMultiplier, this->OperationModeEMSOverrideValue);
+                 companionCoil.operatingMode = 0;
+-            }
+-        } else if (this->operatingModeControlMethod == OperatingModeControlMethod::ScheduledModes) {
+-            auto numUnitsOn = static_cast<int>(this->operationModeControlSche->getCurrentVal());
+-            if (numUnitsOn > 0) {
+-                this->operatingMode = min(this->heatPumpMultiplier, numUnitsOn);
+-                companionCoil.operatingMode = 0;
+-            } else {
+-                this->operatingMode = 0;
+-                companionCoil.operatingMode = min(companionCoil.heatPumpMultiplier, -numUnitsOn);
+             }
+         } else {
+             if (modeCalcMethod == OperatingModeControlOptionMultipleUnit::SingleMode) {
+diff --git a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+--- a/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
++++ b/tst/EnergyPlus/unit/PlantLoopHeatPumpEIR.unit.cc
+@@ -2110,6 +2110,49 @@
+     thisAWHP.calcOpMode(*state, currentLoad, HeatPumpAirToWater::OperatingModeControlOptionMultipleUnit::Balanced);
+     EXPECT_EQ(thisAWHP.operatingMode, 3);
+     EXPECT_EQ(companionAWHP.operatingMode, 3);
++
++    // The sign refers to the equipment type, regardless of which loop calls first.
++    Sched::ScheduleConstant modes;
++    auto &cooling = thisAWHP;
++    auto &heating = companionAWHP;
++    for (auto *hp : {&cooling, &heating}) {
++        hp->operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::ScheduledModes;
++        hp->operationModeControlSche = &modes;
++    }
++    auto const single = HeatPumpAirToWater::OperatingModeControlOptionMultipleUnit::SingleMode;
++    modes.currentVal = 2.0;
++    cooling.calcOpMode(*state, -300.0, single);
++    EXPECT_EQ(0, cooling.operatingMode);
++    heating.calcOpMode(*state, 400.0, single);
++    EXPECT_EQ(2, heating.operatingMode);
++    modes.currentVal = -3.0;
++    heating.calcOpMode(*state, 400.0, single);
++    EXPECT_EQ(0, heating.operatingMode);
++    cooling.calcOpMode(*state, -300.0, single);
++    EXPECT_EQ(3, cooling.operatingMode);
++}
++
++TEST_F(EnergyPlusFixture, calcOpMode_AWHP_ScheduledSingleSide)
++{
++    Sched::ScheduleConstant modes;
++    HeatPumpAirToWater hp;
++    hp.operatingModeControlMethod = HeatPumpAirToWater::OperatingModeControlMethod::ScheduledModes;
++    hp.operationModeControlSche = &modes;
++    hp.heatPumpMultiplier = 2;
++    auto const single = HeatPumpAirToWater::OperatingModeControlOptionMultipleUnit::SingleMode;
++    hp.EIRHPType = DataPlant::PlantEquipmentType::HeatPumpAirToWaterHeating;
++    modes.currentVal = 3.0;
++    hp.calcOpMode(*state, 400.0, single);
++    EXPECT_EQ(2, hp.operatingMode);
++    modes.currentVal = -1.0;
++    hp.calcOpMode(*state, 400.0, single);
++    EXPECT_EQ(0, hp.operatingMode);
++    hp.EIRHPType = DataPlant::PlantEquipmentType::HeatPumpAirToWaterCooling;
++    hp.calcOpMode(*state, -300.0, single);
++    EXPECT_EQ(1, hp.operatingMode);
++    modes.currentVal = 0.0;
++    hp.calcOpMode(*state, -300.0, single);
++    EXPECT_EQ(0, hp.operatingMode);
+ }
+ 
+ TEST_F(EnergyPlusFixture, calcOpMode_AWHP_CompanionCapacityCurve)
